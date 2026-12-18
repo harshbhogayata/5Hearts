@@ -1,146 +1,113 @@
-# Five Hearts: the full story
+# Five Hearts: the story
 
-Last updated 18 December 2026
+Last updated 18 December 2026. Draft 3: two parts, Indian names, storytelling borrowed from Baahubali and RRR, and every fix from the full story review. The details live in the story bible in [bible/](bible/).
 
 ## The story in one breath
 
-A diver mother is chosen by her ocean world’s living soul just as a brilliant chancellor sets out to silence every world’s soul forever. The chancellor is right that the bond breeds tyrants. The mother learns the souls are innocent, and that the chancellor’s peace is built on their suffering.
-
-**The rules of the universe**
-
-- Five worlds circle one star. Four of them have a **Heart**: a living, ancient mind as old as the planet.
-- Each Heart bonds with one human at a time, called **the Bound**. The Bound commands the whole world, from its tides and storms to its earthquakes and forests, and feels everything the world feels.
-- A Bound’s power works only on their own world. In space or on another planet, they are ordinary.
-- When a Bound dies, the Heart chooses again: anyone on its world, often a nobody. Noble houses race to kill or capture each new Bound, and these **Choosing Wars** have killed billions.
-- A thousand years ago, the fifth world, **Meridian**, silenced its own Heart. With no god-king to rule it, it became the richest, freest world in history.
+A diver mother is chosen by her ocean world's living god just as a brilliant chancellor sets out to silence every world's god forever. The chancellor is right that the bond breeds tyrants. The mother learns the gods are innocent, and that the chancellor's peace is built on their suffering.
 
 **The question at the centre.** Is it right to silence a living soul to free humanity from tyrants? The villain says yes, and she has the evidence. The hero says no, and she is right.
 
-**The three parts**
+## The world
 
-1. **The Choosing**: the ocean and the desert.
-2. **The Silence**: the jungle, the mountains and space.
-3. **The Heartwell**: the city world, and home.
+- **Far future.** Humans settled five living worlds around one star so long ago that nobody remembers where they came from.
+- **Five Hearts.** Each world's soul is a great creature: the sea god of Jaladhi, a creature of living light; the sand lion of Marudhara; the root elephant of Aranya; the snow yak of Himavat; and the fire bird of Mahanagar.
+- **The Bound.** Each Heart bonds with one person at a time, who commands the whole world but only while standing on it. When a Bound dies the Heart chooses again, and noble houses fight Choosing Wars to kill or capture each new Bound.
+- **Mahanagar** chained its own Heart a thousand years ago. With no god-king it became the richest, freest world in history. The other worlds don't know its wealth runs on that chained god's suffering.
+- **As grand as possible.** Every world has one thing too big to fit in the frame. The full rules are in [bible/rulebook.md](bible/rulebook.md).
 
-## The five worlds and the space between
+| World | Landscape | Its giant |
+| --- | --- | --- |
+| Jaladhi | An ocean with no land, floating salvage towns, drowned cities below | A town tied to three 300-metre stone kings; the 200-metre Gate at the bottom of the sea |
+| Marudhara | Glass dunes that roll like slow waves | A canyon fort a kilometre high, guarded by two giant carved queens |
+| Aranya | Trees as tall as mountains, rivers in the canopy | Temple ruins and stone elephants the size of hills, swallowed by roots |
+| Himavat | Peaks above the clouds | Palace-monasteries stacked up a kilometre-high cliff |
+| Mahanagar | One city covering a planet | Towers kilometres tall, and a statue as tall as a mountain holding a chained bird |
+| Antariksh | The space between worlds | Dreadnoughts the size of cities |
 
-Every setting has its own Heart, its own people and its own signature set piece.
+## The cast
 
-| World | Landscape | What its Heart is like | Signature set piece |
-| --- | --- | --- | --- |
-| Nerith | An ocean with no land: floating salvage cities on top, coral towers in the deep | A lonely, frightened child older than mountains | A chase through drowned coral cathedrals on a leviathan’s back |
-| Calder | Glass dunes that roll like slow waves, cities carved into canyons | Proud and fierce | A sandstorm the size of a continent hitting an invading fleet |
-| Verda | Jungle with trees as tall as mountains and rivers running through the canopy | Playful and wild | Walking tree-titans pulling warships out of the sky |
-| Ossir | Peaks above the clouds, cities hanging from cliff faces | Slow and wise | Avalanches used as weapons, and mountains that slowly breathe |
-| Meridian | One city covering an entire planet | Officially dead | A descent kilometres below the streets into the Heartwell |
+| Character | Who they are |
+| --- | --- |
+| Neela, 34 | The hero. A deep-salvage diver and widow who wants to keep her head down |
+| Varun, 9 | Her son. Fearless in water, and he can hear the sea hum |
+| Bhairav | The king's champion, sworn to protect whoever the sea chooses. Secretly the villain's brother |
+| Chancellor Vasundhara | Mahanagar's leader. Kind, brilliant and right about everything except the price |
+| Senapati Shamsher | Mahanagar's hunter of Bound. He killed Neela's husband Kiran |
+| Rani Kesar | Bound of Marudhara for thirty years. Magnificent, cruel, and hiding a buried city |
+| Pallav, 15, and Sheru | The hunted Bound of Aranya and his six-legged forest cat |
+| Raja Girish, 91 | Bound of Himavat for seventy years. Tired of war, he agrees with the villain |
+| Zoya | A smuggler pilot who once built the Silence's targeting for Mahanagar |
+| Kamala | An old palace gardener, the last of a secret family who have listened to the chained god for a thousand years |
 
-**The Reach.** Space between the worlds belongs to Meridian’s armadas. No Bound has power out here, so every crossing finds the heroes at their weakest.
+Full profiles are in [bible/characters.md](bible/characters.md). Their look is being redesigned: see [bible/character-look.md](bible/character-look.md).
 
-**What silence looks like.** When a Heart is silenced, its world stops moving: dunes freeze mid-roll, tides stop, forests go still. Every person on that world feels it like a death in the family.
-
-## Characters
-
-Each character starts out holding one belief, and ends having paid for changing it.
-
-**The team**
-
-- **Kessa Dray, 34, Nerith. The main character.** A deep-salvage diver and widow raising her son alone. She hates the tyrant king who rules her ocean, and when the ocean chooses her she wants nothing more than to give the power away. Arc: she starts on the villain’s side, learns the Heart is innocent, fails it to save her son, then risks everything to bring it home.
-- **Ari Dray, 9, her son.** Fearless in water, and the one person the Ocean Heart truly loves: it saved him from drowning when he was a baby. Arc: from a kid who just wants his mother to the bridge between humans and Hearts.
-- **Corvan, the Drowned King’s champion.** The most feared fighter on Nerith, bound by ancient law to protect whoever the ocean chooses. Silent and loyal, carrying a secret. Arc: he betrays Kessa to save her, then betrays his own sister to do what’s right.
-- **Queen Ilka Kade, Bound of Calder for 30 years.** Brilliant, cruel and magnificent; she can bury cities in sand. Arc: she loses her power and learns, just in time, to protect someone she loves.
-- **Pell, 15, Bound of Verda.** Chosen at 13 and hunted ever since; his family was killed by houses fighting over him. Funny, feral and terrified of being alone. He rides Moss, a six-legged forest cat he raised from a cub. Arc: he finds a family, loses his god and gets it back.
-- **King Teodric, 91, Bound of Ossir for 70 years.** Dry-witted and exhausted by war, he agrees with the villain. Arc: he gives up his Heart willingly, learns what that really meant, and brings it home with his last strength.
-- **Dr. Lio Ferrant, Meridian engineer.** He designed the Silence’s targeting, then watched a world go still and ran. Clever, awkward and guilt-ridden. Arc: from a coward hiding from what he built to the one who unbuilds it.
-- **Juno Barrow, smuggler pilot.** She flies a battered ship called the Bad Idea. Greedy and hilarious, and secretly grieving a sister lost in a Choosing War. Arc: from “not my war” to flying into the biggest battle in history.
-
-**The villain**
-
-- **Chancellor Seraphine Voss of Meridian.** Born on Nerith, she was 16 when King Oren drowned her village during a Choosing War. She rose to lead the freest world in history. She is kind to children, unbeatable in argument and ruthless with systems. Her case: the Bound are gods in human hands, and gods in human hands become tyrants. Silence the Hearts and nobody kneels again. She is right about all of it, except the price she is willing to pay.
-
-**Others**
-
-- **King Oren the Drowner**, Bound of Nerith, who raises waves to swallow rebel cities.
-- **The noble houses** of every world, who treat each Choosing as a hunt.
-
-## Part One: The Choosing
+# Part One: The Choosing
 
 A mother is handed a god she never wanted, and the man sworn to protect her gives her son to the enemy.
 
-1. **Prologue, a thousand years ago.** On Meridian, rebels overthrow their god-king and turn an ancient machine on their world’s Heart. The sky goes still and the crowd cheers: no more kings. A child in the crowd presses an ear to the ground and hears something still beating.
-2. **Nerith today.** Kessa salvages drowned ruins to feed her son, three years after her husband died in the last Choosing War. Ari sneaks after her on a dive and nearly drowns, until the sea itself lifts him to the surface. Kessa tells no one.
-3. **The Choosing.** At the Tide Festival, an unseen assassin kills King Oren. Every wave on the planet stops, then a column of water rises around Kessa. Her eyes turn the colour of the deep. Within the hour, the houses’ killers are coming.
-4. **The champion.** Corvan arrives, bound by ancient law to serve the new Bound, and cuts down the assassins. Kessa panics and accidentally calls up a leviathan. They flee through drowned coral cathedrals on its back.
-5. **The broadcast.** On every screen in five worlds, Chancellor Voss announces that Meridian has rebuilt the Silence. “Your worlds will be quiet, and you will be free.” Crowds cheer, because they hate their god-kings. Kessa almost cheers too: the Silence would cut her free.
-6. **Into the Reach.** Every house on Nerith wants her dead, so Juno Barrow smuggles them off-world. In space, Kessa is powerless for the first time. A Meridian patrol nearly catches them, and only Juno’s flying saves them.
-7. **Calder.** Queen Ilka Kade offers sanctuary, because she is building an alliance against Meridian. She trains Kessa brutally and mocks her softness. Pell, the hunted Bound of Verda, arrives the same week. Ari and Pell become brothers in a day, and Kessa can’t help mothering him.
-8. **The Heart speaks.** Alone at an oasis, Kessa reaches across space for her ocean and feels the Heart itself for the first time. It is ancient, lonely and terrified, used for murder by every Bound for ten thousand years. It saved Ari because it loves him. It chose Kessa because she is the only one who never wanted to use it. Now she can’t let it die.
-9. **The fall of Calder.** Meridian’s fleet drops a Silence spire into the deep desert. Ilka hurls a continent-sized sandstorm at the fleet, while Kessa and Pell, powerless off their own worlds, fight as ordinary people. Then Voss speaks to every person on Calder: “Your Queen buried the city of Halim to keep her throne. Ask her.” Ilka’s own soldiers lower their weapons. The Silence fires, the dunes freeze mid-roll, and Ilka collapses, mortal for the first time in thirty years.
-10. **The betrayal.** In the chaos, Corvan carries Ari onto a Meridian ship and hands him over. Kessa sees it. “Why?” she screams. “Because I love you both,” he says, and the ship lifts away.
+0. **Prologue.** A thousand years ago, Mahanagar drags its own god, the fire bird, down into chains. The crowd cheers. A girl presses her ear to the stone, hears it still beating, and whispers, "I'll listen."
+1. **Still Water (Jaladhi).** Neela and Varun's happy life among the stone kings. She hides that Shamsher killed his father in the Salt Strike. Varun follows her on a deep dive to the Gate, gets trapped, and the sea god rises from the dark to lift him out. Bhairav sees it. *Choice: tell Varun how his father died, or protect him.*
+2. **The Choosing (Jaladhi).** Chancellor Vasundhara is the festival's honoured guest. The king is assassinated, every wave stops, and the sea rises around Neela. Shamsher's hunters attack. Bhairav cuts them down, and Neela calls the sea god to carry them out. **Halfway shock:** Vasundhara promises all five worlds she will silence every god. Neela's own town turns on her for the reward, and Shamsher burns it.
+3. **Antariksh.** Zoya smuggles them out on the Jugaad, and Neela is powerless in space. A chase through a ring of ice, and Vasundhara boards in person to offer peace. Bhairav to Varun: "As long as I breathe, no one takes you." *Choice: answer Vasundhara yes, maybe or never.*
+4. **Glass and Sand (Marudhara).** Neela chooses to ask Rani Kesar for an alliance. Pallav arrives on Sheru. At an oasis, the sea god reaches Neela across space: ancient, lonely and afraid.
+5. **The Fall of Marudhara.** Kesar throws a sandstorm the size of a continent at the fleet. Vasundhara reveals the city Kesar buried, and her soldiers lower their weapons. The Silence fires and the dunes freeze. *Choice: save Kesar's soldiers or protect Pallav.*
 
-## Part Two: The Silence
+**How it ends.** Bhairav carries Varun onto the enemy ship. "Why?" "Because I love you both." *Choice: fire at him, or lower the gun.* One question for Part Two: why did he do it?
 
-The heroes win their first battle and lose almost everything else, and the villain wins.
+# Part Two: The Heartwell
 
-1. **Corvan’s secret.** On Meridian, Corvan kneels before the Chancellor, and she calls him brother. In flashback: when King Oren drowned their village, 12-year-old Corvan dragged his sister out of the flood, and they swore to end the Bound. She rose to lead Meridian. He spent twenty years becoming Oren’s champion, and he was the assassin who killed him.
-2. **Why he did it.** Corvan expected the ocean to choose a stranger he could hand to his sister. It chose Kessa, and he came to love her and her son. Every house had marked Ari as leverage. With Ari safe in the Chancellor’s care, Kessa would surrender the Heart and live. He betrayed her to save her life.
-3. **Ari on Meridian.** The Chancellor is gentle with him. She gives him a room over a sea-garden and tells him about the village she lost. Ari is frightened, but he starts to like her. At night he hears a deep heartbeat under the palace floor, and she tells him it’s the city’s engines.
-4. **Verda.** Kessa, Pell, a broken Ilka and Juno flee to Pell’s world. Here Pell is a god again: trees as tall as mountains bend to him, and for the first time he’s just a happy kid showing off his home. Ilka, powerless, learns to climb from a fifteen-year-old and cries for the first time in thirty years.
-5. **The defector.** Lio Ferrant crash-lands in the jungle looking for them. He designed the Silence’s targeting and watched Calder go still. He tells them the Silence can only be broken at its source on Meridian. Then he admits what haunts him: “It doesn’t destroy anything. It moves it. I never saw where.”
-6. **The battle of Verda.** Meridian drops a spire into the jungle. On his own world Pell is unstoppable: tree-titans walk, beasts stampede and vines drag warships out of the sky. The team destroys the spire, their first victory.
-7. **Ilka’s last stand.** Meridian strikes again, and Ilka throws herself in front of a cannon blast meant for Pell. Dying in his arms, she says she held a world for thirty years and never protected anything she loved until now. Pell’s grief sets the jungle on fire, and burning trees knock ships out of the sky.
-8. **Ossir.** The team climbs to the mountain world to beg old King Teodric to fight. He refuses. “It’s innocent,” Kessa says. “So am I,” he answers, “and together we have killed millions.” He walks into the Silence by choice. The mountains stop breathing, and he lives on as a mortal old man, weeping.
-9. **The trade.** Voss sends a final offer: surrender Nerith’s Heart and Ari comes home. Pell begs Kessa not to go. She goes. On a dreadnought in the Reach, mother and son are reunited. Voss and Kessa face each other: “You hated Oren as much as I did.” “I hated the man. Not the sea.”
-10. **The villain wins.** The Silence fires on Nerith. The last free ocean goes still, and Kessa feels the Heart torn out of her, calling her name as it goes. On Verda, a second spire silences the jungle and Pell collapses, mortal. The age of the Bound is over, and crowds on every world hail the Chancellor as the Liberator.
-11. **The heartbeat.** Home on a silent ocean, Ari stands in the still water and goes pale. “Mama, I’ve heard the sea before. On Meridian. Under the floor.” The Hearts were never killed.
+One goal: bring Varun home. The villain wins first.
 
-## Part Three: The Heartwell
+6. **Brother.** The answer comes first. Bhairav is Vasundhara's brother. A playable flashback shows the flood, the cracked conch, their vow, and the night he killed the king, to keep Neela alive. In the palace, Kamala befriends Varun, and at night he hears a heartbeat under the floor. *Choice: Varun accepts Vasundhara's half of the conch, or refuses.*
+7. **Aranya.** They need an army. Pallav is a god on his own world. Zoya confesses she built the Silence's targeting: "It doesn't destroy anything. It moves it." Giant walking trees pull warships from the sky. Kesar dies saving Pallav.
+8. **Himavat.** They need a way in. A blizzard climb to the cliff cities. Girish gives his god to the Silence and an avalanche freezes in mid-air. *Choice: respect him and get the tunnel map, or force him.*
+9. **The Trade.** Neela's plan: pretend to surrender the sea god and snatch Varun. She gets him back, but Vasundhara outplays her and silences Jaladhi anyway. *Choice: let the sea god go gently, or fight to hold on.* **Halfway shock:** "Maa, the sea always sounded like a heartbeat. I heard that same heartbeat under the palace floor." The gods are alive, chained beneath Mahanagar.
+10. **Everyone Comes.** Mahanagar gives every world free power and nobody believes Neela. Varun slips away to free the sea god himself. Neela goes after him, and every world answers.
+11. **The War of Mahanagar.** Through Girish's tunnels and the gates Bhairav opens. Neela fights Shamsher for her husband. Kamala leads Varun down. Every chain they break brings a power back inside the enemy city.
+12. **The Heartwell.** Five gods in chains of light. The fire bird wakes in rage and the city starts to tear apart. Vasundhara binds herself to it, feels a thousand years of its pain, says "I'm sorry", and dies in her brother's arms.
 
-The Hearts are alive and chained beneath Meridian. To free them, the heroes must turn against a paradise everyone loves.
+**How it ends.** The gods go home. Neela says yes to the sea this time. At dawn Varun dives and the sea god lifts him up, laughing. "We were never meant to own them. Just to love them." On the jetty, Bhairav turns to go. *Last choice: call his name, or let him walk away.*
 
-1. **The golden age.** Meridian announces the Gift: free, limitless power for all five worlds. Hunger ends, cities light up and ships fly free. The people love Seraphine Voss.
-2. **The truth.** Lio confirms it. The Silence drags each Heart into the Heartwell, a chamber at Meridian’s core. Meridian’s own Heart has been chained there for a thousand years, and all of Meridian’s wealth runs on its suffering. Now there are four more. Teodric, who believed his Heart was at peace, breaks: “I gave him to them. I’ll bring him home.”
-3. **She always knew.** Kessa confronts the Chancellor, and Voss doesn’t deny it. “Five suffer so forty billion never starve and never kneel to a god-king again. Show me a better trade.” Corvan, listening, realises his sister lied to him for twenty years. He turns.
-4. **The people choose.** Lio hacks every screen, and Ari tells the five worlds what he heard under the floor. Many don’t care: “The Hearts drowned our cities. Let them suffer.” The worlds split and riots spread. Kessa understands she can’t wait for everyone to agree.
-5. **Everyone comes.** The people who choose justice rise: Nerith’s divers and salvage fleets, Ilka’s old soldiers from Calder, Ossir’s cliff-dwellers and Juno’s smuggler network. On Verda, Moss, the forest cat Pell raised, carries him to war even though he has no power left. Corvan opens Meridian’s gates from inside.
-6. **The battle of the Reach.** A rag-tag fleet takes on Meridian’s armada, and Juno flies the Bad Idea straight through the middle of it. Mid-battle, Lio tells Juno he loves her. She tells him to hold that thought.
-7. **The Heartwell.** Kessa, Ari, Pell, Lio and Teodric descend kilometres beneath the city. In a cathedral of machines hang five colossal lights, chained and screaming without sound. Corvan holds the door against an army and is cut down, but survives. Lio, shaking, breaks the chains.
-8. **The oldest prisoner.** The four new Hearts are free, but Meridian’s own Heart wakes after a thousand years in chains, and it wants vengeance. The planet starts tearing itself apart. Continents crack, and forty billion people are about to die.
-9. **The price.** Seraphine Voss walks into the Heartwell and sees her city dying. “If someone must pay, it should be the one who chose the price.” She steps into the core and binds herself to Meridian’s Heart, the first Bound of Meridian in a thousand years. She takes its rage into her own body and says one thing to it: “I’m sorry.” The planet stills, and she dies in her brother’s arms.
-10. **Home.** The freed Hearts streak across space, five lights crossing every sky. On Ossir, Teodric’s Heart finds him, and he dies on his mountaintop held by his god, smiling.
+## The endings
 
-## The ending
+- **The Covenant (main):** high Heart Trust, and Vasundhara listens. She takes the fire bird's rage, and Neela proposes the Covenant: Hearts choose only people who agree, only for a set time, never for war.
+- **The Tide:** high Trust, but Vasundhara won't listen. Neela takes the rage herself and dies, and the sea god chooses Varun.
+- **The Crown:** high Heart Fear. Neela crushes Mahanagar's god and rules all five worlds. The last shot is Varun watching her, afraid.
 
-Every world wakes up, nobody rules alone again, and a mother and son swim in a living sea.
+## The six big choices
 
-- **Calder:** the dunes roll again, and its people weep in the streets.
-- **Verda:** the jungle bursts into bloom and chooses Pell again.
-- **Nerith:** the tides return. The Ocean Heart chooses Kessa again, and this time she says yes.
-- **The Covenant:** Kessa refuses a crown and proposes a new law instead. Hearts choose only people who agree, only for a set time, and never for war. With nothing left to fight over, the Choosing Wars end.
-- **Meridian:** it loses its stolen power and faces hard years. But its Heart, calmed and carrying Seraphine’s apology, stays, and a single tree breaks through the city’s steel.
-- **One year later:** Juno and Lio bicker on the Bad Idea, which is now theirs together. Corvan, scarred, drops a flower into the sea for his sister.
-- **The last scene:** at dawn on Nerith, Ari dives off their boat and the ocean lifts him up, laughing. Kessa rests her hand on the water and the sea answers. The final line is hers: “We were never meant to own them. Just to love them.”
-
-## Every emotion and where it hits
-
-Each emotion lands at least once on a main character, and the story ends in contentment.
-
-| Emotion | Where it hits hardest |
+| Choice | What it changes |
 | --- | --- |
-| Wonder | Kessa first feels the Ocean Heart; Verda’s tree-titans walk |
-| Joy | Pell showing off his world; Ari and Pell becoming brothers in a day |
-| Humour | Ilka training Kessa; Juno and Lio bickering; Teodric’s dry wit |
-| Love | Kessa and Ari; Ilka protecting Pell; Lio and Juno |
-| Fear | Kessa powerless in the Reach; the houses hunting a new Bound |
-| Betrayal | Corvan handing Ari to Meridian |
-| Anger | Voss admitting she always knew |
-| Grief | Calder going still; Ilka dying in Pell’s arms |
-| Guilt | Kessa trading the Ocean Heart for her son; Lio facing what he built |
-| Shame | Ilka’s soldiers lowering their weapons |
-| Despair | The villain winning at the end of Part Two |
-| Hope | Ari hearing the heartbeat under the floor |
-| Courage | Every world rising for the battle of the Reach |
-| Sacrifice | Voss taking the Heart’s rage; Corvan holding the door |
-| Forgiveness | Kessa forgiving Corvan; the Hearts sparing humanity |
-| Contentment | Teodric dying held by his mountain; Ari diving into a living sea |
+| Tell Varun who killed his father, or protect him | How Varun faces Shamsher in the war |
+| Save Kesar's soldiers, or protect Pallav | Who trusts you, and who comes to fight |
+| Fire at Bhairav, or lower the gun | His scar, and whether he dares to turn |
+| Varun accepts the conch, or refuses | Whether Vasundhara listens at the end |
+| Respect Girish, or force him | The secret tunnels, or a bloody way in |
+| Let the sea god go gently, or fight | Trust or Fear: the ending's tone |
 
-The full game design for all three parts: [game-design.md](game-design.md)
+Every chapter also asks whether Neela asks the sea god or commands it, which builds Trust or Fear.
+
+## How we tell it
+
+Borrowed from Rajamouli's Baahubali and RRR, without copying any scenes: emotion first; a goosebumps moment every 10 to 15 minutes; hero entrances as events; a big shock halfway through each part; backstory as a flashback; elements as characters; the biggest moments told in pictures; fun right next to pain. Our villain stays rational, which is where we part ways with Rajamouli. The full plan for what gets planted and paid off is in [bible/setups-and-payoffs.md](bible/setups-and-payoffs.md).
+
+## Names
+
+| Old name | New name |
+| --- | --- |
+| Kessa Dray | Neela |
+| Ari | Varun |
+| Corvan | Bhairav |
+| Seraphine Voss | Chancellor Vasundhara |
+| Queen Ilka Kade | Rani Kesar |
+| Pell | Pallav |
+| Moss | Sheru |
+| King Teodric | Raja Girish |
+| Dr. Lio Ferrant and Juno Barrow | Merged into Zoya |
+| The Bad Idea | The Jugaad |
+| King Oren | Raja Ratnakar |
+| Nerith, Calder, Verda, Ossir, Meridian | Jaladhi, Marudhara, Aranya, Himavat, Mahanagar |
+| The Reach | Antariksh |
+| Halim | Sonagarh |
+| New characters | Senapati Shamsher, Kiran (Neela's late husband), Kamala |

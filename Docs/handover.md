@@ -1,50 +1,57 @@
-# Handover: 18 December 2026
+# Handover: 18 December 2026 (second session)
 
-What a new Claude session needs to pick up Five Hearts without rereading the old chat.
+What a new Claude session needs to pick up Five Hearts without rereading the old chats.
 
 ## The project
 
-- **Five Hearts:** a cinematic, choice-driven story game in three parts (12 chapters). The first release is Part One (4 chapters) plus a 2.5-minute trailer, aimed at the owner's portfolio and later Steam.
-- **Story and design:** `Docs/story.md` (universe, worlds, characters, all three parts, ending) and `Docs/game-design.md` (how it plays, chapters, choices, art, tech, cloud machine, trailer, plan, budget). They began in a Claude doc at https://claude.ai/artifact/SZrGxZMJpnrkH71SFrUURa, which still describes the old Godot plan. The repo copies are the current ones.
-- **Look:** realistic, with MetaHuman faces. Story inspirations: Interstellar, Avatar, The Last of Us, Dune, Game of Thrones, Baahubali, Marvel. Villains are rational, heroes morally right, and it ends in contentment.
+- **Five Hearts:** a cinematic, choice-driven story game in Unreal Engine 5.9, in two parts. The first release is Part One (a prologue and 5 chapters) plus a 2.5-minute trailer, aimed at the owner's portfolio and later Steam.
+- **Where things are:**
+  - [story.md](story.md): the two-part story (draft 3).
+  - [bible/rulebook.md](bible/rulebook.md): the world's rules, look and scale, and timeline.
+  - [bible/characters.md](bible/characters.md): wants, wounds, secrets and arcs.
+  - [bible/setups-and-payoffs.md](bible/setups-and-payoffs.md): every setup, payoff, quiet scene and goosebumps moment.
+  - [bible/character-look.md](bible/character-look.md): costumes, which need significant work.
+  - [bible/chapter-01.md](bible/chapter-01.md): the prologue and Chapter 1 timed second by second.
+  - [image-prompts.md](image-prompts.md): concept-art prompts.
+  - [game-design.md](game-design.md): older design notes, partly out of date.
+- **Pages the owner reads on their phone** (claude.ai artifacts, private to the owner):
+  - Story bible: https://claude.ai/artifact/N1Z55Fb3cy21K4eyHHujHw
+  - Image prompts: https://claude.ai/artifact/1ArCgigie6tLSYKxwMW619
+  - Story draft 3 with the rejected code sketches: https://claude.ai/artifact/VvguQh7Nw3SbfQ3BmJpEm3
+  - The original Claude doc (still the old Godot plan): https://claude.ai/artifact/SZrGxZMJpnrkH71SFrUURa
 
-## Decisions made
+## Decisions made this session
 
-1. **Unreal Engine 5.9 for the whole game**, C++ first. Godot was dropped on 18 December.
-2. **Claude and Codex build through Unreal MCP**, which ships with Unreal (5.8+) and runs inside the editor over local HTTP. So the agent has to run on the same machine as the editor (the Unreal Assistant panel can run Claude Code or Codex directly).
-3. **Brev cloud GPU** for MetaHumans, face animation (MetaHuman Animator runs on Linux since 5.8) and renders. The chosen machine is a GCP L4 in Mumbai (asia-south1): 32 GB RAM, 8 CPUs, can be stopped, $1.07/hr plus about $0.06/hr for a 300 GB disk (prices checked 18 December). Streaming uses Sunshine on the machine and Moonlight on the owner's laptop; scripts are in `Cloud/`.
-4. **Budget:** $1,000 of Brev credits (the balance showed $1,000.00 on 18 December). The current estimate is $400 for Part One and $600 for Parts Two and Three, assuming levels and gameplay are built on the laptop.
-5. **Windows only.** No browser version, because Unreal's web export uses the mobile renderer.
-6. **Video models:** LTX-2.5 for a few wide shots. MiniMax H3 was dropped.
+1. **Two parts, not three.** Part One ends like Baahubali's Kattappa moment: Bhairav, the sworn protector, carries Varun onto the enemy ship. "Because I love you both." Part Two opens with the answer.
+2. **Storytelling from Rajamouli's Baahubali and RRR:** emotion first, goosebumps every 10 to 15 minutes, hero entrances, a big shock halfway through each part, backstory as flashback, a Baahubali-scale war at the end, and a Dhurandhar-style bittersweet last scene.
+3. **Indian names** for characters and worlds (table at the end of story.md). The world and Ink variables in `Source/` and `Story/` are renamed to match.
+4. **Ink stays** as the script format.
+5. **Lessons from the review and from criticism of the new Avengers film:** the hero acts, Part Two has one goal, a smaller cast, a rule for every twist, room to breathe, and everyone in the finale set up earlier.
+6. **Look:** as grand as Mahishmati, one giant per world. Modern drowned towers are fine (it's 1,000+ years in the future). Underwater should feel like Avatar's.
+7. **Characters:** covered, tech-first costumes, faces only in key shots, not Indian in look, inspired by Aquaman's Atlantis and Wakanda's underwater city but further in the future. Several image rounds failed (see character-look.md); the owner rated the best so far "12 out of 100".
+8. **Voices:** Sarvam's Bulbul v3 would cost roughly ₹2,600 (about ₹1,250 to ₹5,800) for both parts with retakes. It's billed separately from Brev, the audio can ship commercially, and it has no emotion control.
 
-## Open questions to ask the owner first
+## Open questions for the owner
 
-1. **Ink or not?** The owner said "Ink was when it was 2D". Ink is only the dialogue and choice script format, not visuals: The Chinese Room (Vampire: The Masquerade – Bloodlines 2) made Inkpot to run Ink inside Unreal. The alternative is Unreal-native dialogue (data tables plus C++). Explain this in plain words and let the owner decide. `Story/` currently holds Ink files.
-2. **Can the owner's laptop run Unreal for level building?** They said Unreal runs but MetaHuman doesn't. If level building has to happen in the cloud too, add roughly $320 per part, and the $1,000 only covers about Part One.
-3. **Deploy the Brev machine?** Not deployed yet. Name `five-hearts-unreal`, GCP L4 Mumbai, 300 GB disk, about $1.13/hr. Clicking Deploy also consents to sharing deployment details with Google Cloud, so get an explicit yes first. The owner's Chrome is connected to Claude in Chrome and signed in to Brev.
-4. **Update the Claude doc** to match the repo (all-Unreal)?
-5. **Write Chapter 1** next?
-
-## Other options checked on Brev (18 December)
-
-| Machine | Price/hr | Note |
-| --- | --- | --- |
-| A10G, India (AWS), 32 GB RAM | $1.75 | 60% more than the L4 |
-| L40S, India (AWS) | $2.68 | Too expensive |
-| L40S, Crusoe, 147 GB RAM | $1.74 | Can stop; outside India; good for render batches |
-| RTX 6000 Ada / A6000 / L40 (MassedCompute, Hyperstack) | $0.61–1.20 | No stop/start and fixed ports: avoid |
+1. **Character look:** keep iterating on Neela in the new direction. The owner was asked for two or three images that are "100 out of 100" for them, which would help a lot.
+2. **Look test:** should the first Unreal look test be an underwater shallows scene with Neela instead of the desert? (Asked, not answered.)
+3. **Laptop:** which GPU and how much RAM? Epic recommends 32 GB RAM and an 8 GB+ DirectX 12 card for Unreal 5.9; Lumen and Nanite need roughly an RTX 2000-series or newer.
+4. **Brev machine:** not deployed. `five-hearts-unreal`, GCP L4 Mumbai, 300 GB disk, about $1.13/hr. Deploying also consents to sharing deployment details with Google Cloud, so get an explicit yes. A cloud session can't reach the owner's Chrome, so they'd click Deploy themselves or use the desktop app.
+5. **New story ideas awaiting approval:** the Salt Strike and Kiran, Shamsher as a Sonagarh survivor, the spires built from Jaladhi salvage, Varun as Heart-touched, Kamala and the Listeners, Zoya absorbing Ishaan's role, Ratnapuri and the Gate.
+6. **The old Claude doc:** update it or retire it?
 
 ## How the owner likes to work
 
-- Explain things in plain words by what they do.
-- Check facts before answering; don't guess and correct later.
-- Ask before making a decision on their behalf. They don't mind questions.
-- Pitch ideas briefly before writing anything long.
-- They mostly read on a phone, so keep replies short.
-- Start a fresh session for each new piece of work.
+- **Short messages:** they read on a phone. Explain in plain words by what things do.
+- **No pop-up question cards.** They lose the context; ask in the chat instead.
+- **Check facts before stating them, and ask before deciding for them.** They don't mind questions.
+- **Pitch briefly before writing anything long,** and give overviews before details so they can iterate.
+- **Photoreal images only.** They want visuals they can judge, so code-drawn sketches are out. They react to images and push hard on quality.
+- **A fresh session for each new piece of work.**
 
 ## Not done yet
 
-- The C++ and the `Cloud/` scripts haven't been compiled or run (no Unreal or GPU was available). Test them in the first Brev session.
-- Inkpot hasn't been checked against Unreal 5.9 (its notes list 5.7).
-- No chapter scripts, levels or assets exist yet.
+- The C++ and `Cloud/` scripts haven't been compiled or run.
+- Inkpot hasn't been checked against Unreal 5.9 (its notes list 5.7 and 5.8).
+- Chapters 2 to 12 haven't been broken down; no Ink scripts, levels or assets exist yet.
+- game-design.md still describes the three-part story.

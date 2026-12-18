@@ -8,11 +8,11 @@
 UENUM(BlueprintType)
 enum class EHeart : uint8
 {
-	Nerith   UMETA(DisplayName = "Nerith (ocean)"),
-	Calder   UMETA(DisplayName = "Calder (desert)"),
-	Verda    UMETA(DisplayName = "Verda (jungle)"),
-	Ossir    UMETA(DisplayName = "Ossir (mountains)"),
-	Meridian UMETA(DisplayName = "Meridian (city)")
+	Jaladhi   UMETA(DisplayName = "Jaladhi (ocean)"),
+	Marudhara UMETA(DisplayName = "Marudhara (desert)"),
+	Aranya    UMETA(DisplayName = "Aranya (jungle)"),
+	Himavat   UMETA(DisplayName = "Himavat (mountains)"),
+	Mahanagar UMETA(DisplayName = "Mahanagar (city)")
 };
 
 /** How one Heart feels about the player. Both values run from 0 to 100. */

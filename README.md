@@ -1,6 +1,6 @@
 # Five Hearts
 
-A cinematic story adventure with hard choices, set across five worlds and the space between them. Episode 1 (Part One, 4 chapters) and a trailer come first.
+A cinematic story adventure with hard choices, set across five worlds and the space between them. The story comes in two parts; Part One (a prologue and 5 chapters) and a trailer come first.
 
 - **Engine:** Unreal Engine 5.9, C++ first, with MetaHuman faces.
 - **Story:** written in [Ink](https://www.inklestudios.com/ink/), run in Unreal with the [Inkpot](https://github.com/The-Chinese-Room/Inkpot) plugin.
@@ -9,8 +9,10 @@ A cinematic story adventure with hard choices, set across five worlds and the sp
 
 The core of the project:
 
-- **[Docs/story.md](Docs/story.md):** the full story: the universe, the five worlds, every character, all three parts and the ending.
-- **[Docs/game-design.md](Docs/game-design.md):** how it plays, all 12 chapters, choices and endings, art and sound, tech, the trailer, the production plan and the budget.
+- **[Docs/story.md](Docs/story.md):** the story in two parts: the world, the cast, every chapter, the endings and the big choices.
+- **[Docs/bible/](Docs/bible/):** the story bible: world rules, characters, setups and payoffs, character look, and chapter breakdowns timed second by second.
+- **[Docs/image-prompts.md](Docs/image-prompts.md):** prompts for photoreal concept art.
+- **[Docs/game-design.md](Docs/game-design.md):** how it plays, art and sound, tech, the trailer, the production plan and the budget (being updated to the two-part story).
 - **[Docs/plan.md](Docs/plan.md):** decisions so far and next steps.
 
 ## What's in here

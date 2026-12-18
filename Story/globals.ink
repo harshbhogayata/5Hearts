@@ -4,13 +4,13 @@
 VAR chapter = 1
 
 // Trust and Fear for each Heart, 0 to 100
-VAR trust_nerith = 0
-VAR fear_nerith = 0
-VAR trust_calder = 0
-VAR fear_calder = 0
-VAR trust_verda = 0
-VAR fear_verda = 0
-VAR trust_ossir = 0
-VAR fear_ossir = 0
-VAR trust_meridian = 0
-VAR fear_meridian = 0
+VAR trust_jaladhi = 0
+VAR fear_jaladhi = 0
+VAR trust_marudhara = 0
+VAR fear_marudhara = 0
+VAR trust_aranya = 0
+VAR fear_aranya = 0
+VAR trust_himavat = 0
+VAR fear_himavat = 0
+VAR trust_mahanagar = 0
+VAR fear_mahanagar = 0

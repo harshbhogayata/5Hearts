@@ -1,5 +1,7 @@
 # Five Hearts: game design
 
+> **Partly out of date (18 December 2026).** The story is now two parts rather than three, with Indian names, new characters and a new chapter list. Where this file disagrees with [story.md](story.md) or the story bible in [bible/](bible/), those win. Old names here map to new ones in the table at the end of story.md. The tech, cloud, trailer and budget sections still hold, except that Part One is now a prologue and 5 chapters.
+
 ## At a glance
 
 Five Hearts is a cinematic story game in three parts. You play Kessa, a diver chosen by her ocean world’s living soul, and every choice changes who trusts you, who survives, and whether the Hearts end up freed or ruled.

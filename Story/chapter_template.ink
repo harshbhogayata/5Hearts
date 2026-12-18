@@ -16,11 +16,11 @@ INCLUDE globals.ink
 // Place, time of day, who is here.
 KESSA: First line of the scene.
 * [First option]
-    ~ trust_calder += 5
+    ~ trust_marudhara += 5
     KESSA: What she says after the first option. # choice: ch00_example first
     -> scene_next
 * [Second option]
-    ~ fear_calder += 5
+    ~ fear_marudhara += 5
     KESSA: What she says after the second option. # choice: ch00_example second
     -> scene_next
 

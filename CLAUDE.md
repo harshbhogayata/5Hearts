@@ -1,6 +1,6 @@
 # Five Hearts: notes for Claude and Codex
 
-Five Hearts is a cinematic story adventure in Unreal Engine 5.9. Episode 1 is Part One: 4 chapters of 30 to 45 minutes each, with choices that carry over.
+Five Hearts is a cinematic story adventure in Unreal Engine 5.9. The game has two parts. The first release is Part One: a prologue and 5 chapters of 30 to 45 minutes each, with choices that carry over.
 
 ## How to build
 
@@ -12,7 +12,8 @@ Five Hearts is a cinematic story adventure in Unreal Engine 5.9. Episode 1 is Pa
 
 ## The world
 
-- Five Hearts, one per world: **Nerith** (ocean), **Calder** (desert), **Verda** (jungle), **Ossir** (mountains), **Meridian** (the great city). The Reach is space between them.
+- Five Hearts, one per world: **Jaladhi** (ocean), **Marudhara** (desert), **Aranya** (jungle), **Himavat** (mountains), **Mahanagar** (the great city). Antariksh is the space between them.
+- The story comes in two parts. Before writing story, levels or art, read `Docs/story.md` and the story bible in `Docs/bible/` (rulebook, characters, setups and payoffs, character look, chapter breakdowns). Every scene must follow `Docs/bible/rulebook.md`.
 - Each Heart tracks **Trust** and **Fear** (0 to 100) toward the player. See `Source/FiveHearts/Public/HeartStateSubsystem.h`.
 - Every meaningful choice is logged with a chapter number, so later parts can read it.
 
