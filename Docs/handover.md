@@ -31,6 +31,14 @@ What a new Claude session needs to pick up Five Hearts without rereading the old
 7. **Characters:** covered, tech-first costumes, faces only in key shots, not Indian in look, inspired by Aquaman's Atlantis and Wakanda's underwater city but further in the future. Several image rounds failed (see character-look.md); the owner rated the best so far "12 out of 100".
 8. **Voices:** Sarvam's Bulbul v3 would cost roughly ₹2,600 (about ₹1,250 to ₹5,800) for both parts with retakes. It's billed separately from Brev, the audio can ship commercially, and it has no emotion control.
 
+## Where the world visuals got to
+
+- **What works:** prompts that give the world's context (its history and what its gods did), then describe one layered shot: a human story in the foreground, a god's presence, history stacked in layers, a colossal ruin, other planets in the sky. Shopping-list prompts give busy, generic images.
+- **Jaladhi reference (the owner's favourite so far):** a serene colossal stone head with a radiant crown and a raised stone hand pouring a waterfall, a salvage town clinging to it, clear turquoise water showing drowned temples and a collapsed high-speed rail viaduct, the sea god glowing underneath, a salvage boat lowering a diver's cage in the foreground, and two planets in the sky. The prompt is at the top of [image-prompts.md](image-prompts.md). To push it further: make the sea god read as one creature rather than ribbons, and make the town smaller so the head feels bigger.
+- **Marudhara:** the first try was "meh". The lion in the storm was too literal, and the frame had no clear focal point. Pick this up next.
+- **Ideas pitched, not yet answered:** grandeur from impossible things the gods caused (the Held Sea, a standing wall of water kilometres high on Jaladhi; dunes rolling like slow tsunamis; a forest that migrates; mountains that breathe), and Neela holding up the falling Held Sea as her first act as Bound in Chapter 2.
+- **Gemini vs ChatGPT:** the owner found Gemini's results more generic.
+
 ## Open questions for the owner
 
 1. **Character look:** keep iterating on Neela in the new direction. The owner was asked for two or three images that are "100 out of 100" for them, which would help a lot.

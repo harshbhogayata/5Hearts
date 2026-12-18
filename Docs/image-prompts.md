@@ -7,6 +7,19 @@ Tips:
 - Make four versions of each and keep the best. To change one, edit it rather than starting over ("keep her face and pose, change the harness").
 - For grandeur, keep the scale words: colossal, a kilometre high, and a tiny figure for scale.
 - If any image ends up in the game or on the store page, Steam asks you to disclose AI-made art.
+- Give the world's context and one layered shot, not a list of objects. Lists give busy, generic images.
+
+## Best so far: Jaladhi key art
+
+This prompt produced the owner's favourite Jaladhi image (18 December 2026).
+
+```
+Concept art for a big-budget science-fiction epic, photorealistic, wide 16:9. Jaladhi is an ocean planet with no land, more than a thousand years in the future. Its god-kings could command the sea and drowned whole nations in their wars, so the ruins of every age lie stacked beneath the clear water, and the survivors live in salvage towns built on what the kings left behind.
+
+The shot, from high above at golden hour: in the foreground, a weathered salvage boat with a patched sail and a glowing winch lowers a diver's cage into crystal-clear turquoise water. Through the water, layers of drowned history stretch to the horizon: ancient temples and palaces on the sea floor, a collapsed high-speed rail viaduct across them, coral reefs and shoals of silver fish. Beneath it all, a colossal shape of living light, longer than the whole town, glides through the deep, only half seen: the sea god.
+
+To the right rises the colossal stone head of an ancient sea king, serene, eyes closed, wearing a radiant crown, taller than a skyscraper, with one giant stone hand raised beside it pouring a waterfall into the sea. A whole town clings to it, tiny by comparison: cranes, domes, sails, glowing cables and hover-skiffs. Behind it, a line of drowned ruins and sleeping stone faces fades into haze toward the horizon. Towering clouds, a low sun, god rays, and two other planets hanging pale in the sky. Overwhelming scale, myth and quiet awe. No text, no watermark.
+```
 
 ## Worlds
 
