@@ -1,0 +1,30 @@
+# Unreal build and cache folders
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+Plugins/*/Binaries/
+Plugins/*/Intermediate/
+
+# IDE files
+.vs/
+.vscode/
+.idea/
+*.sln
+*.suo
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+
+# Generated per machine by Unreal MCP (points at a local port)
+.mcp.json
+
+# Too big for Git: kept on the Brev disk with a separate backup
+Content/MetaHumans/
+Renders/
+*.zip
+
+# OS clutter
+.DS_Store
+Thumbs.db

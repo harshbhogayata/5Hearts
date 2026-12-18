@@ -1,0 +1,23 @@
+# Five Hearts: notes for Claude and Codex
+
+Five Hearts is a cinematic story adventure in Unreal Engine 5.9. Episode 1 is Part One: 4 chapters of 30 to 45 minutes each, with choices that carry over.
+
+## How to build
+
+- **C++ first.** Put game logic in `Source/FiveHearts`. Use Blueprints only as thin wrappers (UI layout, small level scripts), so most changes stay as readable text diffs.
+- **Editor work goes through Unreal MCP or Python.** When you create levels, place actors or set up assets, save the script in `Scripts/` so it can be rerun and reviewed, rather than making one-off clicks.
+- **Story lives in `Story/*.ink`.** Never hard-code dialogue in C++ or Blueprints. Ink variables mirror `UHeartStateSubsystem`.
+- **Keep Content small.** No MetaHumans, raw renders or zips in Git. `Content/MetaHumans/` is ignored on purpose.
+- **Explain changes in plain words**: say what a change does for the game, not just which files changed.
+
+## The world
+
+- Five Hearts, one per world: **Nerith** (ocean), **Calder** (desert), **Verda** (jungle), **Ossir** (mountains), **Meridian** (the great city). The Reach is space between them.
+- Each Heart tracks **Trust** and **Fear** (0 to 100) toward the player. See `Source/FiveHearts/Public/HeartStateSubsystem.h`.
+- Every meaningful choice is logged with a chapter number, so later parts can read it.
+
+## Machines
+
+- Building levels, gameplay and UI can run on a modest PC at low editor settings.
+- MetaHuman creation, face animation and final renders run on a Brev GPU machine (see `Cloud/README.md`).
+- Stop the Brev machine whenever nobody is using it. Stopped machines still pay for disk.
