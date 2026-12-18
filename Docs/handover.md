@@ -1,4 +1,4 @@
-# Handover: 18 December 2026 (second session)
+# Handover: 19 December 2026 (second session, after the second story review)
 
 What a new Claude session needs to pick up Five Hearts without rereading the old chats.
 
@@ -6,7 +6,7 @@ What a new Claude session needs to pick up Five Hearts without rereading the old
 
 - **Five Hearts:** a cinematic, choice-driven story game in Unreal Engine 5.9, in two parts. The first release is Part One (a prologue and 5 chapters) plus a 2.5-minute trailer, aimed at the owner's portfolio and later Steam.
 - **Where things are:**
-  - [story.md](story.md): the two-part story (draft 3).
+  - [story.md](story.md): the two-part story (draft 4).
   - [bible/rulebook.md](bible/rulebook.md): the world's rules, look and scale, and timeline.
   - [bible/characters.md](bible/characters.md): wants, wounds, secrets and arcs.
   - [bible/setups-and-payoffs.md](bible/setups-and-payoffs.md): every setup, payoff, quiet scene and goosebumps moment.
@@ -15,6 +15,7 @@ What a new Claude session needs to pick up Five Hearts without rereading the old
   - [image-prompts.md](image-prompts.md): concept-art prompts.
   - [game-design.md](game-design.md): older design notes, partly out of date.
 - **Pages the owner reads on their phone** (claude.ai artifacts, private to the owner):
+  - The whole story as a Claude doc, for feedback ("Five Hearts: the story", draft 4): https://claude.ai/artifact/AwxSy6mFYPpSTqVeHrV69f
   - Story bible: https://claude.ai/artifact/N1Z55Fb3cy21K4eyHHujHw
   - Image prompts: https://claude.ai/artifact/1ArCgigie6tLSYKxwMW619
   - Story draft 3 with the rejected code sketches: https://claude.ai/artifact/VvguQh7Nw3SbfQ3BmJpEm3
@@ -22,7 +23,7 @@ What a new Claude session needs to pick up Five Hearts without rereading the old
 
 ## Decisions made this session
 
-1. **Two parts, not three.** Part One ends like Baahubali's Kattappa moment: Bhairav, the sworn protector, carries Varun onto the enemy ship. "Because I love you both." Part Two opens with the answer.
+1. **Two parts, not three.** Part One ends with Bhairav, the sworn protector, carrying Varun onto the enemy ship: "Because I love you both." (Changed in the second review: it now ends on "Welcome home, brother", so Part Two asks "what will he do?" rather than copying Baahubali's "why?")
 2. **Storytelling from Rajamouli's Baahubali and RRR:** emotion first, goosebumps every 10 to 15 minutes, hero entrances, a big shock halfway through each part, backstory as flashback, a Baahubali-scale war at the end, and a Dhurandhar-style bittersweet last scene.
 3. **Indian names** for characters and worlds (table at the end of story.md). The world and Ink variables in `Source/` and `Story/` are renamed to match.
 4. **Ink stays** as the script format.
@@ -54,15 +55,31 @@ What a new Claude session needs to pick up Five Hearts without rereading the old
 10. **Most of Mahanagar falls in the finale,** and the freed gods save its people.
 11. **The final image is the Covenant City:** Mahanagar rebuilt by all five worlds as a Sri Yantra mountain-city, with the fire bird at rest at its summit. It's treated with respect: no idols or deities.
 
+## Decisions from the second story review (19 December)
+
+The owner asked for another full pass and pasted two outside critiques. Together with an independent review they agreed on most problems, and the owner said to apply the fixes. Draft 4 now has:
+
+12. **The lock rule:** a spire can only take a Heart through its Bound, standing on their own world, in a moment when they stop holding on (newly chosen, exhausted, broken or willing). It explains the hunt for live Bound, the peace offer, Varun as bait, Kesar's breaking, Girish walking in, and the trade.
+13. **Neela's flaw is control dressed up as love.** Her first act as a god drowns her neighbours (Ch 2). In Ch 9 she plans for everyone except her son, and loses the sea. Without powers she uses salvage know-how: the spires are built from Jaladhi salvage, and she finds her own diver's mark on one.
+14. **The villain stays right:** Mahanagar is genuinely wonderful, Vasundhara has known for twelve years but never gone down to look, and freeing the gods costs the city its farms and light. The first year after the war is hungry.
+15. **Bhairav's logic and guilt:** he believes the Silence kills cleanly and wants Neela ordinary and safe. He let the Salt Strike killings happen and killed the king knowing whom the sea would choose. He sees the chains in Ch 10 and confesses in Ch 11.
+16. **Dramatic irony, not a twist:** the player knows from the prologue. Zoya only knows the beam "sends" somewhere.
+17. **Part Two in three acts:** gathering (6 to 8), losing (9 to 10, with a new Ch 10, "The Quiet"), war (11 to 12).
+18. **The gods have a will:** a trusting Heart can refuse its Bound. The Crown ending only happens if the sea fears Neela enough to obey.
+19. **The Covenant changes the bond:** a person can say no, the bond lasts a set time, either side can end it, no Bound rules. The fire bird chooses Vasundhara, then Kamala.
+20. **New big choice:** kill or spare Shamsher (Ch 11) decides whether Vasundhara listens. The conch is now a small choice. Trust and Fear are hidden.
+21. **Fixes:** Shamsher is 42; three gods in chains plus the sea god's broken chain and an empty fifth for Aranya; "the palace" is now the Chancellery; Kesar's court rides a moving city (no canyon); Aranya has no stone elephants; Kamala has a full arc; Neela's last line is cut (she watches and says nothing).
+
 ## Open questions for the owner
 
 1. **Character look:** keep iterating on Neela in the new direction. (The owner switched to world images for the rest of this session.) The owner was asked for two or three images that are "100 out of 100" for them, which would help a lot.
 2. **Look test:** should the first Unreal look test be an underwater shallows scene with Neela instead of the desert? (Asked, not answered.)
 3. **Laptop:** which GPU and how much RAM? Epic recommends 32 GB RAM and an 8 GB+ DirectX 12 card for Unreal 5.9; Lumen and Nanite need roughly an RTX 2000-series or newer.
 4. **Brev machine:** not deployed. `five-hearts-unreal`, GCP L4 Mumbai, 300 GB disk, about $1.13/hr. Deploying also consents to sharing deployment details with Google Cloud, so get an explicit yes. A cloud session can't reach the owner's Chrome, so they'd click Deploy themselves or use the desktop app.
-5. **New story ideas awaiting approval:** the Salt Strike and Kiran, Shamsher as a Sonagarh survivor, the spires built from Jaladhi salvage, Varun as Heart-touched, Kamala and the Listeners, Zoya absorbing Ishaan's role, Ratnapuri and the Gate.
-6. **The old Claude doc:** update it or retire it?
-7. **The Held Sea:** a standing wall of water kilometres high on Jaladhi, with Neela holding it up as her first act as Bound in Chapter 2. Pitched, not answered.
+5. **Draft 4 review:** the owner is reviewing the second-review fixes in the Claude doc.
+6. **Older story ideas, never explicitly approved:** the Salt Strike and Kiran, Shamsher as a Sonagarh survivor, the spires built from Jaladhi salvage, Varun as Heart-touched, Kamala and the Listeners, Zoya absorbing Ishaan's role, Ratnapuri and the Gate.
+7. **The old Claude doc:** update it or retire it?
+8. **The Held Sea:** a standing wall of water kilometres high on Jaladhi, with Neela holding it up as her first act as Bound in Chapter 2. Pitched, not answered.
 
 ## How the owner likes to work
 

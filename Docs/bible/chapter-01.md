@@ -2,7 +2,7 @@
 
 About 35 minutes: a 3-minute prologue, then 32 minutes of Chapter 1. Times are targets. Where the player is in control, the time is how long an average player takes.
 
-**What this chapter does:** builds love before anything breaks, shows the town and its people (who come back in the finale), plants six pawns, and ends on the first miracle.
+**What this chapter does:** builds love before anything breaks, shows the town and its people (who sell Neela in Chapter 2 and come back in the finale), plants the pawns listed at the end, and ends on the first miracle.
 
 **Feeling across the chapter:** awe, then warmth, then dread, then wonder, then a quiet unease.
 
@@ -12,11 +12,11 @@ About 35 minutes: a 3-minute prologue, then 32 minutes of Chapter 1. Times are t
 | --- | --- | --- | --- | --- |
 | 0:00 to 0:06 | Black | One slow heartbeat, felt more than heard | Nothing | Unease |
 | 0:06 to 0:16 | Fade up on a white city at dusk: temple-gate towers in white stone and gold, a vast plaza packed with people, torn banners. Text: "Mahanagar. A thousand years ago." | The crowd's roar, muffled as if underwater | Nothing | Scale |
-| 0:16 to 0:28 | Rebels drag the god-king down a stairway as wide as a river. His eyes glow red. His crown bounces down the steps in slow motion | The roar sharpens. A single drum | Nothing | Shock |
+| 0:16 to 0:28 | Rebels drag the god-king down a stairway as wide as a river. His eyes glow red. His crown bounces down the steps in slow motion. At the bottom, beaten, he stops fighting, and the red in his eyes flickers | The roar sharpens. A single drum | Nothing | Shock |
 | 0:28 to 0:40 | From under the plaza rises an ancient machine: rings of bronze and glass a hundred metres across, around a single needle. A woman in white raises her hand | Machinery grinding. The heartbeat speeds up | Nothing | Dread |
 | 0:40 to 0:48 | Close on the needle as it drives into the stone | The music drops out. Only the heartbeat | Nothing | Held breath |
 | 0:48 to 1:02 | A beam of white light plunges into the planet. The red sky ripples, and out of the clouds bursts the fire bird, wings wider than the city. Chains of light whip up the beam and wrap its wings | A scream with no sound: a pressure in the speakers. Choir enters | Nothing | Awe and horror |
-| 1:02 to 1:18 | The bird is dragged down through the city into the ground. Towers shake. Clouds stop mid-drift. A flock of birds freezes in the air | A long, falling bass note | Nothing | The first silence |
+| 1:02 to 1:18 | The bird is dragged down through the city into the ground. Towers shake. Every torch and lamp in the plaza gutters out, and the red sky drains to grey. A flock of birds hangs in the air for one heartbeat, then scatters. One sweep of the bird's burning wing shatters a falling stone above a small girl in the crowd | A long, falling bass note | Nothing | The first silence |
 | 1:18 to 1:32 | Total stillness. Then one voice: "No more kings." The crowd erupts | The cheer, with a choir that sounds slightly wrong | Nothing | Hollow joy |
 | 1:32 to 1:52 | Low between the cheering legs: a girl of about seven kneels and puts her palm, then her ear, to the stone | The crowd noise drains away, as if we're inside her head | Nothing | Curiosity |
 | 1:52 to 2:12 | Close on her ear on the stone. In the cracks under her hand, a faint red glow pulses | Under everything: the heartbeat, slow and pained, but alive | Nothing | Hope, and horror |
@@ -30,7 +30,7 @@ About 35 minutes: a 3-minute prologue, then 32 minutes of Chapter 1. Times are t
 | --- | --- | --- | --- | --- |
 | 3:00 to 3:10 | Black, then bubbles. Text: "Jaladhi. Today." | A muffled breath out. Neela counting under her breath | Nothing | Intimacy |
 | 3:10 to 3:30 | Underwater at dawn. Neela glides down past a colossal stone hand, fingers the size of houses and coral growing on the palm, then along her rope line into the top floors of a drowned modern tower | Low flute and a whale-like pad: Jaladhi's theme. Her own heartbeat | Nothing | Calm and scale |
-| 3:30 to 5:20 | Swim through flooded offices: rusted desks, fish, light through broken windows | Her quiet count: "Forty… forty-one…" | Swim, read the current (drifting particles show it), and pry copper cable loose (hold to pry). Her breath is shown by her fingers tapping her wrist. Optional find: a bottle with an old note inside | Calm skill, a little lonely |
+| 3:30 to 5:20 | Swim through flooded offices: rusted desks, fish, light through broken windows | Her quiet count: "Forty… forty-one…" | Swim, read the current (drifting particles show it), and pry copper cable loose (hold to pry), then scratch her diver's mark, a small wave, into the coil. Her breath is shown by her fingers tapping her wrist. Optional find: a bottle with an old note inside | Calm skill, a little lonely |
 | 5:20 to 5:40 | Breath low. She kicks up a shaft of sunlight, and the camera follows from below as she breaks the surface | Sound bursts in: gulls, waves, distant hammering | Swim up | Relief |
 
 ## The town (5:40 to 12:00)
@@ -51,7 +51,7 @@ About 35 minutes: a 3-minute prologue, then 32 minutes of Chapter 1. Times are t
 | --- | --- | --- | --- | --- |
 | 12:00 to 12:40 | The tithe dock on the stone king's open palm. Raja Ratnakar's soldiers in sea-blue lacquered armour. Beside the king's black ship, a white-and-gold Mahanagar cargo ship is being loaded with salvage crates. The crowd kneels | Silence, gulls, the crates thudding | Kneel | Humiliation |
 | 12:40 to 13:30 | Footsteps on wood. Low angle as Bhairav walks the jetty, slowly, cloak heavy with seawater. Everyone looks at the ground except Varun, standing on a crate. Bhairav stops in front of the boy. A long beat. Something like a smile. He moves on | One low drumbeat per step, then nothing | Nothing | A hero's entrance, and fear |
-| 13:30 to 14:20 | A soldier empties Neela's bag and takes everything. A one-second flash of memory: rope, a crowd, a spear, Kiran falling. Then Bhairav lifts one copper coil out of the crate and puts it back in her hand without a word | In the flash, a man humming a lullaby. Then silence | Nothing | Anger, then confusion |
+| 13:30 to 14:20 | A soldier empties Neela's bag and takes everything, every coil scratched with her small wave. A one-second flash of memory: rope, a crowd, a spear, Kiran falling, and on the dock behind him a tall figure who doesn't move. Then Bhairav lifts one copper coil out of the crate and puts it back in her hand without a word | In the flash, a man humming a lullaby. Then silence | Nothing | Anger, then confusion |
 | 14:20 to 15:00 | Varun runs up: "Why do you wear half a shell?" A soldier moves to strike him; Bhairav lifts a hand and the soldier stops | **Bhairav:** "The other half is with someone I made a promise to." **Varun:** "What promise?" **Bhairav:** "To finish something." | Nothing | Mystery |
 | 15:00 to 16:00 | Walking home, Neela grips Varun's wrist. Behind them, a crate on the Mahanagar ship reads "Spire works" | **Varun:** "He gave it back, Maa." **Neela:** "Kings' men don't give. They lend." | Walk | Unease |
 
@@ -59,7 +59,7 @@ About 35 minutes: a 3-minute prologue, then 32 minutes of Chapter 1. Times are t
 
 | Time | You see | You hear | You do | Feeling |
 | --- | --- | --- | --- | --- |
-| 16:00 to 18:30 | The market in the middle king's cupped hand: fish stalls, painted boats with eyes on their bows, lanterns being stacked for tomorrow's Tide Festival. Posters: "Chancellor Vasundhara of Mahanagar will attend." The Salt Strike memorial: a rope hanging from a mast, with a knot for each dead diver | Market noise. The boat painter: "Eyes, so the boat can find its way home." The net-mender complains the king's share has doubled again | Sell the copper, buy medicine and rice. Optional: talk to the net-mender, the boat painter and the dive crew. Optional: touch the memorial. "Kiran. Third knot." | Community, and an old wound |
+| 16:00 to 18:30 | The market in the middle king's cupped hand: fish stalls, painted boats with eyes on their bows, lanterns being stacked for tomorrow's Tide Festival. Posters: "Chancellor Vasundhara of Mahanagar will attend." Older, rain-stained posters beside them: Mahanagar will free any town from a year of the king's share if it delivers a new Bound alive. The Salt Strike memorial: a rope hanging from a mast, with a knot for each dead diver | Market noise. The boat painter: "Eyes, so the boat can find its way home." The net-mender complains the king's share has doubled again | Sell the one coil Bhairav gave back, buy medicine and rice. Optional: talk to the net-mender, the boat painter and the dive crew. Optional: touch the memorial. "Kiran. Third knot." | Community, and an old wound |
 | 18:30 to 19:30 | The dive crew chief offers a share of a deep job at the Gate, the temple gateway of drowned Ratnapuri at the bottom of the abyss. Nobody has been that deep since the Strike | **Crew chief:** "Copper as thick as your arm down there. If you come back." | Accept (the only option: she needs the money) | Risk |
 | 19:30 to 20:00 | Varun begs to come. "No." "Papa would have—" "No." She kisses his forehead and leaves him with the net-mender. He watches her row away, then looks down at the water | A faint hum under everything, which only Varun hears | Nothing | Foreboding |
 
@@ -90,8 +90,12 @@ About 35 minutes: a 3-minute prologue, then 32 minutes of Chapter 1. Times are t
 ## Pawns planted in this chapter
 
 - The hum (Varun is Heart-touched).
+- Neela's "No.": she decides where Varun may go.
 - The half-conch and "someone I made a promise to".
 - The king's share shipped to Mahanagar, and the crates stamped "Spire works".
+- Neela's diver's mark, a small wave, scratched into her salvage.
+- Mahanagar's reward posters, and the king's share doubling again: why the town sells her in Chapter 2.
+- The tall figure who doesn't move in Neela's memory of Kiran's death (Bhairav).
 - The hummed lullaby in Neela's memory, and again on the Mahanagar ship.
 - The divers' hand sign and the Salt Strike memorial.
 - Bhairav watching the miracle, and the wooden fish he's carving.
