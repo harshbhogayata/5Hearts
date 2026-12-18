@@ -196,6 +196,8 @@ A colossal bird of red fire and molten gold with its wings spread wide, held by 
 
 ## Key scenes
 
+The people in these prompts still use the rejected costume look. Before generating, swap their clothing for the descriptions in [bible/character-look.md](bible/character-look.md).
+
 ### The shallows
 
 Chapter 1: mother and son, before anything breaks.
@@ -278,7 +280,7 @@ Dawn on a calm golden ocean. In a small wooden boat a mother kneels with her han
 
 ## Characters (outdated)
 
-These follow the previous look direction, which the owner rejected on 18 December 2026 for reading as historical, too Indian and showing too much skin. Rewrite them once the new direction in [bible/character-look.md](bible/character-look.md) produces an image the owner likes.
+These follow the previous look direction, which the owner rejected on 18 December 2026 for reading as historical, too Indian and showing too much skin. The new direction, and a fresh test prompt for Neela, are in [bible/character-look.md](bible/character-look.md). Rewrite these once that prompt produces an image the owner likes.
 
 ### Neela, 34
 

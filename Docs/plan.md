@@ -5,12 +5,12 @@ The story is in [story.md](story.md), the story bible in [bible/](bible/), and t
 ## Decisions so far
 
 - **Engine:** Unreal Engine 5.9 for the whole game, C++ first.
-- **Story:** two parts (draft 4). Part One ends on Bhairav's betrayal ("Because I love you both"), then "Welcome home, brother": the player learns he's the villain's brother, Neela doesn't. Part Two runs in three acts: gathering, losing, war. Storytelling borrows from Rajamouli's Baahubali and RRR.
+- **Story:** two parts (draft 6). Part One: prologue, Still Water, The Choosing (Neela's rise as a god), The Wave (her fall), Glass and Sand (space and the desert), The Fall of Marudhara. Part One ends on Bhairav's betrayal ("Because I love you both"), then "Welcome home, brother": the player learns he's the villain's brother, Neela doesn't. Part Two runs in three acts: gathering, losing, war. The finale turns on asking: "Show me a better trade." "I can't." "Then what are we doing here?" "Asking." Storytelling borrows from Rajamouli's Baahubali and RRR.
 - **Story rules from the second review:** a spire can only take a Heart through its Bound, on their own world, when they stop holding on. Neela's flaw is control dressed up as love. The villain stays right (Mahanagar is genuinely wonderful, and freeing the gods costs it its food and light). The player knows the secret from the prologue; the characters don't. The Covenant changes the bond itself: a person can say no, and no Bound rules.
 - **Names:** Indian names for characters and worlds (table in story.md). Surnames are left off because most Indian surnames point to a caste or community.
 - **Script format:** Ink, run in Unreal with Inkpot. Three endings, six big choices, and ask-or-command whenever Neela has power (with the other Bound when she doesn't). Trust and Fear stay hidden: no meters on screen.
 - **Look:** realistic and as grand as possible: one thing in every world too big to fit in the frame. Underwater should feel like Avatar's (clear, sunlit, alive, glowing at night) without copying any designs.
-- **Characters:** covered, tech-first costumes with faces shown only in key shots. Not Indian in look. Inspiration from Aquaman's Atlantis and Wakanda's underwater city, pushed further into the future. This still needs significant work.
+- **Characters:** technology that shows the life lived: each costume is as advanced as its world allows and marked by the person's work and money (Neela's drowned-age suit repaired a hundred times, one glove Kiran's). Each world has its own relationship with technology. Faces bare at home, helmets for work and danger. Not Indian in look. The rejected looks are in [archive/](archive/).
 - **World look:** every world as grand as possible and unlike the others, each with its own idea, light and camera (table in [bible/rulebook.md](bible/rulebook.md)). Grandeur comes from what the gods did, never from story symbols on screen.
 - **Mahanagar:** a practical engineering empire with no god-power but limitless energy from the Heartwell, endless day from orbital mirrors, and an empire in space, where the gods are powerless.
 - **Ending:** most of Mahanagar falls in the fire bird's rage, and the freed gods save its people. The final image is the Covenant City, rebuilt by all five worlds as a Sri Yantra mountain-city.
@@ -21,8 +21,8 @@ The story is in [story.md](story.md), the story bible in [bible/](bible/), and t
 
 ## Next steps
 
-1. **Character look:** redesign Neela in the new covered, tech-first direction until the owner likes the image, then rewrite [bible/character-look.md](bible/character-look.md) and the character prompts for the whole cast.
-2. **Story:** the owner reviews draft 4. Then break down Chapters 2 to 5 second by second, one chapter at a time, the way Chapter 1 is done.
+1. **Character look:** try the new Neela test prompt in [bible/character-look.md](bible/character-look.md) until the owner likes the image, then write prompts for the rest of the cast.
+2. **Story:** the owner reviews draft 6. Chapter 1 is ready to block out. Before breaking down Chapters 2 to 12 in detail, write a one-page beat sheet per chapter with a minutes budget and a column for whether Neela has her powers. Break down Chapter 2 next, because it teaches the core mechanic.
 3. **Look test:** proposed to change from a desert test to an underwater shallows scene with Neela (awaiting the owner's answer).
 4. **Test session on Brev:** install Unreal 5.9 with `Cloud/`, check streaming lag from India, time one test render.
 5. **Check that Inkpot and Unreal MCP work with Unreal 5.9** in this project.

@@ -1,4 +1,4 @@
-# Handover: 19 December 2026 (second session, after the second story review)
+# Handover: 19 December 2026 (second session, after the fourth story review)
 
 What a new Claude session needs to pick up Five Hearts without rereading the old chats.
 
@@ -6,7 +6,7 @@ What a new Claude session needs to pick up Five Hearts without rereading the old
 
 - **Five Hearts:** a cinematic, choice-driven story game in Unreal Engine 5.9, in two parts. The first release is Part One (a prologue and 5 chapters) plus a 2.5-minute trailer, aimed at the owner's portfolio and later Steam.
 - **Where things are:**
-  - [story.md](story.md): the two-part story (draft 4).
+  - [story.md](story.md): the two-part story (draft 6).
   - [bible/rulebook.md](bible/rulebook.md): the world's rules, look and scale, and timeline.
   - [bible/characters.md](bible/characters.md): wants, wounds, secrets and arcs.
   - [bible/setups-and-payoffs.md](bible/setups-and-payoffs.md): every setup, payoff, quiet scene and goosebumps moment.
@@ -15,7 +15,7 @@ What a new Claude session needs to pick up Five Hearts without rereading the old
   - [image-prompts.md](image-prompts.md): concept-art prompts.
   - [game-design.md](game-design.md): older design notes, partly out of date.
 - **Pages the owner reads on their phone** (claude.ai artifacts, private to the owner):
-  - The whole story as a Claude doc, for feedback ("Five Hearts: the story", draft 4): https://claude.ai/artifact/AwxSy6mFYPpSTqVeHrV69f
+  - The whole story as a Claude doc, for feedback ("Five Hearts: the story", draft 6): https://claude.ai/artifact/AwxSy6mFYPpSTqVeHrV69f
   - Story bible: https://claude.ai/artifact/N1Z55Fb3cy21K4eyHHujHw
   - Image prompts: https://claude.ai/artifact/1ArCgigie6tLSYKxwMW619
   - Story draft 3 with the rejected code sketches: https://claude.ai/artifact/VvguQh7Nw3SbfQ3BmJpEm3
@@ -70,13 +70,26 @@ The owner asked for another full pass and pasted two outside critiques. Together
 20. **New big choice:** kill or spare Shamsher (Ch 11) decides whether Vasundhara listens. The conch is now a small choice. Trust and Fear are hidden.
 21. **Fixes:** Shamsher is 42; three gods in chains plus the sea god's broken chain and an empty fifth for Aranya; "the palace" is now the Chancellery; Kesar's court rides a moving city (no canyon); Aranya has no stone elephants; Kamala has a full arc; Neela's last line is cut (she watches and says nothing).
 
+## Decisions from the third and fourth reviews (19 December)
+
+The owner pasted two more critiques and said yes to all the fixes, then asked for another full pass before or after. Draft 6 has:
+
+22. **Neela says yes to the Silence in Ch 4,** asks "Does it hurt?", hears "It feels like falling asleep", and feels the sea's terror. That's why she refuses before she knows the truth.
+23. **Part One restructured:** Ch 2 is Neela's rise as a god (she tears a spire's anchor loose and saves divers); Ch 3 "The Wave" is her fall (the sale, the burning town, the wave, warned and done anyway); Ch 4 holds both Antariksh and Marudhara.
+24. **Trust and Fear follow the whole journey:** the sea learns from how Neela treats everyone she has power over. Each kind option in the big choices now has a price.
+25. **New rules:** the dead zone around a charging spire (Ch 9: the player lets go of the sea with their own thumb to swim to Varun); refusals have happened and the kings erased them; each Heart has its own temper and wants; the chains link the gods' minds; the Covenant ends compulsion and nothing else (the rest is human law).
+26. **Characters:** Bhairav fears the sea will choose Varun and is relieved it's Neela; his turn is Vasundhara breaking her promise. Vasundhara owns everything: she ordered the town burned and shelved a real plan off the Heartwell. Zoya loved building the Silence (no dead sister). Everyone has an ordinary pleasure. Neela's town has names: Revati, Mohan, Kavi, Dhruv, Tara.
+27. **The ending:** "I can't." "Then what are we doing here?" "Asking." The sea refuses her command; she asks Vasundhara, who asks the fire bird and learns it would have given freely. The city still falls; millions die; some never forgive. The lotus seed is gone. A full endings table covers every combination.
+28. **Chapter 1 reworked** to be playable: five small choices, named townsfolk, the sea god revealed eye first, about 15% without player control.
+29. **Costumes:** technology that shows the life lived, per-world tech table, faces bare at home. The old looks moved to [archive/character-look-rejected.md](archive/character-look-rejected.md).
+
 ## Open questions for the owner
 
 1. **Character look:** keep iterating on Neela in the new direction. (The owner switched to world images for the rest of this session.) The owner was asked for two or three images that are "100 out of 100" for them, which would help a lot.
 2. **Look test:** should the first Unreal look test be an underwater shallows scene with Neela instead of the desert? (Asked, not answered.)
 3. **Laptop:** which GPU and how much RAM? Epic recommends 32 GB RAM and an 8 GB+ DirectX 12 card for Unreal 5.9; Lumen and Nanite need roughly an RTX 2000-series or newer.
 4. **Brev machine:** not deployed. `five-hearts-unreal`, GCP L4 Mumbai, 300 GB disk, about $1.13/hr. Deploying also consents to sharing deployment details with Google Cloud, so get an explicit yes. A cloud session can't reach the owner's Chrome, so they'd click Deploy themselves or use the desktop app.
-5. **Draft 4 review:** the owner is reviewing the second-review fixes in the Claude doc.
+5. **Draft 6 review:** the owner is reviewing it in the Claude doc. The latest independent critique says Chapter 1 is ready to build, and Chapters 2 to 12 need one-page beat sheets (minutes and powers on or off) before detailed breakdowns.
 6. **Older story ideas, never explicitly approved:** the Salt Strike and Kiran, Shamsher as a Sonagarh survivor, the spires built from Jaladhi salvage, Varun as Heart-touched, Kamala and the Listeners, Zoya absorbing Ishaan's role, Ratnapuri and the Gate.
 7. **The old Claude doc:** update it or retire it?
 8. **The Held Sea:** a standing wall of water kilometres high on Jaladhi, with Neela holding it up as her first act as Bound in Chapter 2. Pitched, not answered.

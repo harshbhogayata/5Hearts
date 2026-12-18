@@ -2,12 +2,23 @@
 
 Every scene gets checked against these rules. If a twist breaks one, the twist changes, not the rule.
 
+## The five rules the player needs
+
+Everything else in this file is backstage. A player only has to understand these, and each is shown before it matters:
+
+1. Each world has a living god that bonds with one person, who commands it only while standing on that world. (Ch 2)
+2. Asking builds the god's trust; commanding builds its fear. The god also feels how you treat everyone else. (Ch 2 onward)
+3. A spire can take a god only when its Bound lets go. (Ch 5)
+4. Near a charging spire, the god's element goes grey and dead, and no power reaches in. (Ch 2, Ch 5, Ch 8, Ch 9)
+5. A god that trusts you can refuse you. (Kamala's stories in Ch 6; the sea in Ch 12)
+
 ## When and where
 
 - **Far future.** Humans reached this star system on colony ships so long ago that nobody remembers where they came from. The five worlds were already alive when they arrived.
 - **The calendar** counts from the day Mahanagar chained its Heart. The story starts just over a thousand years later.
 - **Technology is uneven.** Mahanagar has starships, an empire in orbit and the Silence. The four Bound worlds are poorer, because their god-kings hoard power and their wars wreck everything else. That's why Jaladhi lives on salvage from its own drowned cities.
 - **The drowned skylines** on Jaladhi are modern cities that ocean kings sank during the Choosing Wars. Every morning, Neela's town wakes up looking at proof of what a Bound can do.
+- **Diving.** Shallow work is free-diving on one breath, in a light suit with no helmet. Deep work, like the Gate, needs a sealed drowned-age suit with a few minutes of air, and the cargo carrier that's winched down with the crew. Children learn on one breath.
 
 ## Look and scale: as grand as possible
 
@@ -32,10 +43,16 @@ Every scene gets checked against these rules. If a twist breaks one, the twist c
 - **Each world's giant:**
   - **Jaladhi:** Ratnapuri, the drowned capital of the first ocean kings. Neela's salvage town clings to the heads and raised hands of colossal stone kings rising from the sea. At the bottom of the abyss stands the Gate, a temple gateway two hundred metres tall.
   - **Marudhara:** dunes as tall as mountains rolling across the planet, and cities on giant moving platforms that keep ahead of them. Rani Kesar's court rides the largest of them. An earlier canyon fort guarded by two carved queens made a strong image, but the queens break the statues rule, so the canyon is gone.
-  - **Aranya:** trees as tall as mountains, with a living city grown into their branches. Over centuries their roots have lifted whole ruined cities off the ground, so old floors and stairways hang hundreds of metres up in the canopy. No statues.
+  - **Aranya:** trees as tall as mountains, with a living city grown into their branches. Over centuries the roots have lifted an older civilisation off the ground: a whole railway station hangs two kilometres up with its tracks running off into the leaves, an apartment block tilts sideways with roots through every room, and a living neighbourhood is built inside a skyscraper the trees are still carrying. The forest rearranges buildings faster than people can keep them. No statues.
   - **Himavat:** mountains that breathe, rising and falling over hours, with palaces stacked up kilometre-high ice cliffs.
   - **Mahanagar:** kilometre-tall radiator towers, an orbital ring with space elevators, and endless day. See "Mahanagar: a practical empire" below.
   - **Antariksh:** dreadnoughts the size of cities.
+- **How people live with their world:**
+  - **Jaladhi:** salvage is the economy. Every diver marks what they bring up. The king's share takes most of it, and lately, since it doubled, all of it; the marks are how divers get paid their small cut when there is one.
+  - **Marudhara:** space on the big platforms costs money, so poor families ride the small, failing ones, and broken cities are stripped for parts before the dunes reach them. Children born on a platform have never stood on still ground. Wealth is how long your city can keep moving. When the Silence stops the dunes, people can build houses that stay put for the first time in history, and many call it a miracle. That's what makes freeing the sand lion hard.
+  - **Aranya:** nobody owns a building for long, because the trees keep moving them. Families follow their homes up the trunks.
+  - **Himavat:** the breathing sets the clock. Time is counted in breaths, lifts and bridges adjust as the mountains rise and fall, and travellers wait for an out-breath before crossing certain passes. When the Silence fires, the mountains stop breathing for the first time in recorded history.
+  - **Mahanagar:** see "Not sterile" below.
 - **It's buildable.** Unreal's Nanite can show enormous, detailed objects in the distance cheaply. We build one hero giant per world and reuse modular pieces for everything else.
 
 ## The Hearts
@@ -44,12 +61,25 @@ Every scene gets checked against these rules. If a twist breaks one, the twist c
 2. **A Heart can act on its own only for something it loves,** and only rarely, or when it's in agony and lashes out like any wounded thing. Everything else big goes through its Bound.
 3. **Hearts feel.** They feel fear, love and pain. A thousand years of being used for killing has left the four free Hearts frightened.
 4. **Why a Heart chooses.** A Heart can barely move its world alone. It needs a human will to reach through. Nobody knows how the bond began. The Listeners believe the Hearts offered it when the colony ships came, as a way to share their worlds, and that people turned the gift into a crown.
-5. **Why a Heart obeys.** The bond runs both ways: the Bound feels the world, and the world feels the Bound's will as its own. A Heart can refuse its Bound, but in a thousand years none has dared. Only a Heart that trusts its Bound more than it fears them can say no.
-6. **A Heart can't die.** It can be chained or freed, never killed.
+5. **Why a Heart obeys.** The bond runs both ways: the Bound feels the world, and the world feels the Bound's will as its own. A Heart can refuse its Bound, but only when it trusts them more than it fears them.
+6. **Refusals have happened, and been erased.** A handful of times in a thousand years a Heart has said no to its Bound. Each time the god-kings wiped it from the records, because a god that can refuse makes a king's power a gift, not a right. Only the Listeners kept the stories. Most Bound, even good ones like Girish, never let their Heart refuse: they ask it, comfort it and apologise to it, and they still decide.
+7. **A Heart can't die.** It can be chained or freed, never killed.
+
+### The five Hearts as characters
+
+Each Heart has its own temper and its own wants, and each should surprise us at least once.
+
+| Heart | What it's like | What it wants | What surprises us |
+| --- | --- | --- | --- |
+| The sea god (Jaladhi) | Curious, childlike and lonely. It mourns every person who ever drowned in it | To be played with, not used. It loves anyone who swims for joy, which is why it loves Varun | It has a sense of humour: it gives back things people drop |
+| The sand lion (Marudhara) | Proud and restless. Stillness is agony to it | To roam. Nobody ever told it that its roaming crushes cities | Asked, it agrees to roll around the cities instead of through them |
+| The root elephant (Aranya) | Patient and slow, and it forgets nothing | To keep things. It lifts the old cities into its branches to save them | It kept the house where Pallav's family lived, up in the canopy |
+| The snow yak (Himavat) | Old, tired and gentle | To stop killing. It never wanted to stop living, and Girish never asked which | It likes Girish's terrible jokes |
+| The fire bird (Mahanagar) | Proud and generous. It warmed every home in the city before it was chained | To give, freely. After a thousand years in chains, it still doesn't want the children above it to starve | When someone finally asks, it says yes |
 
 ## The Choosing
 
-1. **When a Bound dies, the Heart chooses again within moments.** It only chooses on its own world, and it can choose anyone there. Nobody can force the choice. A Heart that is away from its world goes home first.
+1. **When a Bound dies, the Heart chooses again within moments.** It only chooses on its own world, and it can choose anyone there. Nobody can force the choice, and nobody can predict it, though a Heart usually chooses someone it already loves. A Heart that is away from its world goes home first, and may wait there for someone it loves to come home.
 2. **The sign:** the whole world goes still for a breath, then colour floods back brighter than before, the element rises around the chosen one, and their eyes take the Heart's colour: deep blue for Jaladhi, gold for Marudhara, green for Aranya, ice-white for Himavat and red for Mahanagar.
 3. **A new Bound is weakest in the first days,** because the bond takes time to grow. That's why noble houses race to kill or capture each new Bound, why Choosing Wars happen, and why a new Bound is the easiest prey for the Silence.
 4. **The champion's law.** On Jaladhi, ancient law binds the king's champion to protect whoever the ocean chooses next, through those first dangerous days. Bhairav breaking that oath is what makes his betrayal unforgivable.
@@ -58,16 +88,17 @@ Every scene gets checked against these rules. If a twist breaks one, the twist c
 
 1. **A Bound commands their world's element:** tides, storms and sea creatures on Jaladhi; sand, wind and sun-heat on Marudhara; plants and beasts on Aranya; snow, ice and stone on Himavat.
 2. **A Bound feels what their world feels.** A poisoned reef hurts them. A burning forest burns them.
-3. **Asking or commanding.** The Heart answers both. Commanding is instantly stronger, but it hurts the Heart and teaches it fear. Asking is gentler, and it grows trust. This is the game's Trust and Fear system. The player never sees a number: they read it in how the water moves.
-4. **Feeling travels, power doesn't.** Off their world, a Bound has no power at all. They can still faintly feel their Heart across space, most clearly in stillness. That's how Neela hears the sea god at the desert oasis, and why she and the sea share one quiet moment in every chapter she spends away from home.
-5. **Power works wherever the Heart itself is.** Normally that's only its own world. A Heart chained in the Heartwell gives nobody anything. But once a chain breaks, the freed Heart's Bound has their power inside Mahanagar. That's why the heroes' powers come back during the war, one chain at a time.
-6. **Bound heal fast and age slowly on their own world.** Raja Girish has been Bound for seventy years and is still standing at 91.
+3. **Asking or commanding.** The Heart answers both. Commanding is instantly stronger, but it hurts the Heart and teaches it fear. Asking is gentler, and it grows trust.
+4. **Trust and Fear follow the whole journey.** A Heart feels its Bound's will wherever they are, so the sea learns from how Neela treats anyone she has power over, not just from how she treats the sea: lying to Varun, threatening a prisoner, using Girish's grief, overruling Pallav, respecting Zoya's refusal. It is learning whether it's safe to disagree with her. Each other Heart learns the same from how she treats its Bound and its world's people. This is the game's Trust and Fear system. The player never sees a number: they read it in how the water moves.
+5. **Feeling travels, power doesn't.** Off their world, a Bound has no power at all. They can still faintly feel their Heart across space, most clearly in stillness. That's how Neela hears the sea god at the desert oasis, and why she and the sea share one quiet moment in every chapter she spends away from home.
+6. **Power works wherever the Heart itself is.** Normally that's only its own world. A Heart chained in the Heartwell gives nobody anything. But once a chain breaks, the freed Heart's Bound has their power inside Mahanagar. That's why Neela's power comes back in Chapter 11, when Varun breaks the sea god's chain, and the others' come back in Chapter 12, when the core breaks every chain at once.
+7. **Bound heal fast and age slowly on their own world,** about two years for every three. Raja Girish has been Bound for seventy years and looks about seventy at 91.
 
 ## Heart-touched people
 
-- **Someone a Heart has saved carries a trace of it** and can faintly hear Hearts. It's rare. Varun is Heart-touched: the sea saved him as a baby and again in Chapter 1. That's the hum he hears underwater, and later the heartbeat under the Chancellery floor.
+- **Someone a Heart has saved carries a trace of it** and can faintly hear Hearts. It's rare. Varun is Heart-touched: the sea saved him as a baby and again in Chapter 1. That's the hum he hears underwater, and later the heartbeats under the Chancellery floor. Saved twice, he hears every Heart, not just his own world's.
 - **Everything the Heartwell powers carries a faint echo of the chained Heart's pain.** Only the Heart-touched can hear it. That's why Varun says Vasundhara's ship "hums like the sea, but sad".
-- **The girl in the prologue was saved by Mahanagar's fire bird** as it was dragged down: one sweep of its burning wing shattered a falling stone above her. That made her Heart-touched. The trace passes down her family, so her descendants hear the heartbeat too. They are the Listeners, who have kept the secret for a thousand years. Kamala, the Chancellery's gardener, is the last of them.
+- **The girl in the prologue was saved by Mahanagar's fire bird** as it was dragged down: one sweep of its burning wing shattered a falling stone above her. That made her Heart-touched. The trace passes down her family, fading a little with each generation. They are the Listeners, who have kept the secret for a thousand years. Kamala, the Chancellery's gardener, is the last of them, and she can hear only the fire bird. That's why Varun, not Kamala, finds the other gods' chains.
 
 ## The Silence
 
@@ -79,26 +110,31 @@ Every scene gets checked against these rules. If a twist breaks one, the twist c
    - **A Bound who is off their world keeps their world safe.** That's why nobody silences Jaladhi while Neela is away.
    - **Force doesn't work.** A Bound dragged to a spire fights with everything they have. Mahanagar needs leverage instead: shame, exhaustion, persuasion, or someone the Bound loves.
    - **An old Bound is the hardest.** A bond decades deep can tear a spire apart. That's why Bhairav kills Raja Ratnakar: so the sea will choose someone new and weak.
-5. **When a spire fires,** colour drains out of the world, and for one heartbeat everything the Heart was moving hangs grey and lifeless. Then it falls dead: dunes slump into flat grey sand, the tide drops away, an avalanche hangs in the air and then collapses as powder. The Bound becomes an ordinary mortal. This is the opposite of the Choosing, where stillness gives way to colour flooding back.
-6. **What Mahanagar says:** the Silence puts a Heart to sleep forever, painlessly.
-7. **The truth:** the Silence doesn't destroy anything. It moves the Heart through the beam into the Heartwell, a chamber at Mahanagar's core, and chains it there.
-8. **The bond leaves a scar.** If a chained Heart goes free while its old Bound is alive, the bond comes back. If the Bound has died, the Heart goes home to choose again.
-9. **The spires are built from Jaladhi's salvage.** The king's share of every diver's catch is shipped to Mahanagar's spire works. Every diver scratches their mark into what they bring up, so the tithe-counters can pay them. Neela's is a small wave, and she finds it on a spire. She has handled the copper coils that make the spires work, and she knows how they're wound and where they break. That's her weapon when she has no god.
+5. **The dead zone.** Once a spire starts charging, its world's element goes grey and dead around it: water hangs still and rigid, sand turns to dead dust, snow stops in the air. No Bound's power reaches inside that circle; only a body can. That's why, in Chapter 2, Neela and the sea can only tear loose the Gate spire's anchor cables where they reach past the ring; why Pallav's power can't touch the Aranya spire in Chapter 7 and Neela has to dive in; why she crawls through dead sand in Chapter 5; and why, in Chapter 9, she has to let go of the sea to swim to Varun.
+6. **When a spire fires,** colour drains out of the world, and for one heartbeat everything the Heart was moving hangs grey and lifeless. Then it falls dead: dunes slump into flat grey sand, the tide drops away, an avalanche hangs in the air and then collapses as powder. The Bound becomes an ordinary mortal. This is the opposite of the Choosing, where stillness gives way to colour flooding back.
+7. **What Mahanagar says:** the Silence puts a Heart to sleep forever, painlessly.
+8. **The truth:** the Silence doesn't destroy anything. It moves the Heart through the beam into the Heartwell, a chamber at Mahanagar's core, and chains it there.
+9. **The bond leaves a scar.** If a chained Heart goes free while its old Bound is alive, the bond comes back. If the Bound has died, the Heart goes home to choose again.
+10. **The spires are built from Jaladhi's salvage.** The drowned cities were built by an older age that wound its copper coils in a way Mahanagar has never learned to copy, and only those old coils can carry a Heart down the beam. So the king's share of every diver's catch is shipped to Mahanagar's spire works. Every diver scratches their mark into what they bring up, so the tithe-counters can pay them. Neela's is a small wave, and she finds it on a spire. She has handled the coils that make the spires work, and she knows how they're wound and where they break. That's her weapon when she has no god.
 
 ## The Heartwell
 
 1. **A cathedral of machines kilometres beneath Mahanagar.** The fire bird has hung there in chains for a thousand years.
-2. **Mahanagar's wealth runs on its suffering.** The Heartwell turns the chained Heart's pain into power. With four more Hearts, there's enough for every world: that's "the Gift".
+2. **Mahanagar's wealth runs on its suffering.** The fire bird is the heat of its world, and the Heartwell turns its pain into power. Every Heart added makes more. Three new Hearts are enough to start sharing power with every world, and Aranya's would complete it: that's "the Gift".
 3. **Billions depend on it.** The Heartwell powers the sealed farm towers that feed Mahanagar's billions, and its hospitals, transit and orbital mirrors. Free the Hearts and the machines go dark: the city can't feed or light itself. That's the real price of the heroes' victory.
 4. **Chained Hearts can't choose anyone.** The chains block the bond.
 5. **The chains are machines with locks** that hold each Heart in chains of light. The fire bird's is the ancient original from the prologue, and it lies at the core: everything else is built around it, so breaking it breaks them all. The four new chains in the outer ring were copied from it in the spire works, from the same salvage as the spires. Zoya knows the machines, Neela knows the coils the new chains are built from, Kamala knows the way down through the garden drains, and Varun can hear which chain holds which Heart.
 6. **There are five chains.** By the war, four are full: the fire bird, the sand lion, the snow yak and the sea god. The fifth hangs empty, waiting for Aranya's root elephant.
+7. **The chains link the gods' minds.** Built to drain the Hearts, the Heartwell also put them in one place, touching, for the first time in history. That's what lets them decide something together when they go free (see "The Covenant"). The player sees it coming: in Chapter 6 the heartbeats under the floor beat in time, and in Chapter 10 the chained sea god turns its head toward the fire bird.
+8. **The ancient chain at the core can be restarted.** Restarting it drags every freed god back into its chain, except one held by a living Bound's will. Vasundhara tries in the Tide ending, and Neela does it in the Crown ending, keeping only the sea.
 
 ## Who knows the secret
 
 - **The player knows from the prologue.** We use dramatic irony, not a twist: the player watches the characters walk toward a truth the player already knows.
-- **Every Chancellor** is told on the day they take office. Vasundhara promised her brother that the new Bound of Jaladhi would live: that was his price for killing the king. Vasundhara has known for twelve years and has never gone down to look. She calls it a trade: a few creatures' pain for billions who never kneel and never starve.
-- **The Keepers,** a sealed order of engineers, run the Heartwell. They want Varun, because a Heart-touched child could help them tune the chains. Vasundhara keeps him from them, and it costs her.
+- **Every Chancellor** is told on the day they take office. Vasundhara has known for twelve years and has never gone down to look. She calls it a trade: a few creatures' pain for billions who never kneel and never starve.
+- **There is another way, and she shelved it.** Mahanagar's engineers have a plan to wean the city off the Heartwell: decades of rationing, dimmer streets, and moving billions out to farm the other worlds. In her second year Vasundhara brought a first step to the council, nearly lost her seat, and put it away. She built spires instead. Her real failure isn't ignorance: she chose to spare her people hardship by continuing an atrocity, and told herself that hardship was the same as extinction.
+- **Her promises.** She promised her brother two things: the new Bound of Jaladhi would live (his price for killing the king), and, in Chapter 6, that the boy would never be hurt. She breaks the second in Chapter 9.
+- **The Keepers,** a sealed order of engineers, run the Heartwell's machines on the Chancellor's orders. They don't make policy. Every decision about the Heartwell is hers.
 - **Zoya** designed the Silence's targeting. She saw that the beam's energy doesn't vanish: it goes somewhere, toward Mahanagar. She asked where, was told to stop asking, and ran. She doesn't know about the Heartwell.
 - **The Listeners** have heard the heartbeat for a thousand years, without the power to do anything about it.
 - **Bhairav** believes what Mahanagar says until Chapter 10, when he goes down alone and sees the sea god in chains.
@@ -107,7 +143,8 @@ Every scene gets checked against these rules. If a twist breaks one, the twist c
 ## Mahanagar: a practical empire
 
 - **The city before.** A thousand years ago, under its god-king, Mahanagar was a city of temple-gate towers in white stone and gold; the prologue shows it. The engineers who chained the god tore those down.
-- **Practical people.** Mahanagar's people are engineers who freed themselves from god-kings and run their world like a perfect machine. Nothing is decoration: every form does a job.
+- **Practical people.** Mahanagar's people are engineers who freed themselves from god-kings and run their world like a perfect machine. Its infrastructure is pure function: every form does a job.
+- **Not sterile.** A thousand years of peace and plenty made a culture, not just a machine. An orchestra plays in a drained reservoir and the steps fill with listeners. Gardens hang under the space elevators. Children race boats down the water channels. Whole districts repaint their buildings for festivals. People make things just because they're beautiful. The player should fall in love with Mahanagar before being asked to bring it down.
 - **Genuinely wonderful.** No Choosing War has touched Mahanagar in a thousand years. Its children have never seen a soldier in the street. Hospitals heal you while you sleep, food and school are free, and every citizen votes for the council. In Chapter 6 the player should want to live there.
 - **No god-power, limitless energy.** A chained god can't choose anyone, so nobody in Mahanagar has commanded anything for a thousand years, which is why it has no kings. But the Heartwell turns the chained god's suffering into energy that runs everything. Its people believe the energy comes from deep engines in the planet's core.
 - **Endless day.** A swarm of mirrors in orbit holds back the night, so the city lives in a permanent, almost shadowless afternoon.
@@ -126,23 +163,23 @@ Every scene gets checked against these rules. If a twist breaks one, the twist c
   - A station above every other world: trade port, customs house and watchtower in one. Jaladhi's salvage goes up to the station above it, then on to Mahanagar.
   - Control of all travel between worlds. Crossing needs Mahanagar's permission, and smugglers like Zoya live in the gaps.
 - **Mahanagar is strongest exactly where the gods are weakest.**
+- **Its blind spot.** Its defences were built against god-kings, who are powerless in space and never came. Nothing was built to stop a ragged fleet of fishing boats, smugglers and clan ships, and by the war its armadas are spread across four worlds guarding spires. Zoya knows the targeting, the smugglers know the gaps, Girish knows the old tunnels, and Bhairav is inside.
 
 ## The Covenant
 
-- **It changes the bond itself.** Until now a Heart chooses and the person has no say. Under the Covenant:
-  - A Heart chooses, and the person can say no.
-  - The bond lasts for a set time, then both choose again.
-  - Either side can end it.
-  - Never for war, and never to rule. A Bound holds no throne.
-- **Where it comes from:** the moment in Chapter 12 when the trusting sea refuses Neela's command, which proves the bond can run both ways, and the Listeners' old belief that the bond was a gift before it was a crown.
+- **One change, at the root: the power to compel ends.** The old bond lets one will overpower the other. After the Covenant, a person can ask, a Heart can answer, and either can leave. Nobody, Bound or Heart, can force the other again.
+- **How it happens.** In the Heartwell the chains linked the gods' minds for the first time in history. When they go free in Chapter 12, they decide together, and the bond changes for all five worlds at once. Aranya's Heart was never chained, but it takes part through Pallav, who is there and still bound to it. The machine built to enslave them became the way they learned to be free.
+- **Where the idea comes from:** the sea refusing Neela's command, which proves a Heart can say no, and the Listeners' stories of the refusals the kings erased.
+- **Everything else is human law,** written afterwards and argued over: how long a bond lasts, councils instead of thrones, a ban on Bound going to war. Some worlds sign it and some argue for years.
 - **There is no Heartwell.** Each world shares what its Heart and its people choose to give.
 
 ## After the war
 
 - **Most of Mahanagar falls.** When the fire bird's chain breaks, the Heartwell's stored power has nowhere to go and blows out through the radiator towers, and the bird, waking in agony, lashes out. Together they bring down the towers and part of the orbital ring, and the ground splits.
 - **The gods save its people.** The freed Bound have their powers inside the city, so the sea god's water and the snow yak's ice catch falling towers and shield the crowds, and the sand lion, its Bound dead, acts on its own to shield Kesar's soldiers if they came for it.
-- **The price.** Not everyone is saved. The machines are gone, so the first year is hungry. Every world takes in Mahanagar's people: city families learn to dive on Jaladhi, farm on Aranya and herd on Himavat.
-- **The Covenant City.** Over the following decades, all five worlds rebuild Mahanagar together, in peace with its god. Its heart is a mountain-city shaped as a Sri Yantra in three dimensions (the Meru form): nine colossal terraces climbing to one summit, where the fire bird rests. Each world builds part of it in its own way: the ocean world's water, the jungle's living trees, the desert's golden glass, the mountains' stone and snow, and Mahanagar's engineering binding it all. The orbital mirrors are gone, so night returns. The Sri Yantra stands for balance, and it is treated with respect: no idols or deities, and never used for the villain.
+- **The fire bird's choice.** Asked for the first time in a thousand years, the fire bird chooses to keep the hospitals and farm towers that still stand warm through the hungry years, at its own cost. It's still pain, but pain it chose. Vasundhara dies knowing she might never have needed the chains.
+- **The price.** Millions die in the fall and in the hunger after, and it takes years, not one winter. Every world takes in Mahanagar's people: city families learn to dive on Jaladhi, farm on Aranya and herd on Himavat. Not everyone forgives. Some on Mahanagar hate Neela for the rest of their lives, some on Jaladhi never forgive the wave, and some people on every world quietly preferred the world Vasundhara made.
+- **The Covenant City.** Over the following decades, all five worlds rebuild Mahanagar together, in peace with its god. Its heart is a mountain-city shaped as a Sri Yantra in three dimensions (the Meru form): nine colossal terraces climbing to one summit, where the fire bird rests. Each world builds part of it in its own way: the ocean world's water, the jungle's living trees, the desert's golden glass, the mountains' stone and snow, and Mahanagar's engineering binding it all. The orbital mirrors are gone, so night returns. The Sri Yantra stands for balance, and it is treated with respect: no idols or deities, and never used for the villain. It's hopeful, with visible scars: parts of the old city are left broken on purpose, as a memorial.
 
 ## The worlds' rulers
 
@@ -157,12 +194,14 @@ Every scene gets checked against these rules. If a twist breaks one, the twist c
 | When | What happened |
 | --- | --- |
 | Long ago | Colony ships settle the five living worlds |
+| About 200 years before | The last great Choosing War on Jaladhi drowns its modern cities, and their makers' way of winding coils is lost with them |
 | Year 0 | Mahanagar chains its Heart. The prologue girl hears it still beating |
 | 70 years before the story | Girish is chosen on Himavat, aged 21 |
-| 30 years before | Kesar is chosen on Marudhara. In her first year she buries the rebel city of Sonagarh. A boy of twelve named Shamsher survives |
+| 30 years before | Kesar is chosen on Marudhara. In her first year she buries the rebel city of Sonagarh. Her court calls it a sandstorm, and the records agree. A boy of twelve named Shamsher survives. Mahanagar's station above Marudhara recorded everything |
 | 28 years before | Raja Ratnakar floods a village on Jaladhi. Bhairav, 12, drags his sister Vasundhara, 16, out of the water. Their mother drowns. They swear to end the Bound |
 | 20 years before | Bhairav joins Ratnakar's guard as Mahanagar's man inside Jaladhi. He rises to be the king's champion |
-| 12 years before | Vasundhara becomes Chancellor and is told the Heartwell's secret. She starts building the spires |
+| 12 years before | Vasundhara becomes Chancellor and is told the Heartwell's secret |
+| 11 years before | She brings a first step off the Heartwell to the council, nearly loses her seat, shelves it, and starts building the spires |
 | 9 years before | The sea saves baby Varun from drowning |
 | 3 years before | The Salt Strike: Jaladhi's divers refuse the king's share. Mahanagar lends Ratnakar its hunter, Shamsher, who kills the strike's leaders, including Neela's husband Kiran. Bhairav stands on the Palm and lets it happen, because the salvage has to keep flowing to the spire works |
 | 2 years before | Pallav is chosen on Aranya, aged 13. The houses kill his family |
