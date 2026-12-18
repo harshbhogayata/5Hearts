@@ -41,10 +41,11 @@ What a new Claude session needs to pick up Five Hearts without rereading the old
   - Aranya: the canopy city.
   - Himavat: the cliff palaces.
   - Mahanagar: from the orbital ring.
+  - The finale: the Covenant City.
   - The prompts and notes for each are in [image-prompts.md](image-prompts.md).
 - **Still to do:**
   - Redo Marudhara (moving dunes, white noon), Aranya (a living city, misty green dawn) and Himavat (breathing mountains, polar night) to their own slots.
-  - The owner is generating the Covenant City finale image now.
+  - The Covenant City finale now has a reference image the owner is happy with: the Sri Yantra mountain-city at dawn, in cloud, with ships rising to the summit.
 - **Mahanagar went through several looks:** generic white towers, then Hindu temple forms, then practical infrastructure (the temple forms were dropped because practicality comes first), then seen from its orbital ring. That last one is the reference.
 
 ## More decisions made later this session

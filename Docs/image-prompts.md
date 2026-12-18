@@ -79,7 +79,12 @@ Show it from the great orbital ring that circles the planet, looking down and al
 
 ### Mahanagar rebuilt: the Covenant City (the finale)
 
-The final image of the game, so it may break the look rules on purpose. Earlier tries were too small (a garden park) or too plain (a terraced pyramid). This version has every world build part of it.
+The final image of the game, so it may break the look rules on purpose. Earlier tries were too small (a garden park), too plain (a terraced pyramid) or too busy (a storybook with sticker planets). The owner's finale reference came from three steps: the prompt below, then a restrained version ("shot like a real aerial photograph at dawn, with natural, restrained colour, not an illustration", the mountain wrapped in cloud, the four worlds faint in the haze), then two edits on that image:
+
+1. Add warm sunrise light on the summit, make the triangular canals and avenues reflect it so the Sri Yantra reads across the mountain, show each world's gifts, and add lanterns and ships rising to the summit.
+2. Make the glowing lines look like real canals and avenues catching the sunrise rather than neon, and let the first sunlight make the golden roofs flash and the waterfalls sparkle.
+
+The first prompt:
 
 ```
 Concept art for a big-budget science-fiction epic, photorealistic, wide 16:9: the final frame of the film, more spectacular than anything before it. Mahanagar once covered its planet and ran on a chained god's suffering. When the god was freed, its rage brought the city down. Now, decades later, all five worlds have rebuilt it together, as equals and in peace with their gods, and it has become the greatest city in the star system: a home for every world.
