@@ -9,9 +9,13 @@ Tips:
 - If any image ends up in the game or on the store page, Steam asks you to disclose AI-made art.
 - Give the world's context and one layered shot, not a list of objects. Lists give busy, generic images.
 
-## Best so far: Jaladhi key art
+## World key art
 
-This prompt produced the owner's favourite Jaladhi image (18 December 2026).
+These are the prompts that worked best on 18 December 2026, with notes. Each world must follow its own idea, light and camera from the table in [bible/rulebook.md](bible/rulebook.md), so the worlds never blur together. What works: the world's context, then one layered shot with one clear focal point. What fails: lists of objects, and story symbols on screen (a lion face in a storm, a statue holding a chained bird).
+
+### Jaladhi: the drowned kings (the owner's favourite)
+
+To push it further: make the sea god read as one creature rather than ribbons of light, and make the town smaller so the head feels bigger.
 
 ```
 Concept art for a big-budget science-fiction epic, photorealistic, wide 16:9. Jaladhi is an ocean planet with no land, more than a thousand years in the future. Its god-kings could command the sea and drowned whole nations in their wars, so the ruins of every age lie stacked beneath the clear water, and the survivors live in salvage towns built on what the kings left behind.
@@ -19,6 +23,70 @@ Concept art for a big-budget science-fiction epic, photorealistic, wide 16:9. Ja
 The shot, from high above at golden hour: in the foreground, a weathered salvage boat with a patched sail and a glowing winch lowers a diver's cage into crystal-clear turquoise water. Through the water, layers of drowned history stretch to the horizon: ancient temples and palaces on the sea floor, a collapsed high-speed rail viaduct across them, coral reefs and shoals of silver fish. Beneath it all, a colossal shape of living light, longer than the whole town, glides through the deep, only half seen: the sea god.
 
 To the right rises the colossal stone head of an ancient sea king, serene, eyes closed, wearing a radiant crown, taller than a skyscraper, with one giant stone hand raised beside it pouring a waterfall into the sea. A whole town clings to it, tiny by comparison: cranes, domes, sails, glowing cables and hover-skiffs. Behind it, a line of drowned ruins and sleeping stone faces fades into haze toward the horizon. Towering clouds, a low sun, god rays, and two other planets hanging pale in the sky. Overwhelming scale, myth and quiet awe. No text, no watermark.
+```
+
+### Marudhara: the canyon at sunset (strong, but needs its own slot)
+
+This worked well: queens catching the last light above a canyon in blue shadow. But it breaks two rules (statues and golden light), so redo it as the moving-dunes slot below.
+
+```
+Concept art for a big-budget science-fiction epic, photorealistic, wide 16:9. Marudhara is a desert planet more than a thousand years in the future. Its god-queens could command the sand itself: they buried rebel cities under dunes the size of mountains, and the living desert still moves like a slow ocean, burying and uncovering the past. Its people have built their future inside the ruins of that past.
+
+The shot, from high above at a three-quarter angle looking along a red sandstone canyon a kilometre deep, at the last hour of sunset: the two colossal carved stone queens that guard the canyon's gate, each taller than a skyscraper, hands resting on stone swords, catch the final gold light on their faces while the canyon below them falls into deep blue shadow, full of thousands of warm lights. The canyon walls are an ancient terraced fortress city retrofitted with future technology: bridges of light span the gorge, sleek ships drift in to dock among the carved balconies, and mirror towers on the rim turn to follow the sun. Rivers of sand pour off the rim into the shadow.
+
+In the foreground, on the crest of a dune, a small excavation crew has uncovered the roof of a buried glass tower, its windows flashing, with a sand-skimmer and mirror sail beside them. Behind them, across the desert, an enormous ripple the size of a hill rolls slowly through the dunes toward the canyon, a shimmer of golden light running along its crest, as if something vast is moving beneath the sand: the desert god. Buried domes and broken highways break the surface around it. Two other planets hang pale in the dusk sky. Overwhelming scale, majesty and danger. No text, no watermark.
+```
+
+### Marudhara: in its own slot (not tried yet)
+
+```
+Concept art for a big-budget science-fiction epic, photorealistic, wide 16:9. Marudhara is a desert planet more than a thousand years in the future where the ground never stops moving. Its god-queens once commanded the sand, and the desert they left behind is alive: dunes as tall as mountains roll slowly across the planet like an ocean, burying everything in their path, so its people build cities that move. It should feel blinding, enormous and relentless, a place where survival means never standing still.
+
+Show it at blinding white noon from low on the sand, looking up at a single advancing dune the height of a mountain, its crest smoking with sand in the wind, while a whole city on giant moving platforms crawls away across the plain ahead of it. Give the city and its machines a design entirely their own, built for heat, glare and endless motion. Heat haze, a white-hot sky, harsh light and deep blue shadows. No statues, no carved faces, no planets in the sky, no waterfalls, no golden-hour light, no text, no watermark.
+```
+
+### Aranya: the canopy city (good, needs its own slot)
+
+The result was full of wonder, but the tree read as a giant oak rather than a mountain, and it leaned toward fantasy elves. Redo it as a living city that grows and rearranges itself, at misty green dawn, without planets or golden light.
+
+```
+Concept art for a big-budget science-fiction epic, photorealistic, wide 16:9. Aranya is a jungle planet more than a thousand years in the future. Its god-kings could command every living thing, and at their word trees grew as tall as mountains, swallowing the cities of their enemies. Now the forest is the only city: its people live high in the canopy, kilometres above a forest floor no one has walked in centuries, and the noble houses still hunt the child their god has chosen.
+
+The shot, from high in the canopy in early morning, with mist below and shafts of sunlight breaking through: in the foreground, a rider on a lean six-legged forest cat leaps from one giant branch to another, small against the scale of everything. The focal point is a single tree as tall as a mountain, its trunk wider than a city block, with a whole city grown into its branches: platforms of shaped living wood, glowing seed-lights, bridges of living vine, and leaf-sailed airships drifting between them. A river flows along one of its branches and pours off into the mist as a waterfall hundreds of metres high.
+
+Far below, the tree's roots have swallowed the ruins of colossal ancient temples and stone elephants the size of hills, only their heads and towers breaking through the green. Through the mist moves a vast shape made of roots, moss and flowers, as big as a hill and only half seen: the forest god. Through a gap in the canopy, two other planets hang pale in the sky. Emerald and gold light, fireflies, overwhelming scale and wonder. No text, no watermark.
+```
+
+### Himavat: the cliff palaces (good, needs its own slot)
+
+Strong result, but the palaces came out too close to real Tibetan monasteries, and the breathing mountains didn't show. Redo it at blue polar night with aurora, seen from an approaching ship, with the whole range rising on one breath.
+
+```
+Concept art for a big-budget science-fiction epic, photorealistic, wide 16:9. Himavat is a mountain planet more than a thousand years in the future. Its god-kings could command stone and ice: they raised peaks and buried whole armies under avalanches. Its living god sleeps inside the mountains, and they breathe, slowly rising and falling over hours, with snow pouring off every summit on each breath. Its people live in cities hanging from the cliffs, far above a sea of clouds.
+
+The shot, at dawn with pink and gold light on the peaks and deep blue shadow below: in the foreground, a line of tiny travellers in glowing heated suits crosses a long suspended bridge in the wind. The focal point is a kilometre-high ice cliff covered from top to bottom in palace-monasteries with gold roofs, thousands of warm windows, heated glass skywalks and cable lifts, and a sleek ship docking at a port carved into the rock. Above it, the colossal carved faces of ancient mountain kings emerge from the peaks, half-buried in ice. Behind them, the whole range is exhaling: a vast plume of snow pours off every summit at once like breath, and on a distant ridge a shape of mist and ice the size of a mountain stands half-seen, a great horned beast: the mountain god. A sea of clouds fills the valleys below. Two other planets hang pale in the sky. Cold, thin air, overwhelming scale and silence. No text, no watermark.
+```
+
+### Mahanagar: from the orbital ring (the owner's reference)
+
+Practical, grand and seen from an angle no other world gets. For full realism, ask for the radiator towers to be "barely visible ridges" from this height.
+
+```
+Concept art for a big-budget science-fiction epic, photorealistic, wide 16:9, with the quality of a frame from a top-tier film. Mahanagar is a single city covering an entire planet, more than a thousand years in the future, and the most practical civilisation in its star system: engineers who freed themselves from god-kings and run their world like a perfect machine. Every form comes from its job and nothing is decoration. Nobody walks far: everything and everyone moves by machine.
+
+Show it from the great orbital ring that circles the planet, looking down and along it. In the foreground, the ring's shipyards: a city-sized warship under construction in a white-and-gold frame, tiny workers in pressure suits, cargo pods streaming along rails. Below, the planet fills the frame: one continuous white-and-gold city over its whole curved surface, laid out in vast rings and spokes like a machine, threaded with transit lines that glow as they move. Kilometre-tall radiator towers shaped like curved blades vent shimmering heat, space elevators rise from the surface like bright threads to the ring, and a mass driver fires cargo up in a thin line of light. Around the planet, a swarm of orbital mirrors glints, keeping the city in endless day while the stars stay black beyond. Overwhelming scale, total control, beautiful and quietly wrong. No statues, no symbols, no text, no watermark.
+```
+
+### Mahanagar rebuilt: the Covenant City (the finale)
+
+The final image of the game, so it may break the look rules on purpose. Earlier tries were too small (a garden park) or too plain (a terraced pyramid). This version has every world build part of it.
+
+```
+Concept art for a big-budget science-fiction epic, photorealistic, wide 16:9: the final frame of the film, more spectacular than anything before it. Mahanagar once covered its planet and ran on a chained god's suffering. When the god was freed, its rage brought the city down. Now, decades later, all five worlds have rebuilt it together, as equals and in peace with their gods, and it has become the greatest city in the star system: a home for every world.
+
+At its heart rises a mountain-city kilometres high, shaped as a Sri Yantra in three dimensions: nine colossal terraces climbing to one summit. Each world has built part of it in its own way. Rivers and clear turquoise lagoons from the ocean world flow down the terraces in silver steps. Towers and bridges grown from living trees as tall as skyscrapers come from the jungle world. Domes and mirror-gardens of fused golden glass come from the desert world. Carved stone halls, cable lifts and snow-capped upper tiers come from the mountain world. The clean white engineering of Mahanagar binds it all together. At the summit rests a warm golden light, as if something vast and gentle is sleeping there.
+
+It is dawn on the day of the Covenant festival, and ships of all five worlds are arriving together: sea skiffs on the lagoons, sand-skimmers with mirror sails, leaf-sailed airships and sleek mountain craft, all converging on the city. Around it, the ruins of the old white city lie like fallen mountain ranges, overgrown and full of new towns. In the sky, for once, all four other worlds hang together in a line above the horizon. A golden sunrise breaks through the clouds, with god rays, mist and birds. Overwhelming scale, joy and peace. No idols or deities, no text, no watermark.
 ```
 
 ## Worlds

@@ -13,16 +13,16 @@ A diver mother is chosen by her ocean world's living god just as a brilliant cha
 - **Far future.** Humans settled five living worlds around one star so long ago that nobody remembers where they came from.
 - **Five Hearts.** Each world's soul is a great creature: the sea god of Jaladhi, a creature of living light; the sand lion of Marudhara; the root elephant of Aranya; the snow yak of Himavat; and the fire bird of Mahanagar.
 - **The Bound.** Each Heart bonds with one person at a time, who commands the whole world but only while standing on it. When a Bound dies the Heart chooses again, and noble houses fight Choosing Wars to kill or capture each new Bound.
-- **Mahanagar** chained its own Heart a thousand years ago. With no god-king it became the richest, freest world in history. The other worlds don't know its wealth runs on that chained god's suffering.
-- **As grand as possible.** Every world has one thing too big to fit in the frame. The full rules are in [bible/rulebook.md](bible/rulebook.md).
+- **Mahanagar** chained its own Heart a thousand years ago. With no god-king it became the richest, freest and most practical world in history: one city covering a planet, held in endless day by mirrors in orbit, with an empire in space, where the gods are powerless. Nobody knows its limitless energy runs on that chained god's suffering.
+- **As grand as possible.** Every world is as grand as possible and looks like nowhere else. The full rules are in [bible/rulebook.md](bible/rulebook.md).
 
 | World | Landscape | Its giant |
 | --- | --- | --- |
 | Jaladhi | An ocean with no land, floating salvage towns, drowned cities below | A town tied to three 300-metre stone kings; the 200-metre Gate at the bottom of the sea |
-| Marudhara | Glass dunes that roll like slow waves | A canyon fort a kilometre high, guarded by two giant carved queens |
-| Aranya | Trees as tall as mountains, rivers in the canopy | Temple ruins and stone elephants the size of hills, swallowed by roots |
-| Himavat | Peaks above the clouds | Palace-monasteries stacked up a kilometre-high cliff |
-| Mahanagar | One city covering a planet | Towers kilometres tall, and a statue as tall as a mountain holding a chained bird |
+| Marudhara | A living desert that never stops moving | Dunes as tall as mountains, and cities on moving platforms that keep ahead of them |
+| Aranya | Trees as tall as mountains, rivers in the canopy | A living city grown into the trees; temple ruins and stone elephants swallowed by roots |
+| Himavat | Peaks above the clouds | Mountains that breathe, and palaces stacked up kilometre-high ice cliffs |
+| Mahanagar | One city covering a planet, in endless day | Kilometre-tall radiator towers, and an orbital ring with space elevators and shipyards |
 | Antariksh | The space between worlds | Dreadnoughts the size of cities |
 
 ## The cast
@@ -64,14 +64,16 @@ One goal: bring Varun home. The villain wins first.
 8. **Himavat.** They need a way in. A blizzard climb to the cliff cities. Girish gives his god to the Silence and an avalanche freezes in mid-air. *Choice: respect him and get the tunnel map, or force him.*
 9. **The Trade.** Neela's plan: pretend to surrender the sea god and snatch Varun. She gets him back, but Vasundhara outplays her and silences Jaladhi anyway. *Choice: let the sea god go gently, or fight to hold on.* **Halfway shock:** "Maa, the sea always sounded like a heartbeat. I heard that same heartbeat under the palace floor." The gods are alive, chained beneath Mahanagar.
 10. **Everyone Comes.** Mahanagar gives every world free power and nobody believes Neela. Varun slips away to free the sea god himself. Neela goes after him, and every world answers.
-11. **The War of Mahanagar.** Through Girish's tunnels and the gates Bhairav opens. Neela fights Shamsher for her husband. Kamala leads Varun down. Every chain they break brings a power back inside the enemy city.
-12. **The Heartwell.** Five gods in chains of light. The fire bird wakes in rage and the city starts to tear apart. Vasundhara binds herself to it, feels a thousand years of its pain, says "I'm sorry", and dies in her brother's arms.
+11. **The War of Mahanagar.** The fleet breaks through Mahanagar's orbital ring, then the heroes get in through Girish's tunnels and the gates Bhairav opens. Neela fights Shamsher for her husband. Kamala leads Varun down. Every chain they break brings a power back inside the enemy city.
+12. **The Heartwell.** Five gods in chains of light. When the chains break, the fire bird wakes in rage and brings most of Mahanagar down. The gods the city enslaved save its people: the freed Bound hold up falling towers and shield the crowds with the sea, roots and ice. Vasundhara binds herself to the bird, feels a thousand years of its pain, says "I'm sorry", and dies in her brother's arms. The machines are lost, but most of the people live.
 
 **How it ends.** The gods go home. Neela says yes to the sea this time. At dawn Varun dives and the sea god lifts him up, laughing. "We were never meant to own them. Just to love them." On the jetty, Bhairav turns to go. *Last choice: call his name, or let him walk away.*
 
+**The final image.** Decades later, all five worlds have rebuilt Mahanagar together as the Covenant City: a mountain-city shaped as a Sri Yantra in three dimensions, built from every world's gifts (water, living trees, golden glass, mountain stone and Mahanagar's engineering), with the fire bird resting in peace at its summit. Night has returned, and ships from all five worlds arrive for the Covenant festival.
+
 ## The endings
 
-- **The Covenant (main):** high Heart Trust, and Vasundhara listens. She takes the fire bird's rage, and Neela proposes the Covenant: Hearts choose only people who agree, only for a set time, never for war.
+- **The Covenant (main):** high Heart Trust, and Vasundhara listens. She takes the fire bird's rage, and Neela proposes the Covenant: Hearts choose only people who agree, only for a set time, never for war. Mahanagar is rebuilt by all five worlds.
 - **The Tide:** high Trust, but Vasundhara won't listen. Neela takes the rage herself and dies, and the sea god chooses Varun.
 - **The Crown:** high Heart Fear. Neela crushes Mahanagar's god and rules all five worlds. The last shot is Varun watching her, afraid.
 

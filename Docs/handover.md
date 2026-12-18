@@ -33,20 +33,35 @@ What a new Claude session needs to pick up Five Hearts without rereading the old
 
 ## Where the world visuals got to
 
-- **What works:** prompts that give the world's context (its history and what its gods did), then describe one layered shot: a human story in the foreground, a god's presence, history stacked in layers, a colossal ruin, other planets in the sky. Shopping-list prompts give busy, generic images.
-- **Jaladhi reference (the owner's favourite so far):** a serene colossal stone head with a radiant crown and a raised stone hand pouring a waterfall, a salvage town clinging to it, clear turquoise water showing drowned temples and a collapsed high-speed rail viaduct, the sea god glowing underneath, a salvage boat lowering a diver's cage in the foreground, and two planets in the sky. The prompt is at the top of [image-prompts.md](image-prompts.md). To push it further: make the sea god read as one creature rather than ribbons, and make the town smaller so the head feels bigger.
-- **Marudhara:** the first try was "meh". The lion in the storm was too literal, and the frame had no clear focal point. Pick this up next.
-- **Ideas pitched, not yet answered:** grandeur from impossible things the gods caused (the Held Sea, a standing wall of water kilometres high on Jaladhi; dunes rolling like slow tsunamis; a forest that migrates; mountains that breathe), and Neela holding up the falling Held Sea as her first act as Bound in Chapter 2.
-- **Gemini vs ChatGPT:** the owner found Gemini's results more generic.
+- **What works:** prompts that give the world's context (its history and what its gods did), then describe one layered shot with one clear focal point. What fails: lists of objects, story symbols on screen (a lion face in a storm, a statue holding a chained bird), and every world using the same tricks.
+- **Each world now has its own idea, light and camera,** in a table in [bible/rulebook.md](bible/rulebook.md), with rules that stop repeats: giant statues only on Jaladhi, planets only on Himavat and in space, golden light only on Jaladhi.
+- **Reference images the owner has (not in the repo):**
+  - Jaladhi: the drowned kings. The owner's favourite.
+  - Marudhara: the canyon at sunset. Strong, but it breaks the statues and golden-light rules.
+  - Aranya: the canopy city.
+  - Himavat: the cliff palaces.
+  - Mahanagar: from the orbital ring.
+  - The prompts and notes for each are in [image-prompts.md](image-prompts.md).
+- **Still to do:**
+  - Redo Marudhara (moving dunes, white noon), Aranya (a living city, misty green dawn) and Himavat (breathing mountains, polar night) to their own slots.
+  - The owner is generating the Covenant City finale image now.
+- **Mahanagar went through several looks:** generic white towers, then Hindu temple forms, then practical infrastructure (the temple forms were dropped because practicality comes first), then seen from its orbital ring. That last one is the reference.
+
+## More decisions made later this session
+
+9. **Mahanagar is practical:** nothing is decoration. It has no god-power but limitless energy from the Heartwell, endless day from orbital mirrors, and an empire in space. The full details are in the rulebook.
+10. **Most of Mahanagar falls in the finale,** and the freed gods save its people.
+11. **The final image is the Covenant City:** Mahanagar rebuilt by all five worlds as a Sri Yantra mountain-city, with the fire bird at rest at its summit. It's treated with respect: no idols or deities.
 
 ## Open questions for the owner
 
-1. **Character look:** keep iterating on Neela in the new direction. The owner was asked for two or three images that are "100 out of 100" for them, which would help a lot.
+1. **Character look:** keep iterating on Neela in the new direction. (The owner switched to world images for the rest of this session.) The owner was asked for two or three images that are "100 out of 100" for them, which would help a lot.
 2. **Look test:** should the first Unreal look test be an underwater shallows scene with Neela instead of the desert? (Asked, not answered.)
 3. **Laptop:** which GPU and how much RAM? Epic recommends 32 GB RAM and an 8 GB+ DirectX 12 card for Unreal 5.9; Lumen and Nanite need roughly an RTX 2000-series or newer.
 4. **Brev machine:** not deployed. `five-hearts-unreal`, GCP L4 Mumbai, 300 GB disk, about $1.13/hr. Deploying also consents to sharing deployment details with Google Cloud, so get an explicit yes. A cloud session can't reach the owner's Chrome, so they'd click Deploy themselves or use the desktop app.
 5. **New story ideas awaiting approval:** the Salt Strike and Kiran, Shamsher as a Sonagarh survivor, the spires built from Jaladhi salvage, Varun as Heart-touched, Kamala and the Listeners, Zoya absorbing Ishaan's role, Ratnapuri and the Gate.
 6. **The old Claude doc:** update it or retire it?
+7. **The Held Sea:** a standing wall of water kilometres high on Jaladhi, with Neela holding it up as her first act as Bound in Chapter 2. Pitched, not answered.
 
 ## How the owner likes to work
 

@@ -29,7 +29,7 @@ Every payoff is planted at least one chapter earlier, and every big moment gets 
 | Ch 4: Pallav tells Varun his family's names | Epilogue: he says them to the blooming jungle |
 | Ch 5: Zoya flinches when the spire fires | Ch 7: her confession |
 | Ch 6: Varun's water glass trembles at night | Ch 11: powers come back near the chained Hearts |
-| Ch 6: Kamala gives Varun a lotus seed | Ch 12: he drops it in the Heartwell. Epilogue: a single tree breaks through Mahanagar's steel |
+| Ch 6: Kamala gives Varun a lotus seed | Ch 12: he drops it in the Heartwell. Final image: the first garden of the rebuilt city grows from it |
 | Ch 0: the prologue girl whispers "I'll listen" | Ch 11: Kamala reveals her family has listened for a thousand years |
 | Ch 7: "It doesn't destroy anything. It moves it" | Ch 8: the heartbeat. Ch 9: the Heartwell |
 | Ch 8: Girish's tunnel map (if respected) | Ch 11: the safe way into the city |
@@ -82,5 +82,5 @@ Roughly one big moment every 10 to 15 minutes of play.
 | 8 | The frozen avalanche; the Silence fires on Jaladhi; "I heard that same heartbeat" |
 | 9 | "Show me a better trade"; Bhairav turns; Varun speaks to five worlds |
 | 10 | Each world's arrival |
-| 11 | Every chain broken; Neela against Shamsher |
-| 12 | Five gods in chains; Vasundhara's price; five lights crossing every sky |
+| 11 | Breaking the orbital ring; every chain broken; Neela against Shamsher |
+| 12 | Five gods in chains; the city falls and the gods save its people; Vasundhara's price; five lights crossing every sky |
