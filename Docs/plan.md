@@ -1,7 +1,6 @@
 # Plan
 
-The full story, chapter breakdown, art direction and budget are in the Five Hearts doc on Claude:
-https://claude.ai/artifact/SZrGxZMJpnrkH71SFrUURa
+The full story is in [story.md](story.md), and the chapters, art direction, tech and budget are in [game-design.md](game-design.md). Both started in the Five Hearts doc on Claude; the copies here are the up-to-date ones for building.
 
 ## Decisions so far
 

@@ -7,7 +7,11 @@ A cinematic story adventure with hard choices, set across five worlds and the sp
 - **Platform:** Windows.
 - **Built with:** Claude and Codex driving the editor through Unreal MCP, plus Brev cloud GPUs for MetaHumans and final renders.
 
-The full story and game design live in the Five Hearts doc (see `Docs/plan.md`).
+The core of the project:
+
+- **[Docs/story.md](Docs/story.md):** the full story: the universe, the five worlds, every character, all three parts and the ending.
+- **[Docs/game-design.md](Docs/game-design.md):** how it plays, all 12 chapters, choices and endings, art and sound, tech, the trailer, the production plan and the budget.
+- **[Docs/plan.md](Docs/plan.md):** decisions so far and next steps.
 
 ## What's in here
 
