@@ -1,6 +1,6 @@
 # Five Hearts: notes for Claude and Codex
 
-Five Hearts is a cinematic story adventure in Unreal Engine 5.9. The game has two parts. The first release is Part One: a prologue and 5 chapters of 30 to 45 minutes each, with choices that carry over.
+Five Hearts is a cinematic story adventure in Unreal Engine 5.9. The game has two parts. The first release is Part One: a prologue and 5 chapters, about four hours, with choices that carry over. The whole game targets about ten hours; per-chapter targets are in `Docs/plan.md`.
 
 ## How to build
 

@@ -1,6 +1,6 @@
 # Key scenes
 
-**Read this first: these are samples, not the whole game.** These seven scenes are the hardest moments in the story, written out in full dialogue to test whether it holds up when people actually talk. The full game is a prologue and 12 chapters of 30 to 45 minutes each, with dozens more scenes. Where things stand now:
+**Read this first: these are samples, not the whole game.** These seven scenes are the hardest moments in the story, written out in full dialogue to test whether it holds up when people actually talk. The full game is a prologue and 12 chapters, about ten hours in all, with dozens more scenes. Chapters vary with their job, from about 40 minutes to the Quiet's 85; the targets are in [plan.md](../plan.md). Where things stand now:
 
 - **Written in full:** only these seven scenes.
 - **Planned second by second:** the prologue and Chapter 1, in the story bible's Chapter 1 breakdown.
@@ -698,7 +698,7 @@ Far off, the Jugaad sits on flat gold sand. The dune doesn't move.
 - Girish's "Yes" is never explained.
 - The snow yak felt how Neela treated its Bound: she let him choose, or she tried to choose for him. The sea felt it too.
 - Neela won one question and lost one. "What about the next one?" has no answer, and Girish's line about the grandchildren follows her to the frozen lake, where she says sorry to the sea for the wave.
-- The captured pilot gets one line here. On the climb he gave up the Gate spire's repair schedule, which Neela's plan in Chapter 9 is built on. How she got it out of him is its own small choice, and goes in Vasundhara's record.
+- The captured pilot gets one line here. On the climb he gave up the Gate spire's repair schedule, which Neela's plan in Chapter 9 is built on: Zoya uses it to find the exposed coils. How she got it out of him is its own small choice, and goes in Vasundhara's record.
 
 ---
 
@@ -1583,7 +1583,15 @@ Vasundhara looks at her: a diver on her knees in the water, translating a god. T
 
 ### Part two: The long night
 
-**NEELA:** I'm opening it.
+**NEELA:** I'm opening it. *(To the Keepers.)* The extraction first. Shut it off.
+
+The Keepers look up at Vasundhara for the order. Neela doesn't look at her. She waits, her hand open in the water, until the oldest Keeper reaches over and turns it off.
+
+Deep in the walls, a pull that hasn't stopped in a thousand years stops. The coils go quiet.
+
+*Through the water, the bird's breathing changes. A breath drawn all the way in, and let all the way out. In the controller, the heartbeat loosens.*
+
+Far above, the lights stay on. Nothing is being taken from it now. Whatever it gives from here, it gives.
 
 Vasundhara doesn't stop her. She takes the flat glass slate out of her coat, the one she laid between the teacups on Neela's deck. It lights. One order waits on it.
 
@@ -1621,7 +1629,7 @@ At the heart of every pillar, a red glow. The sea is holding the city up, and th
 - **If Girish came:** an old man has his hand on a leaning radiator tower. Ice climbs it and holds it. He's telling his yak something. Whatever it was, the yak liked it. **If he isn't here,** because Neela tried to stop his Silence: the yak remembers. It lifts its head from the bird's wing just long enough to throw a wall of ice over a crowd she can't reach.
 - **If Kesar's soldiers came:** the lion pours up the shafts and wraps them in sand as a ceiling comes down. **If not:** it paces, and helps no one.
 
-*Holding isn't all the player does. With the hold kept, they move water where it's needed: off a collapsing tower and under a hospital bridge. They choose which trains clear first. They let one building go to save another. And they call on whoever came: Girish's ice for a leaning tower, the lion's sand for a falling ceiling, Kesar's old soldiers for a jammed square, Bhairav to reopen a blocked corridor. A tower one playthrough saves, another loses.*
+*Holding isn't all the player does. With the hold kept, they move water where it's needed: off a collapsing tower and under a hospital bridge. They choose which trains clear first. They let one building go to save another. And they call on whoever came: Girish's ice for a leaning tower, the lion's sand for a falling ceiling, Kesar's old soldiers for a jammed square, Bhairav to reopen a blocked corridor. A tower one playthrough saves, another loses. Players who spend everything on the eastern ring get more of it out: a whole ward, and the nurse who sat with Ira. Nothing they do can make sure of Ira herself.*
 
 Above, in a corridor full of smoke, Bhairav holds a jammed door with his shoulder while families squeeze under his arm. Divers from Jaladhi carry old people out on their backs.
 
@@ -1953,13 +1961,14 @@ The sea slides out from under Neela's hand. It touches Varun's wrist once. Then 
 - Logged with chapter 12: accepted the Bargain, tried to take the Heartwell (and whether the sea refused), or freed the bird slowly; and if she freed it, whether she accepted the sea's no, forced it and was refused, or forced it and was obeyed.
 - **Endless Day:** open whatever her record. The bird stays chained, command stays, and Ira grows up.
 - **The Crown, either way:** the bird stays chained, by Neela's own order. Vasundhara lives, locked in her own Chancellery. Bhairav leaves that night. Jaladhi's sea stays as still as glass, with no god in it. Both versions end on breakfast in the Chancellery, and Varun flinches. *The throne:* the chain locks before it ever opens. *The long night:* more of the city is saved, and Ira lives; the hospital visit comes first.
-- **The Covenant:** command is gone for good. Most of Mahanagar has fallen; thousands didn't get out, and the hungry years begin. Ira's name isn't on the evacuation lists. Vasundhara died in her brother's arms. Kamala is the bird's Bound. Forgiveness waits for the jetty.
+- **The Covenant:** command is gone for good. Most of Mahanagar has fallen; thousands didn't get out, and the hungry years begin. Ira's name isn't on the evacuation lists. If the player poured everything into the eastern ring, the ward beside hers is on the list, and so is the nurse who sat with her. Vasundhara died in her brother's arms. Kamala is the bird's Bound. Forgiveness waits for the jetty.
 - **The Tide:** Neela is dead: the bird's fire reached her through the chains' links and the sea's bond. Kamala is Bound. The gods still end command, and the player sees it through Pallav. Ira's name isn't on the evacuation lists. The sea goes home to wait for Varun. Vasundhara lives to be tried on Jaladhi.
 - Whether Vasundhara trusts Neela comes from what she saw at the core (a god refusing its Bound, whether Neela's hand opened or closed, and whether Shamsher is alive beside her), the file from Chapter 10, and her own night at the core. What she saw at the core weighs most. If Neela forced the sea and a trusting sea refused, Vasundhara never trusts her: the ending is the Tide, never the Covenant, whatever the file says. How Neela spoke to her in Chapter 10 changes only how she talks here.
 - In the Covenant, a trusting sea stays with Neela. A frightened one leaves, and comes back only for Varun.
 - **Shamsher, if spared:** in the Covenant he reaches for the order, and Neela stops him with her bare hands, and burns her palms. He never hums.
 - **Girish, if he came:** he spent his last strength holding towers with ice. The snow yak carries him home to his mountaintop. If he didn't, because Neela tried to stop his Silence, the yak remembered her and shielded a crowd she couldn't reach.
-- **The long night plays differently each time.** Which tower stands, which trains got out first and which building was let go depend on what the player did with the water and who came.
+- **The long night plays differently each time.** Which tower stands, which trains got out first, which building was let go and how much of the eastern ring got out depend on what the player did with the water and who came.
+- Neela's first act in the long night was to shut off the extraction. From then on, everything the bird gave, it gave freely.
 - Pallav put his hand on the empty fifth chain, and Aranya's god took part through him. The chain never fills, in any ending.
 - Kamala's "Are you hurt?" is heard only in Endless Day. In the Covenant and the Tide she says her name, and gets an answer.
 - The conch doesn't appear. If Varun took Vasundhara's half in Chapter 6, he keeps it, and nobody explains it.
