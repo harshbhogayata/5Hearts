@@ -137,6 +137,7 @@ The owner pasted three reviews of draft 8 (story, scenes, full critique), then s
 
 ## How the owner likes to work
 
+- **Lock as we go (agreed 19 December).** Each piece of work gets one review from the owner and one round of fixes. If the owner is satisfied, it is locked, and only something critical reopens it. Then we move to the next piece. The story itself is on its final round (draft 9.1, from the eighth review), waiting for the owner's last check.
 - **Short messages:** they read on a phone. Explain in plain words by what things do.
 - **No pop-up question cards.** They lose the context; ask in the chat instead.
 - **Check facts before stating them, and ask before deciding for them.** They don't mind questions.

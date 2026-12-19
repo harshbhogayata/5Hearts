@@ -110,6 +110,21 @@ The drain to grey happens only at the moment of Silence. Afterwards the still wo
 - **The unprompted release from draft 8** is replaced by the asked-and-refused moment, plus a deliberate second command for the Crown.
 - **The Kattappa echo stays.** Our "why" is answered on screen at once; don't sell it as a mystery.
 
+## The ten moments to protect above all (eighth review)
+
+1. The sea lifting Kavi's body and waiting.
+2. Bhairav going down a fourth time for his mother ("You'd stopped counting.").
+3. "I ate it."
+4. The freed gods lying down beside the bird.
+5. The stone kings disappearing into the smoke as Neela leaves Jaladhi.
+6. Girish pulling up his hood.
+7. The granaries full by year six.
+8. The desert girl carrying her plant back onto the platform.
+9. The repeated dive that nothing answers.
+10. Varun hearing the lone heartbeat in Endless Day.
+
+And, as an equal alternative ending, the breakfast in the Crown.
+
 ## After draft 9
 
-Lock the structure. Then: the opening as a playable slice, a prototype of the wave, the Quiet written in full, and a test of the Bargain on readers.
+Draft 9.1 applied the eighth review as the final fix round. Lock the structure. Then: the opening as a playable slice, a prototype of the wave, the Quiet written in full, and a test of the Bargain on readers.

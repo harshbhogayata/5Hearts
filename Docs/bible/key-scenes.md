@@ -125,7 +125,7 @@ Bhairav, blood on his arm, sees the light. Then he sees her face.
 
 *Here the game leaves a window open. Nothing on screen says so. The player can let go.*
 
-- **If the player lets go:** The light under the harbour sinks. The boats settle. Bhairav breathes out. Then the line goes tight, and Varun goes under. The launch drags him down between the hulls, and the water closes over his face. *The player presses again, in a panic. This time the press doesn't ask. The controller gives the heavy rumble of a command, and the water goes sharp and silent.*
+- **If the player lets go:** The light under the harbour sinks. The boats settle. Bhairav breathes out. Then the line goes tight, and Varun goes under. The launch drags him down between the hulls, and the water closes over his face. *The player presses again, in a panic. This time the press doesn't ask. The controller gives the heavy rumble of a command, and the water goes sharp and silent. If the player doesn't press, Neela does it herself a breath later: the same rumble, the same silence.*
 - **If the player keeps holding:** The launch reaches the ship. Hunters on deck take the line and haul. Varun comes out of the water by one wrist, swinging, and hits the white hull. Varun screams. *The player is still holding. Nothing asks them anything. The controller gives the heavy rumble of a command, and the water goes sharp and silent.*
 
 *Either way, on the dock, Neela's hands close into fists. Slowly. The camera holds on them. Whatever the player did, this part is hers.*
@@ -190,14 +190,14 @@ He holds out his arms for the boy. Neela gives Varun to him. Bhairav turns, so V
 
 ---
 
-*The button is the player's again. For the rest of the chapter a closed fist gets nothing from the sea. Only asking works, and the sea answers slowly.*
+*The button is the player's again. For the rest of the chapter, when the player tries to command, Neela starts to close her fist, sees Kavi, and her fingers won't close. The failure is hers, not the sea's. Only asking works, and the sea answers slowly.*
 
 The harbour, all at once. Neighbours in the water, some going under. Gopal's fish boat floats keel-up, and the white reward notes he counted on the Palm drift around it on the black water. He doesn't come up. Armoured hunters slide off the wreck. A launch drags Shamsher out of the sea, soaked and calm, toward a lander beyond the stone kings. Past the kings, the second ship is pulling away, low in the water, with the town's divers roped along its deck.
 
 **[Choice] Who does she go to first?**
 
-- **Her neighbours in the water:** *If the player closes Neela's fist, the water lies still under it. The player asks.* The sea takes longer to answer than it ever has, and when it comes, it comes small. She pulls people out by hand. Revati comes up holding Tara over her head. Revati doesn't look at her. Behind them, the hunters' shouts stop, one at a time. Out past the kings, the lander lifts off, and the second ship goes with it.
-- **Shamsher's drowning hunters:** She swims past her neighbours. *A closed fist gets nothing. The player asks*, and the sea answers slow and small. A hunter about Kavi's age is going under. She cuts his chest plate free with Kiran's hook-knife and hauls him up. He panics, so she counts for him like she would for a diver: in, hold, out. He breathes with her count.
+- **Her neighbours in the water:** *If the player tries to command, Neela's fingers start to curl, she sees Kavi, and they won't close. The player asks.* The sea takes longer to answer than it ever has, and when it comes, it comes small. She pulls people out by hand. Revati comes up holding Tara over her head. Revati doesn't look at her. Behind them, the hunters' shouts stop, one at a time. Out past the kings, the lander lifts off, and the second ship goes with it.
+- **Shamsher's drowning hunters:** She swims past her neighbours. *If the player tries to command, her fingers won't close. The player asks*, and the sea answers slow and small. A hunter about Kavi's age is going under. She cuts his chest plate free with Kiran's hook-knife and hauls him up. He panics, so she counts for him like she would for a diver: in, hold, out. He breathes with her count.
 
   **HUNTER:** Tejas. Third launch. Tejas, third—
 
@@ -208,7 +208,7 @@ The harbour, all at once. Neighbours in the water, some going under. Gopal's fis
   **NEIGHBOUR:** Them? Them first?
 
   She goes back for the next one. Out past the kings, the lander lifts off, and the second ship goes with it.
-- **Shamsher, getting away:** *If the player tries a closed fist, the water lies dead under it. The player asks.* The sea comes slowly, and carries her out past the kings, too slowly to catch the launch. On the lander's ramp Shamsher turns, soaked, and lifts a hand to her, politely. Beside him a hunter keeps a camera on her. The lander climbs. The second ship is slower, low in the water with the weight of the divers on its deck. She asks again, and the sea lifts her up the ship's side. The crew saw the harbour. They back away from her. She cuts the divers' ropes with Kiran's hook-knife, and they go over the side and swim for home in a line, the way divers come up from deep water. When she turns back, there are fewer heads in the harbour than there were. Dhruv's boat is pulling Revati and Tara out. Varun watched it all from Bhairav's arms.
+- **Shamsher, getting away:** *If the player tries to command, she sees Kavi, and her fingers won't close. The player asks.* The sea comes slowly, and carries her out past the kings, too slowly to catch the launch. On the lander's ramp Shamsher turns, soaked, and lifts a hand to her, politely. Beside him a hunter keeps a camera on her. The lander climbs. The second ship is slower, low in the water with the weight of the divers on its deck. She asks again, and the sea lifts her up the ship's side. The crew saw the harbour. They back away from her. She cuts the divers' ropes with Kiran's hook-knife, and they go over the side and swim for home in a line, the way divers come up from deep water. When she turns back, there are fewer heads in the harbour than there were. Dhruv's boat is pulling Revati and Tara out. Varun watched it all from Bhairav's arms.
 
 ---
 
@@ -246,9 +246,9 @@ Neela looks down at her hands.
 
 **What carries forward:**
 
-- The wave isn't a choice, so it isn't logged as one. Letting go after Bhairav's shout or holding on isn't logged either: both end in the same command and the same fists. In every branch the sea learns fear from the command, and Kavi drowns.
-- Gopal drowns in every branch. His knot goes on the memorial rope, and in Chapter 10 Neela notices it weighs less.
-- For the rest of Chapter 3 the sea won't answer a closed fist. Only asking works.
+- The wave isn't a choice, so it isn't logged as one. Letting go after Bhairav's shout or holding on isn't logged either: both end in the same command and the same fists. If the player lets go and doesn't press again, Neela gives the command herself a breath later. In every branch the sea learns fear from the command, and Kavi drowns.
+- Gopal drowns in every branch. His knot goes on the memorial rope. In Chapter 10 it feels lighter in Neela's hands, and she knows it's her, not the rope.
+- For the rest of Chapter 3, Neela's fingers won't close into a fist: she sees Kavi. The failure is hers, not the sea's. Only asking works.
 - Logged with chapter 3: who she went to first.
   - **Neighbours:** more of the town lives, and fewer new knots go on the memorial rope in Chapter 10. The sea learns that she comes back for people who hurt her.
   - **Hunters:** the sea learns mercy. Tejas lives, and refuses orders in Chapter 11.
@@ -406,10 +406,10 @@ He looks at the girl.
 
 **FATHER:** If it comes back. Will the ground move?
 
-**[Choice] Tell them the truth, or tell them it will be all right.**
+**[Choice] Tell them the truth, or promise them the ground won't move.**
 
-- **If she tells the truth:** **NEELA:** It might. If it comes back, the ground may move again. I can't promise you it won't. The father gets up. He walks to the edge of the frame and stands with his back to them, looking up at the dune. **MOTHER:** You could have said it would be fine. **NEELA:** You'd have known. The mother looks at her properly for the first time.
-- **If she says it will be all right:** **NEELA:** It'll be all right. The father lets out a breath he has been holding since she arrived. He nods, and nods again. **FATHER:** All right. The mother says nothing. She watches Neela the way she watched the screens.
+- **If she tells the truth:** **NEELA:** It might. If it comes back, the ground may move again. I can't promise you it won't. The father gets up. He walks to the edge of the frame and stands with his back to them, looking up at the dune. **MOTHER:** You could have promised. **NEELA:** You'd have known. The mother looks at her properly for the first time. Then her eyes go to the empty spear sling by the door, and back to Neela. She's weighing the day the dune fell, too.
+- **If she promises:** **NEELA:** The ground won't move. I promise. The father lets out a breath he has been holding since she arrived. He nods, and nods again. **FATHER:** All right. The mother says nothing. She knows it's a lie. She watches Neela the way she watched the screens.
 
 The girl has been listening the whole time.
 
@@ -424,7 +424,7 @@ She points past the dune, at the empty horizon. Flat gold sand all the way to th
 *Neela looks where she's pointing.*
 
 - **If she told the truth:** the father turns around and looks too.
-- **If she said it would be all right:** the father hasn't heard. The mother's eyes stay on Neela's face.
+- **If she promised:** the father hasn't heard. The mother's eyes stay on Neela's face.
 
 The girl goes back to her two leaves. She pats the soil around them, the way you'd settle a blanket.
 
@@ -439,7 +439,7 @@ Neela walks back across the still sand. Her footprints from the way in are still
 Behind her:
 
 - **If she told the truth:** the girl lays her palm on the ground. **GIRL:** Still. For now.
-- **If she said it would be all right:** the girl leans down to her two leaves. **GIRL:** She said it'll be all right.
+- **If she promised:** the girl leans down to her two leaves. **GIRL:** She promised. It won't move.
 
 Neela hears it. She doesn't turn around.
 
@@ -449,13 +449,13 @@ Far off, the Jugaad sits on flat gold sand. The dune doesn't move.
 
 **What carries forward:**
 
-- Logged with chapter 10: truth or comfort.
-- The mother's word carries weight with Kesar's old soldiers: she put her spear down first, and they followed her. If they're alive (Neela saved them in Chapter 5):
+- Logged with chapter 10: the truth, or the promise.
+- The mother's word carries weight with Kesar's old soldiers: she put her spear down first, and they followed her. Her decision weighs what she saw Neela do in Chapter 5 as well as what Neela says today. If they're alive (Neela saved them in Chapter 5):
   - **Truth:** the mother vouches for Neela, and Kesar's old soldiers come to the war.
-  - **Comfort:** the mother saw the lie. She doesn't vouch, and the soldiers stay home.
+  - **The promise:** the mother knows it's a lie. She doesn't vouch, and the soldiers stay home.
 - If Neela protected Pallav in Chapter 5, most of Kesar's soldiers are dead and nobody comes either way. The choice still changes what the family thinks of her, and how their story ends.
 - The game never shows the family's answer on screen. The player finds out in Chapter 11, when Kesar's soldiers come through the gap or don't. If they come, the player never learns whether the mother is among them.
-- **The Covenant (and the Tide):** somebody finally asks the lion. It agrees to leave a few places still, but not her house. Her father takes apart the room he built for her, and she cries all the way to the platform, carrying her plant. If Neela said it would be all right, on the way the girl asks her mother why Neela said it. Her mother doesn't answer.
+- **The Covenant (and the Tide):** somebody finally asks the lion. It agrees to leave a few places still, but not her house. Her father takes apart the room he built for her, and she cries all the way to the platform, carrying her plant. If Neela promised, on the way the girl asks her mother why Neela promised. Her mother doesn't answer.
 - **Endless Day and the Crown:** nobody asks the lion anything. It roams as it always has, and the house goes the way of every house on Marudhara.
 - The girl's "lots of sand over there" is the lion's own compromise in the Covenant, asked by a child who only wants her house. Nobody in the game points this out.
 - The father built Kesar's war platforms and knew where her storms went. It's never mentioned again.
@@ -704,7 +704,7 @@ Far off, the Jugaad sits on flat gold sand. The dune doesn't move.
 
 ## 4. Vasundhara after victory (Chapter 10)
 
-**What this scene must establish:** whether the antagonist can persuade the player. Vasundhara has won everything, and she comes with nothing but questions. She takes Neela's anger without a word, admits what no Chancellor ever has, and wins the argument anyway. The player should leave the deck at least half convinced.
+**What this scene must establish:** whether the antagonist can persuade the player. Vasundhara has won everything, and she comes with nothing but questions. She takes Neela's anger without a word, admits what no Chancellor ever has, and wins nearly every exchange anyway. The player should leave the deck at least half convinced.
 
 **Where and when:** Neela's house on stilts on Jaladhi, a golden afternoon early in the Quiet. **About:** 11 minutes of play. **What the player does:** refuses her tea, then makes it, picks Neela's answers, decides what to do with the one question that might crack her, and reads the file Mahanagar keeps on Neela.
 
@@ -802,13 +802,23 @@ Far off, the Jugaad sits on flat gold sand. The dune doesn't move.
 
 *Neela keeps splicing. She knows the answer. She doesn't give it.*
 
-**VASUNDHARA:** None. Not one, not on Jaladhi, and there won't be again. Mahanagar keeps a page of the dead for every world. Jaladhi's stopped on the night of your harbour. *(Gently.)* The youngest name on it is Kavi. Seventeen. His father paints boats.
+**VASUNDHARA:** None. Not one, not on Jaladhi, and there won't be again. Mahanagar keeps a page of the dead for every world. Jaladhi's stopped on the night of your harbour. I know every name on it. *(Gently.)* Kavi. Seventeen. His father paints boats.
 
 *The splice comes apart in Neela's hands.*
 
 **NEELA:** His father won't paint mine.
 
 *Vasundhara looks down at the crooked eyes on the bow below, and lets that stand.*
+
+**NEELA:** Did you put the fires on your page?
+
+**VASUNDHARA:** What?
+
+**NEELA:** The ones your man started.
+
+**VASUNDHARA:** The page counts deaths caused by a Bound. *(She hears where that goes.)* The fires are entered under your harbour.
+
+*She doesn't follow it with a question. For once she hasn't got one. Neela lets the silence do the work.*
 
 **NEELA:** On your ship. When I said yes. I felt it. It was terrified.
 
@@ -931,18 +941,18 @@ Far off, the Jugaad sits on flat gold sand. The dune doesn't move.
 
 ---
 
-*Neela opens the folder. The player can read it: a few pages in Mahanagar's report language, dry and exact. Each line matches what the player did.*
+*Neela opens the folder. The player can read it: a few pages in Mahanagar's report language, dry and exact. It's built from what the player did, as Mahanagar saw it. It's Mahanagar's account, not the truth: it knows a great deal and gets some of it wrong, and a few lines carry amendments added later.*
 
 - *Neela, salvage diver, of the stone-king town on Jaladhi. Widow of the striker Kiran. Chosen at the Tide Festival.*
 - *Pulled the Gate spire's anchors loose and dragged it half-sunk across the abyss. Pulled trapped divers from the water. No deaths.*
-- *Third day after her Choosing: the harbour. Dead: forty of her town and twenty-six of the Senapati's crew.* (The numbers change with who she went to first.) In the margin, in a neat hand: *Third day.*
-- *Afterwards, went first to her neighbours in the water.* Or: *Afterwards, went first to our drowning hunters. Among those she pulled out: Tejas, third launch.* Or: *Afterwards, pursued the Senapati. Freed the divers aboard his second ship. More of her town drowned while she was gone.*
+- *Third day after her Choosing: the harbour. Dead: forty-three of her town and twenty-six of the Senapati's crew.* (The numbers change with who she went to first.) In the margin, in a neat hand: *Third day.* Under it, typed later: *Amended: three of the town's dead recovered from burned houses, not the water. Cause of fire under review.*
+- *Afterwards, went first to her neighbours in the water.* Or: *Afterwards, went first to our drowning hunters. Among those she pulled out: Tejas, third launch.* Or: *Afterwards, pursued the Senapati while civilians remained in the water.* Under it, typed later: *Amended: seventeen detained divers recovered from the transport during the pursuit.*
 - *Antariksh: told the Chancellor the Heart was afraid.* Or: *Asked the Chancellor for time.*
 - *Marudhara: dug the queen's soldiers out of a fallen dune.* Or: *Protected the Bound of Aranya. The queen's soldiers were lost.*
 - *Marudhara: fired on the champion Bhairav as he carried her son aboard.* Or: *Lowered her weapon.*
 - *Himavat: obtained the Gate spire's repair schedule from a captured pilot.* (The words match how she did it.)
 - *Himavat: kept her word to Raja Girish.* Or: *Tried to stop his Silence, and failed.*
-- *Jaladhi, the Gate: let go of the Heart to reach her son. Gave it up without a struggle.* Or: *Jaladhi, the Gate: let go of the Heart to reach her son. Fought it to the end. Its distress was seen on every screen.*
+- *Jaladhi, the Gate: let go of the Heart to reach her son. Gave it up without a struggle.* Or: *Jaladhi, the Gate: let go of the Heart to reach her son. Once the lock caught, fought the beam to the end. The Heart's distress was seen on every screen.*
 
 *Varun sits down beside her, dripping on the boards.*
 
@@ -959,9 +969,10 @@ Far off, the Jugaad sits on flat gold sand. The dune doesn't move.
 - **Argued:** she believes Neela can be brought round, the way she once brought herself round. At the core she comes in as if to a council vote she expects to win. When she offers the Bargain, she hands Neela's own argument back to her as part of the price: "On every screen. The way I put Sonagarh."
 - **Stayed silent:** she said more than she meant, about her mother and the someone who pulled her out. She remembers that Neela let her.
 - "Somebody always decides. I'm the only one anybody ever voted for" and "What did they say?" play in every branch. Mahanagar's people have never been told. That pays off at the core, where Vasundhara throws the question back ("What did they say? You asked me that."), inside the Bargain, and in the votes of the Covenant and Endless Day.
-- Neela now knows Mahanagar runs on its own Heart, and has been told it feels nothing. Later in the chapter, when Varun tells her what he heard under the Chancellery floor, and that Kamala hears it too, she knows that was a lie, and she knows who to send Bhairav to.
-- Vasundhara knows the youngest name on Jaladhi's page. Neela knows she reads it.
-- The file is the only place the game shows the player their record, and only as Mahanagar sees it. It's the record Vasundhara weighs at the core. Sparing or killing Shamsher isn't in it yet.
+- Neela now knows Mahanagar runs on its own Heart, and has been told it feels nothing. Later in the chapter, when Varun tells her what he heard under the Chancellery floor, and that Kamala hears the loudest one too, she knows that was a lie, and she knows who to send Bhairav to.
+- Vasundhara knows every name on Jaladhi's page. Neela knows she reads it.
+- The fires: the one exchange Vasundhara loses. Her numbers are real, but her accounting isn't neutral, and now Neela knows it: the fires her own hunter started are on the page under Neela's harbour. Nobody brings it up again.
+- The file is the only place the game shows the player their record, and only as Mahanagar sees it. It's Mahanagar's account, not the truth: some lines mislead until a later amendment corrects them. It's the record Vasundhara weighs at the core. Sparing or killing Shamsher isn't in it yet.
 - Neela knows Vasundhara regrets the Gate. Neither of them says so again.
 - The house in Mahanagar stays on offer. Varun wants it. Neela has no argument against it until she learns what Varun heard.
 
@@ -975,7 +986,7 @@ Far off, the Jugaad sits on flat gold sand. The dune doesn't move.
 
 **About:** 7 minutes of play.
 
-**What the player does:** waits out the lock, binds a cutter to fit Varun's hand, listens, and decides whether Bhairav fights beside her.
+**What the player does:** waits out the lock, ties a wrist loop onto a cutter for Varun, listens, and decides whether Bhairav fights beside her.
 
 *Without Girish, the same scene plays on a flooded stair below the gate Bhairav opened from inside, as the pumps fail and the water falls.*
 
@@ -1005,9 +1016,9 @@ Varun presses his ear to the wall.
 
 **KAMALA:** *(not looking up from the grate)* Below us. Not far now.
 
-Neela takes Zoya's coil cutter off her belt. Its grip was made for an engineer's hand. She starts winding diver's cord round it, tight, turn on turn, so it will fit a nine-year-old's.
+Neela takes Zoya's coil cutter off her belt. Its grip was made for an engineer's hand, too thick for a nine-year-old's, and wrapping it would only make it thicker. So she threads diver's cord through the handle and starts knotting a loop for his wrist, so he can't drop it.
 
-*The player winds. It takes as long as the scene needs.*
+*The player knots. It takes as long as the scene needs.*
 
 She doesn't look up from the cord.
 
@@ -1023,7 +1034,11 @@ She doesn't look up from the cord.
 
 **BHAIRAV:** He was the third.
 
-Her hands keep winding. The third knot on Revati's rope.
+**NEELA:** Why him?
+
+**BHAIRAV:** Shamsher wanted all eleven. Without those four, the strike was over. Seven went home.
+
+Her hands keep knotting. The third knot on Revati's rope.
 
 - **If Neela told Varun the truth in Chapter 1:** Varun stays at the wall. He knew about the Palm. He didn't know who chose.
 - **If she kept protecting him:** Varun turns round. His father drowned at the Gate. That's what she told him. Neela feels him looking at her, and doesn't send him away. She lets him hear the rest.
@@ -1046,7 +1061,7 @@ Her hands stop.
 
 **BHAIRAV:** Turning.
 
-Neela pulls the cord tight and ties it off: a diver's knot, the way Kiran tied them.
+Neela pulls the loop tight and ties it off: a diver's knot, the way Kiran tied them.
 
 **NEELA:** He always went down on the turn.
 
@@ -1179,7 +1194,7 @@ Kamala folds her knife, picks up the lamp and stands, one hand on the wall.
 
 **KAMALA:** *(to Varun)* Stay behind me.
 
-Neela kneels in the wet to Varun's height and puts the cutter in his hand. He closes his fingers on the cord. It fits.
+Neela kneels in the wet to Varun's height, slips the loop over his wrist, and puts the cutter in his hand. The grip is too big for him. The loop isn't.
 
 **BHAIRAV:** He's nine.
 
@@ -1237,6 +1252,8 @@ Bhairav waits. He won't move until she decides.
 - Varun knows Bhairav went ahead knowing the sea might choose him, and was glad when it chose his mother instead. He keeps the wooden fish.
 - **If Neela kept protecting Varun in Chapter 1:** this is where he learns how his father died, and who chose. She let him hear it. She never takes it back, and he never asks her why she lied.
 - Varun was asked twice, and went. This time his mother answered his question about Ira's hospital: it might stop. He goes down knowing.
+- Neela isn't sure she should have let him go, and she never will be. She doesn't say it here.
+- Neela knows why Kiran: Shamsher wanted all eleven, and the strike couldn't survive losing those four. Bhairav saved seven by choosing four. It's his sister's arithmetic, before he knew it was hers. Nobody says so.
 - **Beside her:** Bhairav holds Shamsher's hunters off the corridor during the duel, and walks into the core at her shoulder, where his sister sees him there. Neela has let a man she can't trust stand at her back.
 - **Ahead alone:** he opens the Keepers' doors early, so the lower districts start moving sooner, but Neela fights Shamsher with no one at her back, and Bhairav is up in the corridors when she reaches the core.
 - If she fired in Chapter 5, Varun has stood between them again, this time to stop her.
@@ -1491,7 +1508,17 @@ Neela says them back exactly.
 
 **VASUNDHARA:** The corridor plan needs nineteen hours for the lower districts.
 
-**NEELA:** It hasn't got nineteen.
+**NEELA:** *(to the water)* Nineteen hours. In the chain. While the city empties. Will you stay that long?
+
+*Heat, flaring. The hands closing, a thousand years ago. Not one more hour in the chain. Not one.*
+
+*Then the heat opens, like a hand. Whatever it gives, it gives out here.*
+
+**NEELA:** Not in the chain. Not one more hour. *(She finds it.)* What it gives, it gives free. Starting now.
+
+**VASUNDHARA:** Then the chain opens before the corridors are clear.
+
+**NEELA:** Yes.
 
 *Then, through the water, something it wasn't asked.*
 
@@ -1505,7 +1532,7 @@ Neela looks up the shafts, at the light that never goes out.
 
 **VASUNDHARA:** Those are its words?
 
-**NEELA:** It hasn't got words. They're mine. I'm no good with words.
+**NEELA:** "All I have." Those three were its. The rest... I'm trying.
 
 Vasundhara looks at her: a diver on her knees in the water, translating a god. The woman in the file. She has to decide whether to believe her.
 
@@ -1591,8 +1618,10 @@ Far above, every light in Mahanagar flickers. The city starts to come down.
 At the heart of every pillar, a red glow. The sea is holding the city up, and the bird is feeding it. Every second, more people get out. Every second, the bird burns.
 
 - **If Bhairav is at her shoulder:** **NEELA:** Corridors. Go. *He goes up the shaft without a word.*
-- **If Girish came:** an old man has his hand on a leaning radiator tower. Ice climbs it and holds it. He's telling his yak something. Whatever it was, the yak liked it. **If not:** the yak stays pressed against the bird's wing, helping nobody but the bird.
+- **If Girish came:** an old man has his hand on a leaning radiator tower. Ice climbs it and holds it. He's telling his yak something. Whatever it was, the yak liked it. **If he isn't here,** because Neela tried to stop his Silence: the yak remembers. It lifts its head from the bird's wing just long enough to throw a wall of ice over a crowd she can't reach.
 - **If Kesar's soldiers came:** the lion pours up the shafts and wraps them in sand as a ceiling comes down. **If not:** it paces, and helps no one.
+
+*Holding isn't all the player does. With the hold kept, they move water where it's needed: off a collapsing tower and under a hospital bridge. They choose which trains clear first. They let one building go to save another. And they call on whoever came: Girish's ice for a leaning tower, the lion's sand for a falling ceiling, Kesar's old soldiers for a jammed square, Bhairav to reopen a blocked corridor. A tower one playthrough saves, another loses.*
 
 Above, in a corridor full of smoke, Bhairav holds a jammed door with his shoulder while families squeeze under his arm. Divers from Jaladhi carry old people out on their backs.
 
@@ -1660,7 +1689,7 @@ The sea says no.
 
     The bird burns down into its chains until there's nothing in it but embers. Neela holds out her hand for the slate. Vasundhara gives it to her. *The player gives the order.* The core chain closes on what's left of the bird.
 
-    *This is the Crown: the long night.* A year later, Neela walks through the eastern-ring hospital. Every bed is full and every light is on. Children wave at her from the ward windows, and one of them is Ira. On the way out, set in the lobby floor behind thick glass, the line of light from the core glows a low, dull red: the bird's embers. She walks past them and doesn't stop.
+    *This is the Crown: the long night.* A year later, Neela walks through the eastern-ring hospital. Every bed is full and every light is on. Children wave at her from the ward windows, and one of them is Ira. On the way out, set in the lobby floor behind thick glass, the line of light from the core glows a low, dull red: the bird's embers. She walks past them and doesn't stop. Last shot, the same as the throne: breakfast at the old table from the house on stilts, carried up to the Chancellery. She reaches to brush Varun's hair, and he flinches.
 
 Unless the sea obeyed the fist, Vasundhara has just watched a god refuse its Bound, which every record she ever read said couldn't happen. And she has watched what the Bound did next.
 
@@ -1674,7 +1703,7 @@ Mahanagar falls. The radiator towers come down like felled trees, one, then the 
 
 Through the water, Neela feels the eastern ring go quiet. She doesn't know if it was empty.
 
-Unchained, the fire bird rises. A thousand years of pain pours out of it as fire. It fills the core and rolls up the shafts. It will burn whatever's left above, unless someone carries it, or unless the order is given.
+Unchained, the fire bird rises. Nothing holds the pain in any more. A thousand years of it pours out as fire, all at once. It fills the core and rolls up the shafts. It will burn whatever's left above, unless someone carries it, or unless the order is given.
 
 The slate in Vasundhara's hand is still lit.
 
@@ -1730,11 +1759,11 @@ She kneels. She puts her palm flat on the burning floor, the way a girl did a th
 
 The world goes still for one breath. Then colour floods back. Fire rises round her. Her eyes turn red.
 
-She's its Bound now. She can hear it, with nobody in between.
+She's its Bound now. She can feel it, with nobody in between.
 
-**THE FIRE BIRD:** *You came down.*
+*No words. Only, unmistakably: you came down.*
 
-*What she feels, without words: herself at the rail, seeing it for the first time. Her own finger on the lit slate, and the light going out, before anyone knew what it would cost. Warmth, turned toward her.*
+*What she feels: herself at the rail, seeing it for the first time. Her own finger on the lit slate, and the light going out, before anyone knew what it would cost. Warmth, turned toward her.*
 
 *Then: fire with nowhere to go. A thousand years of it, and no one to set it down in.*
 
@@ -1824,7 +1853,7 @@ The core goes quiet.
 
 *Something like a held breath let out, in five places at once.*
 
-They agree on one thing. None of them will ever obey a command again.
+Together they find the courage none of them had alone. They tear out the part of the bond that let one will overpower another, for good. Refusing no longer depends on a god being brave.
 
 *Something leaves Neela's hands. The player tries to command. The fist closes, and nothing happens. Only asking is left.*
 
@@ -1923,13 +1952,14 @@ The sea slides out from under Neela's hand. It touches Varun's wrist once. Then 
 
 - Logged with chapter 12: accepted the Bargain, tried to take the Heartwell (and whether the sea refused), or freed the bird slowly; and if she freed it, whether she accepted the sea's no, forced it and was refused, or forced it and was obeyed.
 - **Endless Day:** open whatever her record. The bird stays chained, command stays, and Ira grows up.
-- **The Crown, either way:** the bird stays chained, by Neela's own order. Vasundhara lives, locked in her own Chancellery. Bhairav leaves that night. Jaladhi's sea stays as still as glass, with no god in it. *The throne:* the chain locks before it ever opens. *The long night:* more of the city is saved, and Ira lives.
+- **The Crown, either way:** the bird stays chained, by Neela's own order. Vasundhara lives, locked in her own Chancellery. Bhairav leaves that night. Jaladhi's sea stays as still as glass, with no god in it. Both versions end on breakfast in the Chancellery, and Varun flinches. *The throne:* the chain locks before it ever opens. *The long night:* more of the city is saved, and Ira lives; the hospital visit comes first.
 - **The Covenant:** command is gone for good. Most of Mahanagar has fallen; thousands didn't get out, and the hungry years begin. Ira's name isn't on the evacuation lists. Vasundhara died in her brother's arms. Kamala is the bird's Bound. Forgiveness waits for the jetty.
 - **The Tide:** Neela is dead: the bird's fire reached her through the chains' links and the sea's bond. Kamala is Bound. The gods still end command, and the player sees it through Pallav. Ira's name isn't on the evacuation lists. The sea goes home to wait for Varun. Vasundhara lives to be tried on Jaladhi.
 - Whether Vasundhara trusts Neela comes from what she saw at the core (a god refusing its Bound, whether Neela's hand opened or closed, and whether Shamsher is alive beside her), the file from Chapter 10, and her own night at the core. What she saw at the core weighs most. If Neela forced the sea and a trusting sea refused, Vasundhara never trusts her: the ending is the Tide, never the Covenant, whatever the file says. How Neela spoke to her in Chapter 10 changes only how she talks here.
 - In the Covenant, a trusting sea stays with Neela. A frightened one leaves, and comes back only for Varun.
 - **Shamsher, if spared:** in the Covenant he reaches for the order, and Neela stops him with her bare hands, and burns her palms. He never hums.
-- **Girish, if he came:** he spent his last strength holding towers with ice. The snow yak carries him home to his mountaintop.
+- **Girish, if he came:** he spent his last strength holding towers with ice. The snow yak carries him home to his mountaintop. If he didn't, because Neela tried to stop his Silence, the yak remembered her and shielded a crowd she couldn't reach.
+- **The long night plays differently each time.** Which tower stands, which trains got out first and which building was let go depend on what the player did with the water and who came.
 - Pallav put his hand on the empty fifth chain, and Aranya's god took part through him. The chain never fills, in any ending.
 - Kamala's "Are you hurt?" is heard only in Endless Day. In the Covenant and the Tide she says her name, and gets an answer.
 - The conch doesn't appear. If Varun took Vasundhara's half in Chapter 6, he keeps it, and nobody explains it.
@@ -2069,7 +2099,7 @@ Bhairav unpins the white-and-gold pass from his collar, the one that opens every
 
 He goes to the door.
 
-Her hand moves toward the call plate on the desk, where one touch brings the guards. It stops. She'd have to tell them why.
+Her hand moves toward the call plate on the desk, where one touch brings the guards. It stops.
 
 **VASUNDHARA:** Where will you take it?
 

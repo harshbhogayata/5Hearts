@@ -22,7 +22,13 @@ The story is in [story.md](story.md), the story bible in [bible/](bible/), and t
 ## Next steps
 
 1. **Character look:** try the new Neela test prompt in [bible/character-look.md](bible/character-look.md) until the owner likes the image, then write prompts for the rest of the cast.
-2. **Story:** draft 9 is locked. No more whole-story reviews. Next: the opening as a playable slice, a prototype of the wave, the Quiet written in full, and a test of the Bargain on readers. Before breaking down Chapters 2 to 12, write a one-page beat sheet per chapter with a minutes budget and a column for whether Neela has her powers, starting with Chapter 2.
+2. **Story:** draft 9.1 is the final fix round; once the owner approves it, story.md is locked (only continuity, mechanics and motivations change after that). Then, one locked piece at a time:
+   - **Stage 1:** Chapter 1 complete and playable: every conversation, optional interaction, environmental story, sound cue and activity. The test is whether people enjoy living on Jaladhi before anything supernatural happens.
+   - **Stage 2:** Chapters 1 to 3 together, as the narrative vertical slice: the town's geography, people and relationships, then the Choosing (with the joy ride), then the wave.
+   - **Stage 3:** relationship maps before writing the rest in order: Neela and Varun, Neela and the sea, Neela and Bhairav, Bhairav and Vasundhara, Varun and Ira, Pallav and Kesar, Neela and Vasundhara.
+   - **Stage 4:** test each ending with readers: what did they think they were choosing, and what did they expect to happen?
+   - **Writing rules for the full script:** cut 15 to 20% of thematic dialogue; let conversations be messier (interruptions, people speaking badly, no neat ending); add ordinary friction between friends (Neela and Zoya disagreeing about something that isn't the gods, Varun being irritating, Bhairav unexpectedly funny, Pallav and Kesar enjoying each other before her death, Neela unreasonable about something trivial).
+   - **Runtime (decision needed):** the reviewer estimates the story needs about 9.5 to 12.5 hours, with the Quiet at 75 to 100 minutes, against the current plan of 30 to 45 minutes per chapter. Either grow the budget or merge sequences; don't squeeze the ordinary moments.
 3. **Look test:** proposed to change from a desert test to an underwater shallows scene with Neela (awaiting the owner's answer).
 4. **Test session on Brev:** install Unreal 5.9 with `Cloud/`, check streaming lag from India, time one test render.
 5. **Check that Inkpot and Unreal MCP work with Unreal 5.9** in this project.

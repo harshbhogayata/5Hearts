@@ -142,7 +142,7 @@ Six motifs. Nothing else in the chapter needs to pay off.
 **Plot setups** (not motifs, but the story needs them):
 
 - The reward posters and the doubling king's share: why the town sells Neela in Chapter 3. Chapter 2 adds a new deal for any town that hands over its new Bound.
-- Gopal and his counting crab: in Chapter 3 he counts the reward money on the Palm, and drowns in her wave. In Chapter 10 Neela notices his knot on the rope weighs less.
+- Gopal and his counting crab: in Chapter 3 he counts the reward money on the Palm, and drowns in her wave. In Chapter 10 his knot on the rope feels lighter in Neela's hands, and she knows it's her, not the rope.
 - The "Spire works" crates: where her coils go.
 - Bhairav's long look at the king's windows: the killing he has planned for tomorrow. Chapter 6 shows the killing was planned. Only in Chapter 11 does he confess that he watched the sea save Varun that night, and could have stopped.
 - Dhruv kneeling first and not looking up: he gave Bhairav the strikers' names, and the champion chose who Shamsher killed. He tells Neela in Chapter 10.
