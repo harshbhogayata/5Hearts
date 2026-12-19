@@ -1,8 +1,8 @@
 # Prologue and Chapter 1: Still Water
 
-Draft 2 for review, built on the locked story (draft 10).
+Draft 3, the locking draft: built on the locked story (draft 10), after the owner's review and one fix round. It locks when the owner approves it.
 
-This is the full production script for the prologue and Chapter 1: every line, every optional conversation, what the player does, what they hear, and what the game remembers. It follows the beat plan in [bible/chapter-01.md](../bible/chapter-01.md) and keeps every locked beat. Draft 2 is the fix round after the script editor's review. "Continuity check", near the end, lists every change and checks each one against the story and the bible.
+This is the full production script for the prologue and Chapter 1: every line, every optional conversation, what the player does, what they hear, and what the game remembers. It follows the beat plan in [bible/chapter-01.md](../bible/chapter-01.md) and keeps every locked beat. Draft 2 was the fix round after an independent script editor's review; draft 3 is the one fix round after the owner's review, plus our own pass. "Continuity check", near the end, lists every change and checks each one against the story and the bible.
 
 ---
 
@@ -10,7 +10,7 @@ This is the full production script for the prologue and Chapter 1: every line, e
 
 ### How long it takes
 
-Chapter 1 only. The prologue adds 2 minutes 15 seconds, titles included. Re-estimated in this draft from line counts, scene by scene.
+Chapter 1 only. The prologue adds 2 minutes 15 seconds, titles included, or up to about 2:45 if its storyboard needs more room. Re-estimated in this draft from line counts, scene by scene.
 
 - **Critical path** (skips every optional conversation and object): about **36½ minutes**.
 - **Average** (about a quarter of the optional content, and a retry or two): about **40½ minutes**.
@@ -27,6 +27,8 @@ Everything a later chapter needs sits on that path. Optional content is listed u
 ### How much you play
 
 The player has no control for about 3 minutes 10 seconds of the average 40½, about 8%: the title card in the bubbles, about a minute at the Palm, five seconds with Varun on the net locker, dusk on the ships, fifteen seconds when the eye moves and the beam lifts, the spyglass, surfacing, and the cut to black. During the rest of the reveal and the rise from the Gate, the player can look anywhere but can't move. The first choice comes at about 3 minutes.
+
+That 8% counts only full loss of control. Much of the rest is walking while people talk, holds, look-only camera and directed spectacle like the reveal, which is right for this chapter but isn't free play. The playable build, not this figure, decides whether there's enough to do; test the stretch from the salvage buyer to Dhruv's offer first.
 
 ### The five priorities, and where each is met
 
@@ -51,7 +53,7 @@ The player has no control for about 3 minutes 10 seconds of the average 40½, ab
 - Says he isn't hungry and eats everything (5, 11, 22). Bargains for the crab from a year of chores down to a week (5). Tells a joke wrong (5). Changes subject mid-sentence (5).
 - Climbs a crate instead of kneeling and walks straight up to Bhairav (7). Then, crossing into the market, sings the rude verse at the king's soldiers, and Neela's hand is shaking when she takes it off his mouth (8).
 - Hides in a fish crate "to test if I fit" (8). Licks Tara's medicine spoon and dies theatrically (11). Won't move from the surprised boat until somebody explains it (12). Asks Dhruv question after question (13). Bargains to come to the Gate, then sulks with his back to everyone (14).
-- **The stowaway, set up lightly:** he's sneaky and proud of it (the straw); he fits anywhere and hides for fun (the crate); while the player opens the empty dry box and clips the emergency hood into the carrier, Varun pesters Dhruv about the hood and hears "five minutes, ten if she doesn't panic" (13); his sulk on Revati's net locker gives him cover (14). Off screen he slips away in the late afternoon and climbs into the unclamped dry box while the winch boat waits at his own landing. At the dive site, Dhruv clamps the lid: "Carrier's heavy today." (16)
+- **The stowaway, set up lightly:** he's sneaky and proud of it (the straw); he fits anywhere and hides for fun (the crate); while the player opens the empty dry box, clips the emergency hood inside it, turns the flood valve and tests the release, Varun pesters Dhruv about the hood, hears "five minutes, ten if she doesn't panic", and watches every move (13); Dhruv mentions his new ballast plates (13); his sulk on Revati's net locker gives him cover (14). Off screen he slips away in the late afternoon and climbs into the unclamped dry box while the winch boat waits at his own landing. At the dive site, Dhruv clamps the lid: "Carrier's heavy today. New plates." (16) At the Gate, Varun does exactly what he watched his mother test: hood, valve, release (17).
 
 **4. Kavi is memorable, and nothing marks him.**
 - His thread: he copies Neela. His gear is laid out the way she lays out hers: "Look. Same as yours." (12). He turns purple at seventy (1, 2). He talks too much, and he's hopeless at haggling: he sells the wire for half, "Half of a lot is a lot." (9, 12). At Dhruv's boat he asks to come and has saved for "the left glove" (13). He's kind: he spends the evening rowing the harbour for Varun, and won't stop telling Neela about it (21).
@@ -75,7 +77,7 @@ The player has no control for about 3 minutes 10 seconds of the average 40½, ab
 **The test:** someone who skips every optional conversation must still feel Chapter 3.
 
 **The answer:** they do. On the critical path alone, the player:
-- dives beside Kavi, decides about the wire, watches him row off in the surprised boat, sees him in the press of boats heading for the Palm, hears "She's alert" and "Look. Same as yours" at the slipway, says no to him at Dhruv's boat, and has him hang on her gunwale at night, still going on about who searched longest for Varun;
+- dives beside Kavi, decides about the wire, watches him row off in the surprised boat, sees him in the press of boats heading for the Palm, hears "She's alert", "Papa. People can see." and "Look. Same as yours" at the slipway, says no to him at Dhruv's boat, and has him hang on her gunwale at night, still going on about who searched longest for Varun;
 - watches Mohan paint eyes and hears "Eyes, so the boat can find its way home", "Don't learn the wrong things from her" and "Kiran was the best diver on the water";
 - is fed, ordered about and put to work by Revati, sees the memorial rope on her mast, watches Tara and Varun argue like best friends, and watches Tara take medicine that comes down through Mahanagar's station;
 - rents Gopal's skiff, hears him count fish for the soldiers, watches his crab count to "nearly" three, and sees him hold a white Mahanagar note up to the light;
@@ -144,6 +146,8 @@ Title: **FIVE HEARTS**
 
 **Sound and music.** The heartbeat under everything, from the first second. Distant shouting, muffled as if underwater. A roar of fire as the bird sweeps, and the heartbeat speeds up. "Only until the famine passes!" and a ragged cheer, then machinery grinding, then a scream with no sound: a pressure in the speakers, felt in the controller. The choir enters as the chains catch. A long, falling bass note as the bird is pulled under; the heartbeat slows, but it doesn't stop. The cheer, with a choir that sounds slightly wrong. When we're with the girl, the crowd fades as if we're inside her head, and the heartbeat comes up: slow, pained, alive. Her whisper, very close. Over the title, the heartbeat slowly turns into the sound of waves, and the five-note theme plays once, on a lone flute.
 
+**Storyboard room.** There's a lot to read in 75 seconds. If the storyboard needs it, the no-control opening can run 20 to 30 seconds longer. Spend it on the turn from the bird burning the districts because it was commanded to, to the bird saving the girl because it chose to. That contrast has to register.
+
 **Camera.** The bird bursting from the clouds is the one shot that has to be too big for the frame. Hold on the woman's hand as it lowers. With the girl, the camera stays at her height: legs, sparks, stone.
 
 **If it goes wrong.** Nothing can fail. If the player doesn't move for 20 seconds, the crowd surges and a gap opens right in front of her. If they don't press for her ear, she lays it on the stone herself after 10 seconds.
@@ -168,7 +172,7 @@ Times in each heading run on the average player's clock, from 0:00 at the chapte
 
 **You play.** Swim down the rope line. Read the current. Lift the slab. Mark the coil. Decide about the wire. Go up.
 
-How breath works: there's no meter. Neela counts under her breath, close and quiet, and taps two fingers against her left wrist, the way every Jaladhi child is taught to count a dive. The taps slow as her breath runs out. Hard swimming makes her count faster; gliding barely moves it. Her limit this morning is about ninety. An accessibility option shows the number faintly.
+How breath works: there's no meter. Neela counts under her breath, close and quiet, tapping two fingers against her left wrist on each count, the way every Jaladhi child is taught to count a dive. One rule: the count is breath spent. It runs faster when she works hard (swimming against the current, prying) and barely moves when she glides. Her limit this morning is about ninety, and the player learns where that is by ear: past seventy her voice tightens, her heartbeat comes up under the count, and the taps go ragged. An accessibility option shows the number faintly. This is the only breath system the player knows when the Gate swaps it for a gauge, so it has to read by instinct; tune the rates against real play.
 
 **The scene.**
 
@@ -245,7 +249,7 @@ Either way, Neela pushes off the floor and kicks up into a shaft of sunlight. Th
 
 **The scene.**
 
-Neela hangs off the skiff's side and breathes up: three long breaths. Gulls. From town, hammering: festival stages going up.
+Neela hangs off the skiff's side and breathes up: three long breaths. Gulls. From town, hammering: festival stages going up. At the next finger, Kavi is already up, hanging off the side of the surprised boat and gasping like something just landed.
 
 She hauls herself in and drops the coil into her bag, and the wire too if she kept it. She regards the engine like an old enemy.
 
@@ -265,7 +269,7 @@ She hauls herself in and drops the coil into her bag, and the wire too if she ke
 
 **NEELA:** That doesn't even scan.
 
-**If ch01_wire = gave.** Kavi bursts up beside the stone finger, holding the wire over his head in both hands like a fish he's caught.
+**If ch01_wire = gave.** Kavi has his breath back. He's holding the wire up over his head in both hands, like a fish he's caught, and has been waiting for her to look.
 
 **KAVI:** Neela! Look! Look at it, it's—
 
@@ -287,7 +291,7 @@ He rows off toward the market, hard and crooked.
 
 **NEELA:** Thank you, Kavi.
 
-**If kept.** Kavi comes up blowing hard and empty-handed, and hangs off the side of his boat.
+**If kept.** Kavi is still hanging off the side of his boat, empty-handed, blowing hard.
 
 **KAVI:** I had it. I was about to get it. One more second and I'd have—
 
@@ -712,7 +716,7 @@ Ahead, the Palm: the king's black ship, and beside it the white-and-gold Mahanag
 
 **CHOICE · ch01_share**
 No timer. Open until they reach the queue.
-- **[Hide one piece]** Neela lifts a floorboard with her heel and slides a piece under it: the wire if she kept it, otherwise the heaviest coil. She lowers the board. Varun watches, eyes enormous, and says nothing at all. → `hid`
+- **[Hide one piece]** Neela lifts a floorboard with her heel and slides a piece under it: the wire if she kept it, otherwise the heaviest of the old coils (never this morning's). She lowers the board. Varun watches, eyes enormous, and says nothing at all. → `hid`
 - **[Leave the bag]** Varun looks at the bag, then at her. **VARUN:** Aren't you going to— **NEELA:** No. → `declared`
 
 If they reach the queue without a choice, she leaves the bag: `declared`.
@@ -757,7 +761,7 @@ A soldier steps down into the skiff. Boots on her boards. The skiff rocks. Her h
 
 The player has nothing to do but stay still. If they touch the stick, Neela's hand tightens on the gunwale and the soldier glances at her. Nothing worse.
 
-**If ch01_share = hid:** The soldier stops on that board. He bends and gets his fingers under its edge.
+**If ch01_share = hid:** Varun is staring straight at the board. He can't help it. The soldier follows his eyes, stops on that board, and bends to get his fingers under its edge.
 
 **If declared:** He jabs the floorboards, the bow, the bag, and finds what's meant to be there.
 
@@ -776,8 +780,8 @@ Then the crowd kneels. Dhruv, at the table, is first down, and doesn't look up.
 *Climb onto the dock with your bag.*
 
 **CHOICE · ch01_kneel**
-A single prompt, **[Kneel]**, as the crowd goes down.
-- Press it within about two seconds → `knelt`
+A single prompt, **[Kneel]**. The crowd goes down in a wave from the far end of the dock, so the player sees it coming, and the prompt stays up for about three seconds once the wave reaches her (twice that with extended timers; with timers paused, it waits).
+- Press it in time → `knelt`
 - Do nothing → she's still standing → `stood`
 
 **If stood.** His eyes rest on her for one beat. A soldier steps toward her. Bhairav lifts two fingers, and the soldier stops.
@@ -827,6 +831,14 @@ Varun jumps down off his crate and runs straight up to Bhairav. A soldier moves 
 **If hid.** The walk passes the skiff. Prompt: **[Take it]**. Neela steps down, lifts the board and pockets the piece while Varun keeps lookout, thrilled to be asked.
 
 **VARUN** *(a delighted whisper)*: You didn't get caught.
+
+**NEELA:** You looked at it.
+
+**VARUN:** I didn't look at it.
+
+**NEELA:** You looked right at it.
+
+**VARUN:** …I looked a bit.
 
 **NEELA:** Walk.
 
@@ -1311,7 +1323,7 @@ Revati pulls a knot tight with her teeth.
 
 ### 12. Mohan's slipway
 
-**22:20 to 23:45 · about 1½ minutes · critical path 1:15**
+**22:20 to 23:45 · about 1½ minutes · critical path 1:20**
 
 **Where and when.** Early afternoon. A slipway cut into the outside of the cupped hand's little finger, where boats are hauled out of the water for painting. Paint pots, brushes, the smell of fresh paint. **Mohan** sits on a stool painting an eye on someone's new bow with a fine brush, tongue between his teeth. A plain work suit with paint in every seam and on both gloves; it has never been deep. Kavi stands beside him, handing him brushes, with his own dive gear laid out on the stone exactly the way Neela lays out hers. Below the slipway, Mohan's own work punt is tied up, and beside it Kavi's surprised boat. Off to one side, Mohan's apprentice, a boy of about twelve, paints practice eyes on scrap planks. None of them match.
 
@@ -1366,6 +1378,8 @@ Mohan looks up at Neela and gives her one stiff nod. Nothing more.
 Kavi hands him the wrong one. Mohan uses it anyway.
 
 Either way, Mohan reaches up and wipes a smear of paint off Kavi's cheek with his thumb, his eyes still on the bow.
+
+**KAVI** *(ducking away)*: Papa. People can see.
 
 Varun has stopped dead at the surprised boat. He won't move on until somebody answers.
 
@@ -1430,19 +1444,19 @@ Kavi hands him one. The right one, this time.
 
 ### 13. Dhruv's winch boat
 
-**23:45 to 25:55 · about 2 minutes · critical path 2:00**
+**23:45 to 25:55 · about 2 minutes · critical path 2:10**
 
-**Where and when.** Early afternoon. Dhruv's winch boat is moored past the slipway: the biggest working boat in town, with a winch arm over its side. From the arm hangs the cargo carrier, a heavy yellow cage for hauling salvage up from the deep, lowered to deck height. At its top is a sealed dry box with a hinged lid, padded inside, for old glass and anything else that hates water. An emergency hood hangs on a hook beside it. **Dhruv** wears a heavier rig than any diver, with the winch and air controls for his whole crew on his forearm. He led the Salt Strike with Kiran, and came home from it. He speaks carefully, like a man doing sums. Two crew divers check gear on deck: **Jaya**, in her forties, blunt, and her brother, big, quiet, always eating. Kavi has run on ahead of them and is aboard, coiling line for Dhruv for a few coins.
+**Where and when.** Early afternoon. Dhruv's winch boat is moored past the slipway: the biggest working boat in town, with a winch arm over its side. From the arm hangs the cargo carrier, a heavy yellow cage for hauling salvage up from the deep, lowered to deck height. At its top is a sealed dry box with a hinged lid, padded inside. It brings up old glass and anything else that hates water, and it's also the divers' refuge: a diver in trouble climbs in, so everything for that is inside it. The emergency hood clips inside the lid. There's a flood valve, and a release lever on the inside that throws the outside clamps as well, so nobody can be shut in. Dhruv has just bolted new ballast plates under the cage. **Dhruv** wears a heavier rig than any diver, with the winch and air controls for his whole crew on his forearm. He led the Salt Strike with Kiran, and came home from it. He speaks carefully, like a man doing sums. Two crew divers check gear on deck: **Jaya**, in her forties, blunt, and her brother, big, quiet, always eating. Kavi has run on ahead of them and is aboard, coiling line for Dhruv for a few coins.
 
 **In and out.** In: along the ledge from the slipway. Out: Tara shouts a score from the hull and Varun runs back toward her; Mohan has followed Neela (scene 14).
 
-**You play.** Check the carrier yourself: open the dry box, run a thumb round its seal, close it, and clip the emergency hood into its bracket. Varun works on Dhruv while you do it. Then hear the offer, choose crew or alone, and say no to Kavi.
+**You play.** Check the carrier yourself: open the dry box, run a thumb round its seal, clip the emergency hood inside it, turn the flood valve and back, and test the release. Varun works on Dhruv while you do it, and watches every move. Then hear the offer, choose crew or alone, and say no to Kavi.
 
 **The scene.**
 
 **DHRUV:** If you dive for me, you check the carrier yourself. Everyone does.
 
-*Check the carrier.* Neela lifts the dry box lid. It's empty and padded, and smells of oil and old glass. She runs her thumb round the seal and shuts it. Then she takes the emergency hood off its hook and clips it into its bracket inside the cage.
+*Check the carrier.* Neela lifts the dry box lid. It's empty and padded, and smells of oil and old glass. She runs her thumb round the seal. She clips the emergency hood into its place inside the lid. Then she checks what a diver in trouble would need: a quarter turn of the flood valve and back; then she shuts the lid, clamps it, and pulls the release's test ring. The clamps spring and the lid pops up, the same as if someone had pulled the lever inside.
 
 While she works, Varun circles the carrier.
 
@@ -1454,7 +1468,7 @@ While she works, Varun circles the carrier.
 
 He points at the hood as Neela clips it in.
 
-**DHRUV:** Emergencies. If a diver's suit fails, she gets into the carrier, puts the hood on, and I bring her up.
+**DHRUV:** Emergencies. If a diver's suit fails, she gets in the box, puts the hood on, and I bring her up.
 
 **VARUN:** How long does the air last?
 
@@ -1474,7 +1488,13 @@ He points at the hood as Neela clips it in.
 
 **NEELA:** No.
 
-Dhruv turns to her properly.
+**DHRUV** *(slapping the cage)*: New ballast plates under her. She'll ride heavy. *(without turning)* Jaya. Take the slack out of that line.
+
+**JAYA:** It's out.
+
+**DHRUV:** Take it out again.
+
+Dhruv turns to Neela properly.
 
 **DHRUV:** First dive to the Gate since the strike. Right at the bottom of old Ratnapuri. Copper as thick as your arm. *(a pause)* If you come back.
 
@@ -1662,11 +1682,11 @@ Far off across the harbour, Dhruv's winch boat pulls away from a landing under t
 
 **The scene.**
 
-Dhruv walks round the carrier, swings the dry box lid down and clamps it shut, frowning at the readout on his forearm.
+Dhruv walks round the carrier, swings the dry box lid down and clamps it shut. He frowns at the readout on his forearm.
 
-**DHRUV:** Carrier's heavy today.
+**DHRUV:** Carrier's heavy today. *(He taps the readout, and answers himself.)* New plates.
 
-Nobody checks.
+He lets it go. Nobody checks.
 
 Neela sits on the gunwale and seals herself into her drowned-age suit: old, heavy, patched a hundred times. The left shoulder is from a different generation of the material, smoother and a lighter grey. The right glove was Kiran's. It sits loose at the wrist, and she pulls the strap tight with her teeth.
 
@@ -1742,7 +1762,7 @@ The last hall. The carrier sits on the floor beside the altar, its beacon blinki
 
 At the altar, the spool is held down by old bronze clamps. She works Kiran's hook-knife under each one and pries (hold). The spool comes free, heavier than it looked. She drags it the few metres to the carrier, her air ticking faster with the effort, and heaves it into the cage.
 
-While she works at the altar, with her back to the carrier, the dry box lid lifts a crack. A thin line of bubbles. If the player happens to turn, they can see it. Most won't.
+While she works at the altar, with her back to the carrier, the dry box lid lifts a crack. A thin line of bubbles. If the player happens to turn, they can see it. Most won't. (For the team: inside the box, Varun has done exactly what he watched his mother test: hood on from its clip, flood valve, release.)
 
 A crack runs across the floor. Silt boils up out of it. The floor tilts a finger's width.
 
@@ -2096,16 +2116,16 @@ A pause.
 **VARUN:** Maa… did Papa drown?
 
 **THE BIG CHOICE · ch01_papa**
-Timed: about eight seconds from the end of his line. The only timer is a thin ring of lamplight closing slowly around the two answers. No numbers.
+Timed: about eight seconds from the end of his line. The only timer is a thin ring of lamplight closing slowly around the two answers. No numbers. With extended timers it closes twice as slowly. With timers paused, a third answer, **[Say nothing]**, appears as text, so silence stays a choice.
 - **[Tell the truth]** → `truth`
 - **[Keep protecting him]** → `protect`
 - **Say nothing**, or let the light close → `protect`, with `ch01_papa_how` = `silent`
 
 **If truth.**
 
-**NEELA:** No. He stood up to the king's share. A man from Mahanagar killed him. His name is Shamsher.
+**NEELA:** No. He stood up to the king's share. A man from Mahanagar killed him. On the Palm. His name is Shamsher.
 
-A long quiet.
+A long quiet. (For the team: he stood on the Palm this morning, on a crate, in front of Bhairav. Let the player get there at the same moment he does. No flashback.)
 
 **VARUN:** You said the Gate.
 
@@ -2137,7 +2157,7 @@ Nothing on screen says the game will remember.
 
 ### 24. The open hand
 
-**39:35 to 40:35 · about 1 minute · critical path 0:55**
+**39:35 to 40:35 · about 1 minute · critical path 0:40**
 
 **Where and when.** The deck where they ate breakfast, late at night. The stone kings black against the stars, festival lanterns along their shoulders. The white Mahanagar ship glowing at the Palm. High above, one small, steady light that doesn't twinkle: Mahanagar's station.
 
@@ -2157,7 +2177,9 @@ For the first time since Kiran died, something holds her hand. The water closes 
 
 The small waves around her hand go still.
 
-*Hold to keep her hand there, open,* for about forty seconds, until the theme's last note.
+*Hold to keep her hand there, open.* After about twelve to fifteen seconds, the player can let go whenever they like. Until they do, the scene lingers and the theme plays on.
+
+When they let go, her fingers loosen, and the water goes on holding her hand for a moment longer before it lets her go. For once, someone else is holding on to her.
 
 Cut to black. Nothing comes after it.
 
@@ -2165,7 +2187,7 @@ Cut to black. Nothing comes after it.
 
 **Camera.** Wide first: Neela small on the deck under the kings. Then close on her hand in the water.
 
-**If it goes wrong.** If the player lets go, her hand comes up out of the water, dripping. For a moment the surface rises a little after her fingers, then settles. She can lower it again; the scene waits, and the hold picks up where it left off. Nothing is lost and nothing is logged. With the accessibility setting that turns holds into toggles, one press keeps her hand there.
+**If it goes wrong.** If the player lets go before the twelve to fifteen seconds are up, her hand comes up out of the water, dripping. For a moment the surface rises a little after her fingers, then settles. She can lower it again; the scene waits, and the hold picks up where it left off. Nothing is lost and nothing is logged. With the accessibility setting that turns holds into toggles, one press keeps her hand there.
 
 **Remembered.** Nothing.
 
@@ -2178,11 +2200,11 @@ The game never says a choice will be remembered. Each one is logged with chapter
 | Choice | When | Right away | Later |
 | --- | --- | --- | --- |
 | **`ch01_wire`**: give Kavi the wire (`gave`) or keep it (`kept`) | Scene 1, the dive, about 3:00 | Gave: Kavi whoops, sells it before the horn for half its worth, and waves the notes at the slipway; Mohan gives Neela one stiff nod. Kept: Kavi comes up empty again; the wire goes in her bag, where the share takes it unless she hides it | Ch 3: if gave, Kavi tries to warn her before the sale, and gives her the divers' sign from his boat. He drowns in her wave either way. His is the knot she ties in Ch 10 |
-| **`ch01_share`**: hide one piece (`hid`) or declare everything (`declared`) | Scene 6, rowing to the Palm | Hid: a soldier bends to lift that board and only Bhairav's arrival stops him; she collects it on the way off, sells it quietly and buys sweet tea; Varun is thrilled to keep lookout. Declared: the soldier finds nothing, and Varun copies her bowed head for two steps | Ch 6: with his Chancellery minders, Varun does what he saw her do. Hid: he empties one pocket, keeps Bhairav's fish in the other and lies well. Declared: he empties both and bows his head, and the minder hands the fish back. He keeps the fish either way |
+| **`ch01_share`**: hide one piece (`hid`) or declare everything (`declared`) | Scene 6, rowing to the Palm | Hid: a soldier bends to lift that board and only Bhairav's arrival stops him; she collects it on the way off, sells it quietly and buys sweet tea; Varun is thrilled to keep lookout. Declared: the soldier finds nothing, and Varun copies her bowed head for two steps | Ch 6: with his Chancellery minders, Varun does what he saw her do. Hid: he empties one pocket and keeps Bhairav's fish in the other, the way he saw her hide the piece, but his face gives him away at once, as it did at the Palm; the minder sees straight through him and lets him keep it, because it's only a toy. Declared: he empties both and bows his head, and the minder hands the fish back. He keeps the fish either way, and either way he can't lie, which is why Neela keeps her plan from him in Ch 9 |
 | **`ch01_kneel`**: kneel at once (`knelt`) or stay standing a beat too long (`stood`, also if the player does nothing) | Scene 7, the Palm | Knelt: she's one of the crowd, and Bhairav's eyes go to Varun. Stood: his eyes rest on her, two fingers stop a soldier, and Dhruv says "Get down." The ferry woman remarks on it either way (optional) | Ch 6: Bhairav's memory replays this morning from his side. If she stood, he remembers it, and the strikers who stood on the same dock |
 | **`ch01_rope`**: tell Varun why the rope matters (`told`) or brush it off (`brushed`) | Scene 11, Revati's boat | Told: Varun asks Revati, who tells him who stood up and never how it ended. Brushed: he runs off after Tara, and Revati gives Neela a long look | Ch 6: when someone in Mahanagar calls the Salt Strike a riot, he says "My papa led it", or doesn't know what to say. Neither tells him how Kiran died |
 | **`ch01_dive`**: dive with the crew (`crew`) or alone (`alone`) | Scene 13, Dhruv's boat | Crew: Jaya and her brother dive too, start up the line on Jaya's danger sign before Varun appears, and are on deck when Neela surfaces: they saw only light in the silt. Alone: full share less the winch, and Dhruv's three tugs | Ch 10: with the crew, Jaya remembers the light and is the first to say yes when Neela asks the town for help. Alone, only Dhruv saw the sea glow, and he tells it as a current, the way she did |
-| **Big: `ch01_papa`**: tell the truth (`truth`) or keep protecting him (`protect`). Saying nothing, or letting the timer run out, counts as protecting him (`ch01_papa_how` = `silent`) | Scene 23, night | Truth: he learns his father was killed by a man from Mahanagar called Shamsher. "You said the Gate." "I know." He says the name once, to the ceiling. Protect: he turns to the wall with his eyes open. Silent: he falls asleep holding her finger | Truth: in Ch 3 he hears the name on the dock and runs at Shamsher, which is how the hunters catch him. Protect: in Ch 10 he keeps the heartbeats to himself for days, and in Ch 11 he learns the truth in the miners' lock |
+| **Big: `ch01_papa`**: tell the truth (`truth`) or keep protecting him (`protect`). Saying nothing, or letting the timer run out, counts as protecting him (`ch01_papa_how` = `silent`) | Scene 23, night | Truth: he learns his father was killed on the Palm, where he stood this morning, by a man from Mahanagar called Shamsher. "You said the Gate." "I know." He says the name once, to the ceiling. Protect: he turns to the wall with his eyes open. Silent: he falls asleep holding her finger | Truth: in Ch 3 he hears the name on the dock and runs at Shamsher, which is how the hunters catch him. Protect: in Ch 10 he keeps the heartbeats to himself for days, and in Ch 11 he learns the truth in the miners' lock |
 
 Not logged: the breakfast answers, the haggle, and every optional conversation. A few of them set chapter-only Ink flags (see "State and Ink").
 
@@ -2197,7 +2219,7 @@ Chapter 3 is where the town sells Neela, Gopal counts the reward money, and Kavi
 | Real affection for Kavi | The dive and the wire (1); surfacing (2); "Nothing to declare!" in the press of boats (6); "She's alert", "Half of a lot is a lot" or "Nothing today", and "Look. Same as yours." (12); "I've got the left glove" (13); hanging on her gunwale at night, going on about who searched longest for Varun (21) | Critical |
 | Kavi's boat, recognisable upside down | One eye higher than the other: tied beside the skiff (2), in the press of boats (6), "She's not scared. She's alert." (12), out at night with a lamp (21) | Critical |
 | Kavi rows a small boat with Mohan's eyes | 2, 6, 21 | Critical |
-| Kavi is Mohan's son, and Mohan loves him | Mohan wipes paint off his cheek; "Brush."; "Don't learn the wrong things from her." (12) | Critical |
+| Kavi is Mohan's son, and Mohan loves him | Mohan wipes paint off his cheek, and Kavi ducks away: "Papa. People can see."; "Brush."; "Don't learn the wrong things from her." (12) | Critical |
 | The divers' sign (Kavi gives it in Ch 3) | Kavi underwater (1); divers on the hull (3); Varun at the Gate (17); Jaya, crew branch (16) | Critical |
 | Mohan and his painted eyes | Lifting his brush (3); "Eyes, so the boat can find its way home." (12) | Critical |
 | Mohan's grief and blame (he says what everyone's thinking, and joins the sale) | "Kiran was the best diver on the water." (12); "The Gate. You told the boy that's where—" (14). He painted over the strike slogan (8, optional) | Critical |
@@ -2240,7 +2262,7 @@ Chapter 3 is where the town sells Neela, Gopal counts the reward money, and Kavi
 | Ch 10 | Mohan's apprentice paints the new boat's bow, badly | "They're meant to match." (12) | Critical |
 | Ch 10 | Tara recovers; Varun asks whether she'll get sick again | Her tin (11) | Critical |
 | Ch 10 | Varun names the boat from his list | NAMES FOR OUR BOAT (4) | Optional |
-| Ch 10 | Jaya remembers the light | 13, 16, 17, 20 (crew branch) | Branch |
+| Ch 10 | Jaya remembers the light | Her name is heard on every path: "Jaya. Take the slack out of that line." (13). The light: 16, 17, 20 (crew branch) | Critical (name), branch (light) |
 | Ch 11 | "He always went down on the turn." | "We go on the turn." (13); Mohan's line (12, optional); the tide board (10, optional) | Critical |
 | Ch 11 | "A diver's knot, the way Kiran tied them" | Kiran's rope at the Gate (16) | Optional |
 | Ch 4, 6, 10 | The sea's hum, then the heartbeats | Breakfast (5); the net locker (14); the Gate (17, 18); "I remember the hum." (22) | Critical |
@@ -2262,6 +2284,8 @@ Chapter 3 is where the town sells Neela, Gopal counts the reward money, and Kavi
 | `ch01_dive` | `crew`, `alone` | No timer; the player must pick | 13 |
 | `ch01_papa` | `truth`, `protect` | `protect` | 23 |
 | `ch01_papa_how` | `spoke`, `silent` | `silent` | 23 |
+
+Timed choices follow one accessibility setting for decision timers: normal, extended (twice as long) or paused (wait for the player). With timers paused, the big choice shows **[Say nothing]** as a visible third answer, so silence stays a choice; the wire choice waits too, with Kavi hanging there puffing his cheeks until she decides.
 
 Each is logged with `RecordChoice(ChoiceId, Option, 1)` and read later with `GetChoice`. `ch01_papa_how` exists only to pick Varun's reaction that night and to help tuning; later chapters should only ever test whether `ch01_papa` is `truth`.
 
@@ -2308,13 +2332,36 @@ No new globals. `chapter01.ink` sets `~ chapter = 1` at the top.
 
 ### Heart values
 
-None change in Chapter 1. All ten stay at 0. Neela isn't Bound until Chapter 2, and the sea's two moments with her here, the Gate and the hand, play the same in every branch. One thing for Chapter 2 to decide: the rulebook lists lying to Varun among the things the sea learns from. Chapter 2 should decide whether `ch01_papa` = `protect` seeds anything at the Choosing. See open question 3.
+None change in Chapter 1. All ten stay at 0. Neela isn't Bound until Chapter 2, and the sea's two moments with her here, the Gate and the hand, play the same in every branch. Decided by the owner: Chapter 1's choices are never turned into Heart values later either. When Neela is chosen in Chapter 2, nothing she did before that is counted against her.
 
 ---
 
 ## Continuity check
 
 Checked against story.md (draft 10), chapter-01.md, the rulebook, characters.md, setups-and-payoffs.md, key-scenes.md and character-look.md. Draft 1 said "Disagreements: none found". That was wrong: the review found six real slips, listed first below. All are fixed.
+
+### Fixed in draft 3: the owner's review, and our own pass
+
+From the owner's review:
+
+1. **The dry box works.** It's also the divers' refuge, so the hood clips inside it, with a flood valve and an inside release that throws the outside clamps too. Neela tests all three in the carrier check while Varun watches (13); at the Gate he does exactly what he watched (17). *Checked:* "He rode down hidden in the carrier" (chapter-01.md) stands.
+2. **Dhruv's "Carrier's heavy today" is credible.** He bolted new ballast plates under the cage and says so in front of the player (13). At the dive site he taps the readout and answers himself, "New plates", and lets it go (16). "Heavy." on surfacing now lands harder (20). *Checked:* the locked line and "Nobody checks" both stand.
+3. **Kavi surfaces first.** He's already at the surface, gasping on his boat, when Neela comes up, and waits for her to look (2).
+4. **Varun can't lie.** Ch 9 depends on it ("he can't lie to save his life", characters.md), but the bible's Ch 6 consequence for hiding said he "lies well". Now, hid: he hides the fish but his face gives him away, and the minder lets him keep it anyway. Fixed in the choice table here, and in chapter-01.md and setups-and-payoffs.md.
+5. **The Palm in the truth branch.** "A man from Mahanagar killed him. On the Palm." Varun stood there that morning, and Ch 11 can assume he knows where.
+6. **Names on every path.** Dhruv calls Jaya by name (13). Kavi calls Mohan "Papa" (12).
+7. **The hand at night** needs about twelve to fifteen seconds of holding, not forty; the player can stay as long as they like, and when they let go, the sea holds on a moment longer (24).
+8. **Decision timers:** one accessibility setting (normal, extended, paused); with timers paused, the big choice shows "[Say nothing]" so silence stays a choice. The kneel prompt now gives about three seconds, after a visible wave of kneeling (7).
+9. **Breath:** one rule. The count is breath spent, faster when she works hard; her voice, heartbeat and ragged taps tell the player when she's close (1).
+10. **The prologue** may take 20 to 30 seconds more if the storyboard needs it, spent on the turn from burning on command to saving the girl by choice.
+11. **The 8% no-control figure** now says what it doesn't measure.
+
+From our own pass:
+
+12. **Varun nearly gives the hidden piece away.** At the Palm he stares straight at the board, and the soldier follows his eyes (7). Afterwards: "You looked at it." "I didn't look at it." "…I looked a bit." This shows on screen why he can't be trusted with a plan in Ch 9.
+13. **The hidden coil is never this morning's.** Bhairav hands back the newest coil, so a hidden coil is one of the old ones (6). The tithe-counter's count matches what's on the table ("Wave. Seven." if she hid a coil; "And wire." if she declared the wire) (7).
+14. **Revati's "sir"** is set up on the critical path ("When sir has finished dying.", 11) before she uses it at night (21).
+15. **Kavi reaches Dhruv's boat ahead of them** (13), so he isn't in two places at once.
 
 ### Fixed in draft 2: world and continuity
 
@@ -2341,7 +2388,7 @@ Checked against story.md (draft 10), chapter-01.md, the rulebook, characters.md,
 
 ### Fixed in draft 2: smaller things
 
-- **"Coat. Now."** replaces the beat plan's "Shirt. Now.", and Kavi's coat, not his shirt, is soaked at night. Townsfolk wear dive skins and deck coats (character-look.md). This changes one word of a beat-plan line; see open question 6.
+- **"Coat. Now."** replaces the beat plan's "Shirt. Now.", and Kavi's coat, not his shirt, is soaked at night. Townsfolk wear dive skins and deck coats (character-look.md). This changes one word of a beat-plan line; the owner approved it.
 - Revati: "since he was six", to match "three years".
 - Dhruv's offer is announced twice before Neela reaches him (the women at the market gate, and Revati), not four times.
 - "Not looking up" and "without looking" are kept only for Revati and Dhruv.
@@ -2398,8 +2445,8 @@ The prologue runs 2:15, titles included, on every path. Estimated from each scen
 | 9 The salvage buyer | 1:05 | 1:15 | 1:25 |
 | 10 Around the market | 0:00 | 1:00 | 3:20 |
 | 11 Revati's boat | 2:00 | 2:05 | 2:20 |
-| 12 Mohan's slipway | 1:15 | 1:25 | 2:00 |
-| 13 Dhruv's winch boat | 2:00 | 2:10 | 2:40 |
+| 12 Mohan's slipway | 1:20 | 1:25 | 2:00 |
+| 13 Dhruv's winch boat | 2:10 | 2:10 | 2:40 |
 | 14 Mohan, and leaving Varun | 1:15 | 1:15 | 1:15 |
 | 15 Dusk on the ships | 0:50 | 0:50 | 0:50 |
 | 16 The Gate: going down | 1:50 | 1:55 | 2:15 |
@@ -2410,7 +2457,7 @@ The prologue runs 2:15, titles included, on every path. Estimated from each scen
 | 21 Lamps on the water | 1:30 | 1:30 | 1:35 |
 | 22 Drying his hair | 1:00 | 1:00 | 1:05 |
 | 23 "Did Papa drown?" | 1:00 | 1:00 | 1:00 |
-| 24 The open hand | 0:55 | 1:00 | 1:00 |
+| 24 The open hand | 0:40 | 1:00 | 1:00 |
 | **Chapter 1** | **36:30** | **40:35** | **47:25** |
 
 "Average" assumes a player who does about a quarter of the optional content and has a retry or two (a failed breath on the dive, a wrong gap in the Gate's halls). "Everything" means all optional content, played without failures.
@@ -2445,11 +2492,15 @@ Everyone else new stays unnamed: Jaya's brother, the salvage buyer, the rice sel
 
 ---
 
-## Open questions for the owner
+## The owner's decisions
 
-1. **Tara's chest.** Tara takes a daily spoon of station medicine, which she hates. It makes Chapter 3's "Tara falls ill, there's no medicine" land within two days. Is a standing condition all right? **Recommend yes:** it also fits Chapter 10, where Varun asks whether Tara will get sick again.
-2. **Rice comes from other worlds.** Jaladhi has no land, so rice and medicine come down *through* Mahanagar's station from other worlds (Mahanagar's own sealed farms feed its own billions). The station controls travel and trade between worlds, so that's the town's real dependence on Mahanagar, and why stopping trade in Chapter 3 bites so fast. Chapters 3 and 10 will lean on it. **Recommend yes**, and lock it as a world fact.
-3. **Heart values.** Nothing moves in Chapter 1, because Neela isn't Bound yet. But the rulebook lists lying to Varun among the things the sea learns from, so Chapter 2 should decide whether keeping the lie (`ch01_papa` = `protect`) seeds anything at the Choosing. **Recommend:** nothing in Chapter 1; decide it in Chapter 2.
-4. **The truth branch.** After "His name is Shamsher", I added "You said the Gate." / "I know." before Varun says the name. The locked beat has him only say the name. **Recommend keep:** it's the price of the lie, said by a nine-year-old in four words.
-5. **The station in the night sky.** Scene 24 shows Mahanagar's station as one small, steady light that doesn't twinkle. It isn't a planet, so I read it as allowed under the sky rule. **Recommend keep**, small and steady.
-6. **"Coat. Now."** replaces the beat plan's "Shirt. Now." Townsfolk wear dive skins and deck coats, and the costumes stay modest. **Recommend yes.**
+All six questions from draft 2 were answered yes in the owner's review (19 December):
+
+1. **Tara has an ongoing condition.** Her daily spoon of station medicine keeps her well enough to live normally: she jumps, runs and scores everyone's dives. When the medicine stops in Chapter 3, she falls ill within two days.
+2. **Rice and medicine come down through Mahanagar's station from other worlds.** The town depends on the station for both. This is locked as a world fact; other parts of Jaladhi can still grow or farm their own food.
+3. **No Heart values change in Chapter 1,** and Chapter 1's choices are never counted against Neela once she's Bound.
+4. **"You said the Gate." / "I know."** stays.
+5. **The station** stays in the night sky as one small, steady light.
+6. **"Coat. Now."** replaces "Shirt. Now."
+
+No open questions remain for the writing. What's left is for the playable build: the hand hold's length, decision timers, the breath rates, the prologue's readability and the market's pacing.
