@@ -6,7 +6,7 @@ What a new Claude session needs to pick up Five Hearts without rereading the old
 
 - **Five Hearts:** a cinematic, choice-driven story game in Unreal Engine 5.9, in two parts. The first release is Part One (a prologue and 5 chapters) plus a 2.5-minute trailer, aimed at the owner's portfolio and later Steam.
 - **Where things are:**
-  - [story.md](story.md): the two-part story (draft 8).
+  - [story.md](story.md): the two-part story (draft 9, structure locked). [draft-9-plan.md](draft-9-plan.md) records the locked elements and the reasoning.
   - [bible/key-scenes.md](bible/key-scenes.md): six key scenes in full dialogue.
   - [bible/rulebook.md](bible/rulebook.md): the world's rules, look and scale, and timeline.
   - [bible/characters.md](bible/characters.md): wants, wounds, secrets and arcs.
@@ -16,7 +16,7 @@ What a new Claude session needs to pick up Five Hearts without rereading the old
   - [image-prompts.md](image-prompts.md): concept-art prompts.
   - [game-design.md](game-design.md): older design notes, partly out of date.
 - **Pages the owner reads on their phone** (claude.ai artifacts, private to the owner):
-  - The whole story as a Claude doc, for feedback ("Five Hearts: the story", draft 8; the key scenes are its second tab, "Key scenes", in the tab list on the left): https://claude.ai/artifact/AwxSy6mFYPpSTqVeHrV69f
+  - The whole story as a Claude doc, for feedback ("Five Hearts: the story", draft 9; the key scenes are its second tab, "Key scenes", in the tab list on the left): https://claude.ai/artifact/AwxSy6mFYPpSTqVeHrV69f
   - Story bible: https://claude.ai/artifact/N1Z55Fb3cy21K4eyHHujHw
   - Image prompts: https://claude.ai/artifact/1ArCgigie6tLSYKxwMW619
   - Story draft 3 with the rejected code sketches: https://claude.ai/artifact/VvguQh7Nw3SbfQ3BmJpEm3
@@ -110,13 +110,27 @@ The owner pasted a fourth critical review (9/10) and asked for a full pass after
 44. **Smaller fixes:** the button reaches across space in Ch 4 to 8; Girish's ordinary texture and "Yes"; Pallav lets the house go; the desert family loses their house to a real compromise; why Vasundhara releases Neela in Ch 4 and waits four weeks in Ch 11; Kamala hidden from Vasundhara; the message Neela doesn't send in Ch 9; how the kings end; the evacuation routes; Mahanagar votes.
 45. **Key scenes:** The Wave, Tea with Girish and the Heartwell rewritten; the others touched up. An independent check found two serious issues, both fixed.
 
+## Draft 9 (19 December): three more reviews, structure locked
+
+The owner pasted three reviews of draft 8 (story, scenes, full critique), then said "These were all, start". Everything is in [draft-9-plan.md](draft-9-plan.md). The main changes:
+
+46. **No deadline.** The war is a choice made because every world has seen the gods in chains. At the core the strain reads 160%, and with one god the Heartwell holds a thousand years.
+47. **The Bargain includes the vote.** Vasundhara will let her people decide and throws "What did they say?" back. Neela proposes the Long Dimming; the bird refuses ("only until the famine passes"), wants out now, and gives "All I have" when asked for time. It speaks in sensation; Neela translates.
+48. **The proof is the sea's no.** Any god can refuse an open hand; refusing a fist takes trust. Accepting the no is what Vasundhara watches; forcing always costs her trust.
+49. **The Covenant is the gods' choice:** none will obey a command again. The bird asks "What if staying and leaving were both possible?"
+50. **Hands:** an open hand asks, a closed fist commands. Neela closes her fist at the wave; the release window makes the re-press the command.
+51. **The full price:** Ira (Varun's Mahanagar friend, in the eastern-ring hospital), Gopal (who counted the reward), and the Covenant costing more than the Long Dimming.
+52. **Bhairav:** the night he could have stopped is held back to Ch 11; the sibling scene ("I know it suffers. I'd do it again."); Neela's message sends him down; he objects to Varun going ("He's nine").
+53. **Smaller fixes:** joy ride and a small refusal in Ch 2; the platform team-up in Ch 5; Girish's political argument and a real intervention choice; the pilot moves to Ch 8; Vasundhara admits her city runs on its Heart; Varun decides for himself; Dhruv lives; the Crown has two versions; the still world after a Silence is beautiful, not grey.
+54. **Seven key scenes**, the Heartwell in three parts. Two independent checks; all serious issues fixed.
+
 ## Open questions for the owner
 
 1. **Character look:** keep iterating on Neela in the new direction. (The owner switched to world images for the rest of this session.) The owner was asked for two or three images that are "100 out of 100" for them, which would help a lot.
 2. **Look test:** should the first Unreal look test be an underwater shallows scene with Neela instead of the desert? (Asked, not answered.)
 3. **Laptop:** which GPU and how much RAM? Epic recommends 32 GB RAM and an 8 GB+ DirectX 12 card for Unreal 5.9; Lumen and Nanite need roughly an RTX 2000-series or newer.
 4. **Brev machine:** not deployed. `five-hearts-unreal`, GCP L4 Mumbai, 300 GB disk, about $1.13/hr. Deploying also consents to sharing deployment details with Google Cloud, so get an explicit yes. A cloud session can't reach the owner's Chrome, so they'd click Deploy themselves or use the desktop app.
-5. **Draft 8 review:** the owner is reviewing draft 8 and the key scenes in the Claude doc. Recommended: freeze the structure after this round. The latest independent critique says Chapter 1 is ready to build, and Chapters 2 to 12 need one-page beat sheets (minutes and powers on or off) before detailed breakdowns.
+5. **Draft 9:** structure locked at the owner's go-ahead ("These were all, start"). Next work is playable slices and beat sheets, not story reviews. The latest independent critique says Chapter 1 is ready to build, and Chapters 2 to 12 need one-page beat sheets (minutes and powers on or off) before detailed breakdowns.
 6. **Older story ideas, never explicitly approved:** the Salt Strike and Kiran, Shamsher as a Sonagarh survivor, the spires built from Jaladhi salvage, Varun as Heart-touched, Kamala and the Listeners, Zoya absorbing Ishaan's role, Ratnapuri and the Gate.
 7. **The old Claude doc:** update it or retire it?
 8. **The Held Sea:** a standing wall of water kilometres high on Jaladhi, with Neela holding it up as her first act as Bound in Chapter 2. Pitched, not answered.
