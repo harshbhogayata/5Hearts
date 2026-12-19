@@ -91,7 +91,7 @@
 - Skinny, all elbows, always wet. A gap-toothed grin and wild curls.
 - A child's dive skin, cheap and new-made, already too short at the wrists and ankles. The knees are patched with offcuts from Neela's repairs.
 - No helmet. Children learn on one breath. At the Gate in Chapter 1 he wears the cargo carrier's sealed emergency hood, far too big for him.
-- **In Mahanagar (Chapter 6):** seamless city clothes that fit perfectly the first time. It's the first thing he has owned that fits, and he still looks wrong in it. His hand stays in his pocket, on Bhairav's wooden fish.
+- **In Mahanagar (Chapter 6):** seamless city clothes that fit perfectly the first time. It's the first thing he has owned that fits, and he loves it. His hand still goes to his pocket, to Bhairav's wooden fish.
 
 ### Bhairav
 

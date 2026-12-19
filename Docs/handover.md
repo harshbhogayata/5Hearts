@@ -1,4 +1,4 @@
-# Handover: 19 December 2026 (second session, after the fourth story review)
+# Handover: 19 December 2026 (second session, after the fifth story review)
 
 What a new Claude session needs to pick up Five Hearts without rereading the old chats.
 
@@ -6,7 +6,8 @@ What a new Claude session needs to pick up Five Hearts without rereading the old
 
 - **Five Hearts:** a cinematic, choice-driven story game in Unreal Engine 5.9, in two parts. The first release is Part One (a prologue and 5 chapters) plus a 2.5-minute trailer, aimed at the owner's portfolio and later Steam.
 - **Where things are:**
-  - [story.md](story.md): the two-part story (draft 6).
+  - [story.md](story.md): the two-part story (draft 7).
+  - [bible/key-scenes.md](bible/key-scenes.md): six key scenes in full dialogue.
   - [bible/rulebook.md](bible/rulebook.md): the world's rules, look and scale, and timeline.
   - [bible/characters.md](bible/characters.md): wants, wounds, secrets and arcs.
   - [bible/setups-and-payoffs.md](bible/setups-and-payoffs.md): every setup, payoff, quiet scene and goosebumps moment.
@@ -15,7 +16,7 @@ What a new Claude session needs to pick up Five Hearts without rereading the old
   - [image-prompts.md](image-prompts.md): concept-art prompts.
   - [game-design.md](game-design.md): older design notes, partly out of date.
 - **Pages the owner reads on their phone** (claude.ai artifacts, private to the owner):
-  - The whole story as a Claude doc, for feedback ("Five Hearts: the story", draft 6): https://claude.ai/artifact/AwxSy6mFYPpSTqVeHrV69f
+  - The whole story as a Claude doc, for feedback ("Five Hearts: the story", draft 7; the key scenes are its second tab): https://claude.ai/artifact/AwxSy6mFYPpSTqVeHrV69f
   - Story bible: https://claude.ai/artifact/N1Z55Fb3cy21K4eyHHujHw
   - Image prompts: https://claude.ai/artifact/1ArCgigie6tLSYKxwMW619
   - Story draft 3 with the rejected code sketches: https://claude.ai/artifact/VvguQh7Nw3SbfQ3BmJpEm3
@@ -83,13 +84,25 @@ The owner pasted two more critiques and said yes to all the fixes, then asked fo
 28. **Chapter 1 reworked** to be playable: five small choices, named townsfolk, the sea god revealed eye first, about 15% without player control.
 29. **Costumes:** technology that shows the life lived, per-world tech table, faces bare at home. The old looks moved to [archive/character-look-rejected.md](archive/character-look-rejected.md).
 
+## Decisions from the fifth review (19 December)
+
+Two more critiques; the owner said yes to all and asked for draft 7, plus the six key scenes in full dialogue.
+
+30. **The ending:** Neela asks the fire bird before freeing it. It wants freedom and time; "I would have kept them warm. Not endless day." The player holds the city up while the chains open one at a time, the sea refuses to hold past the bird's limit, and she lets go gently. The city falls because the Heartwell was built for one god; most people get out. Vasundhara is chosen because she finally came down to look.
+31. **Vasundhara recalibrated:** Shamsher burned the town on his own; at the Gate she improvises a bet rather than planning it; the Long Dimming is defined (40 years of rationing, a real chance of famine) and she re-runs it every year; her best scene is the Ch 10 visit after she has won. Whether she listens builds from Neela's whole record.
+32. **Bhairav:** the killing was planned for months; the night before he could have stopped. He takes Varun because the wave scared him. Neela learns about Kiran from Dhruv in Ch 10; Bhairav confesses the rest in the tunnels.
+33. **Ch 3 is the player's act:** command the wave now or hold back; Kavi dies either way.
+34. **Mahanagar splits from within** in Ch 11 (the Long Dimming engineers, captains refusing orders, citizens defending the Heartwell).
+35. **Smaller fixes:** the desert family; Varun loves Mahanagar; the root elephant keeps everything; Girish's lines restored; Ch 10 is the longest chapter; Mohan never forgives; quirks kept only where they make scenes; "every kind option costs something" removed; three lights, not five.
+36. **Key scenes written:** The Wave, the desert family, tea with Girish, Vasundhara after victory, Bhairav's confession, the Heartwell. An independent check found no serious contradictions after fixes.
+
 ## Open questions for the owner
 
 1. **Character look:** keep iterating on Neela in the new direction. (The owner switched to world images for the rest of this session.) The owner was asked for two or three images that are "100 out of 100" for them, which would help a lot.
 2. **Look test:** should the first Unreal look test be an underwater shallows scene with Neela instead of the desert? (Asked, not answered.)
 3. **Laptop:** which GPU and how much RAM? Epic recommends 32 GB RAM and an 8 GB+ DirectX 12 card for Unreal 5.9; Lumen and Nanite need roughly an RTX 2000-series or newer.
 4. **Brev machine:** not deployed. `five-hearts-unreal`, GCP L4 Mumbai, 300 GB disk, about $1.13/hr. Deploying also consents to sharing deployment details with Google Cloud, so get an explicit yes. A cloud session can't reach the owner's Chrome, so they'd click Deploy themselves or use the desktop app.
-5. **Draft 6 review:** the owner is reviewing it in the Claude doc. The latest independent critique says Chapter 1 is ready to build, and Chapters 2 to 12 need one-page beat sheets (minutes and powers on or off) before detailed breakdowns.
+5. **Draft 7 review:** the owner is reviewing draft 7 and the key scenes in the Claude doc. The latest independent critique says Chapter 1 is ready to build, and Chapters 2 to 12 need one-page beat sheets (minutes and powers on or off) before detailed breakdowns.
 6. **Older story ideas, never explicitly approved:** the Salt Strike and Kiran, Shamsher as a Sonagarh survivor, the spires built from Jaladhi salvage, Varun as Heart-touched, Kamala and the Listeners, Zoya absorbing Ishaan's role, Ratnapuri and the Gate.
 7. **The old Claude doc:** update it or retire it?
 8. **The Held Sea:** a standing wall of water kilometres high on Jaladhi, with Neela holding it up as her first act as Bound in Chapter 2. Pitched, not answered.
