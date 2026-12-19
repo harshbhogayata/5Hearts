@@ -170,4 +170,4 @@ The plan for what gets planted and paid off is in [bible/setups-and-payoffs.md](
 | Halim | Sonagarh |
 | The palace in Mahanagar | The Chancellery |
 | The net-mender, boat painter and crew chief | Revati, Mohan and Dhruv |
-| New characters | Senapati Shamsher, Kiran (Neela's late husband), Kamala, Kavi (Mohan's son), Tara (Varun's friend) |
+| New characters | Senapati Shamsher, Kiran (Neela's late husband), Kamala, Kavi (Mohan's son), Tara (Varun's friend), Tejas (a young hunter) |
