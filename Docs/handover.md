@@ -6,7 +6,7 @@ What a new Claude session needs to pick up Five Hearts without rereading the old
 
 - **Five Hearts:** a cinematic, choice-driven story game in Unreal Engine 5.9, in two parts. The first release is Part One (a prologue and 5 chapters) plus a 2.5-minute trailer, aimed at the owner's portfolio and later Steam.
 - **Where things are:**
-  - [story.md](story.md): the two-part story (draft 9, structure locked). [draft-9-plan.md](draft-9-plan.md) records the locked elements and the reasoning.
+  - [story.md](story.md): the two-part story (draft 10, the locking draft). [draft-9-plan.md](draft-9-plan.md) records the locked elements and the reasoning.
   - [bible/key-scenes.md](bible/key-scenes.md): six key scenes in full dialogue.
   - [bible/rulebook.md](bible/rulebook.md): the world's rules, look and scale, and timeline.
   - [bible/characters.md](bible/characters.md): wants, wounds, secrets and arcs.
@@ -16,7 +16,7 @@ What a new Claude session needs to pick up Five Hearts without rereading the old
   - [image-prompts.md](image-prompts.md): concept-art prompts.
   - [game-design.md](game-design.md): older design notes, partly out of date.
 - **Pages the owner reads on their phone** (claude.ai artifacts, private to the owner):
-  - The whole story as a Claude doc, for feedback ("Five Hearts: the story", draft 9; the key scenes are its second tab, "Key scenes", in the tab list on the left): https://claude.ai/artifact/AwxSy6mFYPpSTqVeHrV69f
+  - The whole story as a Claude doc, for feedback ("Five Hearts: the story", draft 10; the key scenes are its second tab, "Key scenes", in the tab list on the left): https://claude.ai/artifact/AwxSy6mFYPpSTqVeHrV69f
   - Story bible: https://claude.ai/artifact/N1Z55Fb3cy21K4eyHHujHw
   - Image prompts: https://claude.ai/artifact/1ArCgigie6tLSYKxwMW619
   - Story draft 3 with the rejected code sketches: https://claude.ai/artifact/VvguQh7Nw3SbfQ3BmJpEm3
@@ -124,6 +124,17 @@ The owner pasted three reviews of draft 8 (story, scenes, full critique), then s
 53. **Smaller fixes:** joy ride and a small refusal in Ch 2; the platform team-up in Ch 5; Girish's political argument and a real intervention choice; the pilot moves to Ch 8; Vasundhara admits her city runs on its Heart; Varun decides for himself; Dhruv lives; the Crown has two versions; the still world after a Silence is beautiful, not grey.
 54. **Seven key scenes**, the Heartwell in three parts. Two independent checks; all serious issues fixed.
 
+## Draft 10 (19 December): the locking draft
+
+The ninth review (9.4/10) recommended locking; the owner asked for a full pass of my own plus its fixes. Draft 10 adds:
+
+55. **Ten-hour target** with per-chapter times in plan.md (the Quiet about 85 minutes); the uniform 30 to 45 minutes is retired, and CLAUDE.md now says Part One is about four hours.
+56. **The long night's mechanics:** Neela's first act is shutting off the extraction, so everything the bird gives after that is free; the links then come out one by one.
+57. **Why nobody evacuated in the month before the war:** Vasundhara still held most of the city, millions would rather fight than leave, and the corridors only open from inside.
+58. **Ira:** players who pour everything into the eastern ring save a ward and the nurse who sat with her, though no open-handed effort can make sure of Ira; Varun breaks his promise to her by telling his mother about the heartbeats.
+59. **My own finds:** the Ch 1 posters now offer a reward for the hunted Bound of Aranya (Pallav's face), since a general bounty on Bound made no sense in a Bound king's market; the Ch 2 offer includes Mahanagar's reward, which Gopal counts in Ch 3; the pilot's repair schedule is what Zoya uses at the Gate; Ira's line comes after Varun hears the heartbeats.
+60. **Setups:** "What the early chapters must earn" table, and the per-chapter lock checklist in plan.md.
+
 ## Open questions for the owner
 
 1. **Character look:** keep iterating on Neela in the new direction. (The owner switched to world images for the rest of this session.) The owner was asked for two or three images that are "100 out of 100" for them, which would help a lot.
@@ -137,7 +148,7 @@ The owner pasted three reviews of draft 8 (story, scenes, full critique), then s
 
 ## How the owner likes to work
 
-- **Lock as we go (agreed 19 December).** Each piece of work gets one review from the owner and one round of fixes. If the owner is satisfied, it is locked, and only something critical reopens it. Then we move to the next piece. The story itself is on its final round (draft 9.1, from the eighth review), waiting for the owner's last check.
+- **Lock as we go (agreed 19 December).** Each piece of work gets one review from the owner and one round of fixes. If the owner is satisfied, it is locked, and only something critical reopens it. Then we move to the next piece. The story is at draft 10, the locking draft (the owner asked for one more full pass with the ninth review; that reviewer recommended locking). Next is Chapter 1 in full production detail, under the same rule.
 - **Short messages:** they read on a phone. Explain in plain words by what things do.
 - **No pop-up question cards.** They lose the context; ask in the chat instead.
 - **Check facts before stating them, and ask before deciding for them.** They don't mind questions.
