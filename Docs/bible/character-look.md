@@ -147,13 +147,13 @@
 
 ### Raja Girish
 
-**What it tells us:** he's a king who wants to feel his mountain more than he wants to be warm.
+**What it tells us:** he's a king who has never had to think about being warm, because his yak keeps him warm, and who wants to feel his mountain.
 
 - 91, but he looks about seventy (Bound age slowly). Thin and upright. Frost-white Bound lines across his face. A neat white beard.
 - A big, old Himavat suit: deep insulated volumes, joints that expand, warm chambers glowing amber through the shell. It's the same pattern he has worn for seventy years, kept by the same family of makers.
 - A walking staff.
-- His hood is always down. He likes the wind on his face, because through it he feels the mountain breathe.
-- **After the Silence (Chapter 8):** the mountain stops breathing and he feels nothing. For the first time he pulls the hood up.
+- His hood is always down. He has never felt the cold, and he likes the wind on his face, because through it he feels the mountain breathe.
+- **After the Silence (Chapter 8):** the mountain stops breathing, and for the first time in seventy years he feels the cold. He pulls the hood up.
 
 ### Zoya
 
