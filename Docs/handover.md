@@ -135,6 +135,10 @@ The ninth review (9.4/10) recommended locking; the owner asked for a full pass o
 59. **My own finds:** the Ch 1 posters now offer a reward for the hunted Bound of Aranya (Pallav's face), since a general bounty on Bound made no sense in a Bound king's market; the Ch 2 offer includes Mahanagar's reward, which Gopal counts in Ch 3; the pilot's repair schedule is what Zoya uses at the Gate; Ira's line comes after Varun hears the heartbeats.
 60. **Setups:** "What the early chapters must earn" table, and the per-chapter lock checklist in plan.md.
 
+## Chapter 1 script (19 December)
+
+The owner forwarded the reviewer's approval: draft 10 is locked, start Chapter 1, about 40 minutes, with five priorities (Jaladhi as home, Neela good company, Varun a real nine-year-old, Kavi memorable without marking him, an unforgettable sea god entrance) and a skip test (skip every optional conversation and still feel Chapter 3). The full script is [chapters/01-still-water.md](chapters/01-still-water.md). A writer drafted it, an independent script editor reviewed it (six world slips, a single comic register, Neela always right, Varun never a pain), and draft 2 fixes all of it. Runtimes: critical path about 36½ minutes, average about 40½, everything about 47½. Six open questions for the owner are at the end of the script. It's also the "Chapter 1" tab of the story doc. Next: the owner's one review, one fix round, then lock, then the Ink file.
+
 ## Open questions for the owner
 
 1. **Character look:** keep iterating on Neela in the new direction. (The owner switched to world images for the rest of this session.) The owner was asked for two or three images that are "100 out of 100" for them, which would help a lot.
@@ -148,7 +152,7 @@ The ninth review (9.4/10) recommended locking; the owner asked for a full pass o
 
 ## How the owner likes to work
 
-- **Lock as we go (agreed 19 December).** Each piece of work gets one review from the owner and one round of fixes. If the owner is satisfied, it is locked, and only something critical reopens it. Then we move to the next piece. The story is at draft 10, the locking draft (the owner asked for one more full pass with the ninth review; that reviewer recommended locking). Next is Chapter 1 in full production detail, under the same rule.
+- **Lock as we go (agreed 19 December).** Each piece of work gets one review from the owner and one round of fixes. If the owner is satisfied, it is locked, and only something critical reopens it. Then we move to the next piece. The story is at draft 10, the locking draft (the owner asked for one more full pass with the ninth review; that reviewer recommended locking). Chapter 1's full script is now written (draft 2) and waiting for its one review, under the same rule.
 - **Short messages:** they read on a phone. Explain in plain words by what things do.
 - **No pop-up question cards.** They lose the context; ask in the chat instead.
 - **Check facts before stating them, and ask before deciding for them.** They don't mind questions.

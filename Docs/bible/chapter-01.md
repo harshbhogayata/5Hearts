@@ -1,5 +1,7 @@
 # Prologue and Chapter 1: Still Water
 
+This is the beat plan. The full production script, with every line, optional conversation, sound cue and choice, is in [chapters/01-still-water.md](../chapters/01-still-water.md), and where the two differ, the script wins.
+
 About 35 minutes: a 2-minute prologue, then 33 minutes of Chapter 1. Times are targets. Where the player is in control, the time is how long an average player takes. The game is now about ten hours, and chapters vary in length; [plan.md](../plan.md) sets Chapter 1's target at 40 minutes. This plan comes in under that, which leaves room for optional conversations and whatever playtests add.
 
 **What this chapter does:** builds love before anything breaks. It makes the town a place full of people the player knows by name, because in Chapter 3 they sell Neela and some of them drown in her wave. Five small choices show who this Neela is. It ends on the first miracle.
