@@ -1845,7 +1845,7 @@ He can't finish. Sheru presses her head into his chest.
 
 **THE ROOT ELEPHANT:** *Not him. I keep him.*
 
-*The sea: a child diving for joy. A drowned palace door it wouldn't go through, and a crate of copper still inside.*
+*The sea: a child diving for joy. A drowned palace door it wouldn't go through, and the scrape on the floor where a crate of copper used to be.*
 
 **THE SEA:** *Ask me.*
 

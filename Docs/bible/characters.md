@@ -99,7 +99,7 @@ Each main character gets: what they want, the wound underneath, their secret, ho
 - **Change:** none. He's the fixed point the others move around.
 - **Voice:** soft-spoken and polite.
 - **When cornered:** he stays polite and literal. He answers exactly the question he was asked.
-- **First scene:** Chapter 1, a shadowed man on the Mahanagar ship, humming. First full scene: the Tide Festival, as the Chancellor's head of security. When the hunt starts, he recognises Neela: "The striker's widow."
+- **First scene:** Chapter 1, a shadowed man on the Mahanagar ship, humming. At the Tide Festival he's the Chancellor's head of security, visor down, never singled out. First full scene: the hunt that night, when he steps onto Neela's deck humming and recognises her: "The striker's widow."
 - **Key scene:** Chapter 5, face to face with an exhausted Rani Kesar. He hums; she sings the next line. Both understand.
 - **Last scene:** the duel with Neela in the war. He has never been convinced by Kesar's redemption: "She died for one child. She buried forty thousand." Neela's power comes back mid-fight, and the player chooses whether she kills him or spares him. Spared, he stands beside Vasundhara at the core. When she cancels the order to chain the bird again, he reaches for it himself, and Neela has to stop him with her bare hands while the fire climbs. Killed, he isn't there, and Vasundhara comes alone, and remembers.
 

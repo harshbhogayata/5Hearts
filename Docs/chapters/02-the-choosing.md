@@ -1,6 +1,6 @@
 # Chapter 2: The Choosing
 
-Draft 2 for review, built on the locked story (draft 10).
+Draft 3, the locking draft: built on the locked story (draft 10), after the owner's review and one fix round. It locks when the owner approves it.
 
 This is the full production script for Chapter 2: every line, every optional conversation, what the player does, what they hear, what power Neela has, and what the game remembers. It follows story.md's Chapter 2, the approved ten-beat plan and the owner's notes on it, and picks up from the locked Chapter 1 (draft 3) and its Ink. "Continuity check", near the end, lists what was checked and what's new.
 
@@ -12,9 +12,9 @@ This is the full production script for Chapter 2: every line, every optional con
 
 Estimated from line counts, scene by scene.
 
-- **Critical path** (skips every optional conversation and object): about **39 minutes**.
+- **Critical path** (skips every optional conversation and object): about **40 minutes**.
 - **Average** (about a quarter of the optional content, about half of it in the joy ride, and a retry or two): about **46 minutes**.
-- **Everything** (all optional content, no failures): about **49 minutes**.
+- **Everything** (all optional content, no failures): about **50 minutes**.
 
 The approved plan aimed at about 45, with 47 to 48 allowed. The average is close; "Everything" runs a little over, almost all of it in the joy ride.
 
@@ -34,12 +34,22 @@ The critical path: festival morning, the race, the honoured guest, the Standing 
 
 ### The two hands, on one button
 
-Written to the proposal in open question 1, and consistent with Chapter 3's key scene, where a panicked second press, or a scream during a hold, becomes the command.
-- **One button holds the sea.** Hold it to keep a current, carry a boat, lift something, or shield someone.
-- **Ask:** hold, and wait for the sea's rhythm. The water pulses, once, twice, and answers on the third. Neela's hand is open.
-- **Command:** press again without waiting, or press hard (a full squeeze on a pressure-sensitive trigger). It's instant, and twice as big. Neela's hand closes.
+The owner's decision (draft 3). It fits story.md's "one button" and the rulebook's Chapter 3 wave.
+- **One sea button holds the sea.** Hold it to keep a current, carry a boat, lift something, or shield someone.
+- **Ask:** a normal press, held, at any depth. Neela's hand is open. The water pulses, once, twice, and the sea answers on the third.
+- **Command:** a quick tap, then a fresh press before the answer arrives. Neela's hand closes. It's instant, and twice as big.
+- **Pressure shortcut,** optional and calibrated per player: a full squeeze on a pressure-sensitive trigger commands. It's off unless the player turns it on.
+- **Toggle mode** (accessibility): a tap starts the hold and the next tap releases it. The command gets its own remappable input.
+- **What clears a half-made command:** a release used to leap, a completed ask, an interrupted hold, and a scene transition all clear any pending second press, so a command never carries over by accident.
+- **Diving** has its own input, separate from the sea button.
+- **One gesture is taught,** with a prompt in the player's own input: "Tap [sea], then press it again before the sea answers." In toggle mode, "Press [command]."
 - While riding, one finished ask or command is one surge.
-- The command isn't live until scene 11. Before that, in the Held Sea and the hunt, pressing again just keeps holding.
+- **The command isn't live until scene 11.** Before that, in the Held Sea and the hunt, a tap and a fresh press, or a full squeeze, still asks. Nothing before scene 11 counts or reads as a fist, and a player can decline the command in scene 11 and never use one.
+
+**For later chapters.**
+- **Chapter 3, the wave:** the fist belongs to Neela even if the player never presses again. If they don't, she closes her hand herself a breath later (rulebook).
+- **Chapter 9:** needs a real release of the hold, not a timeout.
+- **Chapter 12, the refusal:** clear every buffered input first, then require a fresh, distinct force action. Neither a continuing squeeze nor switching a toggle off can count as force.
 
 ### Power, scene by scene
 
@@ -47,13 +57,13 @@ Written to the proposal in open question 1, and consistent with Chapter 3's key 
 - **Instinct** (Bound, an open hand, not counted): 5, the Held Sea.
 - **On, unused** (the connection whole, nothing to do with it): 6, 7, 9, 10, 12, 17. In the broadcast the player simply has no prompts.
 - **Weak** (a new Bound is weakest in the first days, and the sea's rhythm comes slow; not counted): 8, the hunt.
-- **Taught, not counted:** 11, the first night. Practice.
-- **Directed and counted:** 13, the joy ride; 15 and 16, the spire and the rescue.
+- **Taught, not counted:** 11, the first night. Practice; the command is offered once, and can be declined.
+- **Directed and counted:** 13, the joy ride (from the race to the first finger launch); 15 and 16, the spire and the rescue.
 - **Declined:** 14, the crate. The request is a prompt of its own, an open hand, and the sea won't go in.
 
 ### How much you play
 
-The player has no control for about a minute and a quarter in all: the king's fall and the stillness (4), the colour flooding back and the cut to Bhairav (5), and Bhairav's four movements in the hunt (8). The broadcast (7) is about two minutes of look-only. Together that's about 7% of the average. The first pick comes at about 5 minutes (3); the first logged choice, where Bhairav sleeps, at about 22 (11). Until then the choices are in the player's hands: reaching for Varun, holding, how fast to lower the sea. The joy ride is the longest stretch of free play in Part One so far.
+The player has no control for about a minute and a half in all: the king's fall and the stillness (4), the colour flooding back and the cut to Bhairav (5), Bhairav's four movements in the hunt (8), and the wide shot before the rescue (16). The broadcast (7) is about two minutes of look-only. Together that's about 8% of the average. The first pick comes at about 5 minutes (3); the first logged choice, where Bhairav sleeps, at about 22 (11). Until then the choices are in the player's hands: reaching for Varun, holding, how fast to lower the sea. The joy ride is the longest stretch of free play in Part One so far.
 
 ### How the owner's notes are met
 
@@ -63,9 +73,9 @@ The player has no control for about a minute and a quarter in all: the king's fa
 - **(c) The player can't drown the town.** Letting go early makes the wall shudder and lean; her hand comes back up by itself. Lowering too fast makes a slap and some swamped lanterns, never a capsized boat.
 - **(d) Bhairav's relief starts at recognition, and it reads as "not the boy".** The cut to him comes the moment the sea rises around her, before the harbour drains. His eyes go first to the boy on Revati's boat, then to the woman with the sea climbing around her, and his knees go. The second cut, during the hold, finds him still holding the rail.
 
-**The joy ride (scene 13).** About six and a half minutes on the critical path and nine and a half on average. After a race with Kavi (under the drowned street, into an avenue below it nobody has ever reached on one breath, through a school of silver fish; "That doesn't count!" "Row faster."; "The fish won."), the harbour opens. Tara's turn, the old fisherman's ride home ("Same time tomorrow?" "Same time.") and a line of whooping divers come in any order. After any two, a ride round all three kings builds into the finale: up the third king's arm, through its fingers, and into the air over the whole town, where Neela laughs properly, and then says "Again." Three things work anywhere: leap off a crest, raise a ramp or an arch, lift any boat on a mound of water. Optional: splash Kavi (only Kavi gets wet), Gopal's cup from when he was twelve, the Chapter 1 tower's deepest floors, lifting the kids' boats. Neela sings the haul song and gets told not to. Commanding is a thrill (instant, twice as big, glassy water, drums and wind); Varun whoops at the first one, and only afterwards goes quiet, without a word. Then the crate (14): the sea swirls at the palace door like a dog that won't go into the dark, nobody minds, she dives for it herself, and the scene ends on a laugh.
+**The joy ride (scene 13).** About six minutes on the critical path and nine on average. After a race with Kavi (under the drowned street, into an avenue below it nobody has ever reached on one breath, through a school of silver fish; "That doesn't count!" "Row faster."; "The fish won."), the harbour opens. Tara's turn, the old fisherman's ride home ("Same time tomorrow?" "Same time.") and a line of whooping divers come in any order. After any two, a ride round all three kings builds into the finale: up the third king's arm, through its fingers, and into the air over the whole town, where Neela laughs properly, and then says "Again." Three things work anywhere: leap off a crest, raise a ramp or an arch, lift any boat on a mound of water. Optional: splash Kavi (only Kavi gets wet), Gopal's cup from when he was twelve, the Chapter 1 tower's deepest floors, lifting the kids' boats. Neela sings the haul song and gets told not to. Commanding is a thrill (instant, twice as big, glassy water, drums and wind); Varun whoops at the first one, and only afterwards goes quiet, without a word. The scored part ends at the first finger launch; after that the harbour stays open, Dhruv's hail never interrupts anything, and the player heads north when they choose. Then the crate (14): the sea swirls at the palace door like a dog that won't go into the dark, nobody minds, she dives for it herself, and the scene ends on a laugh.
 
-**Ratnakar has a personality before he dies (3, 4).** Showy: his voice carried across the harbour by the water itself; "She refuses me! Somebody bring her a fish!" Fond of the sea in his way: "Up, my girl. *Up.*" Cruel: he flips a fishing boat for fun and laughs. Human: he remembers the trumpet player has missed one note for forty years, and wants to hear him hit it. He dies in the middle of the tune, with his fist clenched.
+**Ratnakar has a personality before he dies (3, 4).** Showy: his voice carried across the harbour by the water itself; "She refuses me! Somebody bring her a fish!" Fond of the sea in his way: "Up, my girl. *Up.*" Cruel: he flips a fishing boat for fun and laughs. Human: he remembers the trumpet player has missed one note for forty years, and wants to hear him hit it. He dies in the middle of the tune, on the trumpet player's inhale, with his fist lifted one beat higher. From the steps it reads by his silhouette and by his voice cutting out of everyone's ear.
 
 **Vasundhara's first impression (3, 5, 6, 7).** She rows herself in and declines the king ("After I've seen your market, Majesty."). She ties the first knot every Jaladhi child learns without looking, and nobody remarks. She kneels in her boat to Varun's height, gives him a sweet, and makes him laugh ("Usually whoever cheats best."). In the truth branch he won't take it until he's looked at Neela, and she says "Your mother can say no." She learns Tara's name and later gives her a sweet by it. She knows Revati's mast step is cracked, and what to wedge it with. She tells Neela only that the king put her village under, "Before your first dive": the rest is Chapter 10's. At the Choosing she never raises her voice: she picks up a child, says "Up," and people follow her. Afterwards: "Sit down, before you fall down." Her broadcast is honest about what she saw, and hard to argue with.
 
@@ -80,13 +90,13 @@ The player has no control for about a minute and a quarter in all: the king's fa
 - *Neela isn't always right:* in the hunt her power wrecks her own landing, comes too late, and she can't protect Varun alone; she breaks her own rule ("I said nowhere deep without me."); she sings, and is told not to.
 - *Varun is a real pain:* he nearly blurts the secret and has a lying face; he drops Revati's bowl in the sea to make her use it; "You said with you"; he sulks when Tara gets a turn and when he's sent home.
 - *Kavi* is in four scenes of the critical path, has a good time in all of them, is never at risk, never held on, and never soaked by the sea except on his own head, if the player chooses. His boat has a lantern on its bow.
-- *Every playable stretch* says what the player does, and what happens if it goes wrong. The two hands are taught on screen once each, with a prompt and a clear before-and-after in the water, and neither is punished on screen.
+- *Every playable stretch* says what the player does, and what happens if it goes wrong. The two hands are taught on screen once each, with a prompt and a clear before-and-after in the water. The command is offered, never required, and neither hand is punished on screen.
 
 ### The skip test
 
 **The test:** someone who skips everything optional must still feel Chapter 3.
 
-**The answer:** they do. On the critical path alone they hear the offer on the Palm and the voice in the crowd that says "Never again. Did she say never?"; watch Dhruv kneel first and later raise a cup to her; see Mohan not lift his brush, then lift it; are ordered about by Revati, and watch her frown at Tara's tin; laugh at Gopal and his crab; race Kavi and hear him tell the story; watch Bhairav move in, burn the rice and teach Varun to breathe; meet Shamsher's politeness and his hum; learn both hands, and feel how fast and how big the fist is; hear that the town's divers were paid to bolt the spire down; save eight people and see what the second group lost; and end on a night when the whole town loves her. Day 3 is the next morning.
+**The answer:** they do. On the critical path alone they hear the offer on the Palm and the voice in the crowd that says "Never again. Did she say never?"; watch Dhruv kneel first and later raise a cup to her; see Mohan not lift his brush, then lift it; are ordered about by Revati, and watch her frown at Tara's tin; laugh at Gopal and his crab; race Kavi and hear him tell the story; watch Bhairav move in, burn the rice and teach Varun to breathe; meet Shamsher's politeness and his hum; learn to ask, and, if they choose to, feel how fast and how big the fist is; hear that the town's divers were paid to bolt the spire down; save eight people and see what the second group lost; and end on a night when the whole town loves her. Day 3 is the next morning.
 
 ---
 
@@ -98,7 +108,7 @@ The player has no control for about a minute and a quarter in all: the king's fa
 
 **0:00 to 2:20 · about 2½ minutes · critical path 2:05**
 
-**Where and when.** Day 1, early morning, golden. Neela's house, then over the rope bridges to Revati's boat at the bottom of the market's water steps. The town is dressed for the Tide Festival: paper fish lanterns on every rail, bunting of folded paper fish strung between the kings' shoulders, every boat's eyes freshly painted. Kids in their cleanest dive skins. The band is warming up on its platform up the market's first finger.
+**Where and when.** Day 1, early morning, golden. Neela's house, then over the rope bridges to Revati's boat at the bottom of the market's water steps. The town is dressed for the Tide Festival: paper fish lanterns on every rail, bunting of folded paper fish strung between the kings' shoulders, nearly every boat's eyes freshly painted. Kids in their cleanest dive skins. The band is warming up on its platform up the market's first finger.
 
 **In and out.** In: from black, the morning after the Gate. Out: a drum from the harbour; the young divers' race is starting (scene 2).
 
@@ -177,7 +187,7 @@ Out on the water, people are already telling last night's other story.
 **If alone:** Dhruv, poling past, to someone who's asked: "A current. That's all it was. A current."
 
 **Optional.** All missable.
-- **Mohan's slipway.** Stop and look at the new eyes. Every one matches. **NEELA:** You didn't sleep. **MOHAN:** Festival. He goes back to sleep on the stool.
+- **Mohan's slipway.** Stop and look at the new eyes. Every new pair matches. Kavi's surprised boat, tied at the end, still has one eye higher than the other. **NEELA:** You didn't sleep. **MOHAN:** Festival. He goes back to sleep on the stool.
 - **The bridges.** A kid runs past with a lantern bigger than he is. Another one, behind him: "That's *mine*." They don't stop.
 - **Gopal's boat,** setting up below the steps.
 
@@ -410,7 +420,7 @@ For the team: Vasundhara's collar stays closed all chapter, and her half of the 
 
 ### 4. The Standing Tide
 
-**6:25 to 8:20 · about 2 minutes · critical path 1:50**
+**6:25 to 8:25 · about 2 minutes · critical path 1:55**
 
 **Where and when.** Mid-afternoon, the market steps and the whole harbour. The festival's peak: the whole town on boats, steps and bridges, a paper fish lantern in every hand. The band on its platform. Neela on the steps with Vasundhara beside her. Varun and Tara have climbed onto Revati's boat for a better view, with Revati holding the back of Tara's coat.
 
@@ -418,7 +428,7 @@ For the team: Vasundhara's collar stays closed all chapter, and her half of the 
 
 **Power.** None until the end.
 
-**You play.** Watch the king's show. Light and release your lantern when the band reaches the tune (press). The camera is yours to look around until the stillness.
+**You play.** Watch the king's show from the steps. Light and release your lantern when the band reaches the tune (press). The camera is yours to look around until the stillness.
 
 **The scene.**
 
@@ -450,13 +460,15 @@ The trumpet player freezes.
 
 **RATNAKAR** *(delighted)*: Last night! Then give it to me! Give it to me now! *(to the harbour)* Lanterns!
 
-The band starts the tune. All over the harbour, people light their paper fish. *Light yours, and let it go.* Neela's rises with the rest. Varun's, which he folded himself, rises sideways.
+The band starts the tune. All over the harbour, people light their paper fish. *Light yours, and let it go.* On the steps, Neela's rises with the rest. Just below her, on Revati's boat, Varun's, which he folded himself, rises sideways.
 
-Hundreds of glowing paper fish climb into the afternoon air over the standing water. The tune climbs toward its high note. The trumpet player fills his cheeks.
+Hundreds of glowing paper fish climb into the afternoon air over the standing water. Far across the harbour, at the black ship's bow, the king has had his fist up since the band began, and his laughter comes across the water, close in everyone's ear. People around him on the dais: his guard, and a tall shape behind him.
 
-Far across the harbour, at the black ship's bow, the king stands with his fist up, laughing. People around him on the dais: his guard, and a tall shape behind him.
+The tune climbs toward its high note. The trumpet player draws a huge breath. On that breath, the king lifts his fist one beat higher.
 
-The king stops laughing. His fist clenches, harder than it has all day, white at the knuckles, and he folds forward over the rail with it still clenched.
+His laughter stops in everyone's ear, mid-breath, as if a door had shut.
+
+At the bow, his silhouette folds forward over the rail.
 
 *Nobody sees why.*
 
@@ -468,11 +480,11 @@ A paper lantern hangs motionless in the air over the water. The trumpet player's
 
 **Sound and music.** Festival band, the crowd, the king's voice. The Standing Tide makes no sound at all: under the cheering, the sea goes silent. When the world stops, every sound stops with it, music included. Not a fade: a cut to nothing.
 
-**Camera.** The king's death is small and far away: a figure at a ship's bow, a fist clenching. Don't cut closer. The stillness holds on two things: one lantern in the air, and the trumpet player's full cheeks.
+**Camera.** Before the stillness, keep both sides of the festival in frame: Neela on the steps, Varun on Revati's boat just below her with his sideways lantern. The king's death is small and far away, and it has to read by two things only: his silhouette at the bow, the raised fist going one beat higher and then folding, and his voice going out of everyone's ear. No detail of his hand or face could carry across a harbour, so don't cut closer. The stillness holds on two things: one lantern in the air, and the trumpet player's full cheeks.
 
-For the team: how the killing is done, so Chapter 6's memory can stage it inside this blocking. Bhairav stands behind the king on the dais. When the king lifts his fist for the high note, Bhairav steps in close, the way a champion steadies his king, and puts a thin blade under the raised arm, between the plates, from behind. His cloak hides it. He takes the king's weight and lets him fold over the rail. From the steps it's a fist clenching and a man leaning. Nobody sees the blade, and this chapter never shows it.
+For the team: how the killing is done (the owner's decision), so Chapter 6's memory can stage it inside this blocking. Bhairav stands behind the king on the dais. The king's fist is already raised when the music starts. On the trumpet player's inhale he lifts it one beat higher, and that is Bhairav's moment: he steps in close, the way a champion steadies his king, and puts a thin blade under the raised arm, between the plates, from behind. His cloak hides it. He takes the king's weight and lets him fold over the rail, the fist still closed. Chapter 6 repeats that exact gesture, the fist going one beat higher, seen from the deck. From the steps it's a silhouette and a voice cutting out. Nobody sees the blade, and this chapter never shows it.
 
-**If it goes wrong.** Nothing can. If the player doesn't release the lantern, Varun does it for her.
+**If it goes wrong.** Nothing can. If the player doesn't release the lantern, the wind pulls it free of Neela's hand.
 
 **Remembered.** Nothing.
 
@@ -480,7 +492,7 @@ For the team: how the killing is done, so Chapter 6's memory can stage it inside
 
 ### 5. The Held Sea
 
-**8:20 to 10:10 · about 2 minutes · critical path 1:40**
+**8:25 to 10:20 · about 2 minutes · critical path 1:45**
 
 **Where and when.** The same moment, on the market steps. The harbour packed with boats; the black ship at the Palm with the dead king on its bow; the ring of standing water round the Palm; the open sea beyond the harbour mouth.
 
@@ -488,7 +500,7 @@ Why this Choosing is so violent: the sea is flinching. For forty years Ratnakar 
 
 **In and out.** In: no cut from the stillness. Out: the sea settles, and the music arrives (scene 6).
 
-**Power.** Neela is Bound from the first second of this scene. Her first act is instinct, with an open hand. Not counted (see "Heart values"). The command (pressing again, or hard) isn't live yet: whatever the player does with the button, her hand stays open.
+**Power.** Neela is Bound from the first second of this scene. Her first act is instinct, with an open hand. Not counted (see "Heart values"). The command isn't live yet: a tap and a fresh press, or a full squeeze, still asks. Whatever the player does with the button, her hand stays open, and nothing here reads as a fist.
 
 **You play.** Reach for Varun. Hold, and wait: the sea answers on its third pulse, the same rhythm every ask will have from now on. Then lower your hand slowly. You can't drown the town: if you let go early, she holds on anyway.
 
@@ -526,13 +538,13 @@ If the player hasn't pressed within about four seconds, Neela's hand is already 
 
 Everything stops moving except the light.
 
-*Keep holding. The camera is yours to look around.* Inside the standing wall, huge schools of fish turn like weather. One of the drowned towers from the north shows through the water, its broken windows full of light. Sunlight through all that turquoise paints the whole town blue: faces, sails, bunting, the stone kings, blue.
+*Keep holding. The camera is yours to look around.* Where the wall curves in toward the north, its near shoulder is thin enough to see through, and one of the drowned towers stands inside it, its broken windows catching the light. Beyond it, the far face of the wall is immense and opaque. Inside the water, huge schools of fish turn like weather. Sunlight through all that turquoise paints the whole town blue: faces, sails, bunting, the stone kings, blue. Under the first king's elbow, if the player looks for it, is her own house on its stilts, blue.
 
 Neela looks at her hand.
 
-*Cut:* Bhairav, still holding the rail, not breathing.
+*Cut:* Bhairav, still holding the rail.
 
-*Ease your hand down.* (Keep holding and move the stick down slowly. With the one-button setting, keep holding and the hand lowers in slow steps.)
+A few seconds later, the next prompt: *Ease your hand down.* (Keep holding and move the stick down slowly. In toggle mode, the hand lowers in slow steps on its own.)
 
 The wall sinks back into the sea, slowly. The water comes back into the harbour under the boats, lifting them, setting them down. Not one overturns. The black ship lifts off the bottom. Revati's boat drifts back toward the steps on the returning water.
 
@@ -542,7 +554,7 @@ Only then does the music arrive.
 
 **Sound and music.** A roar as colour returns. The drawdown is a long sucking hiss, loudest round the black ship, and the grinding of hulls on stone. While the wall pulses, three deep swells of sound, the third cut off short. When the sea stops, the roar stops dead. In the held seconds: no music, only the low creak of an enormous weight of water, and fish. As her hand comes down, the water's return is a long soft rush. As the lantern lands, the music: the sea god's song from the Gate, warm, with the five-note theme carried inside it.
 
-**Camera.** The drawdown must read as a circle opening round the black ship before it spreads. Then the rising sea from the harbour: the horizon disappearing, the kings small. The open hand, blue light on it. Bhairav twice, held each time, no push-in; the first time, the player sees his eyes go to the boy and then to her. During the held seconds the camera is free.
+**Camera.** The drawdown must read as a circle opening round the black ship before it spreads. Then the rising sea from the steps. Set the wall by how tall it looks from the steps, not by a number in metres: it fills the sky behind the stone kings, and the kings and Varun's boat stay in the shot. One sightline throughout: the northern tower in the wall's near shoulder, its windows catching the light; the far face immense and opaque. The open hand, blue light on it. Bhairav twice, no push-in: the first cut held, long enough to see his eyes go to the boy and then to her, and his knees go, all before the drawdown; the second short. During the held seconds the camera is free, with a beat to turn it before the ease-down prompt appears. Chapter 3's wave is the opposite: low, down among the hulls.
 
 **If it goes wrong.**
 - *Letting go early.* The wall shudders and leans, with a deep groan, and the boats rock hard. Neela's hand comes back up on its own, and the wall steadies. The prompt pulses. Nothing falls, ever.
@@ -555,7 +567,7 @@ Only then does the music arrive.
 
 ### 6. "Get up."
 
-**10:10 to 11:10 · about 1 minute · critical path 0:55**
+**10:20 to 11:20 · about 1 minute · critical path 0:55**
 
 **Where and when.** The market steps, a minute later. Boats knocking gently together. The king's body on the black ship's bow, soldiers in sea-blue around it.
 
@@ -613,7 +625,7 @@ For the team: whispers in the harbour from here to the end of the day come from 
 
 ### 7. The broadcast
 
-**11:10 to 13:20 · about 2 minutes · critical path 2:05**
+**11:20 to 13:35 · about 2 minutes · critical path 2:10**
 
 **Where and when.** Dusk, Day 1. The Palm and the market's edge, crowded. The king's body has been carried aboard the black ship, and its windows are dark. The white Mahanagar ship's whole flank lights up as a screen. Neela stands at the edge of the crowd with Varun, a blanket round her shoulders that Revati put there.
 
@@ -653,7 +665,7 @@ Beside her on the screen, linked from his own world: an old man in a big Himavat
 
 **GIRISH:** I am tired. Let it end.
 
-**VASUNDHARA:** Mahanagar can let a god sleep. Not die. Sleep, without pain, for good. No more kings. No more Choosings. No more drowned cities. We begin here, tonight, before anyone can start a war over Jaladhi's new Bound.
+**VASUNDHARA:** Mahanagar can let a god sleep. Not die. Sleep, without pain, for good. No more kings. No more Choosings. No more drowned cities. We begin here, tonight, before anyone can start a war over Jaladhi's new Bound. Then we'll offer sleep to every Heart still bound.
 
 **VASUNDHARA:** And to every town on every world: if a new Bound is chosen among you, bring her to us, alive and unharmed. Mahanagar will pay you its reward, and you will never pay a king's share again.
 
@@ -691,13 +703,13 @@ Revati takes Neela's arm.
 
 ### 8. The hunt
 
-**13:20 to 17:30 · about 4 minutes · critical path 3:55**
+**13:35 to 18:00 · about 4½ minutes · critical path 4:10**
 
 **Where and when.** Night, Day 1. Neela's house on its stilts under the first king's elbow. The festival lanterns on the kings' shoulders are unlit tonight. Black water.
 
 **In and out.** In: cut from the Palm. Out: Bhairav stays; supper (scene 9).
 
-**Power.** On, and weak. The bond is hours old, and a new Bound is weakest in the first days (the rulebook). When the player holds, the sea's rhythm comes slow and faint, and the hunters don't wait for it; when it does come, she has no idea how much she has asked for. The command isn't live yet: pressing again just keeps holding. None of this is counted.
+**Power.** On, and weak. The bond is hours old, and a new Bound is weakest in the first days (the rulebook). When the player holds, the sea's rhythm comes slow and faint, and the hunters don't wait for it; when it does come, she has no idea how much she has asked for. The command isn't live yet: a tap and a fresh press, or a full squeeze, still only asks, and her hand stays open. None of this is counted.
 
 **You play.** Hide Varun. Hold for the sea, and find out how slow it is tonight. Dodge a capture net. Cut a line with Kiran's hook-knife. You can't win this; you only have to last until Bhairav comes.
 
@@ -721,9 +733,9 @@ He goes in. She shuts it.
 
 *On the deck.* A weighted net flies out of the first launch. *Dodge* (press). It wraps a stilt instead of her.
 
-*Hold.* Neela reaches for the sea. Round the stilts the water pulses, faint and slow: one… The hunters are already throwing lines.
+*Hold.* Neela reaches for the sea. Round the stilts the water pulses, faint and slow: one… two… The hunters are already throwing lines.
 
-Then it comes, all at once and far too big: a swell that lifts the whole house on its stilts, throws the first launch sideways into the next house's pilings, swamps her landing and tears her ladder away. Under the floor, Varun yelps.
+On the third, it comes, all at once and far too big: a swell that lifts the whole house on its stilts, throws the first launch sideways into the next house's pilings, swamps her landing and tears her ladder away. Under the floor, Varun yelps.
 
 Hunters come up the net line anyway. Two on the deck. One gets an arm round her. *Cut the line* (hold to saw with the hook-knife) as she twists free; the net line parts and the second hunter goes over the side.
 
@@ -743,7 +755,17 @@ Her eyes go to the hatch. She doesn't say his name.
 
 **SHAMSHER:** In a moment.
 
-He lifts two fingers. Two hunters come forward with a long capture spear.
+Beside the hatch, a hunter levels a short, heavy weapon at her. Shamsher reaches over without looking and lowers its barrel with two fingers.
+
+**SHAMSHER:** The net.
+
+The hunter lowers it. Two others come forward with a weighted net between them.
+
+**SHAMSHER** *(to Neela, and he means it)*: Nobody's going to hurt you. You heard her.
+
+Neela's eyes go to the boards under his boots, where her son is lying in the wet.
+
+**NEELA:** I heard her.
 
 *Hold.* The water round the stilts pulses, slow. One. Two. Not yet. She's alone with a knife.
 
@@ -761,9 +783,9 @@ He stops between Neela and the man with the raised visor.
 
 Shamsher looks at Neela once more, and inclines his head to her. He steps back down into his boat. As it pulls away into the dark, he's humming again.
 
-Then the sea's answer arrives, late: a slow, enormous swell that picks up both launches and the small boat and sets them down far out across the harbour, long after it would have helped.
+Bhairav rolls the still one off her deck into the nearest launch, and pushes it off with his foot.
 
-Bhairav rolls the still one off her deck into the nearest launch before it drifts, and pushes it off with his foot.
+Then the sea's answer arrives, late: a slow, enormous swell that picks up both launches and the small boat and sets them down far out across the harbour, long after it would have helped. If the player isn't holding by now, Neela's hand goes out to it on its own, open, and the sea answers her anyway.
 
 **NEELA** *(looking at her hand)*: It came too late.
 
@@ -801,24 +823,24 @@ He gets up.
 
 **BHAIRAV:** No.
 
-**Sound and music.** No music. Water, the launches' engines, boots on her deck, the creak of the stilts when the swell hits. The sea's pulses are faint, low thuds, too far apart. Shamsher's hum is close and soft, mixed under everything else; it's the only thing in the scene that sounds calm. The hum is his alone: no other hunter ever hums it.
+**Sound and music.** No music. Water, the launches' engines, boots on her deck, the creak of the stilts when the swell hits. The sea's pulses are faint, low thuds, too far apart. Shamsher's hum is close and soft, mixed under everything else; it's the only thing in the scene that sounds calm, and his "Nobody's going to hurt you" should sound exactly as calm. The hum is his alone: no other hunter ever hums it.
 
-**Camera.** Shamsher's face is lit by one lamp, side-on, visor up. When her eyes go to the hatch, so does the camera, for one beat. Varun never sees Shamsher's face: from inside the hatch he sees boots, water and lamplight through the boards.
+**Camera.** Shamsher's face is lit by one lamp, side-on, visor up. When her eyes go to the hatch, so does the camera, for one beat; when she says "I heard her," the camera is on the boards. Varun never sees Shamsher's face: from inside the hatch he sees boots, water and lamplight through the boards.
 
 **If it goes wrong.** Nothing can fail.
 - *The net:* if the player doesn't dodge, it wraps her ankle instead, and the next prompt is to cut it free.
-- *The sea:* if the player never holds, the late swell comes anyway, on its own.
+- *The sea:* if the player never holds, Neela reaches by instinct when the net line goes taut, the first swell comes on the third pulse as written, and she reaches for the late one by instinct too.
 - Bhairav arrives at the same point whatever the player does.
 
 **Remembered.** Nothing. None of tonight's sea is counted.
 
-For the team: Varun must never hear the name Shamsher in this chapter, and never see his face. In Chapter 3 he hears the name on the burning dock, and in the truth branch that's what makes him run. No flash of Kiran's death here: Chapter 1 has one, and Chapter 3's dock needs the next.
+For the team: Varun must never hear the name Shamsher in this chapter, and never see his face. In Chapter 3 he hears the name on the burning dock, and in the truth branch that's what makes him run. No flash of Kiran's death here: Chapter 1 has one, and Chapter 3's dock needs the next. Shamsher means what he says tonight: capture is how he keeps her safe, on Vasundhara's word. His decision to burn the town belongs to Chapter 3, and nothing here hints at it.
 
 ---
 
 ### 9. Supper
 
-**17:30 to 19:15 · about 2 minutes · critical path 1:25**
+**18:00 to 19:45 · about 2 minutes · critical path 1:25**
 
 **Where and when.** Later that night, inside the house. Bhairav has rigged a rope where the ladder was. The lamp lit. Bhairav at Neela's stove, his sleeves rolled up.
 
@@ -922,7 +944,7 @@ The knife stops.
 
 ### 10. The breath lesson
 
-**19:15 to 20:20 · about 1 minute · critical path 1:05**
+**19:45 to 20:50 · about 1 minute · critical path 1:05**
 
 **Where and when.** The same deck. Varun's bucket, his one last go before bed. The reed straw the sea gave back to him at the Gate.
 
@@ -958,6 +980,8 @@ He taps two fingers on his own wrist, slow: the way every Jaladhi child is taugh
 
 Varun goes under, no straw. Bhairav counts on his wrist. *Tap along if you like.*
 
+*Time cut.* The lamp is lower. The pile of shavings by Bhairav's knee is bigger. His two fingers are still tapping the same slow beat.
+
 Varun comes up gasping.
 
 **BHAIRAV:** Fifty-eight.
@@ -984,13 +1008,13 @@ Bhairav looks at Neela in the doorway. She doesn't help him.
 
 ### 11. Open hand, closed fist
 
-**20:20 to 22:25 · about 2 minutes · critical path 1:40**
+**20:50 to 22:55 · about 2 minutes · critical path 1:40**
 
 **Where and when.** The deck, near midnight. The sea black and quiet around the stilts. Revati's covered bowl from last night, empty, washed, on the deck edge.
 
 **In and out.** In: from the bucket. Out: lights out; cut to dawn (scene 12).
 
-**Power.** On, and directed. This is where the player learns the two hands on the one button: hold and wait, or press again hard. It's practice, and nothing here is counted (see "Heart values").
+**Power.** On, and directed. This is where the player learns the two hands on the one button: hold and wait, or tap and press again before the sea answers. It's practice, and nothing here is counted (see "Heart values").
 
 **You play.** Fetch what Varun drops, the slow way and the fast way. Then practise if you like. Then decide where Bhairav sleeps.
 
@@ -1006,7 +1030,7 @@ Varun picks up Revati's bowl, looks at his mother, and drops it off the deck int
 
 She looks at her hand.
 
-*Ask.* A prompt shows once: **Hold [button], and wait.** Her hand goes out, open.
+*Ask.* A prompt shows once, in the player's own input: **Hold [sea], and wait.** Her hand goes out, open.
 
 Around the floating bowl, the water pulses in slow rings: one, two. Nothing else happens.
 
@@ -1020,13 +1044,19 @@ Varun shrieks with laughter. He drops a spoon in.
 
 **VARUN:** Do it fast this time.
 
-*Command.* A second prompt shows once: **Press [button] again, hard. Don't wait.** Her fingers close.
+*Command.* A second prompt shows once, in the player's own input: **Tap [sea], then press it again before the sea answers.** (In toggle mode: **Press [command].**) It's an offer, not an order.
 
-The spoon snaps out of the sea into her fist so fast it stings her palm. The controller gives a heavy rumble. All round the house the water goes flat, glassy and silent, every small wave stopped where it was. It's the fastest thing she has ever done.
+**If she commands.** Her fingers close. The spoon snaps out of the sea into her fist so fast it stings her palm. The controller gives a heavy rumble. All round the house the water goes flat, glassy and silent, every small wave stopped where it was. It's the fastest thing she has ever done.
 
 Varun stops laughing.
 
 In the corner of the deck, Bhairav has stopped carving. He watches her closed hand, and goes on watching it until she opens it. Then he goes back to the fish.
+
+**If she doesn't.** After a few seconds Neela's fingers begin to curl. In the corner of the deck, Bhairav's knife pauses. She stops. A prompt: **[Get it by hand].** She leans over the edge and fishes the spoon out. His knife goes on.
+
+**VARUN:** That's not the sea.
+
+**NEELA:** It's a spoon.
 
 **Optional.** Practise. Missable, and not counted.
 - **A lantern** from the festival, floating under the next house. Bring it in.
@@ -1074,13 +1104,13 @@ He sits down outside with his back against the door frame and the blade across h
 
 **Sound and music.** No music. The ask sounds alive: three soft pulses, then the chuckle of water, a faint bright shimmer in the mix, the sea's hum (as Varun hears it) coming up. The command is a heavy thud in the controller and a crack like a sail filling, then a hard silence around the house. Both should feel good to do. The difference is in the water.
 
-**Camera.** Close on her hand for each prompt, so the player sees it open or close. On the command, a wide shot of the water around the house going flat. Then Bhairav's eyes on her closed hand, held until it opens. Nobody comments.
+**Camera.** Close on her hand for each prompt, so the player sees it open or close. On a command, a wide shot of the water around the house going flat, then Bhairav's eyes on her closed hand, held until it opens. Without one, a beat on his knife pausing as her fingers curl. Nobody comments.
 
-**If it goes wrong.** Nothing can. If the player won't press again, Varun keeps dropping things ("Fast! Do it fast!") until they try it, or until the third thing, when Neela gets the spoon by hand and the scene moves on; the command prompt comes back in the joy ride. If the player keeps the hand closed, Neela opens it herself after a few seconds.
+**If it goes wrong.** Nothing can. The command prompt shows once and doesn't come back in this scene; not taking it is a real route, and a player can finish the chapter without ever closing her hand. If the player keeps the hand closed, Neela opens it herself after a few seconds.
 
 **Remembered.** `ch02_bhairav_sleeps` = `inside` or `deck`. Nothing else.
 
-For the team: this look is a seed. After the wave in Chapter 3, "from now on he watches her hands", and from Chapter 4 he does. Here it happens once, and he never says why.
+For the team: this look is a seed. After the wave in Chapter 3, "from now on he watches her hands", and from Chapter 4 he does. Here it happens once (the long look if she commands, the pause if she doesn't), and he never says why.
 
 ---
 
@@ -1091,7 +1121,7 @@ For the team: this look is a seed. After the wave in Chapter 3, "from now on he 
 
 ### 12. "Can we?"
 
-**22:25 to 23:10 · 45 seconds · critical path 0:40**
+**22:55 to 23:40 · 45 seconds · critical path 0:40**
 
 **Where and when.** Dawn, Day 2. Neela's house. The sea is lapping at the stilts as if it's been waiting. Bhairav is awake (on his mat inside, or at the rail outside, depending on `ch02_bhairav_sleeps`). The black ship is still dark. A neighbour is up to his waist in the water, wading after his landing, which last night's swell carried two houses down.
 
@@ -1143,26 +1173,26 @@ Varun climbs onto her back and locks his arms round her neck. The sea comes up t
 
 ### 13. The joy ride
 
-**23:10 to 32:40 · about 9½ minutes · critical path 6:20**
+**23:40 to 32:35 · about 9 minutes · critical path 5:45**
 
 **Where and when.** Morning, Day 2, bright. The harbour and everything Neela can reach from it: the market's water steps and the drowned street between the middle king's hands, the Palm's thumb, the three stone kings, the third king's raised hand with its fingers spread to the sky, the old tower at the stone hand that she dived two days ago, and the open water out to the drowned towers. No share today, no horn, nobody in charge. The whole town is out on the water.
 
-**In and out.** In: from the landing. Out: Dhruv hails her from the north (scene 14), about a minute after her first leap from the fingers.
+**In and out.** In: from the landing. Out: the player heads north to Dhruv (scene 14), whenever they choose after his hail.
 
-**Power.** Full, and counted. Neela rides the sea with Varun on her back. Everything that took a whole breath and all her skill two days ago is easy now.
+**Power.** Full, and counted from the race on. Neela rides the sea with Varun on her back. Everything that took a whole breath and all her skill two days ago is easy now.
 
-**You play.** Ride. One button holds the sea, and how the player uses it says which hand:
-- **Ask:** hold and wait. The water pulses ahead of her, once, twice, and on the third the sea surges, bright and alive, with the sea god's song in it.
-- **Command:** press again without waiting, or press hard, and her hand closes. The surge is instant and twice as big: a heavy rumble, the water glassy and silent, drums and wind instead of the song.
+**You play.** Ride. The sea button works as it does everywhere from now on (see "The two hands, on one button"):
+- **Ask:** a normal press, held. The water pulses ahead of her, once, twice, and on the third the sea surges, bright and alive, with the sea god's song in it.
+- **Command:** a quick tap, then a fresh press before the sea answers. Her hand closes. The surge is instant and twice as big: a heavy rumble, the water glassy and silent, drums and wind instead of the song.
 
-One finished ask or command is one surge. Steer with the stick. Press to dive, and the sea takes them under and brings them up again. Three more things work anywhere in the harbour, with either hand:
-- **Leap:** let go on a wave's crest, and they fly. Commanded, the crest is twice as high.
+One finished ask or command is one surge. Steer with the stick. Diving has its own input: the sea takes them under and brings them up again. Three more things work anywhere in the harbour, with either hand:
+- **Leap:** let go on a wave's crest, and they fly. Commanded, the crest is twice as high. Letting go to leap clears any half-made command.
 - **Ramp or arch:** raise the water ahead of her into a ramp to jump, or an arch to ride through.
 - **Lift:** aim at any boat and lift it on a mound of water, people and all, then set it down.
 
 Under water, Varun counts on her shoulder with two fingers, the way Bhairav showed him: slow taps. If they slow and falter, take him up. If you don't, the sea brings him up itself.
 
-**The order.** The race comes first. Then the harbour opens: Tara, the old fisherman and the divers are out on the water, in any order, with everything optional around them. After any two of those three, Varun points at the third king's raised hand, and the finale is the run-up: a ride round all three kings, then up through the fingers. Whichever of the three is left stays on the water afterwards, if the player wants it.
+**The order.** Off the landing, the player can ride, leap and practise as much as they like; none of it is scored. The race starts when Kavi shouts "Go!" Then the harbour opens: Tara, the old fisherman and the divers are out on the water, in any order, with everything optional around them. After any two of those three, Varun points at the third king's raised hand, and the finale is the run-up: a ride round all three kings, then up through the fingers. **The first finger launch** (the first time the fountain throws them off the third king's fingers) ends the scored part of the ride. Whatever's left, including the third of the three, stays on the water afterwards, for as long as the player wants it.
 
 **The scene.**
 
@@ -1174,7 +1204,7 @@ Under water, Varun counts on her shoulder with two fingers, the way Bhairav show
 
 **NEELA:** This one starts.
 
-Boats turn to watch. Kids stand up in them. On the way to the market, the prompts for the leap, the ramp and the lift show once each, on things that are already there: a wave to jump, a gap between two hulls, a fishing boat whose owner waves her over.
+Boats turn to watch. Kids stand up in them. On the way to the market, the prompts for the leap, the ramp and the lift show once each, on things that are already there: a wave to jump, a gap between two hulls, a fishing boat whose owner waves her over. On the first surge, a reminder shows both hands once and fades. Nothing waits for either, and nothing asks for a command.
 
 *The race.* Kavi is waiting at the market's water steps in the surprised boat, its lantern still on the bow.
 
@@ -1182,7 +1212,7 @@ Boats turn to watch. Kids stand up in them. On the way to the market, the prompt
 
 **NEELA:** No god?
 
-**KAVI:** No— fine. Some god. A bit of god. Bhairav judges!
+**KAVI:** No— fine. Some god. A bit of god. Bhairav judges! *Go!*
 
 Bhairav, in the launch, says nothing, which Kavi takes as a yes.
 
@@ -1214,7 +1244,7 @@ Varun sulks into the kids' boat. Tara climbs on.
 
 **NEELA:** Neck. Not hair.
 
-For one long loop round the harbour Tara shrieks the whole way without taking a breath, and comes back hiccuping.
+For one long loop round the harbour Tara shrieks the whole way without taking a breath, and comes back hiccuping. The loop ends at the kids' boat, every time: Tara climbs off and Varun climbs back on. (No shoulder taps while he's in the boat.)
 
 *The old fisherman.* The old man from the tide board is rowing out against the current, slowly, and getting nowhere. Lift him, or send a current under him, and it carries him back to the steps.
 
@@ -1234,7 +1264,7 @@ For one long loop round the harbour Tara shrieks the whole way without taking a 
 
 She makes a current, and they catch it: a line of divers carried behind her round the harbour, whooping, one of them losing his fins. Commanded, the line goes twice as fast, and the whoops turn to screams, the good kind.
 
-*The kings.* After any two, Varun is back on her back, pointing.
+*The kings.* After any two, Varun points.
 
 **VARUN:** Up there. Go up there.
 
@@ -1252,7 +1282,11 @@ They fall into the sea in a plume, and come up, and she's still laughing.
 
 **NEELA:** Again.
 
-The fingers stay open. The player can go up again, or finish whatever's left, until Dhruv's hail.
+The fingers stay open, as often as the player likes.
+
+*Dhruv's hail.* After the first finger launch, the next time Neela is at the surface with nothing under way (not mid-dive, not mid-loop, not towing), Dhruv's hail comes across the water from the north, and a marker shows where. It never interrupts: the player finishes what they're doing, plays on as long as they like, and heads north when they choose.
+
+**DHRUV** *(distant, carried over the water)*: Neela! When you've a minute!
 
 **The two hands, on the ride.** The first time she commands, Varun whoops. After that, each time she commands, he holds on a little tighter, and goes a little quieter on her back, and says nothing about it.
 
@@ -1266,7 +1300,7 @@ He says the whole sentence. Then:
 
 **GOPAL:** Partner. Partner, look what— look at—
 
-- **The old tower.** Dive the tower she worked two days ago, down past the office floor she reached on one breath, into floors nobody has seen in two hundred years: a drowned atrium, light falling through a broken skylight, fish hanging in it like dust. No lines.
+- **The old tower.** Dive the tower she worked two days ago, down past the office floor she reached on one breath, into floors nobody has seen in two hundred years: a drowned atrium, light falling through a broken skylight, fish hanging in it like dust. No lines. It's where players measure the new power against Chapter 1's dive, so keep it for the first playtest.
 - **The kids' boats.** Lift a boatful of chasing kids on a mound of water and set it down, or tow it. **VARUN:** Faster!
 - **The third of the three,** if the player went to the fingers after two.
 
@@ -1274,21 +1308,21 @@ He says the whole sentence. Then:
 
 **Camera.** Behind and above her, low over the water, wide enough to show speed; pull wider on a commanded surge, because it's bigger. At the fingers, the camera rises with them and holds the whole town in one frame: the only high shot of the chapter that looks down at all of it.
 
-**If it goes wrong.** Nothing can fail. If Varun's taps falter and the player stays down, the sea brings them up on its own. A mistimed leap lands in a splash, and they go again. If the player wanders, the people waiting call out after a while ("Race you!", "Me next!", "Neela!"), and after any two of the three, Varun points: "The fingers!"
+**If it goes wrong.** Nothing can fail. If Varun's taps falter and the player stays down, the sea brings them up on its own. A mistimed leap lands in a splash, and they go again. If the player wanders, the people waiting call out after a while ("Race you!", "Me next!", "Neela!"), and after any two of the three, Varun points: "The fingers!" If Dhruv hails while the player is under water, the hail waits for the surface.
 
-**Remembered.** Nothing logged. Two stretches are counted: the race, and the rest of the ride up to the first leap (see "Heart values").
+**Remembered.** Nothing logged. Two stretches are counted: the race, from Kavi's "Go!" to surfacing at the thumb; and the open harbour, from the thumb to the first finger launch (see "Heart values"). Nothing before the race, and nothing after the first finger launch, is scored.
 
 ---
 
 ### 14. The crate
 
-**32:40 to 35:10 · about 2½ minutes · critical path 2:20**
+**32:35 to 35:10 · about 2½ minutes · critical path 2:25**
 
 **Where and when.** Late morning. North of town, past the drowned towers, over the near end of the old palace: domes on the slope below the towers, deeper than them, running on north toward the abyss and the Gate. Dhruv's winch boat is moored over the nearest dome.
 
-**In and out.** In: Dhruv's hail. Out: the crate comes up, and the scene ends on a laugh; cut (scene 15).
+**In and out.** In: Neela rides north to Dhruv's boat, when the player chooses. Out: the crate comes up, and the scene ends on a laugh; cut (scene 15).
 
-**Power.** On, and here it's declined. The request is a prompt of its own, not the hold: **[Ask it to fetch the crate]**, an open hand. Pressing the button hard does nothing different at the door: she's already riding the sea, and nothing visible happens.
+**Power.** On, and here it's declined. The request is a prompt of its own, not the hold: **[Ask it to fetch the crate]**, an open hand. A command does nothing different at the door: she's already riding the sea, and nothing visible happens.
 
 **You play.** Ask the sea to fetch the crate. Watch it decline. Shrug, and dive for it yourself on one breath.
 
@@ -1318,7 +1352,7 @@ Neela shrugs.
 
 **NEELA** *(under her breath)*: One.
 
-The east hall, dark and enormous. Her lamp on pillars. A crate under a fallen arch, banded with old copper. She drags it out from under the arch and back toward the light (slow, heavy; her count climbing).
+The east hall, dark and enormous. Her lamp on pillars. A crate under a fallen arch, banded with old copper. She drags it out from under the arch and back toward the light (slow, heavy; her count climbing). As she turns at the door, her lamp swings back over the place where it stood: a clean, empty patch in the silt under the arch, and a long scrape across the mosaic floor, all the way to her feet. It takes a beat to see what it is.
 
 At the threshold the sea takes the crate out of her hands, and her with it, and lifts them both up to Dhruv's winch hook.
 
@@ -1356,7 +1390,7 @@ Varun laughs so hard he has to hold on to the winch.
 
 **If it goes wrong.**
 - *Out of breath in the hall.* As in Chapter 1: she breaks off and kicks for the door, and the sea catches her at the threshold and takes her up. **NEELA:** Greedy. She goes back in from the door; the crate stays where she left it.
-- *Pressing hard at the door.* Nothing visible. The prompt is the only way to make this request.
+- *A command at the door.* Nothing visible. The prompt is the only way to make this request, and none of it is counted.
 
 **Remembered.** Nothing. The sea's no isn't counted, for or against.
 
@@ -1366,19 +1400,19 @@ For the team: this is the sea's first refusal, the small no the whole game leans
 
 ### 15. The spire
 
-**35:10 to 40:10 · about 5 minutes · critical path 4:20**
+**35:10 to 40:20 · about 5 minutes · critical path 4:25**
 
 **Where and when.** Around noon, Day 2. It opens at Dhruv's winch boat over the palace, then moves far to the north, out over the abyss, above the Gate.
 
-The spire is a white-and-gold needle standing out of the sea, its top a hundred metres up, most of its length below the surface. Three anchor cables run from its flanks out and down to the abyss's rim, to palace walls and tower stumps on the slope, where a diver can reach. Hired Jaladhi divers set the clamps at dawn, working from a floating platform moored to a tower stump on the rim. The ferry woman's raft is tied to the platform, waiting to take them home. Two Mahanagar tenders stand off, with net launchers on their bows.
+The spire is a white-and-gold needle standing out of the sea, its top a hundred metres up, most of its length below the surface. Three anchor lines hold it. Each runs from the spire's flank out across the water to a red Mahanagar service buoy, and from the buoy down to a clamp bolted into the ruins on the abyss's rim, palace walls and tower stumps on the slope, where a diver can reach. Each buoy carries a big release shackle, easy to see. The buoys sit well outside the widest the dead water can ever spread. Hired Jaladhi divers set the clamps at dawn, working from a floating platform on its own mooring at a tower stump on the rim. The ferry woman's raft is tied to the platform, waiting to take them home. Two Mahanagar tenders stand off, with net launchers on their bows.
 
 Why it took until noon: it couldn't charge until the anchors held its weight. Jaya says so on screen.
 
 **In and out.** In: a cut from the laugh at the winch boat. Out: the spire sinks into the abyss, and the dead water comes back to life all at once (scene 16), with no cut.
 
-**Power.** Full outside the ring, dead inside it. Counted, double (see "Heart values").
+**Power.** Full outside the dead water, nothing inside it. Counted, double (see "Heart values").
 
-**You play.** Beat a volley of capture nets. Send the sea at the spire, and learn the rule. Tear out the three anchors. Then take the loose cables and drag the spire away across the abyss.
+**You play.** Beat a volley of capture nets. Send the sea at the spire, and learn the rule. Free the three anchor lines, at their clamps or at their buoys. Then take the three lines and drag the spire away across the abyss.
 
 **The scene.**
 
@@ -1406,7 +1440,7 @@ Dhruv's boat turns for town, with Varun sulking at the stern. Bhairav brings the
 
 *North.* Neela comes in across the open water on the sea, Bhairav's launch behind her.
 
-Around the spire's base, the sea is going grey. Not dark: grey, flat, colourless, like something dead. No wave crosses it. The edge creeps slowly outward. On the platform at the grey edge, the hired divers are hauling their gear out of the water. Jaya is waving both arms.
+Around the spire's base, the sea is going grey. Not dark: grey, flat, colourless, like something dead. No wave crosses it. The edge creeps slowly outward. The platform rides at the grey edge on its mooring, and the hired divers are hauling their gear out of the water onto it. Jaya is waving both arms.
 
 **JAYA** *(from the platform)*: We bolted her down at dawn. She wouldn't start till we had. Double pay.
 
@@ -1422,52 +1456,56 @@ The tenders pull back inside the grey, where she can't touch them, and their cre
 
 **JAYA:** It's dead in there! Like oil! We've been watching it come!
 
-Neela looks along the spire's flanks. Three cables, taut, running out past the grey edge and down into the ruins.
+Neela looks along the spire's flanks. Three lines, taut, each running out past the grey edge to a red buoy, and down from the buoy into the ruins.
 
-**NEELA:** Cables.
+**NEELA:** Lines.
 
 The light climbs. With every throb of the spire's note, the rumble of her hold stutters, in time with it. Round her legs, the water presses in close against her, like a child hiding behind her.
 
-*Tear out the anchors.* For each one, she rides the sea down along the cable to where its clamp is bolted into the ruins on the slope, outside the ring. *Hold:* the sea wraps the clamp and wrenches it out of the stone.
-- Asked, it takes the three pulses to gather, and the ring creeps on while it does.
-- Commanded, it rips out at once.
+*Free the anchors,* in any order. For each one, she rides to its buoy.
+- *If the clamp is still outside the grey,* she rides the sea down along the line to it. *Hold:* the sea wraps the clamp and wrenches it out of the stone. Asked, it takes the three pulses, and the grey creeps on while it gathers; commanded, it rips out at once.
+- *If the grey has already swallowed the clamp,* she can't reach it. She trips the buoy's release instead (press), and the lower section drops away into the dead water. The spire's side of the line stays on the buoy, in her reach.
 
-With each anchor gone, the spire lurches, and the light climbing it stutters. The grey stops creeping outward, but the water it has already killed stays dead.
+Either way, as a line comes free the sea catches it before it can whip back, and holds it.
 
-*The drag.* With all three anchors out, the spire leans. Neela takes the three loose cables with the sea, all of them at once. *Hold.* The biggest thing she has ever held.
+When the first anchor goes, the spire lurches, the light climbing it stutters, and the grey stops spreading. It doesn't shrink. It lies where it is, dead.
 
-The spire tilts, slowly, and slides away across the abyss, half-sunk, its top dipping toward the water. The Mahanagar tenders cut loose and run for their ship. The light on the spire's flank stutters, climbs, stutters, and goes out from the top down.
+*The drag.* With all three anchors free, the spire leans. Neela takes the three lines with the sea, all of them at once, from outside the grey. *Hold.* The biggest thing she has ever held.
+
+The spire tilts, slowly, and slides away across the abyss, half-sunk, its top dipping toward the water. The Mahanagar tenders turn and run for their ship. The light on the spire's flank stutters, climbs, stutters, and goes out from the top down.
 
 *Cut:* Bhairav in the launch, watching the light go out. His hand goes to the half-conch at his chest, and stays there.
 
-Far out over the deep water, she lets the cables go. The dead needle leans, and slides under, top last, down into the abyss.
+Far out over the deep water, she lets the lines go. The dead needle leans, and slides under, top last, down into the abyss.
 
-Behind her, the ring of grey water lies flat and dead for one breath more.
+Behind her, the grey water lies flat and dead for one breath more.
 
 Then it lets go.
 
-All that dead water comes back to life at once. The sea rushes in from every side to fill it, and where the ring was, a whirl opens up.
+All that dead water comes back to life at once. The sea rushes in from every side to fill it, and where the grey was, a whirl opens up.
 
-**Sound and music.** The spire's note: deep, steady, mechanical, rising slowly as the light climbs. The net launchers are dull thumps. The grey water makes no sound at all; a wave dying at its edge just stops sounding. Tearing an anchor: stone cracking, a cable singing. The drag is the theme at its heaviest, low brass and drums, with the spire's note falling and stuttering under it until it cuts out. The spire going under is a long hiss and a deep, falling groan. The inrush is a roar.
+**Sound and music.** The spire's note: deep, steady, mechanical, rising slowly as the light climbs. The net launchers are dull thumps. The grey water makes no sound at all; a wave dying at its edge just stops sounding. Tearing a clamp: stone cracking, a line singing. Tripping a buoy's release: a heavy clank, and the lower line hissing away into the grey. The drag is the theme at its heaviest, low brass and drums, with the spire's note falling and stuttering under it until it cuts out. The spire going under is a long hiss and a deep, falling groan. The inrush is a roar.
 
-**Camera.** Wide when the wave dies at the edge, so the rule is unmistakable. Close on her legs and the water pressing against them, no music cue, no line. Close and underwater for each clamp. For the drag, pull right out: Neela a speck on the water, the spire tilting against the sky. Bhairav's hand on the half-conch is one held shot, no push-in.
+**Camera.** Open on a wide shot that shows all three buoy lines tightening as the spire draws itself down, so the player knows where the anchors are before the nets fly. Wide again when the wave dies at the edge, so the rule is unmistakable. Close on her legs and the water pressing against them, no music cue, no line. Close and underwater for each clamp; on the surface for each buoy. For the drag, pull right out: Neela a speck on the water, the spire tilting against the sky. Bhairav's hand on the half-conch is one held shot, no push-in.
 
 **If it goes wrong.** Nothing fails.
 - *The nets:* if one catches her, she cuts free and the tenders fire again; after the second volley they pull back into the grey whatever happens.
-- *Sending the sea in again and again:* it dies at the edge every time. After the second try, Jaya shouts again, and the camera drifts to the nearest cable.
-- *The ring reaches an anchor before she does:* the clamp is inside the dead water now, and the sea can't reach it. She follows the cable back to where it crosses the edge, and the sea wraps it there and saws at it until it snaps. It's slower, nothing worse.
-- *Letting go during the drag:* the spire stops, and settles back a little toward the Gate. Take the cables again.
+- *Sending the sea in again and again:* it dies at the edge every time. After the second try, Jaya shouts again, and the camera drifts to the nearest buoy.
+- *Arriving late, or taking a long time:* the grey can swallow all three clamps, but never a buoy, so every line can always be freed at its buoy, and every line can always be dragged.
+- *Letting go during the drag:* the spire stops, and settles back a little toward the Gate. The lines stay on the surface, held by the sea; take them again.
 
-**Remembered.** Nothing logged. From the nets to the end of the drag is one counted stretch (see "Heart values").
+**Remembered.** Nothing logged. From the first volley to the light going out is one counted stretch (see "Heart values").
+
+For the team: the spire never reaches its lock here. The charge stops short the moment the first anchor goes, which is why Neela can still drag it and let it go. Chapter 9 is where a completed lock is felt, and what it costs.
 
 ---
 
 ### 16. Both of them
 
-**40:10 to 42:45 · about 2½ minutes · critical path 2:20**
+**40:20 to 43:05 · about 3 minutes · critical path 2:30**
 
 **Where and when.** The same water, seconds later. Two things are happening at once:
-- **The platform.** The inrush has folded the anchor platform over against the tower stump it was moored to. Jaya and two other divers were under it, hauling up the last of their gear, and now they're trapped beneath its frame in a pocket of air that shrinks as the wreck settles. Jaya's brother goes over the side of the launch after her before anyone can stop him.
+- **The platform.** The inrush has folded the anchor platform over against the tower stump it's moored to. Jaya and two other divers were under it, hauling up the last of their gear, and now they're trapped beneath its frame in a pocket of air that shrinks as the wreck settles.
 - **The raft.** The ferry woman's old raft, tied to the platform, has been slammed against its frame and torn loose. It's spinning in the whirl toward the middle, its cracked hull already going under, the ferry woman and two divers clinging to it. The third diver is already off it, holding on by one hand.
 
 **In and out.** In: no cut from the spire. Out: everyone's in Bhairav's launch, and Neela takes them home (scene 17).
@@ -1478,20 +1516,24 @@ All that dead water comes back to life at once. The sea rushes in from every sid
 
 **The scene.**
 
-Bhairav brings the launch alongside her.
+A wide shot, before the player has control. Bhairav brings the launch round between the two. Jaya's brother sees the platform fold, and goes over the side of the launch after his sister before anyone can stop him. Under the clear water, the player sees him reach the frame and get his shoulder under it. On the other side of the shot, at the same moment, the raft goes round, lower, and the loose diver's hand slips along the rope and holds.
 
 **BHAIRAV:** Which?
 
+Control comes back with Neela still, between the two, facing neither, and with none of the last surge's speed.
+
 **CHOICE · ch02_rescue_first**
-Made by going: whichever she reaches first. No timer; the danger waits for the player. If they hang back, Jaya's shouts and the raft's creaking nudge them.
+Made by doing: the first rescue action she starts at one of them (holding the sea at the frame, or at the raft) sets the route. Drifting near one doesn't, and neither does momentum. No timer; the danger waits for the player. If they hang back, Jaya's shouts and the raft's creaking nudge them.
 - **The platform** → `platform`
 - **The raft** → `raft`
 
-**The platform.** She dives under the folded frame. Four faces in a pocket of air: Jaya, two divers, and Jaya's brother, who has got his shoulder under the frame and is holding it off his sister. The frame is settling. *Hold:* the sea gets under the frame and lifts it. Asked, it lifts on the third pulse, and the frame sinks a little further while the sea gathers. Commanded, it heaves at once. The divers swim out. She pulls Jaya's brother clear last.
+The route is saved the moment it's set, so a slipped hold and a retry never change it.
+
+**The platform.** She dives under the folded frame. Four faces in a pocket of air: Jaya, two divers, and Jaya's brother, shoulder under the frame, holding it off his sister. The frame is settling. *Hold:* the sea gets under the frame and lifts it. Asked, it lifts on the third pulse, and the frame sinks a little further while the sea gathers. Commanded, it heaves at once. The divers swim out. She pulls Jaya's brother clear last.
 
 **The raft.** She rides into the whirl. *Hold:* a current against the spin. Asked, it takes the three pulses, and the raft goes round nearer the middle and lower in the water while it does. Commanded, it holds at once. She catches the diver hanging on by one hand. The raft comes out of the whirl half under, the ferry woman still clinging, and Bhairav takes its line.
 
-**Then the other one.** It's still there, and she saves them too. Everyone lives. But the second one has lost something.
+**Then the other one.** It's still there, and she saves them too. Everyone lives. But the second one has lost something. The loss follows the order alone: it's the same however fast or slow she was, asking or commanding.
 
 **If platform first, the raft second.** By the time she reaches the whirl, the raft has broken up. She catches the ferry woman and the three divers in the sea and lifts them up to the launch. The raft goes down in pieces, into the deep water, with the divers' gear.
 
@@ -1507,7 +1549,7 @@ She looks at the arm.
 
 **JAYA:** Takes a month. We eat every day.
 
-Either way, eight people are coughing and shaking in Bhairav's launch, and alive. Out over the deep water, where the spire went down, there's nothing but ordinary sea.
+Either way, eight people are coughing and shaking in Bhairav's launch, and alive, and one family has lost the way it was going to earn tomorrow's food. Out over the deep water, where the spire went down, there's nothing but ordinary sea.
 
 **NEELA:** Home.
 
@@ -1515,9 +1557,9 @@ She takes the launch on a current, and carries them all back toward the town.
 
 **Sound and music.** The roar of the inrush. Under the platform, muffled: the divers' breathing and the frame groaning. In the whirl: the raft's timbers creaking and the slap of water over its deck. The theme comes back when the last person is in the launch, quieter than before, and carries them home.
 
-**Camera.** For the choice, a wide shot that holds both: the folded platform against its tower stump to one side, the raft going round and down to the other, Neela between. Give the raft's danger the same weight as the platform's: the hull going under, the one hand on the rope.
+**Camera.** For the choice, the wide shot holds both, and both dangers are visible at once: the brother's shoulder under the frame through the clear water on one side, the diver's hand on the rope on the other, Neela between. Give the raft the same weight as the platform.
 
-**If it goes wrong.** Nobody can die here. If the player holds too briefly, the frame or the raft slips back and they try again. Nothing worsens until the first group is safe, and the second group's loss is the same however long the player takes.
+**If it goes wrong.** Nobody can die here. If the player holds too briefly, the frame or the raft slips back and they try again. Nothing worsens until the first group is safe.
 
 **Remembered.** `ch02_rescue_first` = `platform` or `raft`.
 
@@ -1527,7 +1569,7 @@ For the team: Jaya's brother going in after his sister quietly echoes Vasundhara
 
 ### 17. For one day
 
-**42:45 to 46:05 · about 3½ minutes · critical path 2:45**
+**43:05 to 46:25 · about 3½ minutes · critical path 2:45**
 
 **Where and when.** Night, Day 2. The market's water steps, Revati's boat, the harbour around them. The festival lanterns are lit on the kings' shoulders after all. Boats rafted together, cooking fires on their decks. The band is playing again, up the finger. Mohan's slipway lamp is lit.
 
@@ -1606,7 +1648,7 @@ Hold on her face. Fade.
 - **Dhruv.** **DHRUV:** The crate's in the market. Your share's with the buyer. **NEELA:** My share. **DHRUV:** Nobody's taking any of it tonight. He drinks.
 - **The hand.** At the edge, before she sits, lower your hand into the water. It takes her fingers, warm, the way it did on the night of the Gate. Then it tugs them, twice, like a child pulling at a sleeve.
 
-**Sound and music.** The festival band, playing the tune all the way through, the trumpet hitting it. Voices, laughter, cooking fires, water. As she sits, Jaladhi's theme comes in very softly under the band, warm, and stays to the fade. Nothing ominous: no Mahanagar sound, no spire note, no hum from any ship.
+**Sound and music.** The festival band, playing the tune all the way through, the trumpet hitting it. Voices, laughter, cooking fires, water. As she sits, Jaladhi's theme comes in very softly under the band, warm, and stays to the fade. Nothing ominous: no Mahanagar sound, no spire note, no hum from any ship, and nothing of the blockade that's gathering for tomorrow, not an engine on the horizon. Neela's last breath, with her feet in the water, is uncounted.
 
 **Camera.** At the end, close on her face, lit by lanterns and fire. Then the fade. Don't cut away to the white ship, the black ship or the horizon.
 
@@ -1623,7 +1665,7 @@ The game never says a choice will be remembered. Both are logged with chapter 2 
 | Choice | When | Right away | Later |
 | --- | --- | --- | --- |
 | **`ch02_bhairav_sleeps`**: make room inside (`inside`) or give him a blanket for the deck (`deck`) | Scene 11, the first night | Inside: Varun keeps him awake with questions in the dark. Deck: he sits outside the door with his blade across his knees, and Varun says "Good." Neither is unkind: she's a widow with a nine-year-old, and an armed stranger has just come into her house | Ch 4, on the Jugaad. Inside: one night she recognises the familiar sound of him settling down outside her cabin. Deck: she notices him outside her door, and for the first time finds his being there a comfort. Either way she sleeps through till morning: same place, different road to it |
-| **`ch02_rescue_first`**: the platform first (`platform`) or the raft first (`raft`) | Scene 16, after the spire | Both groups live. Platform first: the ferry woman's raft breaks up and goes down with the divers' gear. Raft first: Jaya's brother held the frame off her, and his arm is broken | Ch 3, at the sale on the Palm. Platform first: the ferry woman, raftless, votes for the reward, and tells Neela why to her face: she's nothing left to row. Jaya, saved first and whole, speaks against the sale and is outvoted. Raft first: Jaya says she owes Neela, and votes for the reward anyway, because her brother can't work. The ferry woman, saved first with her raft, rows away from the Palm before the vote and doesn't vote either way. Being saved first never guarantees anything |
+| **`ch02_rescue_first`**: the platform first (`platform`) or the raft first (`raft`) | Scene 16, after the spire | All eight live. Either way a family loses the way it was going to earn tomorrow's food. Platform first: the ferry woman's raft breaks up and goes down with the divers' gear. Raft first: Jaya's brother held the frame off her, and his arm is broken. The loss follows the order alone, however fast or slow the rescue | Ch 3, at the sale on the Palm. Platform first: the ferry woman, raftless, votes for the reward, and tells Neela why to her face: she's nothing left to row. Jaya, saved first and whole, speaks against the sale and is outvoted. Raft first: Jaya says she owes Neela, and votes for the reward anyway, because her brother can't work. The ferry woman, saved first with her raft, rows away from the Palm before the vote and doesn't vote either way. Being saved first never guarantees anything |
 
 Not logged: the pick in scene 3, the bet on the race, and every optional conversation.
 
@@ -1644,10 +1686,10 @@ Chapter 3 is the blockade, Tara's illness, the sale, the burning harbour and the
 | Gopal, who counts the reward money | The crab in his hair (6); free sprats (17). Optional: festival sprats (1), the bet (2), a white note from Vasundhara (3), his cup (13) | Critical |
 | Kavi, and his boat | Second in the race, the lantern on the surprised boat's bow (2); "Did everyone see that?" (6); the race, "Row faster." (13); telling the story bigger each time (17) | Critical |
 | Bhairav as part of the house, and knowing her people | "I'm staying." (8); supper, the questions, the breath lesson (9, 10); the joy ride and the spire (13, 15, 16); carving at the celebration (17). He's met everyone Chapter 3 puts in those boats | Critical |
-| Bhairav watching her hands | He watches her closed hand until she opens it (11) | Critical |
+| Bhairav watching her hands | If she commands, he watches her closed hand until she opens it; if she declines, his knife pauses as her fingers begin to curl (11) | Critical (one of the two) |
 | Shamsher: polite, humming, recognises her | "The striker's widow." Only he hums the tune; Neela knows it, her knife hand shakes, and she doesn't say his name (8). Varun never sees his face or hears his name | Critical |
-| Mahanagar's hunters and capture gear | Launches, mirrored visors, weighted nets, the long capture spear (8); the tenders' net launchers (15) | Critical |
-| Neela's two hands, and the fist being tempting | Ask: hold and wait for three pulses, bright water. Command: press again or hard, instant and twice as big, glassy silent water (11). The thrill of the fist in the joy ride, the nets and the anchors (13, 15, 16) | Critical |
+| Mahanagar's hunters and capture gear | Launches, mirrored visors, weighted nets, a heavier weapon Shamsher lowers with two fingers ("The net.") (8); the tenders' net launchers (15) | Critical |
+| Neela's two hands, and the fist being tempting | Ask: a held press, three pulses, bright water (5, 11). Command, if she takes it: a tap and a fresh press, instant and twice as big, glassy silent water (11). The thrill of the fist is on offer in the joy ride, the nets, the anchors and the rescue (13, 15, 16); a player can finish the chapter without ever using it | Critical to offer; witnessing a full command is conditional |
 | The hold, and how long she can keep one | The Held Sea (5); the drag (15); the rescue (16) | Critical |
 | Riding the sea home with people aboard | The joy ride (13); carrying the launch home (16) | Critical |
 | The town's first small sale | "We bolted her down at dawn. She wouldn't start till we had. Double pay." (15) | Critical |
@@ -1692,32 +1734,41 @@ Both need declaring in `Story/globals.ink` under a "Chapter 2" heading, the way 
 
 The chapter converts with the conventions in `Story/README.md`:
 - **Choice A** is an ordinary dialogue choice: `* [Make room inside]` / `* [Give him a blanket for the deck]`, setting `~ ch02_bhairav_sleeps = "inside"` or `"deck"`.
-- **Choice B** is made by moving. Scene 16 runs `>>> roam spire_rescue nudge=10 bark=rescue_nudge`, with two hidden triggers, `@trigger:platform` and `@trigger:raft`. The first one reached sets `ch02_rescue_first`, then the scene plays that rescue, then the other. No timeout: nobody can die here.
-- **The joy ride's open harbour** is a roam area, `>>> roam harbour nudge=20 bark=joyride_nudge`, with once-only triggers `@trigger:tara`, `@trigger:fisherman` and `@trigger:divers`, a chapter-only count of how many are done, and the kings (`@trigger:kings`) offered once the count reaches two. The optional pieces are once-only triggers in the same area. The fingers end the stretch; Dhruv's hail is a `>>> wait 60` after the first leap, with the roam still open.
+- **Choice B** is made by doing. Scene 16 plays the wide shot with no control, then runs `>>> roam spire_rescue nudge=10 bark=rescue_nudge` with Neela's speed zeroed. The two hidden triggers, `@trigger:platform` and `@trigger:raft`, fire on the first rescue action started at that target, never on entering an area. The first one fired sets `ch02_rescue_first` and is saved at once; then the scene plays that rescue, then the other. No timeout: nobody can die here.
+- **The joy ride's open harbour** is a roam area, `>>> roam harbour nudge=20 bark=joyride_nudge`, with once-only triggers `@trigger:tara`, `@trigger:fisherman` and `@trigger:divers`, a chapter-only count of how many are done, and the kings (`@trigger:kings`) offered once the count reaches two. The optional pieces are once-only triggers in the same area. `@trigger:first_finger_launch` closes the scored stretch. Dhruv's hail is a sticky option in the same roam, offered from then on whenever the game reports Neela at the surface with nothing under way; heading north (`@trigger:north`) is the roam's exit, and it's the player's choice.
 - **Ch 1 branches** test the Ch 1 variables as they are: `ch01_wire` (Kavi's gloves, Mohan's nod), `ch01_dive` (Jaya or Dhruv in scenes 1 and 17), `ch01_papa` (the sweet in scene 3, the Palm and the sweet paper in scene 7).
-- **Do-it-for-them actions:** the lantern (`>>> do release_lantern auto=6`, Varun lets it go) and the Held Sea (`>>> do hold_sea auto=4`, Neela reaches by instinct), then `>>> do lower_hand`, which can't fail.
+- **Do-it-for-them actions:** the lantern (`>>> do release_lantern auto=6`, the wind pulls it from Neela's hand) and the Held Sea (`>>> do hold_sea auto=4`, Neela reaches by instinct), then `>>> do lower_hand`, which can't fail.
 - **Ongoing actions:** Varun's breath taps on her shoulder in the joy ride (`>>> start varun_breath`), Bhairav's count in scene 10.
 - **Scene 3's pick** has a visible **[Say nothing]**; it's a dialogue option, not a do-nothing answer, so it needs no hidden choice.
-- **The crate** is a contextual prompt, not the hold: `>>> do ask_sea target=palace_crate`. The game ignores a hard press there.
+- **The crate** is a contextual prompt, not the hold: `>>> do ask_sea target=palace_crate`. The game ignores a command there.
 - **The splash** is an optional prompt with no `auto=`: ignored, nothing happens.
+- **The spoon** in scene 11 is a small roam, `>>> roam spoon nudge=8 bark=spoon_curl`, with two triggers: `@trigger:spoon_command` when she commands at the spoon, and `@trigger:spoon_hand` when she takes **[Get it by hand]**, which shows with the nudge. The nudge is wordless: her fingers curl, and Bhairav's knife pauses. Nothing ever forces the command, timers or not, and its prompt isn't repeated.
 - **Barks** go in `chapter02_barks.ink`: the harbour whispers after the killing (scene 6 onward), `joyride_nudge` ("Race you!", "Me next!", "Neela!", "The fingers!"), `rescue_nudge` (Jaya shouting, the raft creaking), and "Greedy." for running out of breath in the palace.
 
 ### Heart values
 
-The sea's trust and fear start counting in the joy ride (13). Nothing before it counts: not the Held Sea, which was instinct; not the hunt, when she didn't yet know an open hand from a closed one; and not the first night (11), which is practice. The crate (14) isn't counted either: the request is a prompt, and the sea's no costs nothing. Chapter 1 never counts (the owner's decision).
+The sea's trust and fear start counting in the joy ride's race (13). Nothing before it counts: not the Held Sea, which was instinct; not the hunt, when she didn't yet know an open hand from a closed one; not the first night (11), which is practice; and not the ride off the landing before the race. The crate (14) isn't counted either: the request is a prompt, and the sea's no costs nothing. Chapter 1 never counts (the owner's decision).
 
 The game counts per stretch, not per press, following the rulebook (an open hand asks and builds trust, a closed fist commands and builds fear). After each counted stretch: if she mostly asked, trust goes up; if she mostly commanded, fear goes up; if it's even, neither.
 
-| Counted stretch | Trust if she mostly asked | Fear if she mostly commanded |
-| --- | --- | --- |
-| 13, the race | +1 | +1 |
-| 13, the open harbour up to the first leap | +1 | +1 |
-| 15, the nets to the end of the drag | +2 | +2 |
-| 16, the rescue | +2 | +2 |
+| Counted stretch | Starts | Ends | Trust if she mostly asked | Fear if she mostly commanded |
+| --- | --- | --- | --- | --- |
+| 13, the race | Kavi's "Go!" | Surfacing at the Palm's thumb | +1 | +1 |
+| 13, the open harbour | Surfacing at the thumb | The first finger launch | +1 | +1 |
+| 15, the spire | The first net volley | The spire's light going out | +2 | +2 |
+| 16, the rescue | The route being set | The last person in the launch | +2 | +2 |
 
-So Chapter 2 runs from 0 to 6 each way. The spire and the rescue count double because asking costs something there: the ring creeps on, the frame sinks, the raft goes round, while the sea gathers. Nothing in Chapter 2 branches on the values: the player sees them only in how the water moves.
+So Chapter 2 runs from 0 to 6 each way. The spire and the rescue count double because asking costs something there: the grey creeps on, the frame sinks, the raft goes round, while the sea gathers.
 
-How the counts reach Ink: Ink can't ask the game a question (the README rules out external functions), so this needs one new convention. After each counted stretch, the game writes two variables, `sea_asks` and `sea_commands`, with the number of asks and commands in it. Ink compares them, applies the step, and clears them. For the spire:
+What counts inside a stretch:
+- **Only completed actions.** A finished ask or a finished command counts once. A hold that's let go before the sea answers counts as nothing, however often it's tried.
+- **The dead boundary counts once.** Sending the sea into the grey (15) gives at most one sample, whichever hand, however many tries.
+- **No practice, no crate, no reloading.** Nothing outside the four stretches counts. The counts and the values are saved with each checkpoint, so reloading puts them back as they were and nothing is ever applied twice.
+- **Each stretch scores once.** Repeating the fingers, going back for the third of the three, or riding the harbour for an hour afterwards adds nothing.
+
+Nothing in Chapter 2 branches on the values: the player sees them only in how the water moves.
+
+How the counts reach Ink: Ink can't ask the game a question (the README rules out external functions), so this needs one new convention. At the end of each counted stretch, the game writes two variables, `sea_asks` and `sea_commands`, with the completed asks and commands in it (the dead boundary already capped at one). Ink compares them, applies the step, and clears them. For the spire:
 
 ```ink
 {
@@ -1732,11 +1783,20 @@ How the counts reach Ink: Ink can't ask the game a question (the README rules ou
 
 `sea_asks` and `sea_commands` belong in `Story/globals.ink`, not in this chapter's file, because Chapters 3, 9, 11 and 12 reuse them. The convention also needs one line in `Story/README.md`.
 
+### Before locking the controls
+
+Play these in the first build before the controls and the Heart values are locked:
+1. **Two whole chapters at the extremes.** Once entirely open-handed, including declining the spoon; once commanding everything that can be commanded. The first ends at trust 6, fear 0; the second at trust 0, fear 6. Practice, the crate, repeated failed holds and reloading must add nothing to either.
+2. **The harbour, every way round.** Leave each of Tara, the fisherman and the divers until last in turn. Leap before the race. Ignore Dhruv's hail while under water. Repeat the fingers. Each stretch must score once, and Varun must always be on the right boat or on Neela's back.
+3. **The spire, late.** Arrive late enough for the grey to swallow all three clamps, free every line at its buoy, start the drag, let go, and take it up again. All three lines must stay reachable throughout.
+4. **Both rescue orders,** once asking and once commanding each, then check the matching celebration lines and the Chapter 3 votes. Drifting toward one group, or arriving with speed, must never set the route.
+5. **The Choosing, from both ends.** Watch it from the market steps, then from the black ship's deck. A first-time viewer should know whose death caused the stillness, while staying unsure who killed him.
+
 ---
 
 ## Continuity check
 
-Checked against story.md (draft 10), the rulebook, characters.md, setups-and-payoffs.md, key-scenes.md (Scene 1 "The Wave", and the Chapter 10 scenes), character-look.md, plan.md, Story/README.md and the locked Chapter 1 (draft 3), after an independent script editor's review of draft 1.
+Checked against story.md (draft 10), the rulebook, characters.md, setups-and-payoffs.md, key-scenes.md (Scene 1 "The Wave", and the Chapter 10 scenes), character-look.md, plan.md, Story/README.md and the locked Chapter 1 (draft 3), after an independent script editor's review of draft 1 and the owner's review of draft 2.
 
 ### The calendar
 
@@ -1748,7 +1808,25 @@ Checked against story.md (draft 10), the rulebook, characters.md, setups-and-pay
 
 Chosen on Day 1, the wave on Day 4: "Three days." holds for Chapter 12 and characters.md. Chapter 3 "lives through the two days it takes" (story.md): Days 3 and 4.
 
-### What changed in draft 2
+### Fixed in draft 3: the owner's review
+
+**The owner's four decisions,** now written in (see "The owner's decisions"):
+1. **Controls.** A held press, at any depth, asks. A quick tap and then a fresh press before the answer commands. A full squeeze is an optional, calibrated shortcut. In toggle mode the next tap releases, and the command has its own input. One gesture is taught, with a prompt in the player's own input. Leaping, a completed ask, an interrupted hold and a scene change all clear a half-made command. Diving has its own input. Notes for Chapters 3, 9 and 12 are under "The two hands, on one button".
+2. **The Held Sea** is set by how tall it looks from the steps, with the kings and Varun's boat in the shot. Chapter 3's wave stays down among the hulls.
+3. **Ratnakar's death.** His fist is up from the start of the music; on the trumpet player's inhale he lifts it one beat higher. The team note says Chapter 6 repeats that exact gesture from the deck.
+4. **Jaya's brother.** The wide shot shows him leaving the launch and bracing the frame before the player can pick a route. All eight live, and either way a family loses tomorrow's food.
+
+**Fixed before converting to Ink:**
+1. **Danger the player can see (15, 16).** Each anchor line now runs from the spire through a red service buoy, outside the widest the grey can ever spread, and down to its clamp. A clamp the grey has swallowed is freed at its buoy instead, and the spire's side of the line stays there in reach. The sea catches each freed line before it whips back. The opening wide shot shows all three buoy lines tightening. The platform has its own mooring. The charge stops short of lock when the first anchor goes, and the grey holds where it is until the light goes out; a team note leaves the cost of a completed lock to Chapter 9.
+2. **The first command is deliberate (5, 8, 11, 13, 16).** Before scene 11, a tap and a fresh press or a full squeeze still asks, and nothing reads as a fist. In scene 11 the command is offered once and can be declined: then Bhairav's knife pauses as her fingers begin to curl, she gets the spoon by hand ("That's not the sea." "It's a spoon."), and he carves on. "Fast! Do it fast!" is gone. The ride's first reminder shows both hands and fades, and never asks for a command. The skip test and the Chapter 3 table mark witnessing a command as conditional.
+3. **The ride ends on the player's terms (13).** Practice off the landing isn't scored. The race is scored from Kavi's "Go!" to surfacing at the thumb, and the open harbour from there to the first finger launch, which is named. Dhruv's hail waits for the surface and a finished activity, and the player heads north when they choose. Varun comes back to Neela after every Tara loop, with no shoulder taps while he's in the boat. Completed actions score once, a tie adds nothing, and practice, the crate, failed holds and reloading add nothing. The dead boundary is one sample at most.
+4. **The vote is fair to the player's intention (16).** A wide shot with no control shows both dangers at once (the brother's shoulder under the frame, the diver's hand on the rope). Control returns with Neela still and facing neither. The route is set by the first rescue action at a target, never by drift or speed, and saved at once. The loss follows the order alone.
+5. **The hunt's order (8).** Two faint pulses, then the oversized answer on the third. Bhairav returns the fallen hunter to the launch before the late swell. A player who never asks sees Neela reach for the late swell by instinct. Shamsher lowers a hunter's weapon with two fingers ("The net."), and means it when he says "Nobody's going to hurt you. You heard her." Neela, with her son under the boards: "I heard her." His decision to burn the town stays in Chapter 3.
+6. **Both sides of the festival (4, 5).** Neela on the steps, Varun just below her on Revati's boat with his sideways lantern. If the lantern times out, the wind takes it from Neela's hand. The king's fall reads by silhouette and by his voice cutting out of everyone's ear, not by knuckles. Bhairav's first cut (the boy, then her, then his knees) comes before the drawdown; the second is short. One sightline for the Held Sea: the northern tower in the wall's near shoulder, the far face opaque, a beat to look before the ease-down prompt, and her own house findable in the blue.
+
+**Small clean-up:** every new pair of eyes on the slipway matches, and Kavi's boat keeps its higher eye (1); "Then we'll offer sleep to every Heart still bound." (7); a time cut in Bhairav's count, with the lamp lower and the shavings piled higher (10); the empty patch and the scrape her crate left on the palace floor (14), because Chapter 12's key scene now remembers "the scrape her crate left" (the coordinator is changing that bible line); no blockade anywhere in the celebration's sound, and her last breath uncounted (17).
+
+### Fixed in draft 2: the script editor's review
 
 From the review, by its numbers:
 1. **Why the Choosing is violent.** Draft 1 made every Choosing a catastrophe ("it took the north quarter"; "have always been dangerous"), and a three-storey ring couldn't make a wall taller than the kings. Now the sea flinches: the king dies with his fist clenched at the height of the Standing Tide, the sea lashes out in agony (rulebook, the Hearts, rule 2), and the drawdown opens round the black ship, as if the sea were pulling away from a hand. Revati: "When the old king went, the water came up two steps. Two. Then it went back."
@@ -1767,7 +1845,7 @@ From the review, by its numbers:
 14. **Spire staging.** The platform is moored to a tower stump on the rim. The tenders fire one volley of capture nets, then a second if they hit. Bhairav's hand goes to the half-conch as the spire's light goes out. After she lets go, the spire sinks into the abyss, so Chapter 9's "rises from the abyss" reads.
 15. **Choice B is balanced and committed.** The raft's hull is going under, with one diver holding on by one hand; Jaya's brother goes in after his sister. Chapter 3's votes are committed to named people (see "Choices and what they change").
 16. **Neela plays in her own voice** on the joy ride: the haul song ("Don't sing." "This one starts."), "Row faster.", "Neck. Not hair.", "I know." "Same time.", "Hold on to each other. Not me.", and "Again."
-17. **Controls** are written to the one-button proposal (see "At a glance" and open question 1).
+17. **Controls** were written to the one-button proposal; draft 3 changes the default command (see "Fixed in draft 3").
 
 And the smaller fixes: "my Maa"; "for the first time since Kiran" is gone from 13 and 17, and the chapter ends on "Her lips don't move. For once she isn't counting anything."; the protect branch no longer keeps the sweet paper; Bhairav rolls the still hunter off her deck; the neighbour's landing is two houses down; Revati frowns at Tara's tin; Vasundhara says "Up" without raising her voice; the whisper about the king's own guard is now "His heart gave out, they're saying", and a team note decides how the killing is done; Neela takes Gopal's sprats at arm's length; the Heart values count per stretch, 0 to 6 each way, with nothing counted in scene 11; Shamsher's first full scene is the hunt.
 
@@ -1779,10 +1857,10 @@ And the smaller fixes: "my Maa"; "for the first time since Kiran" is gone from 1
 - **Ratnakar** is cruel and showy, and dies at the Tide Festival (characters.md). He flips a boat for fun and laughs; he calls the sea "my girl"; he remembers the trumpet player's forty years of missing one note.
 - **Vasundhara's first scene** is as characters.md has it: she kneels to Varun's height, gives him a sweet, tells Neela about the village she lost (only that the king put it under), and Neela likes her. She ties the first knot every Jaladhi child learns, as Chapter 10 needs, and nobody remarks on it. She never mentions a brother, and her half-conch stays out of frame.
 - **Her broadcast** says what story.md says: she will silence every god, and any town that hands over its new Bound alive gets Mahanagar's reward and never pays the king's share again. Girish's history matches characters.md (thirty years of wars, forty of peace kept by fear). His first scene is "I am tired. Let it end."
-- **The spire** plunges into the sea above the Gate on Day 1. On Day 2 it charges once its anchors hold, the dead ring spreads, the sea dies at the edge, the tenders defend it (the rulebook: every attack on a spire is a battle), she tears out the anchors where they reach past the ring, drags it half-sunk across the abyss and lets it sink there, and pulls trapped divers out. Chapter 9 raises it from the abyss.
+- **The spire** plunges into the sea above the Gate on Day 1. On Day 2 it charges once its anchors hold, the dead ring spreads, the sea dies at the edge, the tenders defend it (the rulebook: every attack on a spire is a battle), she frees its anchor lines where they reach past the ring (at the clamps, or at the buoys), drags it half-sunk across the abyss and lets it sink there, and pulls trapped divers out. It never reaches its lock. Chapter 9 raises it from the abyss, and teaches what a completed lock costs.
 - **The joy ride** has everything story.md lists: Varun on her back, drowned avenues, up through a stone king's fingers into the air, kids chasing them in boats, the town's divers joining in, and Neela laughing.
-- **The crate:** she asks, the sea won't go into the old drowned palace, nobody's angry, and she dives for it herself. It never uses stillness, which belongs to the fist and the Silence, and it never tests the fist (rulebook, the Hearts, rule 5; Chapter 12's beat).
-- **The two hands** match the rulebook and story.md: asking is slower and exposed and comes back bright; commanding is instant and overwhelming, with a heavy rumble and sharp, silent water. No character explains what either means (story.md: "No character explains a symbol").
+- **The crate:** she asks, the sea won't go into the old drowned palace, nobody's angry, and she dives for it herself. It never uses stillness, which belongs to the fist and the Silence, and it never tests the fist (rulebook, the Hearts, rule 5; Chapter 12's beat). Her lamp finds the scrape the crate left, for Chapter 12 to remember.
+- **The two hands** match the rulebook and story.md: asking is slower and exposed and comes back bright; commanding is instant and overwhelming, with a heavy rumble and sharp, silent water. No character explains what either means (story.md: "No character explains a symbol"). The controls are the owner's decision; under them the fist on Chapter 3's dock is Neela's own, whatever the player's input, as the rulebook has it ("Either way, Neela closes her fist").
 - **Bhairav at home:** he moves in as her sworn guard, can't cook ("You burned the rice."), keeps carving the fish, catches Varun cheating and teaches him "slower, longer, no tricks".
 - **Shamsher:** only he hums the lullaby, and Neela knows the tune. He brings her in alive, not dead, as the rulebook's hunters do. Varun never sees his face or hears his name (the owner's note C), and in the truth branch he still only knows the name. No flash, so Chapter 3's dock keeps its own.
 - **"For one day, her town cheers her."** It ends there, on happiness, with nothing from Mahanagar in the last scene.
@@ -1803,14 +1881,14 @@ And the smaller fixes: "my Maa"; "for the first time since Kiran" is gone from 1
 
 ### Things I'm less sure of
 
-- **"Nobody will hurt you"** in the broadcast, and Shamsher's hunters that same night. It holds, because hunters capture and don't kill, and because the hunt is Shamsher's way, not hers; Bhairav protects her from Shamsher because "Shamsher's way is cruel" (characters.md). Chapter 3 shouldn't contradict it.
-- **The Held Sea's height.** The wall now rises at the horizon and fills the sky behind the kings. How tall it really is depends on how far out it stands; open question 2.
+- **"Nobody will hurt you"** in the broadcast, and Shamsher's hunters that same night. They coexist on screen now: Shamsher lowers a weapon ("The net.") and says, sincerely, "Nobody's going to hurt you. You heard her." Hunters capture; they don't kill. Bhairav still protects her from Shamsher because "Shamsher's way is cruel" (characters.md). Chapter 3 shouldn't contradict it.
 - **"Before your first dive."** Neela was about six when the village went under. A Jaladhi six-year-old can swim, so "Before you could swim" was changed to this: Vasundhara's way of saying "long ago", in Jaladhi terms.
 - **Forty years.** Vasundhara's broadcast and the king both say forty. The bible doesn't fix how long Ratnakar reigned; forty fits his flooding her village twenty-eight years ago.
 
 ### Disagreements
 
 - **With the bible:** characters.md gives Shamsher his first full scene at the Tide Festival; here it's the hunt that night, which keeps Varun from ever seeing him. The coordinator has agreed, and characters.md is to be changed to say "the hunt on festival night".
+- **With key-scenes.md, Chapter 12:** its line about the crate ("a crate of copper still inside") assumed the crate stayed in the palace. Here she brings it out. The coordinator is changing that line to the scrape her crate left, and scene 14 now shows the scrape.
 - **With Chapter 1 and story.md:** none that I could find after the checks above. Draft 1's own slips, found in its read-through, are listed below for the record.
 
 ### Slips caught in draft 1's read-through
@@ -1835,25 +1913,27 @@ Estimated from each scene's line count (about three seconds a line, run alongsid
 | 1 Festival morning | 2:05 | 2:20 | 2:45 |
 | 2 The race | 1:10 | 1:15 | 1:35 |
 | 3 The honoured guest | 2:45 | 2:50 | 3:05 |
-| 4 The Standing Tide | 1:50 | 1:55 | 1:55 |
-| 5 The Held Sea | 1:40 | 1:50 | 1:55 |
+| 4 The Standing Tide | 1:55 | 2:00 | 2:00 |
+| 5 The Held Sea | 1:45 | 1:55 | 2:00 |
 | 6 "Get up." | 0:55 | 1:00 | 1:00 |
-| 7 The broadcast | 2:05 | 2:10 | 2:10 |
-| 8 The hunt | 3:55 | 4:10 | 4:10 |
+| 7 The broadcast | 2:10 | 2:15 | 2:15 |
+| 8 The hunt | 4:10 | 4:25 | 4:25 |
 | 9 Supper | 1:25 | 1:45 | 1:55 |
 | 10 The breath lesson | 1:05 | 1:05 | 1:10 |
 | 11 Open hand, closed fist | 1:40 | 2:05 | 2:35 |
 | 12 "Can we?" | 0:40 | 0:45 | 0:45 |
-| 13 The joy ride | 6:20 | 9:30 | 10:15 |
-| 14 The crate | 2:20 | 2:30 | 2:25 |
-| 15 The spire | 4:20 | 5:00 | 4:35 |
-| 16 Both of them | 2:20 | 2:35 | 2:30 |
+| 13 The joy ride | 5:45 | 8:55 | 9:40 |
+| 14 The crate | 2:25 | 2:35 | 2:30 |
+| 15 The spire | 4:25 | 5:10 | 4:40 |
+| 16 Both of them | 2:30 | 2:45 | 2:40 |
 | 17 For one day | 2:45 | 3:20 | 4:35 |
-| **Chapter 2** | **39:20** | **46:05** | **49:20** |
+| **Chapter 2** | **39:35** | **46:25** | **49:35** |
 
 "Average" assumes a player who does about a quarter of the optional content elsewhere and about half of it in the joy ride, where most players will stay and play, and has a retry or two (a breath in the palace, a net at the spire, an anchor in the ring). "Everything" means all optional content, played without failures, which is why the crate, the spire and the rescue run longer on Average than on Everything.
 
-The approved plan aimed at about 45 minutes, with 47 to 48 allowed if the Choosing or the domestic scenes needed room. The average, about 46, is within that. "Everything", about 49, runs a little over, and nearly all of the difference is the joy ride's optional pieces (the old tower alone is about a minute and a half). If it needs to come down, the old tower is the piece to shorten; nothing else depends on it.
+The approved plan aimed at about 45 minutes, with 47 to 48 allowed if the Choosing or the domestic scenes needed room. The average, about 46, is within that. "Everything", about 50, runs over, and nearly all of the difference is the joy ride's optional pieces.
+
+The ride no longer has a fixed wait at its end: Dhruv's hail comes at the first quiet moment at the surface after the first finger launch, and the player leaves when they choose. That took about 40 seconds off the critical path. The lower tower dive (about a minute and a half) stays for the first playtest, because it's where players measure their new power against Chapter 1's dive. If the ride drags, test removing anything that still holds the player in the harbour after the first finger launch before cutting the dive.
 
 ---
 
@@ -1861,22 +1941,22 @@ The approved plan aimed at about 45 minutes, with 47 to 48 allowed if the Choosi
 
 ### Voice lines
 
-About 291 written lines across all branches. One playthrough hears roughly 235 to 250 of them. On top of that: the bark pools (the harbour's whispers after the killing, joy-ride nudges, rescue shouts, about 25 short calls), Neela's breath count in the palace and her haul song, and efforts: gasps, laughs, the hunt.
+About 297 written lines across all branches. One playthrough hears roughly 240 to 255 of them. On top of that: the bark pools (the harbour's whispers after the killing, joy-ride nudges, rescue shouts, about 25 short calls), Neela's breath count in the palace and her haul song, and efforts: gasps, laughs, the hunt.
 
 | Character | Lines, all branches |
 | --- | --- |
-| Varun | 78 |
-| Neela | 55 |
+| Varun | 79 |
+| Neela | 57 |
 | Bhairav | 37 |
 | Vasundhara | 37 |
 | Kavi | 12 |
 | Revati | 12 |
-| Dhruv | 9 |
+| Dhruv | 10 |
 | Tara | 8 |
 | Ratnakar | 7 |
+| Shamsher | 7 |
 | Gopal | 6 |
 | Jaya | 5 |
-| Shamsher | 5 |
 | Mohan | 3 |
 | Girish | 1 |
 | Everyone else (the herald, the trumpet player, the old man, the ferry woman, Jaya's brother, the divers, the neighbours, the voices in the crowd) | 16 |
@@ -1887,9 +1967,15 @@ No new named characters. First appearances on screen: **Raja Ratnakar** (scenes 
 
 ---
 
-## Open questions for the owner
+## The owner's decisions
 
-1. **The controls.** One button. Hold it and wait for the sea's rhythm (the pulses) and she asks; press hard, or press again without waiting, and she commands (on a pressure-sensitive trigger, a full squeeze). While riding, one finished ask or command is one surge. This fits story.md's "one button" and Chapter 3's key scene, where the panicked second press, or a scream during a hold, becomes the command. It also means that before scene 11 the second press does nothing new. **Recommend** confirming it as written, so Chapters 3, 9 and 12 can be written to it.
-2. **The Held Sea's scale.** The wall rises at the horizon and fills the sky behind the stone kings, which is what makes them "look small" from the steps; its real height depends on how far out it stands, and layout can set that. **Recommend** staging it at the horizon as written, and keeping Chapter 3's wave lower and moving through the boats, so the two mirror each other without repeating.
-3. **How the king is killed.** The team note in scene 4 puts Bhairav's blade under the king's raised arm, from behind, at the moment his fist goes up for the high note, hidden by his cloak. Nothing in this chapter shows it; Chapter 6's memory would. **Recommend yes**, so Chapter 6 can be staged inside this blocking.
-4. **Jaya's brother goes in after her.** He rows for help, then dives off the launch when the platform folds, and gets his shoulder under the frame. It balances Choice B and makes the raft-first cost his arm. It also quietly echoes Vasundhara's brother, which nobody remarks on. **Recommend yes.**
+All four questions from draft 2 were answered yes in the owner's review, with these settings:
+
+1. **The controls.** One sea button. A normal press, held at any depth, asks. A quick tap followed by a fresh press before the answer arrives commands. A full squeeze is only an optional, calibrated shortcut. In toggle mode the next tap releases, and the command gets its own remappable input. One gesture is taught, with an input-specific prompt. A release used to leap, a completed ask, an interrupted hold and a scene transition all clear a pending second press. Diving has its own input. For later chapters: Chapter 3's wave belongs to Neela even if the player never presses again; Chapter 9 needs a real release; at Chapter 12's refusal, every buffered input is cleared and a fresh, distinct force action is required.
+2. **The Held Sea's scale.** Set the wall by its apparent height from the steps, with the kings and Varun's boat in the shot. Chapter 3's wave stays down among the hulls.
+3. **Ratnakar's death,** the hidden action. His fist is already raised when the music starts; he lifts it one beat higher on the trumpet player's inhale. Chapter 6 repeats that exact gesture from the deck.
+4. **Jaya's brother** goes in after her, and is seen leaving the launch and bracing the frame before the player picks a route. All eight live, and each branch costs a family a way to earn tomorrow's food.
+
+Also decided: characters.md is to say that Shamsher's first full scene is the hunt on festival night, and key-scenes.md's Chapter 12 line is to remember the scrape her crate left (the coordinator is making both changes).
+
+No open questions remain for the writing. What's left is for the first build: the tests under "Before locking the controls", the pulse timing, the hold lengths, and whether the ride needs anything cut (see "Timings").
