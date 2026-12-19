@@ -1,6 +1,6 @@
 # Prologue and Chapter 1: Still Water
 
-Draft 3, the locking draft: built on the locked story (draft 10), after the owner's review and one fix round. It locks when the owner approves it.
+Locked 19 December 2026 (draft 3). Built on the locked story (draft 10), after the owner's review and one fix round. From here only implementation notes change; the dialogue, scene order, emotional beats and choice consequences carry into Ink as they are.
 
 This is the full production script for the prologue and Chapter 1: every line, every optional conversation, what the player does, what they hear, and what the game remembers. It follows the beat plan in [bible/chapter-01.md](../bible/chapter-01.md) and keeps every locked beat. Draft 2 was the fix round after an independent script editor's review; draft 3 is the one fix round after the owner's review, plus our own pass. "Continuity check", near the end, lists every change and checks each one against the story and the bible.
 
@@ -2293,7 +2293,13 @@ Each is logged with `RecordChoice(ChoiceId, Option, 1)` and read later with `Get
 
 Tags follow `chapter_template.ink`: `# choice: ch01_wire gave` at the end of the first line after the choice.
 
-Ink has no timers, so the game runs them. The option to take when time runs out carries a `# timeout` tag, and the game picks it when the timer ends. The silent answer to the big choice is a third choice tagged `# timeout` and `# hidden`, so it never appears as text.
+Ink has no timers, so the game runs them. The option to take when time runs out carries a `# timeout` tag, and the game picks it when the timer ends. The silent answer to the big choice is a third choice tagged `# timeout` and `# hidden_unless_paused`: hidden as text while timers run, and shown as **[Say nothing]** when timers are paused.
+
+Notes from the lock review, for the conversion (no writing changes):
+
+- **Kneeling with timers paused:** show an explicit **[Remain standing]** next to **[Kneel]**, or the standing branch can't be reached.
+- **The wire with timers paused:** stop Kavi's breath, and Neela's count, while the player decides.
+- **Test** all six recorded choices and their consequences, save and reload in the middle of each scene, and every timer setting.
 
 A sketch of the first choice:
 

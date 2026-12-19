@@ -23,7 +23,7 @@ The story is in [story.md](story.md), the story bible in [bible/](bible/), and t
 
 1. **Character look:** try the new Neela test prompt in [bible/character-look.md](bible/character-look.md) until the owner likes the image, then write prompts for the rest of the cast.
 2. **Story:** draft 10 is approved and locked (only continuity, mechanics and motivations change from here). Then, one locked piece at a time:
-   - **Stage 1:** Chapter 1 complete and playable: every conversation, optional interaction, environmental story, sound cue and activity. The test is whether people enjoy living on Jaladhi before anything supernatural happens. The full script is in [chapters/01-still-water.md](chapters/01-still-water.md): draft 3, the locking draft: reviewed by the owner, fixed once, and waiting for approval to lock. Then the Ink file.
+   - **Stage 1:** Chapter 1 complete and playable: every conversation, optional interaction, environmental story, sound cue and activity. The test is whether people enjoy living on Jaladhi before anything supernatural happens. The full script is in [chapters/01-still-water.md](chapters/01-still-water.md): draft 3, locked on 19 December. Next for it: the Ink file.
    - **Stage 2:** Chapters 1 to 3 together, as the narrative vertical slice: the town's geography, people and relationships, then the Choosing (with the joy ride), then the wave.
    - **Stage 3:** relationship maps before writing the rest in order: Neela and Varun, Neela and the sea, Neela and Bhairav, Bhairav and Vasundhara, Varun and Ira, Pallav and Kesar, Neela and Vasundhara.
    - **Stage 4:** test each ending with readers: what did they think they were choosing, and what did they expect to happen?
