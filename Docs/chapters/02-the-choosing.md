@@ -1,6 +1,6 @@
 # Chapter 2: The Choosing
 
-Draft 3, the locking draft: built on the locked story (draft 10), after the owner's review and one fix round. It locks when the owner approves it.
+Locked 19 December 2026 (draft 3). Built on the locked story (draft 10), after the owner's review and one fix round; the reviewer supported locking once the agreed fixes were in. From here only implementation notes change; the dialogue, scene order, emotional beats and choice consequences carry into Ink as they are.
 
 This is the full production script for Chapter 2: every line, every optional conversation, what the player does, what they hear, what power Neela has, and what the game remembers. It follows story.md's Chapter 2, the approved ten-beat plan and the owner's notes on it, and picks up from the locked Chapter 1 (draft 3) and its Ink. "Continuity check", near the end, lists what was checked and what's new.
 
