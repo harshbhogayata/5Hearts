@@ -141,6 +141,10 @@ The owner forwarded the reviewer's approval: draft 10 is locked, start Chapter 1
 
 The owner's review (9.2/10) approved all six open questions (Tara's ongoing condition; rice and medicine through the station, locked as a world fact; no Heart values in Ch 1, and Ch 1 choices never counted against Neela later; keep "You said the Gate."; the station's light; "Coat. Now.") and asked for one fix round. Draft 3 is that round: the dry box as a refuge with an inside release, Dhruv's new ballast plates, Kavi surfacing first, Varun unable to lie (which also fixed a bible contradiction with Ch 9), "On the Palm" in the truth branch, Jaya and "Papa" heard on every path, a 12 to 15 second hand hold, accessible decision timers, one breath rule, and our own fixes (Varun staring at the hidden board, the hidden coil never the newest, Revati's "sir" set up). The owner's reviewer approved it (9.5/10) and it was locked on 19 December, with three notes for the Ink conversion (an explicit "Remain standing" when timers are paused, pausing breath during the wire choice, and "Say nothing" shown when timers are paused), now in the script's State and Ink section.
 
+## Chapter 1 in Ink (19 December)
+
+The owner chose Ink for Chapter 1 now, then Chapter 2's script, converting each chapter once it locks. `Story/README.md` now sets out how an Ink file talks to the game: spoken lines, `>>>` commands (scene, control, do, start, stop, reach, wait, cue, roam), hidden `@` choices, timers and `# until:` markers, and choices logged through `chNN_` variables in `globals.ink`, which the game watches and records with the chapter number. The prologue and Chapter 1 are in `Story/chapter00.ink` and `Story/chapter01.ink`, with barks files. `Scripts/ink/check_story.mjs` (run `npm install` in `Scripts/ink` first) compiles them, plays thousands of random runs, and compares every spoken line with the locked script: none missing, and three lines added where the script asked for lines it didn't write, each marked `// NEW:`. Not yet done: the game-side code that reads these commands, and the Inkpot build check on 5.9.
+
 ## Open questions for the owner
 
 1. **Character look:** keep iterating on Neela in the new direction. (The owner switched to world images for the rest of this session.) The owner was asked for two or three images that are "100 out of 100" for them, which would help a lot.
@@ -166,5 +170,5 @@ The owner's review (9.2/10) approved all six open questions (Tara's ongoing cond
 
 - The C++ and `Cloud/` scripts haven't been compiled or run.
 - Inkpot hasn't been checked against Unreal 5.9 (its notes list 5.7 and 5.8).
-- Chapters 2 to 12 haven't been broken down; no Ink scripts, levels or assets exist yet.
+- Chapters 2 to 12 haven't been written out; only the prologue and Chapter 1 are in Ink. No levels or assets exist yet, and nothing in C++ reads the Ink commands yet.
 - game-design.md still describes the three-part story.

@@ -2291,50 +2291,19 @@ Each is logged with `RecordChoice(ChoiceId, Option, 1)` and read later with `Get
 
 ### Ink
 
-Tags follow `chapter_template.ink`: `# choice: ch01_wire gave` at the end of the first line after the choice.
+The chapter is in Ink: `Story/chapter00.ink` (the prologue), `Story/chapter01.ink`, and the barks in `Story/chapter00_barks.ink` and `Story/chapter01_barks.ink`. How a file talks to the game is in `Story/README.md`. In short:
 
-Ink has no timers, so the game runs them. The option to take when time runs out carries a `# timeout` tag, and the game picks it when the timer ends. The silent answer to the big choice is a third choice tagged `# timeout` and `# hidden_unless_paused`: hidden as text while timers run, and shown as **[Say nothing]** when timers are paused.
+- Each logged choice sets its `ch01_` variable, declared in `Story/globals.ink`; the game logs it with the chapter number and fills it back in on load, so branches test these variables directly and a mid-scene reload keeps the right branch.
+- Timed choices carry `# timer:` and `# timeout:`. The kneel has a hidden `@stand`, shown as **[Remain standing]** when timers are paused; the big choice has a hidden `@silent`, shown as **[Say nothing]**. While the wire choice waits with timers paused, Kavi's breath and Neela's count stop.
+- Hide or declare stays open while she rows and closes at the queue (`# until: palm_queue`); arriving without choosing picks a hidden `@timeout` with no lines: declared.
+- Chapter-only flags: `saw_board` (set in 4, used in 12), `haggled` and `tea` (set in 9, used in 10).
+- Three lines the script calls for but doesn't write were added in the conversion, each marked `// NEW:`: two extra engine-pull verses ("Haul away, haul away, the engine's a… thing…", "Haul. Away.") and one more of Kavi's bridges at night.
 
-Notes from the lock review, for the conversion (no writing changes):
-
-- **Kneeling with timers paused:** show an explicit **[Remain standing]** next to **[Kneel]**, or the standing branch can't be reached.
-- **The wire with timers paused:** stop Kavi's breath, and Neela's count, while the player decides.
-- **Test** all six recorded choices and their consequences, save and reload in the middle of each scene, and every timer setting.
-
-A sketch of the first choice:
-
-```ink
-=== dive_wire ===
-NEELA: Seventy… # inner
-* [Wave him over]
-    ~ wire_given = true
-    Kavi points at himself: me? # choice: ch01_wire gave
-    -> skiff
-* [Take it] # timeout
-    ~ wire_given = false
-    She tucks the wire into her belt. # choice: ch01_wire kept
-    -> skiff
-```
-
-### Chapter-only variables
-
-These live in `chapter01.ink`, not in `globals.ink`, and aren't logged.
-
-| Variable | Set in | Used in |
-| --- | --- | --- |
-| `wire_given` | 1 | 2, 6, 9, 12 |
-| `share_hid` | 6 | 7, 9, 10 |
-| `knelt` | 7 | 10 (the ferry woman) |
-| `rope_told` | 11 | 11 |
-| `dive_crew` | 13 | 16, 17, 20 |
-| `papa_truth`, `papa_silent` | 23 | 23 |
-| `saw_board` | 4 (the painted board) | 12 (Mohan: "I made it smaller.") |
-| `haggled` | 9 | 10 (the fry stall) |
-| `tea` | 9 | 10 (the fry stall) |
+`Scripts/ink/check_story.mjs` compiles the files, plays thousands of random runs (every run ends, every option of every choice is reached, doing nothing gives kept, declared, stood and protect), and compares every spoken line with this script. Test the rest in the build: save and reload in the middle of each scene, and every timer setting.
 
 ### Globals
 
-No new globals. `chapter01.ink` sets `~ chapter = 1` at the top.
+The seven `ch01_` variables above. `chapter01.ink` sets `~ chapter = 1` at the top.
 
 ### Heart values
 

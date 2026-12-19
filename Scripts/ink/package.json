@@ -1,0 +1,9 @@
+{
+  "name": "five-hearts-ink-tools",
+  "private": true,
+  "description": "Checks the Ink story files: compiles them and plays every branch.",
+  "type": "module",
+  "dependencies": {
+    "inkjs": "2.3.2"
+  }
+}
