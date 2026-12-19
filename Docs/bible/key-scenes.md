@@ -1,5 +1,13 @@
 # Key scenes
 
+**Read this first: these are samples, not the whole game.** These seven scenes are the hardest moments in the story, written out in full dialogue to test whether it holds up when people actually talk. The full game is a prologue and 12 chapters of 30 to 45 minutes each, with dozens more scenes. Where things stand now:
+
+- **Written in full:** only these seven scenes.
+- **Planned second by second:** the prologue and Chapter 1, in the story bible's Chapter 1 breakdown.
+- **Summarised only:** every other chapter, as a paragraph or two in the main story.
+
+Each scene assumes everything before it, so read the main story first.
+
 Seven scenes written out in full dialogue, with the player's choices, pauses and consequences. They test the story's hardest questions at the level of a scene, where a summary can't hide problems. Draft 9 revised all six earlier scenes, split the Heartwell into three parts, and added Bhairav and Vasundhara's scene. They follow [story.md](../story.md) and the [rulebook](rulebook.md); where a scene adds a detail, story.md still wins.
 
 | Scene | Chapter | What it has to prove |

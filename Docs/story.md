@@ -1,6 +1,6 @@
 # Five Hearts: the story
 
-Last updated 19 December 2026. Draft 9: two parts, Indian names, storytelling borrowed from Baahubali and RRR, and the fixes from seven rounds of review. This draft locks the story's structure. The details live in the story bible in [bible/](bible/), and seven key scenes are written out in full in [bible/key-scenes.md](bible/key-scenes.md).
+Last updated 19 December 2026. Draft 9: two parts, Indian names, storytelling borrowed from Baahubali and RRR, and the fixes from seven rounds of review. This draft locks the story's structure. The details live in the story bible in [bible/](bible/). Seven key scenes are written out in full in [bible/key-scenes.md](bible/key-scenes.md); they're samples of the hardest moments, not the whole game. Apart from the prologue and Chapter 1, which are planned second by second in [bible/chapter-01.md](bible/chapter-01.md), every chapter is still at the summary stage below.
 
 ## The story in one breath
 
