@@ -10,7 +10,7 @@ just off the abyss's south rim: tower stumps stand on the rim lip (one breaks th
 needs), palace domes and walls sit on the lip and on a ledge of the cliff, the cliff falls sheer
 into the dark, and the Gate stands at the cliff's foot (GATE_Y_PROPOSED, 60 m past ABYSS_Y).
 
-The Gate is drawn as a temple gate tower (a gopuram): 200 m tall, its carved front face vertical
+The Gate is drawn as a stepped gateway, its tiers carved as waves (rulebook, Jaladhi): 200 m tall, its carved front face vertical
 and facing the cliff across a narrow canyon, its back stepping in as it rises. Part of its roof has
 fallen in at the top; the carrier's cable runs down that shaft into the last hall, beside the
 altar, whose back wall is broken open onto the abyss floor and the first kings' city, where the

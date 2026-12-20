@@ -1,8 +1,10 @@
 """Underwater kit, family 3: the first kings' city and the Gate (the deepest layer).
 
 Massive dark stone: huge chamfered blocks, the wall that runs away for miles, the Gate (a temple
-gateway tower 200 m tall over one door, in the form of a South Indian gopuram), the carved halls
-inside it, and the altar with the copper spool held down by bronze clamps (PROP-40).
+gateway 200 m tall over one door, in Jaladhi's own water-shaped style: stepped storeys whose ledges
+are carved as breaking waves, sea kings and sea creatures on its face, a smooth crest on top, and no
+finials; rulebook decision of 20 December 2026), the carved halls inside it, and the altar with the
+copper spool held down by bronze clamps (PROP-40).
 The carvings here (sea kings, faces, fins, the starred creature) are blockouts for sculpting.
 """
 import math
@@ -10,7 +12,7 @@ import math
 from mathutils import Vector
 
 from uw_geom import (MB, arch_curve, box, box_between, box_mm, chamfer_block, cyl, frames_planar, grid_slab,
-                     lathe, loft, ring_moulding, rng_for, rot, sweep, tube, wall_between, M4)
+                     lathe, loft, ring_moulding, rng_for, rot, sweep, tube, wall_between, wave_crest, M4)
 
 A = "AncientStone"
 
@@ -284,25 +286,40 @@ def starred_creature(mb, x0, x1, y, zc, r, rng, m=A):
         tube(mb, [(x - 0.4, yy, top + 1.2), (x - 0.9, yy - 0.2, top + 1.8)], 0.15, 5, m)
 
 
-def kudu_shrine(mb, cx, cy, z, w, d, h, m=A):
-    """A miniature shrine on a gopuram's ledge: a cell with a barrel roof and horseshoe gable."""
-    box_mm(mb, (cx - w / 2, cy - d / 2, z), (cx + w / 2, cy + d / 2, z + h * 0.55), m)
-    box_mm(mb, (cx - w / 2 - 0.2, cy - d / 2 - 0.2, z + h * 0.55), (cx + w / 2 + 0.2, cy + d / 2 + 0.2, z + h * 0.62), m)
-    r = w / 2
-    pts = [(r * math.cos(a), r * 1.1 * math.sin(a)) for a in [math.pi * k / 8 for k in range(9)]]
-    zr = z + h * 0.62
-    loft(mb, [[(cx + x, cy - d / 2, zr + zz) for x, zz in pts], [(cx + x, cy + d / 2, zr + zz) for x, zz in pts]], m, smooth=False)
-    cyl(mb, (cx, cy, zr + r * 1.1), (cx, cy, zr + r * 1.1 + h * 0.25), r * 0.18, 0.02, 6, m)
+# The crown's cross-section, back (u = 0, north) to front (u = 1, south): one great wave with a long
+# smooth back, a rounded crest, and a lip curling forward over the door with a hollow under it.
+_CROWN_WAVE = ((0.0, 0.0), (0.0, 0.08), (0.10, 0.22), (0.22, 0.42), (0.34, 0.62), (0.46, 0.80), (0.58, 0.93),
+               (0.70, 1.00), (0.80, 0.99), (0.89, 0.93), (0.95, 0.83), (0.97, 0.72), (0.94, 0.63), (0.88, 0.58),
+               (0.83, 0.61), (0.81, 0.66), (0.78, 0.60), (0.77, 0.48), (0.80, 0.34), (0.86, 0.20), (0.93, 0.10),
+               (1.0, 0.04), (1.0, 0.0))
+
+
+def crest_crown(mb, x0, x1, y0, y1, z0, z1, m=A, n=26, spread=2.2):
+    """The Gate's crown: one smooth crest across the top storey (x0..x1), like a great wave peaking.
+    In section it is a wave whose lip curls south over the door (y0 is the front); along its length it
+    swells to its full height z1 in the middle and falls away to both ends along concave flanks, the
+    lip peeling off as it goes (spread sets how fast). No point, and nothing stands on it."""
+    D, H = y1 - y0, z1 - z0
+    a = (x1 - x0) / 2
+    cx = (x0 + x1) / 2
+    rings = []
+    for k in range(n + 1):
+        x = -a + 2 * a * k / n
+        s = max(0.06, math.exp(-spread * (x / a) ** 2))
+        sy = 0.8 + 0.2 * s
+        rings.append([(cx + x, y1 - (1 - sy) * D / 2 - u * D * sy, z0 + v * H * s) for u, v in _CROWN_WAVE])
+    loft(mb, rings, m, smooth=True)
 
 
 # ---------------------------------------------------------------------------- the Gate
 def gate(name, coll, seed=231, tiers=9):
-    """The Gate: a temple gateway tower 200 m tall on the abyss floor, one door in the wall that
-    runs away for miles. A carved base storey 150 m wide holds the door (16 m wide, 30 m high, a
-    pointed arch) between two colossal sea kings, under the lintel with the long starred creature.
-    Nine stepped storeys of pilasters, cornices and miniature shrines rise to a barrel-vaulted crown
-    with pot finials. Behind it, a lower hall block runs north over the halls, its roof fallen in over
-    the last hall and its back wall broken open onto the abyss floor. Hollow where the halls go.
+    """The Gate: a temple gateway 200 m tall on the abyss floor, one door in the wall that runs away
+    for miles. A carved base storey 150 m wide holds the door (16 m wide, 30 m high, a smooth rounded
+    arch) between two colossal sea kings, under the lintel with the long starred creature. Nine
+    stepped storeys of pilasters and cornices rise above it, each ledge carrying a parapet of breaking
+    waves that roll out from the middle of each face, to a smooth crest at the top (no finials).
+    Behind it, a lower hall block runs north over the halls, its roof fallen in over the last hall and
+    its back wall broken open onto the abyss floor. Hollow where the halls go.
     Front faces south (-Y); pivot at the centre of the front of the base."""
     rng = rng_for(seed)
     mb = MB()
@@ -317,13 +334,13 @@ def gate(name, coll, seed=231, tiers=9):
     dw = DOOR_W / 2
     box_mm(mb, (-vw, 0, 0), (-dw, FRONT_T, vh), A)
     box_mm(mb, (dw, 0, 0), (vw, FRONT_T, vh), A)
-    curve = arch_curve(DOOR_W, rise=DOOR_H - DOOR_SPRING, pointed=0.18, n=30)
+    curve = arch_curve(DOOR_W, rise=DOOR_H - DOOR_SPRING, parabolic=0.12, n=30)
     poly = [(-vw, DOOR_SPRING), (-dw, DOOR_SPRING)] + [(x, DOOR_SPRING + z) for x, z in curve[1:-1]] + \
            [(dw, DOOR_SPRING), (vw, DOOR_SPRING), (vw, vh), (-vw, vh)]
     loft(mb, [[(x, 0, z) for x, z in poly], [(x, FRONT_T, z) for x, z in poly]], A)
     # stepped door frames
     for k, off in enumerate((1.0, 2.4, 3.8)):
-        c = arch_curve(DOOR_W + 2 * off, rise=DOOR_H - DOOR_SPRING + off * 0.8, pointed=0.18, n=24)
+        c = arch_curve(DOOR_W + 2 * off, rise=DOOR_H - DOOR_SPRING + off * 0.8, parabolic=0.12, n=24)
         path = [(-(dw + off), 0, 0.5), (-(dw + off), 0, DOOR_SPRING)] + [(x, 0, DOOR_SPRING + z) for x, z in c[1:-1]] + \
                [(dw + off, 0, DOOR_SPRING), (dw + off, 0, 0.5)]
         fr = frames_planar(path, (0, 1, 0))
@@ -367,34 +384,25 @@ def gate(name, coll, seed=231, tiers=9):
             for yf, sgn in ((y0, -1), (y1, 1)):
                 ya, yb = sorted((yf, yf + sgn * 0.8))
                 box_mm(mb, (x - 0.9, ya, z + 1.5), (x + 0.9, yb, z + h - 2.2), A)
-        # miniature shrines on the ledge at the top of the storey
-        ns = max(3, int(w / 11.0))
-        for i in range(ns):
-            x = x0 + 4.0 + (w - 8.0) * (i / max(1, ns - 1))
-            for yy in (y0 + 0.6, y1 - 0.6):
-                kudu_shrine(mb, x, yy, z + h, 3.6, 2.6, 6.0)
+        # a parapet of breaking waves along the ledge at the top of the storey, rolling out from the
+        # middle of each face towards the corners
+        ch, per, dep = 6.0, 15.0, 1.4
+        yf, yb = y0 + 0.5, y1 - 0.5
+        xl, xr = x0 + 0.5, x1 - 0.5
+        for yy in (yf, yb):
+            for xe in (x0, x1):
+                wave_crest(mb, (0.0, yy), (xe, yy), z + h, ch, per, dep, A)
+        for xx in (xl, xr):
+            for ye in (y0, y1):
+                wave_crest(mb, (xx, BASE_D / 2), (xx, ye), z + h, ch, per, dep, A)
         z += h
-    # crown: a barrel vault on a base, with pot finials along the ridge
+    # crown: a smooth crest on a moulded base, its top at the full 200 m
     w = BASE_W - 8.0 - tiers * 9.2
     d = BASE_D - 3.0 - tiers * 2.6
     y0, y1 = BASE_D / 2 - d / 2, BASE_D / 2 + d / 2
     box_mm(mb, (-w / 2, y0, z), (w / 2, y1, z + 4.0), A)
-    r = d / 2 + 1.0
-    zc = z + 4.0
-    pts = [(BASE_D / 2 + r * math.cos(a), zc + r * 0.85 * math.sin(a)) for a in [math.pi * k / 12 for k in range(13)]]
-    loft(mb, [[(-w / 2 - 1.5, y, zz) for y, zz in pts], [(w / 2 + 1.5, y, zz) for y, zz in pts]], A, smooth=True)
-    for sx in (-1, 1):  # horseshoe gables
-        gx = sx * (w / 2 + 1.5)
-        hs = [(BASE_D / 2 + (r + 2.0) * math.cos(a), zc + (r + 2.0) * 0.95 * math.sin(a)) for a in
-              [-0.3 + (math.pi + 0.6) * k / 14 for k in range(15)]]
-        loft(mb, [[(gx - 0.6, y, zz) for y, zz in hs], [(gx + 0.6, y, zz) for y, zz in hs]], A, smooth=False)
-    zr = zc + r * 0.85
-    nf = 11
-    for i in range(nf):
-        x = -w / 2 + w * i / (nf - 1)
-        lathe(mb, [(0.0, 0.0), (1.3, 0.0), (1.6, 0.6), (1.0, 1.4), (0.7, 1.8), (1.2, 2.8), (1.3, 3.8), (0.8, 4.8),
-                   (0.4, 5.2), (0.55, 5.8), (0.2, 6.6), (0.25, 7.6), (0.0, GATE_H - zr)], 10, A,
-                  center=(x, BASE_D / 2, zr - 0.5))
+    ring_moulding(mb, -w / 2, y0, w / 2, y1, z + 2.4, [(0, 0), (0.5, 0.2), (1.0, 0.8), (1.2, 1.6), (0, 1.6)], A)
+    crest_crown(mb, -w / 2 + 0.6, w / 2 - 0.6, y0 + 0.4, y1 - 0.4, z + 3.9, GATE_H)
     # --- the hall block behind, over the halls, north of the wall
     rw = REAR_W / 2
     rh = HALL_TOTAL_H + 4.0

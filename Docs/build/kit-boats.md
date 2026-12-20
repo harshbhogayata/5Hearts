@@ -189,7 +189,7 @@ The king's ship, 56.4 m long and 9.4 m wide, black with bronze trim. It is the b
 - **The bell** (`B08_ship_bell`): in a frame in front of the cabin, swinging ±35° about Y on its yoke to toll for the dead king.
 - **The gangway** (`B08_gangway`): on the starboard side, the side that faces the Palm. It hinges about X: 0 is level, +35 rests on the Palm, −90 is stowed upright.
 - **Bhairav's carving spot** (`B08_carving_spot`): amidships on the starboard side, a crate seat and a coil of line (1.15, 1.19).
-- **Masts and pennants**: two masts with yards and furled sails, plus shrouds and stays. The festival pennants are their own object, `B08_festival_pennants`, so they can come down after the festival.
+- **No masts** (decided 20 December 2026): a low streamlined deckhouse amidships with a dark window band and bronze trim, a festival canopy forward, and two short bronze signal poles that carry the pennant lines. The festival pennants are their own object, `B08_festival_pennants`, so they can come down after the festival. Everything above the deck except the moving parts is `B08_superstructure`.
 
 ### BOAT-09, the white Mahanagar ship
 
@@ -245,7 +245,7 @@ All renders are in `Renders/blender/kits/boats/`, made with Workbench at 960 × 
 4. **Varun's age.** Settled: Chapter 1 says he behaves like a nine-year-old (about 1.33 m). The box was checked with a 1.45 m child, so it fits him with room to spare.
 5. **The memorial rope has four knots**, for the four strikers Bhairav chose (characters.md); Kiran's is the third. Did anyone else die in the strike?
 6. **Painted eyes on the king's black ship**: I gave it bronze-rimmed eyes, since Mohan paints every bow. Should a royal ship have them? The carrier has none.
-7. **The black ship's rig.** It has two masts with yards and furled sails, for a royal, festival look. Astra's aerial reference shows something closer to a salvaged modern hull with a superstructure. Which should it be?
+7. **The black ship's rig.** Settled 20 December 2026: no masts. The owner chose whichever serves the story better, and a streamlined drowned-age hull fits the bible's "best salvage, matched and refinished" and Astra's references 30 and 46. The hull lines can be made sleeker still when it's modelled for real.
 8. **The white ship's mooring and its ramp.** `WHITE_SHIP` sits 19 m west of `BLACK_SHIP`, so its 6 m ramp can't reach the Palm with the black ship in between. Options: the crane does all the loading across the gap; the ramp lands on a pontoon; or the white ship moors at the Palm's fingertips. Also, the screen, ramp and crane face the Palm only if the ships lie bow-north. Is that right?
 9. **Gopal's skiff size** is marked as a decision in the build list. I made it 4.6 m (5.1 m overall), a one-person rowing skiff with an outboard.
 10. **The raft's hull.** The script says the raft's "cracked hull" goes under. I made two salvaged float hulls under a plank deck, so one float cracks. Should it be a single hull instead?

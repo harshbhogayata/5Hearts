@@ -45,6 +45,16 @@
 - **Jaladhi's townsfolk:** light dive suits and deck coats, faces bare. No two suits are repaired the same way.
 - **In any crowd:** on the four Bound worlds, nobody matches. In Mahanagar, everybody matches, and the differences are tiny.
 
+## The prologue: Mahanagar a thousand years ago
+
+Decided 20 December 2026. The same rules apply a thousand years back: covered, not Indian in look, nothing medieval, no robes, shawls or drapes, no crown.
+
+- **Already Mahanagar.** White and gold, slim and exact: an older generation of the same manufactured look, so the player recognises the city when they reach it in Chapter 6.
+- **The famine shows in what can't be replaced.** This is the one time we see Mahanagar clothes worn thin, stained and mended, because nothing new is coming. Today nobody in Mahanagar repairs anything; the prologue shows the hungry years when they had to.
+- **The god-king:** a matched white-and-gold set kept perfect, the only clean thing in the plaza. Red eyes. No crown.
+- **The engineers:** white-and-gold work suits with tool fittings, the woman on the platform among them.
+- **The crowd and the girl:** the same suits, older and mended, hanging loose on thin bodies. The girl's is a hand-me-down, too big for her.
+
 ## The main characters
 
 ### Neela

@@ -288,7 +288,7 @@ def palace(cams):
             p = "HallFloor_B_Broken" if (i, j) in ((2, -1), (-2, 1)) else "HallFloor_A_Mosaic"
             inst("KIT_UW_Palace_" + p, V, C, (px + i * 8.0, py + j * 8.0 + 4, z - 0.5), rz=90 * ((i + j) % 4))
     # hall 1: arcades under the whole dome
-    _square_hall(V, C, px - 15.0, py + 6.0, z, 4, ["Arch_A", "Arch_A", "WallPanel_A_Carved", ["Arch_A", "WallPanel_B_Jaali", "WallPanel_B_Jaali", "Arch_A"]],
+    _square_hall(V, C, px - 15.0, py + 6.0, z, 4, ["Arch_A", "Arch_A", "WallPanel_A_Carved", ["Arch_A", "WallPanel_B_WaveScreen", "WallPanel_B_WaveScreen", "Arch_A"]],
                  "Dome_A_Whole")
     # hall 2: under the broken dome, its mosaic floor open to the water
     _square_hall(V, C, px + 9.0, py + 10.0, z, 4,
@@ -300,7 +300,7 @@ def palace(cams):
     # the east hall: its doorway at the head of the steps, dark behind
     inst("KIT_UW_Palace_Portal_A", V, C, (px + 28.0, py + 4.0, z), rz=-90)
     for k, y in enumerate((-3.25, 11.25, 15.75, -7.75)):
-        p = ("WallPanel_A_Carved", "WallPanel_B_Jaali", "WallPanel_C_Broken", "WallPanel_A_Carved")[k]
+        p = ("WallPanel_A_Carved", "WallPanel_B_WaveScreen", "WallPanel_C_Broken", "WallPanel_A_Carved")[k]
         inst("KIT_UW_Palace_" + p, V, C, (px + 28.0, py + y, z), rz=-90)
     inst("KIT_UW_Palace_Balcony_A", V, C, (px + 28.0, py - 3.25, z + 3.6), rz=-90)
     # steps up onto the terrace from the sea floor
@@ -311,8 +311,8 @@ def palace(cams):
         x = px - 22.0 + k * 6.0
         p = ["Column_A", "Column_A", "Column_B_Snapped", "Column_A", "Column_C_Fallen", "Column_A", "Column_B_Snapped"][k]
         inst("KIT_UW_Palace_" + p, V, C, (x, py - 13.0, z), rz=rng.uniform(-10, 10) if "Fallen" in p else 0)
-    inst("KIT_UW_Palace_Chhatri_A", V, C, (px - 26.0, py - 4.0, z))
-    inst("KIT_UW_Palace_Chhatri_A", V, C, (px + 22.0, py + 26.0, z))
+    inst("KIT_UW_Palace_Pavilion_A", V, C, (px - 26.0, py - 4.0, z))
+    inst("KIT_UW_Palace_Pavilion_A", V, C, (px + 22.0, py + 26.0, z))
     inst("KIT_UW_Palace_Rubble_DomeShards_A", V, C, (px + 12.0, py - 6.0, z))
     inst("KIT_UW_Palace_Arch_C_Fallen", V, C, (px + 9.0, py + 10.0, z), rz=20)
     # reference: the sea floor sloping north towards the abyss, a diver

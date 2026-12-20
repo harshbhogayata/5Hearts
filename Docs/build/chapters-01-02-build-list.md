@@ -709,7 +709,7 @@ Line counts from the scripts (all branches):
    - Whether hunters differ from soldiers.
    - Bhairav at home.
    - Kiran's face.
-   - The whole prologue cast. How does "not Indian in look" apply to Mahanagar a thousand years ago?
+   - The whole prologue cast. Decided 20 December: the same rules apply; see "The prologue" in `bible/character-look.md`.
 9. **Festival clothes.** The script only says kids wear their cleanest dive skins. Is that all, or do adults change too?
 10. **The sea god's body plan and size**, and the lintel carving that matches it. **The fire bird's design.**
 11. **Writing on props.** The scripts write posters, notices, stencils, the boat-names wall and Gopal's cup in English. Decide whether props show English or an in-world script.

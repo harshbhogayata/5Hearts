@@ -421,50 +421,103 @@ def rng_for(seed):
 
 
 # ---------------------------------------------------------------------------- curves and shells
-def arch_curve(w, rise=None, pointed=0.12, cusps=0, cusp_depth=0.08, n=40):
-    """The underside (intrados) of an arch of span w, as (x, z) points from left to right springing.
-    pointed: how far the two arc centres sit from the middle (0 = round). cusps: lobes of a
-    cusped (multifoil) arch, as in Indian palace arcades."""
-    e = pointed * w
-    R = w / 2 + e
-    apex = math.sqrt(max(R * R - e * e, 1e-6))
+def arch_curve(w, rise=None, parabolic=0.0, n=40):
+    """The underside (intrados) of a smooth arch of span w, as (x, z) points from the left springing
+    to the right. It rises straight up from the springing and rounds over the top with no point and
+    no cusps. rise is the height of the crown (default w / 2, a half circle; other values give a half
+    ellipse). parabolic (0 to about 0.5) narrows the shoulders towards a parabola, like water arching
+    over, while the crown stays round."""
+    rise = w / 2 if rise is None else rise
     pts = []
     for i in range(n + 1):
-        t = i / n
-        if t <= 0.5:   # left half: arc centred at (+e, 0) from the left springing to the apex
-            a0 = math.pi
-            a1 = math.acos(-e / R) if R > 0 else math.pi / 2
-            a = a0 + (a1 - a0) * (t / 0.5)
-            x, z = e + R * math.cos(a), R * math.sin(a)
-        else:
-            a0 = math.acos(e / R)
-            a = a0 - a0 * ((t - 0.5) / 0.5)
-            x, z = -e + R * math.cos(a), R * math.sin(a)
-        pts.append([x, abs(z)])
-    if rise is not None:
-        k = rise / apex
-        pts = [[x, z * k] for x, z in pts]
-    if cusps:
-        out = []
-        for i, (x, z) in enumerate(pts):
-            t = i / n
-            if 0.04 < t < 0.96:
-                f = (t * cusps) % 1.0
-                d = cusp_depth * w * (1 - math.sin(math.pi * f)) ** 2
-                # push towards the middle of the opening
-                cx, cz = 0.0, pts[n // 2][1] * 0.35
-                vx, vz = cx - x, cz - z
-                L = math.hypot(vx, vz) or 1
-                x, z = x + vx / L * d, z + vz / L * d
-            out.append([x, z])
-        pts = out
-    return [tuple(p) for p in pts]
+        th = math.pi * i / n
+        s = math.sin(th)
+        pts.append((-w / 2 * math.cos(th), rise * ((1 - parabolic) * s + parabolic * s * s)))
+    return pts
 
 
-def shell_lathe(mb, outer, inner, n, keep, m, smooth=True, rng=None, rough=0.0):
+def reed(a, ribs, sharp=0.6):
+    """Rib shape round a circle: 1 on a rounded ridge, 0 in a narrow groove, with `ribs` ridges in a
+    full turn of angle a (radians). Used for scallop-shell domes and ribbed columns."""
+    return abs(math.cos(ribs * a / 2)) ** sharp
+
+
+def wave_line(L, amp, period, lean=0.5, sharp=0.5, per=10, phase=0.0, fade=0.0):
+    """A line of rolling waves along a run of length L, as (s, h) points with h swinging amp either
+    way. The waves are sea waves (a trochoid): sharp (0 to 0.9) sharpens the crests and flattens the
+    troughs, lean (radians) tilts the crests forward along +s. The period is adjusted so a whole
+    number of waves fits. fade eases the swing to nothing over that length at both ends."""
+    nw = max(1, round(L / period))
+    k = math.tau * nw / L
+    N = nw * per
+    s_shift = math.sin(phase + lean)
+    pts = []
+    for i in range(N + 1):
+        th = math.tau * nw * i / N + phase
+        s = L * i / N - sharp / k * (math.sin(th + lean) - s_shift)
+        h = amp * math.cos(th)
+        if fade > 0:
+            h *= min(1.0, max(0.0, s) / fade, max(0.0, L - s) / fade)
+        pts.append((s, h))
+    return pts
+
+
+def wave_band(mb, a, b, z, amp, period, thick, depth, m, out=None, off=0.0, lean=0.5, sharp=0.5, per=10, phase=0.0,
+              fade=0.0):
+    """A ribbon of rolling waves carved along a straight run from a to b ((x, y) points) at height z.
+    thick is the ribbon's height, depth how far it stands out from the face. out is the face's
+    outward direction (default: to the right of a->b, so a run from west to east faces south). off
+    moves the ribbon along out: negative values sink it into the face, -depth / 2 centres it."""
+    a = Vector((a[0], a[1], 0.0))
+    b = Vector((b[0], b[1], 0.0))
+    d = b - a
+    L = d.length
+    t = d / L
+    o = Vector(out).normalized() if out is not None else Vector((t.y, -t.x, 0.0))
+    path = [a + t * s + Vector((0, 0, z + h)) + o * off for s, h in wave_line(L, amp, period, lean, sharp, per, phase, fade)]
+    fr = frames_planar(path, o)
+    sweep(mb, path, [(A, o) for A, _ in fr], [(-thick / 2, 0), (thick / 2, 0), (thick / 2, depth), (-thick / 2, depth)], m)
+
+
+# One breaking wave, rolling towards +u: a long back, a crest that curls over into a lip, and a
+# hollow under the lip. (u, v) from the trough (0, 0.3) to just before the next trough (1, 0.3).
+_CREST = ((0.00, 0.28), (0.16, 0.33), (0.32, 0.45), (0.46, 0.62), (0.57, 0.80), (0.66, 0.93), (0.75, 1.00),
+          (0.84, 0.99), (0.91, 0.92), (0.94, 0.82), (0.92, 0.73), (0.86, 0.68), (0.80, 0.70), (0.77, 0.74),
+          (0.74, 0.70), (0.72, 0.60), (0.74, 0.49), (0.80, 0.40), (0.88, 0.33), (0.95, 0.29))
+
+
+def crest_outline(L, height, period):
+    """The top edge of a run of breaking waves along length L, rolling towards +s, as (s, h) points:
+    crests `height` tall, troughs at 0.3 of that. A whole number of waves fits the run."""
+    nw = max(1, round(L / period))
+    p = L / nw
+    pts = []
+    for k in range(nw):
+        pts += [(k * p + u * p, v * height) for u, v in _CREST]
+    pts.append((L, _CREST[0][1] * height))
+    return pts
+
+
+def wave_crest(mb, a, b, z0, height, period, depth, m, out=None, off=0.0):
+    """A parapet of breaking waves standing at z0 along a straight run from a to b ((x, y) points),
+    rolling towards b: a solid band, depth thick, centred on the line (off moves it along out, the
+    face's outward direction, by default to the right of a->b)."""
+    a = Vector((a[0], a[1], 0.0))
+    b = Vector((b[0], b[1], 0.0))
+    d = b - a
+    L = d.length
+    t = d / L
+    o = Vector(out).normalized() if out is not None else Vector((t.y, -t.x, 0.0))
+    poly = [(0.0, 0.0)] + crest_outline(L, height, period) + [(L, 0.0)]
+    rings = [[a + t * s + o * (off + side * depth / 2) + Vector((0, 0, z0 + h)) for s, h in poly] for side in (-1, 1)]
+    loft(mb, rings, m)
+
+
+def shell_lathe(mb, outer, inner, n, keep, m, smooth=True, rng=None, rough=0.0, bump=None):
     """A thick shell of revolution (dome or drum): outer and inner (r, z) profiles of equal length.
     keep(i, j) says whether the cell between profile points i..i+1 and segment j..j+1 survives;
-    missing cells leave broken rims. rough jitters the vertices along broken rims."""
+    missing cells leave broken rims. rough jitters the vertices along broken rims. bump(i, a)
+    returns a (dr, dz) offset for the outer surface at profile point i and angle a (carved ribs)."""
     K = len(outer)
     O = [[None] * n for _ in range(K)]
     I = [[None] * n for _ in range(K)]
@@ -487,6 +540,9 @@ def shell_lathe(mb, outer, inner, n, keep, m, smooth=True, rng=None, rough=0.0):
                 dz = rng.uniform(-0.5, 0.5) * (outer[min(i + 1, K - 1)][1] - outer[i - 1][1]) * 0.5
             ro, zo = outer[i]
             ri, zi = inner[i]
+            if bump is not None:
+                br, bz = bump(i, a)
+                ro, zo = ro + br, zo + bz
             O[i][j] = mb.v((ro * math.cos(a + da), ro * math.sin(a + da), zo + dz))
             I[i][j] = mb.v((ri * math.cos(a + da), ri * math.sin(a + da), zi + dz))
     for i in range(K - 1):

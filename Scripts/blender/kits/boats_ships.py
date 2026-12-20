@@ -4,7 +4,9 @@ objects. Both moor along the Palm's west side (jaladhi_constants.BLACK_SHIP, WHI
 their bows north, their starboard sides face the Palm, so the gangway, the loading ramp, the
 crane and the screen flank are all on the starboard (-Y) side.
 
-The black ship is the best salvage, matched and refinished: black, bronze trim, painted eyes.
+The black ship is the best salvage, matched and refinished: black, bronze trim, painted eyes, and
+no masts (decided 20 December 2026): a streamlined drowned-age hull with a low deckhouse, a
+festival canopy and two short signal poles for the pennants.
 The white ship is Mahanagar's: seamless white and gold, nothing patched, nothing repaired.
 """
 import math
@@ -117,30 +119,29 @@ def black_ship(coll=None):
             mb.box(p + Vector((0, 0, 0.6)), (0.15, 0.2, 1.6), "steel_dark")
             mb.torus(p + Vector((0, 0, -0.2)), 0.55, 0.09, "steel_dark", axis=(0, 1, 0), n=12, m=5, arc=0.5)
             mb.box(p + Vector((0, 0, 1.4)), (0.9, 0.15, 0.12), "steel_dark")
-    # masts, yards, furled sails, rigging
-    for mx, mh in ((9.0, 24.0), (-4.0, 26.0)):
-        z0 = dz(mx)
-        mb.frustum((mx, 0, z0), (mx, 0, z0 + mh), 0.32, 0.16, "wood_dark", 14)
-        mb.box((mx, 0, z0 + mh * 0.62), (0.9, 1.4, 0.25), "wood_dark")                         # top
-        for f, span in ((0.45, 17.0), (0.75, 13.0)):
-            zy = z0 + mh * f
-            mb.frustum((mx, -span / 2, zy), (mx, span / 2, zy), 0.16, 0.16, "wood_dark", 10)
-            mb.frustum((mx + 0.25, -span / 2 + 0.5, zy - 0.35), (mx + 0.25, span / 2 - 0.5, zy - 0.35), 0.38, 0.38,
-                       "canvas_red", 12)
-        top = Vector((mx, 0, z0 + mh * 0.62))
-        feet = []
-        for side in (1, -1):
-            for dx in (-1.6, 0.0, 1.6):
-                x = mx + dx - 1.0
-                feet.append((x, side * ((hull.half_beam_at(x, dz(x) + 1.0) or 4.4) - 0.05), dz(x) + 1.15))
-        shrouds(mb, top, feet, 0.035, "wood_dark")
+    # No masts (decided 20 December 2026): a streamlined drowned-age ship, matched and refinished.
+    # Amidships, a low streamlined deckhouse (the helm) with a dark window band and bronze trim.
+    hx_, hz_ = -4.0, dz(-4.0)
+    mb.ellipsoid((hx_, 0, hz_ + 0.6), (11.0, 5.6, 5.0), "paint_black", 28, 12)                # sizes are diameters
+    mb.ellipsoid((hx_ + 0.6, 0, hz_ + 1.9), (9.6, 5.7, 1.0), "steel_dark", 28, 6)              # window band
+    mb.torus((hx_, 0, hz_ + 1.2), 2.72, 0.06, "bronze", n=32, m=5)
+    # Forward of it, the festival canopy over the deck: four bronze posts and a red awning.
+    fx_, fz_ = 10.0, dz(10.0)
+    fy_ = (hull.half_beam_at(fx_, fz_ + 0.5) or 4.4) - 1.0
+    for sx in (-2.6, 2.6):
+        for sy in (-fy_, fy_):
+            mb.cyl((fx_ + sx, sy, fz_ + 1.4), 0.07, 2.8, "bronze", n=8)
+    mb.box((fx_, 0, fz_ + 2.85), (5.8, 2 * fy_ + 0.5, 0.1), "canvas_red")
+    # Two short bronze signal poles carry the pennant lines and the stern lanterns' line.
+    fore_top = Vector((fx_ + 3.5, 0, dz(fx_ + 3.5) + 8.0))
+    main_top = Vector((-15.0, 0, dz(-15.0) + 9.0))
+    for t in (fore_top, main_top):
+        mb.frustum((t.x, 0, dz(t.x)), tuple(t), 0.12, 0.06, "bronze", 10)
     stem_top = hull.stem_line()[-1] + Vector((0, 0, 1.1))
-    fore_top = Vector((9.0, 0, dz(9.0) + 24.0))
-    main_top = Vector((-4.0, 0, dz(-4.0) + 26.0))
     stern_top = Vector((hull.x_at(0, 1.0) + 0.5, 0, 5.6 + 1.1))
     for a, b in ((stem_top, fore_top), (fore_top, main_top), (main_top, stern_top)):
-        mb.tube([a, b], 0.04, "wood_dark", n=4)
-    fit = mb.build(f"{P}_superstructure_and_rig", coll, bevel=(0.02, 1))
+        mb.tube([a, b], 0.025, "steel_dark", n=4)
+    fit = mb.build(f"{P}_superstructure", coll, bevel=(0.02, 1))
 
     # cabin windows: lit while the king lives, dark after (swap the material)
     mb = H.MB()

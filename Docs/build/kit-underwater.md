@@ -34,7 +34,7 @@ The scripts:
 | File | What it holds |
 | --- | --- |
 | `Scripts/blender/kits/underwater_kit.py` | Entry point: builds, lays out the sheets, renders, exports, saves |
-| `uw_geom.py` | Mesh builder and shapes: broken slab edges, rebar, I-beams, chamfered blocks, arches, dome shells, materials |
+| `uw_geom.py` | Mesh builder and shapes: broken slab edges, rebar, I-beams, chamfered blocks, smooth arches, ribbed shells, ribbons and parapets of carved waves, materials |
 | `uw_modern.py` | Family 1: the drowned modern city |
 | `uw_palace.py` | Family 2: the old palace |
 | `uw_ancient.py` | Family 3: the first kings' city and the Gate |
@@ -62,7 +62,7 @@ The scripts:
   - `M_UW_AncientStone`, `M_UW_Bronze` and `M_UW_Copper` for the first kings' city
 - **Glass:** glass panes are single-sided, so give the glass material two-sided translucency in Unreal.
 - **UVs:** box-projected at real scale, one tile every 2 m, so tiling Megascans surfaces keep their size. Let Unreal generate lightmap UVs.
-- **Triangle counts:** about 311,000 in all. The modern family has 185,000, the palace 40,000 and the ancient family 85,000. The towers, the Gate and the halls should use Nanite. Everything else is small enough for ordinary static meshes.
+- **Triangle counts:** about 342,000 in all. The modern family has 185,000, the palace 72,000 and the ancient family 85,000. The towers, the Gate, the halls and the palace domes should use Nanite. Everything else is small enough for ordinary static meshes.
 
 ## Family 1: the modern drowned city
 
@@ -136,60 +136,63 @@ The towers are built the way real ones are, floor by floor: slabs, columns, stee
 
 ## Family 2: the old palace
 
-These are older and deeper, all in one pale carved stone with mosaic inlays. The style is Indian palace architecture:
+These are older and deeper, all in one pale carved stone with mosaic inlays. The style is Jaladhi's own, shaped by water, and never Mughal. It follows the rulebook decision of 20 December 2026 ("Each world's giant", Jaladhi):
 
-- ribbed domes on drums, with lotus petals and pot finials
-- cusped (multifoil) arches
-- fluted columns with bracket capitals
-- deep stone eaves (chhajja) and stepped merlons
-- stone lattice (jaali)
-- small domed pavilions (chhatri)
-- a projecting balcony (jharokha)
+- low, wide domes, about half as high as their radius, ribbed like a scallop shell (or, on the great dome, a nautilus spiral), with an open eye at the top ringed by a plain moulding; no finials, no petal bands
+- smooth rounded arches whose shoulders narrow slightly towards a parabola; no points, no cusps
+- ribbed columns that flare gently at the top under a round rolled cap; no brackets
+- friezes of rolling waves, rolled cornices, and parapets of breaking waves in place of eaves and battlements
+- a window screen carved as rows of rolling waves, pierced so light comes through
+- a small open pavilion: a low shell dome on four ribbed columns
+- a curved balcony with a parapet of rolling waves
+- carved scallop shells in niche heads and over the east hall doorway
+- mosaic floors of sea creatures
 
-The domes are hollow and open at the bottom, so a broken one shows the mosaic floor of the hall below. That's the Chapter 1 descent's "through a broken dome, a mosaic floor of sea creatures".
+The domes are hollow and open at the bottom, so a broken one shows the mosaic floor of the hall below. That's the Chapter 1 descent's "through a broken dome, a mosaic floor of sea creatures". Light also falls into a hall through each dome's open eye.
 
 `dome()` takes:
 
 - `D`: the diameter
 - `drum_h`: the drum's height
-- `ribs`
-- `kind`: a bulb or a plain profile
+- `ribs`, `rib_amp`: how many ribs, and how deep (a share of the diameter)
+- `twist`: how far the ribs turn as they rise (0 for a scallop, about 0.9 for a nautilus spiral)
+- `rise`: the shell's height as a share of its radius (0.5 by default)
 - `broken`: a ragged hole torn in one side
 
-Arcade bays tile every 4.5 m. Wall panels are 4.5 m wide and 8 m high, so they line up with the arcades.
+Arcade bays tile every 4.5 m. Wall panels are 4.5 m wide and 8 m high, so they line up with the arcades. The arcade tops stay flat at 8 m so the domes' ring bases sit on them; the wall panels' wave parapets rise 0.15 m above that.
 
 | Piece | What it's for | Size (m) | Triangles |
 | --- | --- | --- | --- |
-| Dome_A_Whole | A ribbed dome on a drum on an octagonal ring base, 16 m across | 18.7 x 18.7 x 18.6 | 9,100 |
-| Dome_B_Broken | The same dome, broken open like an egg (Chapters 1 and 2) | 18.7 x 18.7 x 14.9 | 7,300 |
-| Dome_C_Great | A plain great dome, 24 m | 26.7 x 26.7 x 25 | 6,600 |
-| Chhatri_A | A small domed pavilion | 5.8 x 5.8 x 8 | 1,700 |
-| Rubble_DomeShards_A | Curved shell pieces from a fallen dome | 14.5 x 13 x 3.5 | 670 |
-| Arch_A | A cusped arcade bay | 4.5 x 1.7 x 8 | 570 |
-| Arch_B_Broken | An arcade bay with its top torn away and pieces at its foot | 4.7 x 3.2 x 8.1 | 640 |
+| Dome_A_Whole | A low dome ribbed like a scallop shell, with an open eye, on a short drum (round ribs, a band of rolling waves, a rolled cornice) on an octagonal ring base, 16 m across | 18.7 x 18.7 x 8.9 | 13,300 |
+| Dome_B_Broken | The same dome, broken open like an egg (Chapters 1 and 2) | 18.7 x 18.7 x 8.9 | 11,800 |
+| Dome_C_Great | The great dome, 24 m, its ribs turning in a slow nautilus spiral | 26.7 x 26.7 x 11.8 | 14,200 |
+| Pavilion_A | A small open pavilion: a round stepped platform, four ribbed columns, a beam carved with rolling waves, a low shell dome with an open eye | 6.2 x 6.2 x 5.6 | 7,800 |
+| Rubble_DomeShards_A | Curved, ribbed shell pieces from a fallen dome | 13.7 x 14.3 x 3.2 | 830 |
+| Arch_A | A round-arched arcade bay with ribbed colonnettes, a ribbon of rolling waves and a rolled cornice | 4.5 x 1.5 x 8 | 1,800 |
+| Arch_B_Broken | An arcade bay with its top torn away and pieces at its foot | 4.7 x 3.2 x 8.1 | 1,600 |
 | Arch_C_Fallen | A fallen arch ring leaning on a broken pier, with a hollow under it. The crate of copper lies there (PROP-47, Chapter 2). | 7.9 x 7.9 x 3 | 750 |
-| Column_A | A carved column, 6.3 m | 1.6 x 1.6 x 6.3 | 860 |
-| Column_B_Snapped | A column with its shaft snapped | 1.2 x 1.2 x 3.2 | 360 |
-| Column_C_Fallen | A column lying in pieces | 7.4 x 2.2 x 1.6 | 890 |
-| WallPanel_A_Carved | A carved wall panel: plinth, a framed cusped niche, a frieze of rosettes, eave, merlons | 4.5 x 1.9 x 8.3 | 930 |
-| WallPanel_B_Jaali | A wall panel with a stone lattice window | 4.5 x 1.9 x 8.3 | 990 |
+| Column_A | A ribbed column, 6.5 m, flaring at the top, with a band of rolling waves half way up | 1.4 x 1.4 x 6.5 | 1,900 |
+| Column_B_Snapped | A column with its shaft snapped | 1.2 x 1.2 x 3 | 520 |
+| Column_C_Fallen | A column lying in pieces, its flared top further off | 7.8 x 2.4 x 1.4 | 1,800 |
+| WallPanel_A_Carved | A carved wall panel: plinth, a round-headed niche with a carved scallop shell, a frieze of rolling waves, a rolled cornice, a parapet of breaking waves | 4.6 x 1.5 x 8.2 | 1,100 |
+| WallPanel_B_WaveScreen | A wall panel with a round-headed window filled with a stone screen carved as rolling waves | 4.6 x 1.5 x 8.2 | 2,300 |
 | WallPanel_C_Broken | A wall panel with its top torn away and blocks fallen | 4.5 x 4.3 x 6.1 | 400 |
-| Portal_A | The east hall's dark doorway: a cusped arch 4.4 m wide and 7.6 m high, with stepped frames | 10 x 2.7 x 12.3 | 1,600 |
+| Portal_A | The east hall's dark doorway: a smooth rounded arch 4.4 m wide and 7.6 m high, with stepped frames, a scallop shell over it and ribbed half-columns either side | 10.1 x 2.3 x 12.2 | 4,400 |
 | HallFloor_A_Mosaic | An 8 m floor slab with a mosaic of sea creatures: a blue border, a gold roundel and fish | 8 x 8 x 0.5 | 2,400 |
 | HallFloor_B_Broken | A floor slab with a corner fallen through, ragged, and a piece tipped into the hole | 8 x 8 x 1.9 | 2,000 |
-| Steps_A | Wide palace steps with cheek walls and newels | 9.6 x 5.3 x 2 | 630 |
-| Steps_B_Broken | Steps shifted, one missing, a cheek wall broken | 9.5 x 6 x 2.1 | 580 |
-| Balcony_A | A carved projecting balcony | 4.4 x 2.4 x 6.2 | 1,200 |
+| Steps_A | Wide palace steps with cheek walls, each ending in a block carved as a breaking wave | 9.6 x 5.3 x 2 | 610 |
+| Steps_B_Broken | Steps shifted, one missing, a cheek wall broken | 9.5 x 6 x 2.1 | 570 |
+| Balcony_A | A curved balcony on a corbel carved like the underside of a shell, with a parapet of rolling waves that carries the top rail | 3.2 x 1.3 x 2.3 | 1,600 |
 
 ## Family 3: the first kings' city and the Gate
 
-Massive dark stone. The Gate is a temple gateway tower in the form of a South Indian gopuram. Its main dimensions:
+Massive dark stone. The Gate is the temple gateway the script describes, carved with sea kings and sea creatures, in the same water-shaped style as the palace (rulebook decision of 20 December 2026): it keeps its stepped silhouette, but nothing on it is temple ornament. Its main dimensions:
 
 - 200 m tall in all
 - a carved base storey 150 m wide, 44 m deep and 62 m high
-- one door, 16 m wide and 30 m high, with a pointed arch
-- nine stepped storeys of 13 m each, with pilasters, cornices and rows of miniature shrines
-- a barrel-vaulted crown with eleven pot finials on top
+- one door, 16 m wide and 30 m high, with a smooth rounded arch
+- nine stepped storeys of 13 m each, with pilasters and cornices; every ledge carries a parapet of breaking waves, 6 m tall, rolling out from the middle of each face towards the corners
+- a smooth crest on top, shaped like a great wave peaking: highest in the middle, its lip curling south over the door and peeling off to both ends. No finials.
 
 Its carvings:
 
@@ -216,7 +219,7 @@ The altar set (PROP-40) is four separate objects: the altar, the spool, two axle
 
 | Piece | What it's for | Size (m) | Triangles |
 | --- | --- | --- | --- |
-| Gate_A | The Gate, with the hall block behind it | 156 x 124 x 200 | 29,700 |
+| Gate_A | The Gate, with the hall block behind it | 156 x 124 x 200 | 29,600 |
 | Wall_A | 40 m of the wall that runs away for miles | 40 x 27 x 48 | 6,000 |
 | Wall_B_Breach | A wall segment with a ragged V torn out and blocks spilled both sides | 40 x 55 x 48 | 5,500 |
 | Hall_A | A carved hall | 28 x 24 x 38 | 10,800 |
@@ -269,7 +272,7 @@ Things that aren't part of this kit are see-through reference shapes in each vig
    - a hall under the broken dome, its mosaic open to the water
    - the great dome behind
    - the east hall's doorway with a balcony
-   - a colonnade, some of it fallen; pavilions; the fallen arch; dome shards; steps up from the sea floor
+   - a colonnade, some of it fallen; two open pavilions; the fallen arch; dome shards; steps up from the sea floor
    - Views: `vig_palace_1_domes` and `vig_palace_2_broken_dome`.
 4. **The Gate (SET-23, SET-24).** The Gate on the abyss floor at 600 m down, with eight wall segments running away on each side (two of them breached).
    - Inside: the three halls with door walls, and the altar set on the last hall's dais.
@@ -287,6 +290,14 @@ Things that aren't part of this kit are see-through reference shapes in each vig
   - fins below the Gate's base
 - I re-imported FBX files into a fresh Blender. They come back at true size (the stone hand tower is 23.3 x 30.8 x 57.85 m), with the pivot at the base, the material slots named and one UV map.
 - `pyflakes` is clean on all kit scripts.
+- After the restyle (20 December 2026) I looked at the palace sheets, the Gate sheet, both palace vignettes and all three Gate views, plus close-ups of every changed piece, and checked for bulbs, points, cusps, finials, lattice stars, kiosks and battlements. Things I fixed on the way:
+  - wave parapets that read as sawteeth (the waves were too short)
+  - a wave screen that read as a woven lattice (rows too close, waves too short)
+  - fat dome ribs that read as a pumpkin
+  - a crown that read first as a loaf, then as a temple dome
+  - the balcony's top rail floating above its wave ribbon
+  - a spiky snapped column top
+- I re-imported the restyled FBX files (Gate, pavilion, wave screen, dome, balcony). They come in at true size with the pivot at the base. The Gate is 200.0 m to the top of its crest, as before its pivot is the centre of the front of its base, and its halls, altar, spool and clamps are unchanged.
 
 ## Not in this kit
 
@@ -308,9 +319,9 @@ Things the story doesn't settle. I chose something sensible for each.
 2. **The tower's lean and Neela's window.** I chose a 5 degree lean, so the desks still sit on the floor (the layout blockout used 9 degrees). The rope goes to a window on the south face, because the west face is pressed against the wrist.
 3. **The atrium (SET-19).** A broken skylight can't sit below the top floor of a tower. I left a void through floors 4 to 10 as a placeholder. Should the atrium be in a lower block beside the tower, lit through its broken roof?
 4. **The avenue.** How far below the street? I chose 8 m (22 m down). Where along the street are the breaks, and how big? I made one hole and one collapsed gap.
-5. **The palace style.** Indian palace forms (ribbed domes, cusped arches, jaali, chhatris): is that the look? Also confirm the dome sizes (16 m and 24 m).
+5. **The dome sizes.** Confirm 16 m and 24 m across. (The style is settled: see the rulebook decision of 20 December 2026.)
 6. **The palace depth.** The layout puts the domes 40 to 150 m down, and my vignette sits at about 80 m. The Chapter 2 crate is a one-breath dive from Dhruv's boat, so the east hall should be at the shallow near end (about 40 m).
-7. **The Gate's form.** A gopuram reads as "temple gateway" and as Indian; confirm. Also confirm the proportions: a base 150 m wide and a door 16 x 30 m. "The eye is wider than the arch" holds.
+7. **The Gate's proportions.** Confirm a base 150 m wide and a door 16 x 30 m. "The eye is wider than the arch" holds. The wave-shaped crest on top is my reading of "a smooth crest"; a plainer cap would also work.
 8. **The wall.** I made it 48 m high and 24 m thick. The layout blockout had 140 m, and the story only says it runs for miles.
 9. **The halls.** I put them behind the Gate on the abyss side of the wall, so the last hall's broken back wall opens onto the floor where the god lies, and the carrier comes in through the hall block's fallen roof. There are three halls, each 24 x 24 x 34 m. Is that right?
 10. **The spool's size and weight.** A copper spool this size (1 m flanges) would weigh tonnes. It should be smaller, or read as hollow, if one diver drags it a few metres.
