@@ -89,7 +89,7 @@ The carrier is a heavy yellow cage on Dhruv's winch cable. It hauls salvage up f
 
 **Size.** The cage is 1.80 × 1.30 m and 1.0 m tall to the top of its frame. The dry box sits on top: 1.42 × 1.02 m outside, with its rim 2.08 m above the base. The lift frame rises to a top beam at 3.25 m, and the cable eye is at 3.81 m.
 
-**The dry box fits Varun.** Inside the padding it is 1.22 m long, 0.82 m wide and 0.945 m tall with the lid shut. A 12-year-old of 1.45 m sits on the floor with his knees up and his back against the end wall. His head clears the lid padding by about 0.15 m, or about 0.04 m with the hood on. The closed renders ghost the box so you can see him inside. An adult diver fits only hunched or curled on one side (see open questions).
+**The dry box fits Varun.** Inside the padding it is 1.22 m long, 0.82 m wide and 0.945 m tall with the lid shut. Varun is nine (Chapter 1, scene notes), about 1.33 m; the check uses a larger child of 1.45 m for margin. Sitting on the floor with his knees up and his back against the end wall, his head clears the lid padding by about 0.15 m, or about 0.04 m with the hood on. The closed renders ghost the box so you can see him inside. An adult diver fits only hunched or curled on one side (see open questions).
 
 **Parts:**
 
@@ -242,7 +242,7 @@ All renders are in `Renders/blender/kits/boats/`, made with Workbench at 960 × 
 1. **"Lowered to deck height"** (1.13). The dry box rim is 2.08 m above the carrier's base, so Neela (about 1.68 m) steps onto the cage's mid rail to look in. Is that right? Or should the carrier hang over the side with its base below the gunwale, so the box is at chest height from the deck?
 2. **Should the dry box fit an adult?** The script calls it the divers' refuge. At 1.22 × 0.82 × 0.945 m it fits Varun with the hood on, but an adult diver must hunch or curl up. Making it fit an adult sitting upright would make the box, and the whole carrier, about 0.2 m taller.
 3. **The cage gate** for loading the spool isn't in the script. Keep it, or should she heave the spool over the top?
-4. **Varun's age.** I used the brief's 12-year-old at 1.45 m. I didn't find his age stated in the docs.
+4. **Varun's age.** Settled: Chapter 1 says he behaves like a nine-year-old (about 1.33 m). The box was checked with a 1.45 m child, so it fits him with room to spare.
 5. **The memorial rope has four knots**, for the four strikers Bhairav chose (characters.md); Kiran's is the third. Did anyone else die in the strike?
 6. **Painted eyes on the king's black ship**: I gave it bronze-rimmed eyes, since Mohan paints every bow. Should a royal ship have them? The carrier has none.
 7. **The black ship's rig.** It has two masts with yards and furled sails, for a royal, festival look. Astra's aerial reference shows something closer to a salvaged modern hull with a superstructure. Which should it be?
