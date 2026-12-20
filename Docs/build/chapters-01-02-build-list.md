@@ -588,7 +588,7 @@ Line counts from the scripts (all branches):
 
 1. **Jaladhi from above.** The three kings and the town, full height, at golden morning, looking down into the sea. It must show the waterline, the Palm at sea level, the cupped market hand, the house under the first king's elbow, the third king's raised hand, and the drowned towers to the north.
 2. **The harbour at water level.** From a rowing skiff: the channel's stone shoulders, the first king's face rising with houses on its crown and smoke from one ear, then the harbour full of boats.
-3. **The middle king's hands.** The Palm with both ships alongside and the tithe table; the market climbing the cupped hand's fingers; the water steps with Revati's boat. Two or three angles.
+3. **The middle king's hands.** The Palm with both ships alongside and the tithe table; the market packed inside the cupped hand, the fingers curling up round it; the water steps with Revati's boat. Two or three angles.
 4. **Neela's house and deck.** Outside from the water; inside by day and by one oil lamp; the low deck and table at night under the kings.
 5. **The stone hand and the drowned office.** Above and below the water at dawn. The office with bars of light, fish and silt.
 6. **The descent and the Gate.** A side section through the towers, the domes and the dark, then the 200 m Gate lit one carved face at a time by a single lamp, with a diver for scale.

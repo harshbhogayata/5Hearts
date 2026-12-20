@@ -31,7 +31,9 @@ reset_scene()
 
 # ---------------------------------------------------------------------------- numbers
 from jaladhi_constants import (ABYSS_Y, ABYSS_Z, CITY_Z, FEET_Z, KING_H, PLATEAU, RUIN_TOP, SEA,  # noqa: E402
-                               SHOULDER_Z, NEELA_HOUSE, STONE_HAND, GATE_Y)
+                               SHOULDER_Z, NEELA_HOUSE, STONE_HAND, GATE_Y, PALM_CENTER, PALM_SIZE, PALM_TOP_Z,
+                               MARKET_CENTER, MARKET_RADIUS, MARKET_FLOOR_Z, MARKET_WRIST, PALM_THUMB,
+                               BLACK_SHIP, WHITE_SHIP)
 DOMES_Z = (-60, -150)     # the palace domes on the slope to the north
 
 # ---------------------------------------------------------------------------- materials
@@ -102,24 +104,23 @@ def king(name, cx, cy, left, right, left_hand, right_hand):
         limb(f"{name}_upper{side}", sh, el, 11, 9, depth_mat(min(sh[2], el[2])), C_KINGS)
         limb(f"{name}_fore{side}", el, wr, 9, 7, depth_mat(min(el[2], wr[2])), C_KINGS)
         if hand == "flat":
-            # a palm held flat at sea level: a dock 46 m long, 26 m wide, top 1.5 m above the water
-            dx, dy = tip[0] - wr[0], tip[1] - wr[1]
-            ang = math.degrees(math.atan2(dy, dx)) - 90
-            box(f"{name}_palm", ((wr[0] + tip[0]) / 2, (wr[1] + tip[1]) / 2, SEA - 1.0), (26, 46, 5),
-                stone, C_KINGS, rot=(0, 0, ang))
-            box(f"{name}_thumb", (wr[0] + 14, wr[1] - 10, SEA - 0.5), (8, 18, 5), stone, C_KINGS, rot=(0, 0, ang - 25))
-        elif hand == "cup":
-            # a cupped hand rising from the water: the market sits in the bowl and up the fingers
-            # the palm is a tilted platform rising from the wrist; fingers curl up at its far edge
-            dy, dz = tip[1] - wr[1], tip[2] - wr[2]
-            tilt = math.degrees(math.atan2(dz, -dy))
-            box(f"{name}_palm", (wr[0], (wr[1] + tip[1]) / 2, (wr[2] + tip[2]) / 2 - 3), (32, abs(dy) + 6, 6), stone,
-                C_KINGS, rot=(-tilt, 0, 0))
+            # the Palm: a hand twice life size, flat at sea level, fingers pointing south
+            px, py = PALM_CENTER
+            pw, pl = PALM_SIZE
+            box(f"{name}_palm_flat", (px, py + pl * 0.18, PALM_TOP_Z - 2.5), (pw, pl * 0.64, 5), stone, C_KINGS)
             for f in range(4):
-                fx = tip[0] - 15 + f * 10
-                limb(f"{name}_finger{f}", (fx, tip[1], tip[2]), (fx, tip[1] - 4, tip[2] + 18), 4.5, 3.5, stone, C_KINGS)
-            limb(f"{name}_thumb", (tip[0] - 16, wr[1] - 6, wr[2] + 8), (tip[0] - 22, tip[1] - 4, tip[2] + 6), 4.5, 3.5,
-                 stone, C_KINGS)
+                fx = px - pw / 2 + 5 + f * (pw - 10) / 3
+                box(f"{name}_palmfinger{f}", (fx, py - pl * 0.32, PALM_TOP_Z - 2.7), (7.5, pl * 0.36, 4.6), stone, C_KINGS)
+            box(f"{name}_palmthumb", PALM_THUMB[:2] + (PALM_TOP_Z - 2.6,), (9, 22, 4.8), stone, C_KINGS, rot=(0, 0, 30))
+        elif hand == "cup":
+            # the market: a cupped hand at the waterline, a bowl with the fingers curled up round it
+            mx, my = MARKET_CENTER
+            cyl(f"{name}_bowl", (mx, my, MARKET_FLOOR_Z - 6), MARKET_RADIUS, 12, stone, C_KINGS, verts=40)
+            for f in range(5):  # four fingers round the south and east rim, the thumb on the west
+                a = math.radians(-160 + f * 52)
+                rx, ry = mx + MARKET_RADIUS * math.cos(a), my + MARKET_RADIUS * math.sin(a)
+                limb(f"{name}_cupfinger{f}", (rx, ry, MARKET_FLOOR_Z - 4), (rx * 0.92 + mx * 0.08, ry * 0.92 + my * 0.08, 22),
+                     4.5, 3.6, stone, C_KINGS)  # a finger about 7 m across at twice life size
         elif hand == "spread":
             sphere(f"{name}_palm", wr, (24, 12, 26), stone, C_KINGS)
             for f, (ox, oz) in enumerate(((-12, 20), (-4, 26), (4, 27), (12, 22), (-18, 6))):
@@ -136,8 +137,8 @@ king("king1_east", 165, 30,
 # The middle king: his right hand flat at sea level to the west (the Palm, where ships dock);
 # his left hand cupped and rising from the water (the market), its wrist at the water steps.
 king("king2_middle", 0, 0,
-     left=[(40, 0, S), (62, -28, -30), (34, -78, 2), (34, -116, 15)],
-     right=[(-40, 0, S), (-56, -34, -26), (-44, -80, -1), (-44, -126, 0)],
+     left=[(40, 0, S), (66, -36, -24), MARKET_WRIST, MARKET_CENTER + (MARKET_FLOOR_Z,)],
+     right=[(-40, 0, S), (-62, -40, -20), (-55, -84, -1), (PALM_CENTER[0], PALM_CENTER[1] - 35, 0)],
      left_hand="cup", right_hand="flat")
 # The third king (west): his right hand raised high, fingers spread to the sky.
 king("king3_west", -175, 25,
@@ -169,18 +170,20 @@ box("neela_door", (NX, NY - 3.05, 4.6), (1.2, 0.1, 2.1), blue_door, C_TOWN)
 box("neela_deck", (NX, NY - 5, 1.0), (8, 4, 0.3), wood, C_TOWN)
 cyl("neela_roof_bucket", (NX + 2, NY, 8.0), 0.35, 0.5, tin, C_TOWN, verts=10)
 
-# The market in the cupped hand: stalls and awnings in the bowl, steps down the wrist.
-for i in range(18):
-    x = 34 + random.uniform(-11, 11)
-    y = random.uniform(-112, -82)
-    z = 2 + (-78 - y) / 38 * 13 + 0.2
-    box(f"stall{i}", (x, y, z + 1.5), (5, 4, 3), wood, C_TOWN)
-    box(f"awning{i}", (x, y, z + 3.3), (6, 5, 0.3), cloth, C_TOWN)
-for i in range(10):  # the market's water steps, down the wrist to the sea
-    box(f"step{i}", (24, -70 - i * 1.2, 1.0 + i * 1.3), (8, 1.4, 0.5), stone, C_TOWN)
+# The market in the cupped hand: stalls and awnings in the bowl, steps down the wrist to the water.
+mx, my = MARKET_CENTER
+for i in range(26):
+    r, a = random.uniform(4, MARKET_RADIUS - 8), random.uniform(0, math.tau)
+    x, y = mx + r * math.cos(a), my + r * math.sin(a)
+    box(f"stall{i}", (x, y, MARKET_FLOOR_Z + 1.5), (5, 4, 3), wood, C_TOWN)
+    box(f"awning{i}", (x, y, MARKET_FLOOR_Z + 3.3), (6, 5, 0.3), cloth, C_TOWN)
+for i in range(6):  # the market's water steps, down the wrist to the sea
+    box(f"step{i}", (MARKET_WRIST[0] - 6, MARKET_WRIST[1] - 4 - i * 1.4, MARKET_FLOOR_Z - i * 0.6), (8, 1.6, 0.5), stone, C_TOWN)
 
 # The plank bridge from the Palm's thumb to the market wrist.
-box("plank_bridge", (-5, -80, 2.2), (52, 2.2, 0.4), wood, C_TOWN, rot=(0, 0, 8))
+box("plank_bridge", ((PALM_THUMB[0] + MARKET_WRIST[0]) / 2, (PALM_THUMB[1] + MARKET_WRIST[1]) / 2, 2.4),
+    (math.dist(PALM_THUMB[:2], MARKET_WRIST[:2]), 2.2, 0.4), wood, C_TOWN,
+    rot=(0, 0, math.degrees(math.atan2(MARKET_WRIST[1] - PALM_THUMB[1], MARKET_WRIST[0] - PALM_THUMB[0]))))
 
 # Rope bridges between the kings' shoulders.
 for a, b in (((125, 30, S + 14), (40, 0, S + 14)), ((-40, 0, S + 14), (-135, 25, S + 14))):
@@ -191,10 +194,10 @@ for i, (x, y, r) in enumerate(((-130, -150, 10), (-40, -175, -4), (60, -170, 6),
     box(f"hull_harbour{i}", (x, y, -1.5), (78, 13, 9), hull_m, C_TOWN, rot=(0, 0, r))
 
 # The king's black ship and the white Mahanagar ship alongside the Palm.
-box("black_ship", (-82, -105, 1.5), (12, 64, 8), black, C_TOWN)
-box("black_ship_house", (-82, -112, 8), (9, 16, 6), black, C_TOWN)
-box("white_ship", (-108, -60, 2.5), (16, 92, 10), white, C_TOWN)
-box("white_ship_house", (-108, -70, 11), (12, 28, 9), white, C_TOWN)
+box("black_ship", BLACK_SHIP + (1.5,), (10, 55, 7), black, C_TOWN)
+box("black_ship_house", (BLACK_SHIP[0], BLACK_SHIP[1] - 8, 7), (8, 14, 5), black, C_TOWN)
+box("white_ship", WHITE_SHIP + (2.5,), (14, 75, 9), white, C_TOWN)
+box("white_ship_house", (WHITE_SHIP[0], WHITE_SHIP[1] - 8, 10), (11, 24, 8), white, C_TOWN)
 
 # A skiff for scale: 5 m.
 box("skiff_for_scale", (120, -200, 0.4), (1.6, 5, 0.8), wood, C_TOWN)

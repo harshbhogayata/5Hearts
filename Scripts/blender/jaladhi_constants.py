@@ -24,18 +24,22 @@ NEELA_HOUSE = (240, -8)
 NEELA_FLOOR_Z = 3.0
 NEELA_DECK_Z = 1.0
 
-# The middle king's hands.
-PALM_CENTER = (-44, -103)   # the Palm: a flat hand at sea level, 26 x 46 m, top 1.5 m up
-PALM_SIZE = (26, 46)
+# The middle king's hands. Astra's aerial reference makes the kings' hands about twice life
+# size for statues this big, which leaves room for a real dock and a real market.
+PALM_CENTER = (-55, -118)    # the Palm: a flat hand at sea level, 38 m wide, 70 m to the fingertips
+PALM_SIZE = (38, 70)
 PALM_TOP_Z = 1.5
-MARKET_WRIST = (34, -78, 2)  # the cupped market hand rises from the water here...
-MARKET_TIP = (34, -116, 15)  # ...to its fingers here; stalls terrace up between
-RACE_STREET = (0, -95)       # the old drowned street between his hands, at CITY_Z
+MARKET_CENTER = (45, -112)   # the market: a cupped hand at the waterline, a bowl 60 m across
+MARKET_RADIUS = 30.0
+MARKET_FLOOR_Z = 3.0         # the bowl's floor; the fingers curl up around it to about 22 m
+MARKET_WRIST = (40, -82, 1)  # where the plank bridge from the Palm's thumb lands, and the water steps
+PALM_THUMB = (-33, -95, 1.5)
+RACE_STREET = (-5, -105)     # the old drowned street between his hands, at CITY_Z
 
 # The stone hand dive site, a short row south-east; the drowned tower leans on its wrist.
 STONE_HAND = (560, -680)
 OFFICE_FLOOR_Z = -12.0       # the tower's top floor, where Neela's rope line ends
 
-# Ships at the Palm.
-BLACK_SHIP = (-82, -105)     # 64 m
-WHITE_SHIP = (-108, -60)     # 92 m
+# Ships at the Palm, both moored along its outer (west) side, so the gap between the hands stays open.
+BLACK_SHIP = (-81, -122)     # 55 m long
+WHITE_SHIP = (-100, -112)    # 75 m long, alongside the black ship
