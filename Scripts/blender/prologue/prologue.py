@@ -25,7 +25,7 @@ import bmesh
 from mathutils import Euler, Matrix, Vector
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from fh_common import OUT, collection, export_fbx, mat, reset_scene  # noqa: E402
+from fh_common import OUT, collection, mat, reset_scene  # noqa: E402
 
 
 def opt(name, default=None):
@@ -1065,8 +1065,13 @@ def main():
                    "cards": CARDS, "lines": LINES, "beats": BEATS}, f, indent=1)
     blend = os.path.join(DIR, "prologue.blend")
     bpy.ops.wm.save_as_mainfile(filepath=blend)
-    if "--fbx" in sys.argv:
-        export_fbx("prologue/prologue_set", collections=["SET-30_white_city", "SET-31_machine"])
+    if "--fbx" in sys.argv:  # the set only, at rest: no baked animation (that took hours)
+        bpy.ops.object.select_all(action="DESELECT")
+        for o in sc.objects:
+            if o.type == "MESH" and any(c.name in ("SET-30_white_city", "SET-31_machine") for c in o.users_collection):
+                o.select_set(True)
+        bpy.ops.export_scene.fbx(filepath=os.path.join(DIR, "prologue_set.fbx"), use_selection=True, apply_unit_scale=True,
+                                 apply_scale_options="FBX_SCALE_UNITS", axis_forward="-Y", axis_up="Z", bake_anim=False)
     if "--no-render" in sys.argv:
         return
     if "--stills" in sys.argv:
