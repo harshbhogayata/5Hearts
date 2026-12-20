@@ -33,7 +33,8 @@ reset_scene()
 from jaladhi_constants import (ABYSS_Y, ABYSS_Z, CITY_Z, FEET_Z, KING_H, PLATEAU, RUIN_TOP, SEA,  # noqa: E402
                                SHOULDER_Z, NEELA_HOUSE, STONE_HAND, GATE_Y, PALM_CENTER, PALM_SIZE, PALM_TOP_Z,
                                MARKET_CENTER, MARKET_RADIUS, MARKET_FLOOR_Z, MARKET_WRIST, PALM_THUMB,
-                               BLACK_SHIP, WHITE_SHIP)
+                               BLACK_SHIP, WHITE_SHIP, MARKET_FINGERS, RACE_STREET, RACE_STREET_X,
+                               RACE_STREET_W, RIM_Z)
 DOMES_Z = (-60, -150)     # the palace domes on the slope to the north
 
 # ---------------------------------------------------------------------------- materials
@@ -116,10 +117,11 @@ def king(name, cx, cy, left, right, left_hand, right_hand):
             # the market: a cupped hand at the waterline, a bowl with the fingers curled up round it
             mx, my = MARKET_CENTER
             cyl(f"{name}_bowl", (mx, my, MARKET_FLOOR_Z - 6), MARKET_RADIUS, 12, stone, C_KINGS, verts=40)
-            for f in range(5):  # four fingers round the south and east rim, the thumb on the west
-                a = math.radians(-160 + f * 52)
+            for fname, ang in MARKET_FINGERS.items():  # palm up: thumb on the outside (east), little finger west
+                a = math.radians(ang)
                 rx, ry = mx + MARKET_RADIUS * math.cos(a), my + MARKET_RADIUS * math.sin(a)
-                limb(f"{name}_cupfinger{f}", (rx, ry, MARKET_FLOOR_Z - 4), (rx * 0.92 + mx * 0.08, ry * 0.92 + my * 0.08, 22),
+                top = 14 if fname == "thumb" else 22
+                limb(f"{name}_cupfinger_{fname}", (rx, ry, MARKET_FLOOR_Z - 4), (rx * 0.92 + mx * 0.08, ry * 0.92 + my * 0.08, top),
                      4.5, 3.6, stone, C_KINGS)  # a finger about 7 m across at twice life size
         elif hand == "spread":
             sphere(f"{name}_palm", wr, (24, 12, 26), stone, C_KINGS)
@@ -216,14 +218,17 @@ def near_king(x, y, r=70):
 
 for i in range(170):  # low drowned blocks around the kings, their roofs a few metres down
     x, y = random.uniform(-600, 600), random.uniform(-560, 420)
-    if near_king(x, y) or (abs(x) < 30 and -140 < y < 0):  # keep the race street clear
+    in_street = (min(RACE_STREET_X) - 10 < x < max(RACE_STREET_X) + 10 and abs(y - RACE_STREET[1]) < RACE_STREET_W)
+    if near_king(x, y) or (abs(x) < 30 and -140 < y < 0) or in_street:  # keep the gap and the race street clear
         continue
     top = random.uniform(-11, -4)
     w, d = random.uniform(14, 40), random.uniform(14, 40)
     box(f"block{i}", (x, y, (CITY_Z + top) / 2), (w, d, top - CITY_Z), city, C_CITY)
 
-# The old drowned street between the middle king's hands, where the young divers race.
-box("race_street", (0, -95, CITY_Z + 0.2), (12, 120, 0.4), stone_wet, C_CITY)
+# The old drowned street between the middle king's hands, where the young divers race: east-west,
+# under the plank bridge, from under the market's heel to below the Palm's thumb.
+_rx0, _rx1 = RACE_STREET_X
+box("race_street", ((_rx0 + _rx1) / 2, RACE_STREET[1], CITY_Z + 0.2), (abs(_rx0 - _rx1), RACE_STREET_W, 0.4), stone_wet, C_CITY)
 
 # The drowned towers to the north, standing out of the sea like broken teeth.
 for i in range(18):
@@ -253,6 +258,12 @@ for i in range(14):  # palace domes on the slope, older and deeper than the towe
     z = RUIN_TOP + (y - PLATEAU[1]) / slope_len * SLOPE_DROP
     sphere(f"dome{i}", (x, y, z + 6), (40, 40, 34), stone_deep, C_DEEP)
 box("abyss_floor", (0, ABYSS_Y + 1500, ABYSS_Z - 10), (2200, 3000, 20), ruin, C_DEEP)
+# The rim above the Gate, where the descent (1.16) starts: tower stumps on the lip (one breaks the
+# surface), palace domes at their feet, then the sheer wall down to the Gate. Matches loc_descent_gate.
+for i, (x, dy, w, top, tilt) in enumerate(((-34, -22, 28, -12, 4), (38, -30, 24, 16, -3), (6, -48, 30, -26, 2))):
+    box(f"rim_tower{i}", (x, ABYSS_Y + dy, (RIM_Z + top) / 2), (w, w, top - RIM_Z), tower, C_DEEP, rot=(tilt, 0, 12))
+for i, (x, dy, d) in enumerate(((-22, -14, 26), (30, -6, 22))):
+    sphere(f"rim_dome{i}", (x, ABYSS_Y + dy, RIM_Z + 8), (d, d, d * 0.8), stone_deep, C_DEEP)
 GY = GATE_Y
 box("gate_left", (-55, GY, ABYSS_Z + 85), (40, 40, 170), stone_deep, C_DEEP)
 box("gate_right", (55, GY, ABYSS_Z + 85), (40, 40, 170), stone_deep, C_DEEP)
@@ -277,7 +288,7 @@ for txt, z in (("Sea level 0 m", 3), (f"Drowned city streets {CITY_Z:.0f} m", CI
     text(txt, (330, -290, z), 11, label, C_LABELS, rot=(90, 0, 90))
 text(f"Kings {KING_H:.0f} m tall", (330, 90, SHOULDER_Z + 80), 11, label, C_LABELS, rot=(90, 0, 90))
 for txt, y, z in (("The town", -300, 160), ("Drowned towers", 1000, 160), ("Palace domes -60 to -150 m", 2350, 0),
-                  (f"Abyss {ABYSS_Z:.0f} m", ABYSS_Y + 300, ABYSS_Z + 300), ("The Gate, 200 m", GY - 200, ABYSS_Z + 240)):
+                  (f"Abyss {ABYSS_Z:.0f} m", ABYSS_Y + 300, ABYSS_Z + 300), ("The Gate, 200 m", GY + 250, ABYSS_Z + 240)):
     text(txt, (330, y, z), 60, label, C_LABELS, rot=(90, 0, 90))
 
 # ---------------------------------------------------------------------------- render
