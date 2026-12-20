@@ -157,7 +157,8 @@ The owner approved a ten-beat plan for Chapter 2 (about 45 minutes over two days
 - **Blender build pass 1 is in** (commit `fd9537f`). Eight scene layouts for Chapters 1 and 2 (`Scripts/blender/scenes/`, 256 asset slots and 87 named shot cameras), three kits (town and market, boats with the working cargo carrier, underwater architecture) and a cleaner for generated models with a passing test (`Scripts/blender/pipeline/`). Docs: `Docs/build/scene-layouts.md`, `kit-town.md`, `kit-boats.md`, `kit-underwater.md`, `asset-pipeline.md`. Renders are git-ignored; rerun the scripts to get them. The tracker marks 25 rows as blocked out.
 - **Astra's aerial of the three kings is the master reference** (hands about twice life size). Corrections still to make in it: the kings' dress, modern towers on the horizon, the white ship out from between the hands, one king design.
 - **Scale model fixes to match the locked scripts:** breakfast deck 0.4 m, market thumb on the east, race street east-west, and the Gate moved to the foot of the abyss's south wall with tower stumps and domes on the rim above it, so the 1.16 descent passes towers, domes, the dark and the Gate. The layout as a whole still awaits the owner's approval.
-- **TRELLIS.2 licence:** its code and weights are MIT, but its GLB export bakes textures with nvdiffrast, whose NVIDIA licence allows only non-commercial use. `Cloud/trellis/` is written but untested on a GPU. Decide before generating assets for the game.
+- **TRELLIS.2 licence: cleared.** Its GLB export bakes textures with nvdiffrast (NVIDIA licence, research use only), but the owner contacted NVIDIA through NVIDIA Inception and was told using it for the game is fine; NVIDIA needs the game's name at launch. Keep their written reply on record.
+- **Jaladhi layout:** the owner delegated approval to Claude: approve when it's 9/10, otherwise keep iterating.
 
 ## Where to pick up (19 December, end of session)
 

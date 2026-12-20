@@ -74,6 +74,7 @@ PROP-50_crate,PROP-50,crate,,0.5,,4000,,
 
 - **TRELLIS.2 code and the TRELLIS.2-4B weights:** MIT (stated in the repo README, its LICENSE file and the model card). Commercial use is allowed; keep the copyright notice.
 - **nvdiffrast** (NVIDIA, v0.4.0, used by the repo's GLB export to bake textures) and **nvdiffrec** (NVIDIA, used for the preview renders): the NVIDIA Source Code License, which allows use "non-commercially", meaning "for research or evaluation purposes only". Every GLB export runs nvdiffrast. **This is the open question for a game that will be sold.** Get advice, or a licence from NVIDIA, before shipping assets made this way, or replace the texture-baking step.
+  - **Cleared for Five Hearts:** The owner contacted NVIDIA through NVIDIA Inception (December 2026); NVIDIA said using it for the game is fine and they only need the game's name at launch. Keep NVIDIA's written reply with the project's records.
 - **CuMesh and FlexGEMM** (the repo author's mesh and sparse-convolution libraries): MIT.
 - **DINOv3** (Meta's image encoder that TRELLIS.2 loads): the DINOv3 License, gated on Hugging Face. It allows use and derivative works; anyone who redistributes DINOv3 itself must include the licence and show "Built with DINOv3". We don't ship DINOv3, only models made with it.
 - **Background removal:** the repo's default, briaai/RMBG-2.0, is CC BY-NC 4.0 (non-commercial). `generate.py` uses ZhengPeng7/BiRefNet (MIT) instead, or no remover at all with `--background keep`.
