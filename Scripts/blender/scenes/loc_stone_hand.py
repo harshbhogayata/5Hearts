@@ -30,12 +30,12 @@ begin("stone_hand", "The stone hand and the drowned office floor (SET-17, SET-18
 rnd = random.Random(17)
 
 HX, HY = J.STONE_HAND
-BASIN_Z = -66.0                 # local sea floor round the hand (proposed; the town's streets are at CITY_Z)
-PALM_TOP = -1.8                 # the coral reef on the palm, sunlit, a breath down
-KNUCKLE_Z = 0.6                 # knuckles awash: boats tie here
-TIP_Z = 30.0                    # fingertips, as the scale model
+BASIN_Z = J.STONE_HAND_BASIN[2]  # local sea floor round the hand (the town's streets are at CITY_Z)
+PALM_TOP = J.STONE_HAND_PALM_TOP  # the coral reef on the palm, sunlit, a breath down
+KNUCKLE_Z = J.STONE_HAND_KNUCKLE_Z  # knuckles awash: boats tie here
+TIP_Z = J.STONE_HAND_TIP_Z       # fingertips
 LEAN = -9.0                     # the tower leans west onto the wrist (degrees about the north axis)
-OFFICE = Vector((HX + 21.0, HY + 25.0, J.OFFICE_FLOOR_Z))   # centre of the office floor (the pivot of the lean)
+OFFICE = Vector((*J.STONE_HAND_OFFICE, J.OFFICE_FLOOR_Z))   # centre of the office floor (the pivot of the lean)
 FLOOR_H = 3.6
 R = Euler((0, math.radians(LEAN), 0)).to_matrix()
 
@@ -55,7 +55,7 @@ def tslot(aid, c, s, **kw):
 
 # ---------------------------------------------------------------------------- water and sea floor
 water((HX, HY), 3000)
-BC, BS = (HX + 10, HY + 20), 170       # the basin: centre and width
+BC, BS = J.STONE_HAND_BASIN[0], J.STONE_HAND_BASIN[1]   # the basin: centre and width
 for name, c, sz in (("n", (BC[0], BC[1] + BS / 2 + 182.5), (900, 365)), ("s", (BC[0], BC[1] - BS / 2 - 182.5), (900, 365)),
                     ("e", (BC[0] + BS / 2 + 182.5, BC[1]), (365, BS)), ("w", (BC[0] - BS / 2 - 182.5, BC[1]), (365, BS))):
     box("drowned_city_ground_" + name, (c[0], c[1], (J.CITY_Z + BASIN_Z - 4) / 2), (sz[0], sz[1], J.CITY_Z - BASIN_Z + 4),

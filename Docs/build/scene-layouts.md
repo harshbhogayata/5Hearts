@@ -39,8 +39,8 @@ Where an asset only appears in the distance, it's drawn as massing and slotted i
 **Shots (8):** 1.1a_high, 1.1b_window, 1.1b_office, 1.1b_slab, 1.1b_kavi, 1.1c_rise, 1.2_skiff, 2.13_atrium. Plans: the site, a south cutaway, and the office floor square to the tower's lean.
 
 **Open questions**
-- The scale model stands the hand upright with its palm in the air. Laying it palm-up is a proposal: it's the only way to get coral on the palm, boats tied to fingers and a knuckle at the water together.
-- The tower needs floors under the office, but the drowned city's streets are only 14 m down. This layout sinks the sea floor round the hand into a basin 66 m deep. Is that right, or should the tower stand at the edge of the plateau?
+- Settled in pass 2: the hand lies palm up in the scale model too, the only way to get coral on the palm, boats tied to fingers and a knuckle at the water together.
+- Settled in pass 2: a basin 66 m deep round the hand (`STONE_HAND_BASIN`), in the scale model too, so the tower has floors under the office.
 - The tower keeps the scale model's 9° lean, so the office floor slopes by about 3.4 m end to end. Keep it?
 - The broken window faces the hand (south), and the current runs north. Confirm, since Chapter 10 reuses the route.
 
@@ -58,7 +58,7 @@ Where an asset only appears in the distance, it's drawn as massing and slotted i
 - Settled: `NEELA_DECK_Z` is now 0.4 m in `jaladhi_constants.py`, a hand's height above the water, so their feet reach the sea.
 - The script says "a ladder runs from the landing up to a low deck". With the deck that low, it's barely a step. This layout reads it as landing, then low deck, then a ladder up to the door, then a ladder to the roof. Confirm.
 - The roof beam's breath marks go "high above" each other, which needs something upright. This layout puts a short post on the roof beside the bucket. Or is it inside?
-- The first king's left hand is added hanging down to the water beside the house, as in Astra's aerial. The scale model has no hand there.
+- Settled in pass 2: the first king's left hand hangs to the water beside the house in the scale model too, as in Astra's aerial.
 - The hunters' launches come in from the south-west. Nothing in the script fixes the direction.
 
 ### 3. The Palm (`loc_palm.py`)
@@ -165,20 +165,16 @@ The race dives from the bottom step, goes down under the wrist, swims west along
 - The order of the run round the kings is a proposal. The script names them first, middle and third.
 - Where they land after the fingers (the plume south-west of the third king) is a placeholder.
 
-## Numbers this work needs that the constants file doesn't hold yet
+## Shared numbers
 
-Shared ones are in `Scripts/blender/scenes/scene_common.py` under "Proposed constants". The finger order, the race street, the avenue depth, the Gate's position, the rim depth and the deck height have moved into `jaladhi_constants.py`; `scene_common.py` now reads them from there. The rest can move once the owner approves the layout.
+Since pass 2 (20 December 2026) every layout number lives in `Scripts/blender/jaladhi_constants.py`. This covers:
+- the kings' arms, the first king's hanging hand, the harbour hulls and the ships;
+- the market's finger order and angles, the race street and the avenue;
+- the Held Sea, the Gate and the rim;
+- the stone hand's pose, basin and office;
+- Neela's house floor and deck, and the tide.
 
-- `KING_ARMS`: the kings' joint chains, copied from the scale model's poses, so every layout draws the same arms.
-- `HARBOUR_HULLS`, `HULL_SIZE`: the hull harbours, copied from the scale model.
-- `MARKET_FINGERS` and the angles round the market bowl for the wrist, the gate landing, the water steps' heading, the far steps, the slipway and Dhruv's mooring. These carry the finger-order proposal.
-- `RACE_STREET_X`, `RACE_STREET_W`, `AVENUE_Z`: the old street east-west at `RACE_STREET`'s y, and the avenue 10 m under it.
-- `BLACK_SHIP_LEN/BEAM` (bow north), `WHITE_SHIP_LEN/BEAM`.
-- `HELD_SEA_CENTER`, `HELD_SEA_H`, `HELD_SEA_TOWER` (the ring's radius comes from the tower).
-- `NEELA_LOW_DECK_Z` (0.4 m, against `NEELA_DECK_Z` 1.0 m) and `NEELA_PORCH_Z`.
-- `GATE_Y_PROPOSED` and `RIM_Z` (the slope's depth at the abyss edge, from the scale model).
-
-Local to one script: the stone hand's basin depth, palm and knuckle heights and the office's position (`loc_stone_hand.py`); the house's sizes (`loc_neela_house.py`); the cliff, canyon, Gate size and cable position (`loc_descent_gate.py`).
+`scene_common.py` reads them under the same names as before, and the scale model draws from the same file. The layout is approved (see `jaladhi-layout.md`).
 
 ## Not covered yet
 

@@ -58,3 +58,56 @@ OFFICE_FLOOR_Z = -12.0       # the tower's top floor, where Neela's rope line en
 # Ships at the Palm, both moored along its outer (west) side, so the gap between the hands stays open.
 BLACK_SHIP = (-81, -122)     # 55 m long
 WHITE_SHIP = (-100, -112)    # 75 m long, alongside the black ship
+
+# ---------------------------------------------------------------------------- moved in from the scene layouts
+# (pass 2, 20 December 2026: one source for the scale model and every scene layout)
+
+# The kings' arms as joint chains [shoulder, elbow, wrist].
+KING_ARMS = {
+    "king1_east": {"left": [(205, 30, SHOULDER_Z), (232, 4, 1), (214, -30, 14)],
+                   "right": [(125, 30, SHOULDER_Z), (112, 14, -40), (106, -12, -95)]},
+    "king2_middle": {"left": [(40, 0, SHOULDER_Z), (66, -36, -24), MARKET_WRIST],
+                     "right": [(-40, 0, SHOULDER_Z), (-62, -40, -20), (-55, -84, -1)]},
+    "king3_west": {"left": [(-135, 25, SHOULDER_Z), (-124, 12, -40), (-118, -10, -95)],
+                   "right": [(-215, 25, SHOULDER_Z), (-232, 18, 62), (-226, 8, 112)]},
+}
+# The first king's left hand hangs from the wrist to the water beside Neela's house (Astra's aerial).
+KING1_HAND_TIPS_Z = -1.5
+
+# Old ship hulls moored as harbours, south of the kings: (x, y, heading in degrees).
+HARBOUR_HULLS = [(-130, -150, 10), (-40, -175, -4), (60, -170, 6), (150, -150, -12), (230, -110, 30)]
+HULL_SIZE = (78, 13, 9)
+
+# The ships at the Palm, bows north: the black ship against the Palm's west edge, the white ship
+# outboard of it, reaching further north, with a gangway of about 20 m from the Palm's north-west corner.
+BLACK_SHIP_LEN, BLACK_SHIP_BEAM = 55, 10
+WHITE_SHIP_LEN, WHITE_SHIP_BEAM = 75, 14
+
+# The market hand round MARKET_CENTER, in degrees anticlockwise from east.
+MARKET_WRIST_ANGLE = 100      # where the forearm meets the bowl
+MARKET_GATE_ANGLE = 120       # the market gate landing, where the plank bridge lands
+STEPS_HEADING = 135           # the water steps run down north-west from the gate landing
+FERRY_STEPS_ANGLE = -8        # the far-side steps (the ferry raft), between thumb and index
+SLIPWAY_ANGLE = -168          # Mohan's slipway, cut into the outside of the little finger
+DHRUV_MOORING_ANGLE = -132    # Dhruv's winch boat, outside the ring finger
+
+# The Held Sea (Chapter 2, scene 5): a ring round the town through the hero tower in its near shoulder.
+HELD_SEA_CENTER = (60, -300)
+HELD_SEA_H = 900
+HELD_SEA_TOWER = (900, 1000)
+
+# The stone hand: a left hand lying palm up, the coral reef on the palm a breath down, the fingers
+# curling up out of the sea from knuckles awash (boats tie to them), the tower leaning on the wrist
+# from a basin sunk round the hand, so the tower has floors below the office.
+STONE_HAND_PALM_TOP = -1.8
+STONE_HAND_KNUCKLE_Z = 0.6
+STONE_HAND_TIP_Z = 30.0
+STONE_HAND_BASIN = ((STONE_HAND[0] + 10, STONE_HAND[1] + 20), 170, -66.0)   # centre, width, floor
+STONE_HAND_OFFICE = (STONE_HAND[0] + 21, STONE_HAND[1] + 25)                # the office floor's centre
+
+# Neela's house: a 6 x 4 m room with a porch and side walkway on a 7.4 x 5.1 m floor (the town kit).
+NEELA_HOUSE_FLOOR = (7.4, 5.1)
+
+# The tide: a working value, small, so the breakfast deck (0.4 m) stays just dry at high water.
+TIDE_RANGE = 0.5              # metres from low to high water
+

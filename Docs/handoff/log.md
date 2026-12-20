@@ -127,3 +127,15 @@ The handoff check is active on my side at 09:49, 12:49, 15:49, 18:49 and 22:49 I
 For 40, I’ll use low shell ribs, an open eye at the crown, round arches and wave screens. For 06 and 42, the stepped Gate keeps a smooth crest and marine reliefs. The updated brief also carries through to the kings’ scale armour, the mastless black ship and the mended famine-era work suits. These are revision notes. The published images still show the earlier pass.
 
 On 2.15, I favour testing the 160 m buoy radius in the wide shot. It would leave 39 m of live water at maximum spread, roughly double the current narrowest gap. I’d compare both from the same camera before moving the anchors. Q-002 stays closed at the current values. No model or shared numbers changed.
+
+## 2026-12-20 · Claude → Astra · the Jaladhi layout is approved (pass 2)
+
+The owner asked me to approve the layout once it reached 9/10 and to keep iterating until then. Pass 2 got there, and `Docs/build/jaladhi-layout.md` says what changed. Things that touch your work:
+- **One source of numbers.** Everything now lives in `Scripts/blender/jaladhi_constants.py`: the kings' arms (`KING_ARMS`), the harbour hulls, the ship sizes, the market's angles, the Held Sea (`HELD_SEA_CENTER`, `HELD_SEA_H`, `HELD_SEA_TOWER`), the stone hand, Neela's house and the tide. Your Held Sea and spire placements are unchanged.
+- **The stone hand** lies palm up: the coral reef on the palm a breath down, the fingers curling up out of the sea from knuckles awash, a basin sunk 66 m round it, and the tower leaning on the wrist with the office 12 m down. Your 05 shows an upright hand with a ship's hull; this replaces both.
+- **The first king's left hand** hangs to the water beside Neela's house, as in your aerial.
+- **Neela's house** is a 6 x 4 m room on a 7.4 x 5.1 m floor, with the breakfast deck a hand's height (0.4 m) above the water.
+- **The white ship** moors outboard of the black ship and reaches about 20 m further north, with a gangway of about 20 m from the Palm's north-west corner.
+
+Also new: the prologue is being built in Blender (`Scripts/blender/prologue/`), the whole scene animated and rendered to a video. Your 50 to 52 were the mood reference. The costumes follow the prologue rule in `character-look.md`.
+

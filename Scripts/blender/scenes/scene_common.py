@@ -41,52 +41,31 @@ ONLY = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
 W, H = (480, 270) if FAST else (960, 540)
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 
-# ---------------------------------------------------------------------------- proposed constants
-# The scale model (jaladhi_layout.py) draws these, or the scripts need them, but they are not in
-# jaladhi_constants.py yet. Each is listed in Docs/build/scene-layouts.md.
+# ---------------------------------------------------------------------------- shared numbers
+# All the layout numbers now live in jaladhi_constants.py (pass 2); these names are kept so the
+# location scripts read the same as before.
 S_ = J.SHOULDER_Z
 
-# The kings' arms as joint chains [shoulder, elbow, wrist], copied from the scale model's poses.
-KING_ARMS = {
-    "king1_east": {"left": [(205, 30, S_), (232, 4, 1), (214, -30, 14)],
-                   "right": [(125, 30, S_), (112, 14, -40), (106, -12, -95)]},
-    "king2_middle": {"left": [(40, 0, S_), (66, -36, -24), J.MARKET_WRIST],
-                     "right": [(-40, 0, S_), (-62, -40, -20), (-55, -84, -1)]},
-    "king3_west": {"left": [(-135, 25, S_), (-124, 12, -40), (-118, -10, -95)],
-                   "right": [(-215, 25, S_), (-232, 18, 62), (-226, 8, 112)]},
-}
+KING_ARMS = J.KING_ARMS
 FIRST_KING_ELBOW = KING_ARMS["king1_east"]["left"][1]
 THIRD_KING_WRIST = KING_ARMS["king3_west"]["right"][2]
-
-# Old ship hulls moored as harbours (x, y, heading in degrees), from the scale model.
-HARBOUR_HULLS = [(-130, -150, 10), (-40, -175, -4), (60, -170, 6), (150, -150, -12), (230, -110, 30)]
-HULL_SIZE = (78, 13, 9)
+HARBOUR_HULLS, HULL_SIZE = J.HARBOUR_HULLS, J.HULL_SIZE
 
 # The market hand: finger order now lives in jaladhi_constants (thumb east, little finger west).
 MARKET_FINGERS = J.MARKET_FINGERS
-MARKET_WRIST_ANGLE = 100      # where the forearm meets the bowl (MARKET_WRIST lies here)
-MARKET_GATE_ANGLE = 120       # the market gate landing, just west of the wrist, where the bridge lands
+MARKET_WRIST_ANGLE, MARKET_GATE_ANGLE = J.MARKET_WRIST_ANGLE, J.MARKET_GATE_ANGLE
 MARKET_GATE_Z = J.MARKET_FLOOR_Z
-STEPS_HEADING = 135           # the water steps run down north-west from the gate landing
+STEPS_HEADING = J.STEPS_HEADING
 STEPS_RISE = J.MARKET_FLOOR_Z + 0.4   # from the landing down to 0.4 m below the water
-FERRY_STEPS_ANGLE = -8        # the far-side water steps (ferry raft), outside the hand between thumb and index
-SLIPWAY_ANGLE = -168          # Mohan's slipway, cut into the outside of the little finger
-DHRUV_MOORING_ANGLE = -132    # past the slipway, outside the ring finger
+FERRY_STEPS_ANGLE, SLIPWAY_ANGLE, DHRUV_MOORING_ANGLE = J.FERRY_STEPS_ANGLE, J.SLIPWAY_ANGLE, J.DHRUV_MOORING_ANGLE
 
 # The old drowned street the racers swim, east-west (now in jaladhi_constants).
 RACE_STREET_X, RACE_STREET_W, AVENUE_Z = J.RACE_STREET_X, J.RACE_STREET_W, J.AVENUE_Z
 
-# The black ship lies bow north, so its dais (Chapter 2) faces the market steps across the gap.
-BLACK_SHIP_LEN, BLACK_SHIP_BEAM = 55, 10
-WHITE_SHIP_LEN, WHITE_SHIP_BEAM = 75, 14
-
-# The Held Sea wall (Chapter 2, scene 5): a ring round the town, nearest in the north-east where a
-# drowned tower stands inside its thin near shoulder. Set by how it looks from the steps.
-HELD_SEA_CENTER = (60, -300)
-HELD_SEA_H = 900
-HELD_SEA_TOWER = (900, 1000)   # the hero tower inside the near shoulder (SET-21)
-# The ring passes through the hero tower, so its radius comes from the tower: about 1,548 m
-# (Astra's check; a flat 1,500 m would miss the tower by about 48 m).
+BLACK_SHIP_LEN, BLACK_SHIP_BEAM = J.BLACK_SHIP_LEN, J.BLACK_SHIP_BEAM
+WHITE_SHIP_LEN, WHITE_SHIP_BEAM = J.WHITE_SHIP_LEN, J.WHITE_SHIP_BEAM
+HELD_SEA_CENTER, HELD_SEA_H, HELD_SEA_TOWER = J.HELD_SEA_CENTER, J.HELD_SEA_H, J.HELD_SEA_TOWER
+# The ring passes through the hero tower, so its radius comes from the tower: about 1,548 m.
 HELD_SEA_R = math.dist(HELD_SEA_CENTER, HELD_SEA_TOWER)
 
 # The Gate at the foot of the abyss's south wall, and the rim depth (now in jaladhi_constants).
@@ -643,7 +622,7 @@ def ships(coll=None, dais=False, lit_windows=True):
     box("black_ship_cabin", (bx, by - BLACK_SHIP_LEN / 2 + 9, 7.0), (8, 14, 4), M("black_ship"), coll)
     if lit_windows:  # the king's cabin windows face forward along the deck (Bhairav looks aft at them, 1.19)
         box("black_ship_windows", (bx, by - BLACK_SHIP_LEN / 2 + 16.1, 7.2), (6, 0.2, 1.0), M("lamp"), coll)
-    cyl("black_ship_mast", (bx, by + 4, 16), 0.35, 22, M("dark"), coll, verts=8)
+    box("black_ship_deckhouse", (bx, by + 2, 6.2), (6, 9, 2.4), M("black_ship"), coll)  # no masts (20 December)
     if dais:
         box("black_ship_dais", (bx, by + BLACK_SHIP_LEN / 2 - 4, 5.8), (6, 5, 1.6), M("gold"), coll)
     wx, wy = J.WHITE_SHIP
@@ -776,7 +755,7 @@ def neela_house_massing(coll=None):
     """Neela's house as simple massing, for locations that only see it from across the water."""
     coll = coll or C["massing"]
     nx, ny = J.NEELA_HOUSE
-    house("neela_house", nx, ny, J.NEELA_FLOOR_Z, 8, 6, 2.6, coll=coll)
+    house("neela_house", nx, ny, J.NEELA_FLOOR_Z, *J.NEELA_HOUSE_FLOOR, 2.6, coll=coll)
     box("neela_door", (nx, ny - 3.05, J.NEELA_FLOOR_Z + 1.05), (1.0, 0.1, 2.0), M("blue_door"), coll)
     box("neela_low_deck", (nx, ny - 5.5, NEELA_LOW_DECK_Z - 0.1), (7, 4, 0.2), M("plank"), coll)
 

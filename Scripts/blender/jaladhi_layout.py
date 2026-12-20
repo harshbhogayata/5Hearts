@@ -34,7 +34,10 @@ from jaladhi_constants import (ABYSS_Y, ABYSS_Z, CITY_Z, FEET_Z, KING_H, PLATEAU
                                SHOULDER_Z, NEELA_HOUSE, STONE_HAND, GATE_Y, PALM_CENTER, PALM_SIZE, PALM_TOP_Z,
                                MARKET_CENTER, MARKET_RADIUS, MARKET_FLOOR_Z, MARKET_WRIST, PALM_THUMB,
                                BLACK_SHIP, WHITE_SHIP, MARKET_FINGERS, RACE_STREET, RACE_STREET_X,
-                               RACE_STREET_W, RIM_Z)
+                               RACE_STREET_W, RIM_Z, KING_ARMS, KING1_HAND_TIPS_Z, HARBOUR_HULLS, HULL_SIZE,
+                               BLACK_SHIP_LEN, BLACK_SHIP_BEAM, WHITE_SHIP_LEN, WHITE_SHIP_BEAM, NEELA_HOUSE_FLOOR,
+                               NEELA_DECK_Z, NEELA_FLOOR_Z, STONE_HAND_PALM_TOP, STONE_HAND_KNUCKLE_Z, STONE_HAND_TIP_Z,
+                               STONE_HAND_BASIN, STONE_HAND_OFFICE, OFFICE_FLOOR_Z)
 DOMES_Z = (-60, -150)     # the palace domes on the slope to the north
 
 # ---------------------------------------------------------------------------- materials
@@ -132,20 +135,24 @@ def king(name, cx, cy, left, right, left_hand, right_hand):
 
 S = SHOULDER_Z
 # The first king (east): left elbow down on the water, where Neela's house stands on stilts.
-king("king1_east", 165, 30,
-     left=[(205, 30, S), (232, 4, 1), (214, -30, 14), None],
-     right=[(125, 30, S), (112, 14, -40), (106, -12, -95), None],
+A = KING_ARMS
+king("king1_east", 165, 30, left=A["king1_east"]["left"] + [None], right=A["king1_east"]["right"] + [None],
      left_hand="none", right_hand="none")
+# his left hand hangs from the wrist down to the water beside Neela's house, as in Astra's aerial
+_wr = A["king1_east"]["left"][2]
+sphere("king1_east_left_hand", (_wr[0] - 2, _wr[1] - 6, _wr[2] - 6), (14, 9, 16), stone, C_KINGS)
+for f in range(4):
+    limb(f"king1_east_left_finger{f}", (_wr[0] - 7 + f * 3.5, _wr[1] - 8, _wr[2] - 10),
+         (_wr[0] - 8 + f * 3.8, _wr[1] - 10, KING1_HAND_TIPS_Z), 1.7, 1.4, stone, C_KINGS)
 # The middle king: his right hand flat at sea level to the west (the Palm, where ships dock);
 # his left hand cupped and rising from the water (the market), its wrist at the water steps.
 king("king2_middle", 0, 0,
-     left=[(40, 0, S), (66, -36, -24), MARKET_WRIST, MARKET_CENTER + (MARKET_FLOOR_Z,)],
-     right=[(-40, 0, S), (-62, -40, -20), (-55, -84, -1), (PALM_CENTER[0], PALM_CENTER[1] - 35, 0)],
+     left=A["king2_middle"]["left"] + [MARKET_CENTER + (MARKET_FLOOR_Z,)],
+     right=A["king2_middle"]["right"] + [(PALM_CENTER[0], PALM_CENTER[1] - 35, 0)],
      left_hand="cup", right_hand="flat")
 # The third king (west): his right hand raised high, fingers spread to the sky.
 king("king3_west", -175, 25,
-     left=[(-135, 25, S), (-124, 12, -40), (-118, -10, -95), None],
-     right=[(-215, 25, S), (-232, 18, 62), (-226, 8, 112), None],
+     left=A["king3_west"]["left"] + [None], right=A["king3_west"]["right"] + [None],
      left_hand="none", right_hand="spread")
 
 # ---------------------------------------------------------------------------- the town on the kings
@@ -164,12 +171,14 @@ for k, (cx, cy) in enumerate(((165, 28), (0, -2), (-175, 23))):  # houses lashed
 
 # Neela's house: tin roof, blue door, on stilts in the water below the first king's elbow.
 NX, NY = NEELA_HOUSE
-for sx in (-3.5, 3.5):
-    for sy in (-2.5, 2.5):
-        cyl(f"neela_stilt_{sx}_{sy}", (NX + sx, NY + sy, (CITY_Z + 3) / 2), 0.25, abs(CITY_Z) + 3, wood, C_TOWN, verts=8)
-house("neela_house", NX, NY, 3.0, 8, 6, 4)
-box("neela_door", (NX, NY - 3.05, 4.6), (1.2, 0.1, 2.1), blue_door, C_TOWN)
-box("neela_deck", (NX, NY - 5, 1.0), (8, 4, 0.3), wood, C_TOWN)
+_hw, _hd = NEELA_HOUSE_FLOOR
+for sx in (-_hw / 2 + 0.3, _hw / 2 - 0.3):
+    for sy in (-_hd / 2 + 0.3, _hd / 2 - 0.3):
+        cyl(f"neela_stilt_{sx}_{sy}", (NX + sx, NY + sy, (CITY_Z + NEELA_FLOOR_Z) / 2), 0.25, NEELA_FLOOR_Z - CITY_Z, wood,
+            C_TOWN, verts=8)
+house("neela_house", NX, NY, NEELA_FLOOR_Z, _hw, _hd, 3.2)
+box("neela_door", (NX, NY - _hd / 2 - 0.05, NEELA_FLOOR_Z + 1.05), (1.0, 0.1, 2.0), blue_door, C_TOWN)
+box("neela_deck", (NX, NY - _hd / 2 - 1.6, NEELA_DECK_Z - 0.15), (6, 3, 0.3), wood, C_TOWN)  # a hand's height above the water
 cyl("neela_roof_bucket", (NX + 2, NY, 8.0), 0.35, 0.5, tin, C_TOWN, verts=10)
 
 # The market in the cupped hand: stalls and awnings in the bowl, steps down the wrist to the water.
@@ -192,13 +201,13 @@ for a, b in (((125, 30, S + 14), (40, 0, S + 14)), ((-40, 0, S + 14), (-135, 25,
     limb("rope_bridge", a, b, 0.4, 0.4, rope, C_TOWN)
 
 # Old ship hulls moored as harbours, south of the kings.
-for i, (x, y, r) in enumerate(((-130, -150, 10), (-40, -175, -4), (60, -170, 6), (150, -150, -12), (230, -110, 30))):
-    box(f"hull_harbour{i}", (x, y, -1.5), (78, 13, 9), hull_m, C_TOWN, rot=(0, 0, r))
+for i, (x, y, r) in enumerate(HARBOUR_HULLS):
+    box(f"hull_harbour{i}", (x, y, -1.5), HULL_SIZE, hull_m, C_TOWN, rot=(0, 0, r))
 
 # The king's black ship and the white Mahanagar ship alongside the Palm.
-box("black_ship", BLACK_SHIP + (1.5,), (10, 55, 7), black, C_TOWN)
+box("black_ship", BLACK_SHIP + (1.5,), (BLACK_SHIP_BEAM, BLACK_SHIP_LEN, 7), black, C_TOWN)
 box("black_ship_house", (BLACK_SHIP[0], BLACK_SHIP[1] - 8, 7), (8, 14, 5), black, C_TOWN)
-box("white_ship", WHITE_SHIP + (2.5,), (14, 75, 9), white, C_TOWN)
+box("white_ship", WHITE_SHIP + (2.5,), (WHITE_SHIP_BEAM, WHITE_SHIP_LEN, 9), white, C_TOWN)
 box("white_ship_house", (WHITE_SHIP[0], WHITE_SHIP[1] - 8, 10), (11, 24, 8), white, C_TOWN)
 
 # A skiff for scale: 5 m.
@@ -208,8 +217,18 @@ box("skiff_for_scale", (120, -200, 0.4), (1.6, 5, 0.8), wood, C_TOWN)
 # The ground: one continuous plateau from the stone hand to past the towers. The drowned modern
 # city is a layer on top (streets at -14 m); under it, the ruins of ancient Ratnapuri fill down
 # past the kings' feet. North of the towers the floor slopes away, then drops into the abyss.
-box("city_floor", (0, sum(PLATEAU) / 2, (CITY_Z + RUIN_TOP) / 2), (2200, PLATEAU[1] - PLATEAU[0], CITY_Z - RUIN_TOP), city, C_CITY)
-box("ruin_fill", (0, sum(PLATEAU) / 2, (RUIN_TOP + ABYSS_Z - 20) / 2), (2200, PLATEAU[1] - PLATEAU[0], RUIN_TOP - ABYSS_Z + 20), ruin, C_DEEP)
+(_bcx, _bcy), _bw, _bfz = STONE_HAND_BASIN
+_x0, _x1, _y0, _y1 = -1100, 1100, PLATEAU[0], PLATEAU[1]
+_hx0, _hx1, _hy0, _hy1 = _bcx - _bw / 2, _bcx + _bw / 2, _bcy - _bw / 2, _bcy + _bw / 2
+for _n, (ax0, ax1, ay0, ay1) in enumerate(((_x0, _x1, _hy1, _y1), (_x0, _x1, _y0, _hy0), (_x0, _hx0, _hy0, _hy1), (_hx1, _x1, _hy0, _hy1))):
+    box(f"city_floor_{_n}", ((ax0 + ax1) / 2, (ay0 + ay1) / 2, (CITY_Z + RUIN_TOP) / 2), (ax1 - ax0, ay1 - ay0, CITY_Z - RUIN_TOP), city,
+        C_CITY)
+box("stonehand_basin_floor", (_bcx, _bcy, _bfz - 2), (_bw, _bw, 4), ruin, C_CITY)  # sunk round the stone hand
+_low = _bfz - 4  # below the basin floor the ruin fill is solid; above it, it wraps round the basin
+box("ruin_fill", (0, sum(PLATEAU) / 2, (_low + ABYSS_Z - 20) / 2), (2200, PLATEAU[1] - PLATEAU[0], _low - ABYSS_Z + 20), ruin, C_DEEP)
+for _n, (ax0, ax1, ay0, ay1) in enumerate(((_x0, _x1, _hy1, _y1), (_x0, _x1, _y0, _hy0), (_x0, _hx0, _hy0, _hy1), (_hx1, _x1, _hy0, _hy1))):
+    box(f"ruin_fill_upper_{_n}", ((ax0 + ax1) / 2, (ay0 + ay1) / 2, (RUIN_TOP + _low) / 2), (ax1 - ax0, ay1 - ay0, RUIN_TOP - _low),
+        ruin, C_DEEP)
 
 
 def near_king(x, y, r=70):
@@ -219,7 +238,8 @@ def near_king(x, y, r=70):
 for i in range(170):  # low drowned blocks around the kings, their roofs a few metres down
     x, y = random.uniform(-600, 600), random.uniform(-560, 420)
     in_street = (min(RACE_STREET_X) - 10 < x < max(RACE_STREET_X) + 10 and abs(y - RACE_STREET[1]) < RACE_STREET_W)
-    if near_king(x, y) or (abs(x) < 30 and -140 < y < 0) or in_street:  # keep the gap and the race street clear
+    in_basin = _hx0 - 10 < x < _hx1 + 10 and _hy0 - 10 < y < _hy1 + 10
+    if near_king(x, y) or (abs(x) < 30 and -140 < y < 0) or in_street or in_basin:  # keep the gap, the street and the basin clear
         continue
     top = random.uniform(-11, -4)
     w, d = random.uniform(14, 40), random.uniform(14, 40)
@@ -240,11 +260,21 @@ for i in range(18):
 
 # The stone hand, a short row south-east, with a drowned tower leaning on its wrist.
 HX, HY = STONE_HAND
-limb("stonehand_forearm", (HX, HY, -120), (HX, HY, 2), 12, 10, stone_wet, C_TOWN)
-sphere("stonehand_palm", (HX, HY, 8), (26, 12, 22), stone, C_TOWN)
-for f, ox in enumerate((-10, -3, 4, 11)):
-    limb(f"stonehand_finger{f}", (HX + ox, HY, 14), (HX + ox * 1.2, HY - 2, 30), 4, 3.2, stone, C_TOWN)
-box("stonehand_tower", (HX + 26, HY + 6, -60), (22, 22, 100), tower, C_CITY, rot=(0, -9, 0))  # top floor ~12 m down
+# A left hand lying palm up: the coral reef on the palm a breath down, the fingers curling up out of
+# the sea from knuckles awash, where boats tie up (1.2); the forearm runs down into a basin.
+sphere("stonehand_palm", (HX, HY, STONE_HAND_PALM_TOP - 4.5), (32, 30, 9), stone_wet, C_TOWN)
+limb("stonehand_forearm", (HX - 1, HY + 15, -5), (HX + 8, HY + 85, STONE_HAND_BASIN[2] - 4), 10, 12.5, stone_wet, C_TOWN)
+for f, (ox, r, dt) in enumerate(((10.5, 3.4, 0), (3.5, 3.5, 1), (-3.5, 3.3, -1.5), (-10.5, 2.9, -6))):
+    kn = (HX + ox, HY - 12, STONE_HAND_KNUCKLE_Z)
+    mid = (HX + ox * 1.05, HY - 21, 12)
+    limb(f"stonehand_finger{f}_lower", kn, mid, r, r * 0.95, stone, C_TOWN)
+    limb(f"stonehand_finger{f}_upper", mid, (HX + ox * 1.05, HY - 18, STONE_HAND_TIP_Z + dt - r), r * 0.95, r * 0.85, stone, C_TOWN)
+limb("stonehand_thumb", (HX + 13.5, HY + 6, STONE_HAND_KNUCKLE_Z), (HX + 24, HY - 4, 14.5), 4.2, 3.4, stone, C_TOWN)
+# the drowned tower leans on the wrist from the basin floor; its top floor is the office, 12 m down
+_ox, _oy = STONE_HAND_OFFICE
+_bz = STONE_HAND_BASIN[2]
+box("stonehand_tower", (_ox, _oy, (_bz + OFFICE_FLOOR_Z + 3) / 2), (22, 22, OFFICE_FLOOR_Z + 3 - _bz), tower, C_CITY,
+    rot=(0, -9, 0))
 
 # ---------------------------------------------------------------------------- the deep: domes, abyss, Gate
 SLOPE_DROP = -150 - RUIN_TOP  # the slope falls from -40 m to -150 m between the plateau and the abyss
