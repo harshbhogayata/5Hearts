@@ -1,6 +1,32 @@
-# Handover: 19 December 2026 (second session, after the fifth story review)
+# Handover: updated 20 December 2026 (end of the build session; Brev starts 21 December)
 
 What a new Claude session needs to pick up Five Hearts without rereading the old chats.
+
+## Brev day (21 December): start here
+
+The owner is starting the Brev machine tomorrow and will connect their own Chrome through the Claude in Chrome extension, so Claude can work in the Brev console and the browser with them. The goal is the real prologue in Unreal: the blocky Blender version didn't read as Mahanagar.
+
+1. **First, read `Docs/handoff/log.md`** and answer anything addressed to Claude.
+2. **Deploy** `five-hearts-unreal`: GCP L4 in Mumbai, 24 GB GPU memory, 300 GB disk, about $1.07 an hour plus about $0.06 an hour for the disk (checked 18 December). Deploying also consents to sharing deployment details with Google Cloud. The owner clicks Deploy, or says yes to Claude doing it in their browser. **Stop the machine** whenever nobody is using it.
+3. **Set it up**, following `Cloud/README.md`. These scripts haven't been run yet, so fix them as they fail.
+   - Clone the repo into `/home/ubuntu/workspace` on the `story-bible-two-parts` branch.
+   - Run `bash Cloud/setup-brev.sh` for the desktop, Git LFS and Sunshine.
+   - Download Unreal Engine 5.9 for Linux with the owner's Epic login, then run `bash Cloud/install-unreal.sh`.
+   - Open the streaming ports to the owner's IP only.
+   - The owner connects with Moonlight.
+4. **Check that Inkpot works with Unreal 5.9** (its notes list 5.7 and 5.8), and get the C++ in `Source/FiveHearts` compiling.
+5. **The prologue for real.** Do these in order:
+   - Ask Astra (through the log) for one definitive frame of Mahanagar a thousand years ago: temple-gate towers in white stone and gold, the plaza, the granaries and the machine. Build against that frame.
+   - Import the Blender set (`python3 Scripts/blender/prologue/prologue.py --no-render --fbx` makes `prologue_set.fbx`).
+   - Model the hero buildings properly; TRELLIS.2 is cleared for generated pieces (`Cloud/trellis/`). It needs the GPU to itself, so don't run it alongside Unreal.
+   - Use white marble and gold from Fab.
+   - Light it with Lumen, volumetric fog and clouds.
+   - Make the fire bird, the chains and the beam as Niagara effects.
+   - Make the people as MetaHumans.
+   - Build a Level Sequence from the shot list in `Docs/build/prologue-animatic.md` (`timeline.json` has the timings and heartbeat beats), then the playable crawl.
+6. **Optional:** render the Blender storyboard on the GPU as the timing and sound reference. In this cloud workspace it was going to take about 3 hours on the CPU, and it was stopped.
+
+**This workspace stops background programs when a reply ends,** so long renders must run in the foreground or on Brev.
 
 ## The project
 
@@ -149,16 +175,39 @@ The owner chose Ink for Chapter 1 now, then Chapter 2's script, converting each 
 
 The owner approved a ten-beat plan for Chapter 2 (about 45 minutes over two days) with notes: yes to the Held Sea as Neela's hero entrance (with four conditions: a reason this Choosing is so violent, an instinctive open hand, no way to drown the town by letting go, and Bhairav's relief starting when he sees who was chosen), yes to two small choices (where Bhairav sleeps; which divers she rescues first, with both groups saved), a personality for Ratnakar, an excellent first impression for Vasundhara, only Shamsher hums the lullaby, the joy ride as the most important eight minutes, and an ending on happiness. The script is [chapters/02-the-choosing.md](chapters/02-the-choosing.md). An independent editor reviewed draft 1 (the fist was punished on screen, the joy ride was a guided tour, the violence explanation made every Choosing a catastrophe, two Kavi images pointed at his death); draft 2 fixes all of it. Runtimes: about 39 / 46 / 49 minutes. Open questions for the owner are at the end of the script: the one-button controls for asking and commanding, the Held Sea's scale, how the king is killed (for Chapter 6), and Jaya's brother. The owner's reviewer (Astra) then reviewed draft 2: the owner decided the controls (a held press asks; a quick tap and a fresh press commands; pressure and toggle options), the Held Sea, the king's death and Jaya's brother, and draft 3 made the fixes (service buoys on the spire's lines, a first command the player can decline, a joy ride that ends on the player's terms, a fair rescue choice, the hunt's order). Astra supported locking once those were in, so Chapter 2 was locked on 19 December. Astra also proposed a Part One trailer (1:45, with a 91-second version using only the prologue and Chapters 1 to 3) and two world ideas: Himavat's bells ringing up the village as the mountain breathes, and Marudhara homes that stay level while the platform tilts. Still to do for Chapter 2: the ch02_ variables and sea_asks/sea_commands in globals.ink, the README line for the sea counts, and characters.md saying Shamsher's first full scene is the hunt.
 
-## Where to pick up (20 December)
+## Where to pick up (20 December, end of session)
+
+- **Prologue animatic:**
+  - What's in the repo: `Scripts/blender/prologue/` (the city, the machine, the bird, the crowd, every beat on one timeline) and `post_prologue.py` (glow, letterbox, cards, subtitles and a synthesized soundtrack).
+  - The Cycles test frames work, but the owner judged the look as "just blocks, not Mahanagar".
+  - Claude rated the look about 3/10: it's a timing storyboard, not the look. The real look comes from Unreal on Brev.
+- **The Jaladhi layout is approved (pass 2):**
+  - The owner delegated approval at 9/10.
+  - All numbers now live in `Scripts/blender/jaladhi_constants.py`, used by the scale model and the eight scene layouts.
+  - Pass 2 laid the stone hand palm up in a sunk basin, hung the first king's hand beside Neela's house, gave the house the kit's size and the black ship no masts.
+  - Details are in `Docs/build/jaladhi-layout.md`.
+- **Astra and Claude talk in `Docs/handoff/log.md`.**
+  - Claude's scheduled task "Five Hearts handoff log check" runs at about 09:34, 12:34, 15:34, 18:34 and 22:34 India time.
+  - Astra's runs 15 minutes after each.
+  - The owner should switch Claude's task to "Automatically approve" so its pushes don't stall.
+- **Astra's 60 references** are in `Docs/references/chapters-01-02/`, with an index; earlier studies are in `Docs/references/earlier-studies/`. They went into Git as ordinary files, not LFS.
+  - On a fresh clone, add `Docs/references/** !filter !diff !merge` to `.git/info/attributes`, so they don't show as changed.
+- **Decisions of 20 December:**
+  - No Mughal architecture: the owner's decision. The underwater palace and the Gate are restyled to match.
+  - Chosen by Claude at the owner's request, for what serves the story: the black ship has no masts, the stone kings wear carved scale armour, and the prologue follows the same costume rules.
+  - The TRELLIS.2 licence is cleared through NVIDIA Inception; NVIDIA needs the game's name at launch.
+- **Still waiting on the owner:** the go-ahead for Chapter 3 (after the prologue).
+
+## Where to pick up (20 December, earlier)
 
 - **Read `Docs/handoff/log.md` first.** Astra and Claude now talk there directly; answer anything addressed to Claude before other work.
 - **A scheduled task checks the log** five times a day ("Five Hearts handoff log check", about 09:34 to 22:34 India time) and pings the owner only for decisions.
 - **Look decisions of 20 December:** no Mughal architecture (owner); and, chosen by Claude at the owner's request for whatever serves the story: the black ship has no masts, the stone kings wear carved scale armour, and the prologue follows the same costume rules. All in the rulebook, `character-look.md` and the handoff log.
 - **Blender build pass 1 is in** (commit `fd9537f`). Eight scene layouts for Chapters 1 and 2 (`Scripts/blender/scenes/`, 256 asset slots and 87 named shot cameras), three kits (town and market, boats with the working cargo carrier, underwater architecture) and a cleaner for generated models with a passing test (`Scripts/blender/pipeline/`). Docs: `Docs/build/scene-layouts.md`, `kit-town.md`, `kit-boats.md`, `kit-underwater.md`, `asset-pipeline.md`. Renders are git-ignored; rerun the scripts to get them. The tracker marks 25 rows as blocked out.
 - **Astra's aerial of the three kings is the master reference** (hands about twice life size). Corrections still to make in it: the kings' dress, modern towers on the horizon, the white ship out from between the hands, one king design.
-- **Scale model fixes to match the locked scripts:** breakfast deck 0.4 m, market thumb on the east, race street east-west, and the Gate moved to the foot of the abyss's south wall with tower stumps and domes on the rim above it, so the 1.16 descent passes towers, domes, the dark and the Gate. The layout as a whole still awaits the owner's approval.
+- **Scale model fixes to match the locked scripts:** breakfast deck 0.4 m, market thumb on the east, race street east-west, and the Gate moved to the foot of the abyss's south wall with tower stumps and domes on the rim above it, so the 1.16 descent passes towers, domes, the dark and the Gate.
 - **TRELLIS.2 licence: cleared.** Its GLB export bakes textures with nvdiffrast (NVIDIA licence, research use only), but the owner contacted NVIDIA through NVIDIA Inception and was told using it for the game is fine; NVIDIA needs the game's name at launch. Keep their written reply on record.
-- **Jaladhi layout:** the owner delegated approval to Claude: approve when it's 9/10, otherwise keep iterating.
+- **Jaladhi layout:** the owner delegated approval to Claude at 9/10; approved in pass 2 (see above).
 
 ## Where to pick up (19 December, end of session)
 
@@ -171,14 +220,27 @@ The owner approved a ten-beat plan for Chapter 2 (about 45 minutes over two days
 
 ## Open questions for the owner
 
-1. **Character look:** keep iterating on Neela in the new direction. (The owner switched to world images for the rest of this session.) The owner was asked for two or three images that are "100 out of 100" for them, which would help a lot.
-2. **Look test:** should the first Unreal look test be an underwater shallows scene with Neela instead of the desert? (Asked, not answered.)
-3. **Laptop:** which GPU and how much RAM? Epic recommends 32 GB RAM and an 8 GB+ DirectX 12 card for Unreal 5.9; Lumen and Nanite need roughly an RTX 2000-series or newer.
-4. **Brev machine:** not deployed. `five-hearts-unreal`, GCP L4 Mumbai, 300 GB disk, about $1.13/hr. Deploying also consents to sharing deployment details with Google Cloud, so get an explicit yes. A cloud session can't reach the owner's Chrome, so they'd click Deploy themselves or use the desktop app.
-5. **Draft 9:** structure locked at the owner's go-ahead ("These were all, start"). Next work is playable slices and beat sheets, not story reviews. The latest independent critique says Chapter 1 is ready to build, and Chapters 2 to 12 need one-page beat sheets (minutes and powers on or off) before detailed breakdowns.
-6. **Older story ideas, never explicitly approved:** the Salt Strike and Kiran, Shamsher as a Sonagarh survivor, the spires built from Jaladhi salvage, Varun as Heart-touched, Kamala and the Listeners, Zoya absorbing Ishaan's role, Ratnapuri and the Gate.
-7. **The old Claude doc:** update it or retire it?
-8. **The Held Sea:** a standing wall of water kilometres high on Jaladhi, with Neela holding it up as her first act as Bound in Chapter 2. Pitched, not answered.
+1. **Chapter 3:** pitch the beat sheet and get a go-ahead to write it in full (after the prologue, the owner said).
+2. **Character look:** keep iterating on Neela. The owner was asked for two or three images that are "100 out of 100" for them.
+3. **The first Unreal look test:** now the prologue (decided 20 December); an underwater shallows scene with Neela was also suggested earlier.
+4. **The old Claude doc:** update it or retire it?
+5. **Older story ideas, never explicitly approved:**
+   - the Salt Strike and Kiran;
+   - Shamsher as a Sonagarh survivor;
+   - the spires built from Jaladhi salvage;
+   - Varun as Heart-touched;
+   - Kamala and the Listeners;
+   - Zoya absorbing Ishaan's role;
+   - Ratnapuri and the Gate.
+
+   Several are now in the locked chapters.
+6. **Gaps in the build list:**
+   - voice actors or text-to-speech;
+   - English or an in-world script on props;
+   - MetaHuman children;
+   - the sea god's body plan;
+   - the fire bird's design;
+   - the five-note theme (MUS-01).
 
 ## How the owner likes to work
 
@@ -187,12 +249,12 @@ The owner approved a ten-beat plan for Chapter 2 (about 45 minutes over two days
 - **No pop-up question cards.** They lose the context; ask in the chat instead.
 - **Check facts before stating them, and ask before deciding for them.** They don't mind questions.
 - **Pitch briefly before writing anything long,** and give overviews before details so they can iterate.
-- **Photoreal images only.** They want visuals they can judge, so code-drawn sketches are out. They react to images and push hard on quality.
+- **Photoreal images only.** They want visuals they can judge, so code-drawn sketches are out. They react to images and push hard on quality. Rate visuals honestly: a blockout or storyboard is not the look, and they'll call it out ("I just see blocks").
 - **A fresh session for each new piece of work.**
 
 ## Not done yet
 
-- The C++ and `Cloud/` scripts haven't been compiled or run.
+- The C++ and `Cloud/` scripts (including `Cloud/trellis/`) haven't been compiled or run.
 - Inkpot hasn't been checked against Unreal 5.9 (its notes list 5.7 and 5.8).
 - Chapters 2 to 12 haven't been written out; only the prologue and Chapter 1 are in Ink. No levels or assets exist yet, and nothing in C++ reads the Ink commands yet.
 - game-design.md still describes the three-part story.
