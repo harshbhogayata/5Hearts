@@ -19,6 +19,7 @@ The owner is starting the Brev machine tomorrow and will connect their own Chrom
    - Ask Astra (through the log) for one definitive frame of Mahanagar a thousand years ago: temple-gate towers in white stone and gold, the plaza, the granaries and the machine. Build against that frame.
    - Import the Blender set (`python3 Scripts/blender/prologue/prologue.py --no-render --fbx` makes `prologue_set.fbx`).
    - Model the hero buildings properly; TRELLIS.2 is cleared for generated pieces (`Cloud/trellis/`). It needs the GPU to itself, so don't run it alongside Unreal.
+   - The owner chose TRELLIS.2 on Brev over hosted services such as Tripo and Meshy (20 December).
    - Use white marble and gold from Fab.
    - Light it with Lumen, volumetric fog and clouds.
    - Make the fire bird, the chains and the beam as Niagara effects.
