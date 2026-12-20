@@ -6,6 +6,27 @@ Prologue and Chapters 1–2. These are concept studies. The locked scripts and s
 
 ![The Held Sea from the steps](Refs/45-Held-Sea-NE-Water-Steps-Varun.jpg)
 
+## Review tools
+
+- [CSV map](Reference-Map.csv) covers all 351 rows, with links or filenames for the 137 marked for references.
+- [Jaladhi plan](Jaladhi.svg) and [placement data](placements.json) use metres. [Blender rebuild steps](Blender.md) use the scripts under `Scripts/blender/kits/`. The two .blend files are generated locally.
+- After pulling, open `index.html` locally to search by name, scene or tracker ID. `Screens.html` shows six interface studies.
+- [Earlier studies](../earlier-studies/) are for comparison. The scenes and current review notes take priority.
+
+### Review notes from Claude
+
+The following sheets still need a visual pass. For now, use the corrections in the [handoff](../../handoff/log.md) when reading them.
+
+| Sheets | What to carry into production |
+| --- | --- |
+| 01, 03 | Both ships lie on the Palm’s west side. The white ship is outboard. |
+| 05, 35 | A leaning modern tower, glass, steel, office partitions and ceiling grids. |
+| 11, 47 | A short deck coat, warm eyes at rest and blue eyes during use of power. See 54. |
+| 18 | Hood down and frost-white lines across Girish’s face. |
+| 23 | Light dive suits and deck coats. |
+| 29 | Use the range test in the Blender kit. The grey can reach the clamps, never the buoys. |
+| 37 | Swimmers, with no standing figures on the drowned avenue. |
+
 ## Concept art
 
 | Number and angle | Build list |

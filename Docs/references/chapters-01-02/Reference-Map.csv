@@ -1,0 +1,352 @@
+id,name,scenes,reference needed,visual references,Blender checks,review note
+SET-01,Jaladhi map and true-scale layout,all Jaladhi scenes,yes,Jaladhi.svg | Refs/01-Jaladhi-High-Oblique-Looking-North.jpg,,Study for review
+SET-02,The three stone kings,"1.3, 1.21, 1.24, 2.4, 2.5, 2.13, 2.17",yes,Refs/01-Jaladhi-High-Oblique-Looking-North.jpg,,Study for review
+SET-03,"First king: face, crown town and elbow","1.3, 1.4, 1.24, 2.13",yes,Refs/01-Jaladhi-High-Oblique-Looking-North.jpg | Refs/02-Harbour-Skiff-Eye-Level-Golden-Morning.jpg,,Study for review
+SET-04,Middle king: the Palm and the market hand,"1.6-1.14, 2.1-2.7, 2.13, 2.17",yes,Refs/01-Jaladhi-High-Oblique-Looking-North.jpg | Refs/03-Middle-Kings-Hands-High-Three-Quarter-Harbour.jpg,,Study for review
+SET-05,"Third king: raised hand, fingers to the sky",2.13,yes,Refs/01-Jaladhi-High-Oblique-Looking-North.jpg | Refs/32-Launch-Hand-Water-Level-And-Above.jpg,,Study for review
+SET-06,Town building kit,"1.3-1.14, 1.21, 2.1, 2.13, 2.17",yes,Refs/34-Town-Kit-Lashings-And-Harbour-Hull-Low.jpg,,Study for review
+SET-07,Old ship hulls as harbours,"1.3, 1.11, 1.14, 1.21, 2.13",yes,Refs/34-Town-Kit-Lashings-And-Harbour-Hull-Low.jpg,,Study for review
+SET-08,The channel from the stone hand,1.3,yes,Refs/02-Harbour-Skiff-Eye-Level-Golden-Morning.jpg,,Study for review
+SET-09,The harbour,"1.3, 1.6, 1.21, 2.1-2.8, 2.13, 2.17",yes,Refs/01-Jaladhi-High-Oblique-Looking-North.jpg | Refs/02-Harbour-Skiff-Eye-Level-Golden-Morning.jpg,,Study for review
+SET-10,Neela's house,"1.4, 1.5, 1.22-1.24, 2.1, 2.8-2.12",yes,Refs/04-Neelas-House-Exterior-From-Water.jpg | Refs/04-Neelas-House-Interior-From-Door-Day-And-Lamplight.jpg,,Study for review
+SET-11,Breakfast deck and table,"1.5, 1.24, 2.8, 2.10, 2.11, 2.17",yes,Refs/04-Neelas-Deck-Table-Height-Looking-West-Night.jpg,,Study for review
+SET-12,The Palm,"1.6, 1.7, 1.15, 1.19, 2.3, 2.4, 2.7",yes,Refs/03-Middle-Kings-Hands-High-Three-Quarter-Harbour.jpg | Refs/03-Middle-Kings-Hands-Water-Steps-Looking-West.jpg,,Study for review
+SET-13,Plank bridge and market gate,1.8,yes,Refs/33-Market-Bridge-Forward-And-Cupped-Hand-High.jpg,,Study for review
+SET-14,The market in the cupped hand,"1.9, 1.10, 2.13, 2.17",yes,Refs/03-Middle-Kings-Hands-High-Three-Quarter-Harbour.jpg | Refs/33-Market-Bridge-Forward-And-Cupped-Hand-High.jpg,,Study for review
+SET-15,Market water steps and Revati's mooring,"1.3, 1.11, 1.14, 1.21, 2.1-2.6, 2.17",yes,Refs/03-Middle-Kings-Hands-Water-Steps-Looking-West.jpg,,Study for review
+SET-16,Mohan's slipway and the ledge,"1.12, 1.14, 2.1, 2.17",yes,Refs/20-Mohan-And-Kavi-Slipway-Eye-Level.jpg,,Study for review
+SET-17,The stone hand dive site,"1.1, 1.2, 2.13",yes,Refs/05-Stone-Hand-Dawn-Split-Waterline.jpg,,Study for review
+SET-18,Drowned tower office floor,1.1,yes,Refs/05-Drowned-Office-Interior-From-Broken-Window.jpg,,Study for review
+SET-19,Drowned tower deeper floors and atrium,2.13,yes,Refs/35-Drowned-Office-Detail-And-Atrium-Down.jpg,,Study for review
+SET-20,Drowned street and the avenue beneath,"2.2, 2.13",yes,Refs/37-Race-Street-And-Avenue-Underwater-Axial.jpg,,Study for review
+SET-21,Drowned modern towers (north),"1.3, 1.16, 1.18, 2.5, 2.13",yes,Refs/01-Jaladhi-High-Oblique-Looking-North.jpg | Refs/06-Descent-Side-Elevation-Through-Three-Ages.jpg | Refs/37-Race-Street-And-Avenue-Underwater-Axial.jpg,,Study for review
+SET-22,Old palace domes and the east hall,"1.16, 1.18, 2.14",yes,Refs/40-Palace-East-Hall-And-Domes-Oblique.jpg,,Massing only. Style open.
+SET-23,The Gate (outside),"1.16, 1.18, 2.7, 2.15",yes,Refs/06-The-Gate-Low-Oblique-From-Threshold.jpg,,Massing only. Style open.
+SET-24,The Gate halls,"1.17, 1.18",yes,Refs/07-Gates-Last-Hall-Behind-Neela-Before-Movement.jpg,,Study for review
+SET-25,Abyss floor and the first kings' city,1.18,yes,Refs/08-Sea-God-High-Three-Quarter-Against-Gate.jpg | Refs/53-Column-Of-Light-Underwater-Long-Shot.jpg,,Study for review
+SET-26,The descent column,"1.16, 1.18",yes,Refs/06-Descent-Side-Elevation-Through-Three-Ages.jpg,,Study for review
+SET-27,Open water above the abyss,"1.16, 1.19, 1.20, 2.15, 2.16",yes,Refs/36-Abyss-Sunset-And-Spire-Fall-Horizon.jpg,,Study for review
+SET-28,Abyss rim ruins (spire anchors),"2.15, 2.16",yes,Refs/29-Spire-Aerial-Buoy-And-Clamp-Detail.jpg,,Study for review
+SET-29,"Open sea, sky and horizon",all Jaladhi scenes,no,,,No reference requested
+SET-30,Prologue: the white city plaza,P,yes,Refs/50-Prologue-Plaza-Tower-And-Ground.jpg,,Study for review
+SET-31,Prologue: the ancient machine,P,yes,Refs/50-Prologue-Plaza-Tower-And-Ground.jpg,,Study for review
+SET-32,Light: dawn and early morning,"1.1-1.4, 2.1, 2.12",yes,Refs/02-Harbour-Skiff-Eye-Level-Golden-Morning.jpg,,Study for review
+SET-33,Light: mid to late morning,"1.5-1.10, 2.2, 2.13",no,,,No reference requested
+SET-34,Light: noon and afternoon,"1.11-1.14, 2.3, 2.4, 2.14-2.16",no,,,No reference requested
+SET-35,Light: late afternoon at the Palm,"1.15, 1.19",yes,Refs/16-Shamsher-Lamp-Profile-And-Rail.jpg,,Study for review
+SET-36,Light: the turn and sunset over the abyss,"1.16, 1.20",yes,Refs/36-Abyss-Sunset-And-Spire-Fall-Horizon.jpg,,Study for review
+SET-37,Light: dusk into night with lamps,"1.21, 2.7",yes,Refs/48-Search-And-Celebration-Water-Level-Night.jpg,,Study for review
+SET-38,Light: night inside by lamplight,"1.22, 1.23, 2.9-2.11",yes,Refs/04-Neelas-House-Interior-From-Door-Day-And-Lamplight.jpg,,Study for review
+SET-39,Light: night outside under the stars,"1.24, 2.8, 2.17",yes,Refs/04-Neelas-Deck-Table-Height-Looking-West-Night.jpg,,Study for review
+SET-40,Dressing: an ordinary day before the festival,1.3-1.14,no,,,No reference requested
+SET-41,Dressing: festival day,2.1-2.4,yes,Refs/44-Festival-From-Skiff-And-Lantern-Folds.jpg,,Study for review
+SET-42,Dressing: after the Held Sea,2.5-2.7,no,,,No reference requested
+SET-43,Dressing: the house after the hunt,2.8-2.12,no,,,No reference requested
+SET-44,Dressing: the celebration,2.17,yes,Refs/48-Search-And-Celebration-Water-Level-Night.jpg,,Pretend wave only. The children have no powers.
+CHR-01,Neela (face and body),"1.1-1.24, 2.1-2.17",yes,Refs/11-Neela-Face-Dive-Skin-And-Coat-Front.jpg,,Study for review
+CHR-02,Neela: dive skin,"1.1-1.15, 1.21-1.24, 2.1-2.17",yes,Refs/11-Neela-Face-Dive-Skin-And-Coat-Front.jpg,,Study for review
+CHR-03,Neela: deck coat,town scenes in 1 and 2,yes,Refs/11-Neela-Face-Dive-Skin-And-Coat-Front.jpg,,Study for review
+CHR-04,Neela: deep suit,1.16-1.21,yes,Refs/12-Neela-Deep-Suit-Front-Back-Seal.jpg,,Study for review
+CHR-05,Neela: Bound eyes,2.5-2.17,yes,Refs/54-Neela-Bound-Eyes-Extreme-Close-Dawn.jpg,,Study for review
+CHR-06,Varun (face and body),"1.4-1.24, 2.1-2.17",yes,Refs/13-Varun-Deck-Rear-And-Hood-Fitting-Close.jpg,,Study for review
+CHR-07,Varun: dive skin and deck coat,"1.4-1.24, 2.1-2.17",yes,Refs/13-Varun-Deck-Rear-And-Hood-Fitting-Close.jpg,,Study for review
+CHR-08,Varun: in the emergency hood,"1.17, 1.18, 1.20",yes,Refs/13-Varun-Deck-Rear-And-Hood-Fitting-Close.jpg,,Study for review
+CHR-09,Bhairav,"1.7, 1.15, 1.19, 2.3-2.17",yes,Refs/14-Bhairav-Front-Guard-And-Home.jpg,,Study for review
+CHR-10,Vasundhara,"2.3, 2.5-2.7",yes,Refs/15-Vasundhara-Front-Profile.jpg,,Study for review
+CHR-11,Shamsher,"1.7 (flash), 1.15, 2.3, 2.8",yes,Refs/16-Shamsher-Lamp-Profile-And-Rail.jpg,,Study for review
+CHR-12,Raja Ratnakar,"2.3, 2.4",yes,Refs/17-Ratnakar-Bow-Low-Three-Quarter.jpg,,Study for review
+CHR-13,Raja Girish (broadcast only),2.7,yes,Refs/18-Girish-Broadcast-Close.jpg,,Study for review
+CHR-14,Kiran (flash and portrait),"1.4, 1.7",yes,Refs/24-Kiran-Portrait-And-Painted-Board.jpg,,Study for review
+CHR-15,Revati,"1.3, 1.11, 1.14, 1.21, 2.1-2.7, 2.17",yes,Refs/19-Revati-And-Tara-Face-And-Boat-High.jpg,,Study for review
+CHR-16,Tara,"1.3, 1.11, 1.14, 1.21, 2.1-2.4, 2.13, 2.17",yes,Refs/19-Revati-And-Tara-Face-And-Boat-High.jpg,,Study for review
+CHR-17,Mohan,"1.3, 1.12, 1.14, 2.1, 2.6, 2.17",yes,Refs/20-Mohan-And-Kavi-Slipway-Eye-Level.jpg,,Study for review
+CHR-18,Kavi,"1.1, 1.2, 1.6, 1.12, 1.13, 1.21, 2.2, 2.6, 2.13, 2.17",yes,Refs/20-Mohan-And-Kavi-Slipway-Eye-Level.jpg,,Study for review
+CHR-19,Dhruv,"1.7, 1.13, 1.16, 1.20, 2.1, 2.6, 2.14, 2.15, 2.17",yes,Refs/21-Dhruv-Jaya-And-Brother-Front-Arm-Detail.jpg,,Study for review
+CHR-20,Gopal,"1.6, 1.8, 2.1, 2.2, 2.6, 2.13, 2.17",yes,Refs/22-Gopal-Profile-And-Fish-Boat-High.jpg,,Study for review
+CHR-21,Jaya,"1.13, 1.16, 1.17, 1.20, 2.1, 2.15-2.17",yes,Refs/21-Dhruv-Jaya-And-Brother-Front-Arm-Detail.jpg,,Study for review
+CHR-22,Jaya's brother,"1.13, 1.16, 1.20, 2.15-2.17",no,,,No reference requested
+CHR-23,Salvage buyer,1.9,no,,,No reference requested
+CHR-24,Rice seller,1.9,no,,,No reference requested
+CHR-25,Ferry woman,"1.3, 1.10, 2.15-2.17",no,,,No reference requested
+CHR-26,Trumpet player and the band,"1.3, 1.10, 1.21, 2.1, 2.4, 2.17",no,,,No reference requested
+CHR-27,"The old man (tide board, judge, fisherman)","1.10, 2.2, 2.13",no,,,No reference requested
+CHR-28,Mohan's apprentice,1.12,no,,,No reference requested
+CHR-29,The lantern girl,"1.10, 2.5, 2.17",no,,,No reference requested
+CHR-30,Town divers (speaking),"1.3, 1.6, 1.7, 1.8, 1.10, 2.13",no,,,No reference requested
+CHR-31,Tithe-counters and the herald,"1.7, 2.3, 2.4",no,,,No reference requested
+CHR-32,Jaladhi townsfolk crowd,"1.3-1.10, 1.21, 2.1-2.7, 2.17",yes,Refs/23-Town-Crowd-Front-Lineup.jpg,,Study for review
+CHR-33,Jaladhi kids,"1.3, 1.10, 1.11, 2.1, 2.2, 2.13, 2.17",yes,Refs/23-Town-Crowd-Front-Lineup.jpg,,Study for review
+CHR-34,The king's guard,"1.7, 1.8, 2.3-2.6",yes,Refs/17-Ratnakar-Bow-Low-Three-Quarter.jpg,,Study for review
+CHR-35,Mahanagar soldiers,"1.6, 1.7, 1.15, 2.3, 2.6, 2.15",yes,Refs/16-Shamsher-Lamp-Profile-And-Rail.jpg | Refs/25-Hunters-Night-Net-High-Oblique.jpg,,Study for review
+CHR-36,Mahanagar hunters,2.8,yes,Refs/25-Hunters-Night-Net-High-Oblique.jpg,,Study for review
+CHR-37,Hired Jaladhi divers (spire crew),2.15-2.17,no,,,No reference requested
+CHR-38,Prologue: the girl,P,yes,Refs/51-Prologue-Platform-Profile-And-Listener-Close.jpg,,Study for review
+CHR-39,Prologue: the woman on the platform,P,yes,Refs/51-Prologue-Platform-Profile-And-Listener-Close.jpg,,Study for review
+CHR-40,Prologue: the god-king and his engineers,P,yes,Refs/51-Prologue-Platform-Profile-And-Listener-Close.jpg,,Study for review
+CHR-41,Prologue: the hungry crowd,P,yes,Refs/50-Prologue-Plaza-Tower-And-Ground.jpg,,Study for review
+CRE-01,The sea god,"1.17, 1.18",yes,Refs/08-Sea-God-High-Three-Quarter-Against-Gate.jpg,,Study for review
+CRE-02,The sea god's eye,"1.17, 1.18",yes,Refs/07-Gates-Last-Hall-Behind-Neela-Before-Movement.jpg | Refs/08-Sea-God-Eye-Behind-Neela-After-Movement.jpg,,Study for review
+CRE-03,The fire bird,P,yes,Refs/52-Prologue-Fire-Bird-Aerial-And-Needle-Low.jpg,,Study for review
+CRE-04,Fish schools,"1.1, 1.16, 2.2, 2.5, 2.13",no,,,No reference requested
+CRE-05,"Gopal's crab, 'partner'","1.6, 1.8, 2.6, 2.17",yes,Refs/49-Partner-Macro-Wrist-And-Seal-POV.jpg,,Study for review
+CRE-06,Gulls,"1.2, 1.3, 2.4, 2.17",no,,,No reference requested
+BOAT-01,Gopal's skiff (the borrowed skiff),"1.2-1.7, 1.16, 1.20, 1.21, 2.11",yes,Refs/26-Harbour-Fleet-High-Oblique.jpg | Refs/27-Borrowed-And-Surprised-Bow-Side-Underside.jpg,,Study for review
+BOAT-02,Kavi's surprised boat,"1.2, 1.6, 1.12, 1.21, 2.1, 2.2, 2.13, 2.17",yes,Refs/27-Borrowed-And-Surprised-Bow-Side-Underside.jpg,,Study for review
+BOAT-03,Revati's boat,"1.3, 1.11, 1.14, 1.21, 2.1-2.6, 2.17",yes,Refs/03-Middle-Kings-Hands-Water-Steps-Looking-West.jpg | Refs/19-Revati-And-Tara-Face-And-Boat-High.jpg,,Study for review
+BOAT-04,Dhruv's winch boat,"1.13, 1.15, 1.16, 1.20, 2.1, 2.14, 2.15",yes,Refs/10-Dhruvs-Winch-Boat-High-Starboard-Open-Carrier.jpg,,Study for review
+BOAT-05,The cargo carrier,"1.13, 1.16, 1.17, 1.20, 2.14",yes,Refs/10-Dhruvs-Winch-Boat-High-Starboard-Open-Carrier.jpg,,Study for review
+BOAT-06,Gopal's striped fish boat,"1.6, 1.8, 2.1, 2.2, 2.13, 2.17",yes,Refs/22-Gopal-Profile-And-Fish-Boat-High.jpg,,Study for review
+BOAT-07,Mohan's work punt,1.12,no,,,No reference requested
+BOAT-08,The king's black ship,"1.3, 1.6, 1.7, 1.15, 1.19, 2.3-2.9, 2.13",yes,Refs/30-Black-Ship-And-Launch-Starboard.jpg,,Propulsion and silhouette await owner review.
+BOAT-09,The white Mahanagar ship,"1.3, 1.6, 1.7, 1.15, 1.24, 2.3, 2.7, 2.17",yes,Refs/28-Station-Ship-Broadside-Tender-High.jpg,,Study for review
+BOAT-10,Mahanagar tenders,"2.3, 2.6, 2.15",yes,Refs/28-Station-Ship-Broadside-Tender-High.jpg,,Study for review
+BOAT-11,Hunters' launches and Shamsher's boat,2.8,yes,Refs/25-Hunters-Night-Net-High-Oblique.jpg,,Study for review
+BOAT-12,Vasundhara's hired boat,2.3,no,,,No reference requested
+BOAT-13,Bhairav's launch,2.12-2.16,yes,Refs/30-Black-Ship-And-Launch-Starboard.jpg,,Study for review
+BOAT-14,The ferry raft,"1.3, 1.10, 2.15-2.17",yes,Refs/26-Harbour-Fleet-High-Oblique.jpg,,Study for review
+BOAT-15,The spire anchor platform,"2.15, 2.16",yes,Refs/31-Rescue-Platform-And-Air-Pocket-Section.jpg,Review/03-platform.jpg | Review/04-pocket.jpg,Study for review
+BOAT-16,The Silence spire,"2.7, 2.15",yes,Refs/29-Spire-Aerial-Buoy-And-Clamp-Detail.jpg,Review/01-station.jpg | Review/06-section.jpg,Study for review
+BOAT-17,"Service buoys, anchor lines and clamps",2.15,yes,Refs/29-Spire-Aerial-Buoy-And-Clamp-Detail.jpg,Review/02-release.jpg | Review/05-clamp.jpg | Review/07-plan.jpg,Study for review
+BOAT-18,Town boats,"1.3, 1.6, 1.21, 2.1-2.8, 2.13, 2.17",yes,Refs/26-Harbour-Fleet-High-Oblique.jpg,,Study for review
+BOAT-19,Painted boat eyes,"1.2, 1.12, 2.1",yes,Refs/20-Mohan-And-Kavi-Slipway-Eye-Level.jpg | Refs/27-Borrowed-And-Surprised-Bow-Side-Underside.jpg,,Study for review
+PROP-01,Kiran's hook-knife,"1.1, 1.5, 1.17, 2.8, 2.15",yes,Refs/38-Knife-Coils-Conch-Fish-Tabletop.jpg,,Study for review
+PROP-02,Copper coils and diver's marks,"1.1, 1.6, 1.7, 1.9",yes,Refs/38-Knife-Coils-Conch-Fish-Tabletop.jpg,,Study for review
+PROP-03,Drowned-age wire bundle,"1.1, 1.2, 1.6, 1.9",no,,,No reference requested
+PROP-04,Neela's rope line,1.1,no,,,No reference requested
+PROP-05,Buoyancy puzzle set,1.1,no,,,No reference requested
+PROP-06,Drowned office dressing,1.1,yes,Refs/35-Drowned-Office-Detail-And-Atrium-Down.jpg | Refs/49-Partner-Macro-Wrist-And-Seal-POV.jpg,,Study for review
+PROP-07,Neela's catch bag,"1.2, 1.6, 1.7",no,,,No reference requested
+PROP-08,Varun's bucket,"1.4, 2.10",no,,,No reference requested
+PROP-09,The reed straw,"1.4, 1.17, 1.18, 1.22, 2.10, 2.17",no,,,No reference requested
+PROP-10,Roof beam breath marks,1.4,no,,,No reference requested
+PROP-11,Painted board of Kiran,1.4,yes,Refs/24-Kiran-Portrait-And-Painted-Board.jpg,,Study for review
+PROP-12,NAMES FOR OUR BOAT wall,1.4,no,,,No reference requested
+PROP-13,Varun's shelf,1.4,no,,,No reference requested
+PROP-14,"Deep-suit helmet on the bench, and Kiran's fins",1.4,no,,,No reference requested
+PROP-15,House interior kit,"1.4, 1.5, 1.22, 1.23, 2.8-2.11",no,,,No reference requested
+PROP-16,Palm tithe table,1.7,no,,,No reference requested
+PROP-17,Crates and sacks with Mahanagar's mark,"1.6, 1.7, 1.9, 1.15",yes,Refs/39-Station-Cargo-Notes-Medicine-And-Sweet-Close.jpg,,Study for review
+PROP-18,The half-conch,"1.7, 1.15, 2.15",yes,Refs/38-Knife-Coils-Conch-Fish-Tabletop.jpg,,Study for review
+PROP-19,"The wooden fish, by carving stage","1.15, 1.19, 2.9-2.11, 2.17",yes,Refs/38-Knife-Coils-Conch-Fish-Tabletop.jpg,,Study for review
+PROP-20,Spyglass,1.19,no,,,No reference requested
+PROP-21,Capture spear,1.7,yes,Refs/43-Capture-Tools-Side-And-Net-In-Flight.jpg,,Study for review
+PROP-22,King's guard spears,1.7,no,,,No reference requested
+PROP-23,Posters and the whitewashed wall,1.8,yes,Refs/41-Market-Posters-Front.jpg,,Poster composition only. Verify all lettering and reward amounts against the script.
+PROP-24,White Mahanagar notes,"1.8, 1.9, 1.12, 2.3",yes,Refs/39-Station-Cargo-Notes-Medicine-And-Sweet-Close.jpg,,Study for review
+PROP-25,Gopal's stall kit,"1.6, 1.8, 2.1, 2.2, 2.17",no,,,No reference requested
+PROP-26,Salvage buyer's stall,1.9,no,,,No reference requested
+PROP-27,Market food and stalls,"1.9, 1.10, 1.11, 2.17",no,,,No reference requested
+PROP-28,Tide board,1.10,no,,,No reference requested
+PROP-29,Paper fish lanterns,"1.3, 1.10, 1.21, 1.24, 2.1, 2.4, 2.5, 2.11, 2.17",yes,Refs/44-Festival-From-Skiff-And-Lantern-Folds.jpg,,Study for review
+PROP-30,Band instruments,"1.10, 2.4, 2.17",no,,,No reference requested
+PROP-31,Divers' table kit,1.10,no,,,No reference requested
+PROP-32,"Revati's nets, needle and shuttle","1.3, 1.11, 2.1",no,,,No reference requested
+PROP-33,The memorial rope,"1.11, 2.1",yes,Refs/19-Revati-And-Tara-Face-And-Boat-High.jpg,,Boat and mast context. Check the knots against the script.
+PROP-34,The station's medicine tin,"1.11, 2.1",yes,Refs/39-Station-Cargo-Notes-Medicine-And-Sweet-Close.jpg,,Study for review
+PROP-35,Mohan's paint kit,"1.12, 2.1, 2.17",no,,,No reference requested
+PROP-36,Kavi's gear,"1.1, 1.12, 2.2",no,,,No reference requested
+PROP-37,The emergency hood,"1.13, 1.17, 1.18, 1.20",yes,Refs/10-Dhruvs-Winch-Boat-High-Starboard-Open-Carrier.jpg | Refs/13-Varun-Deck-Rear-And-Hood-Fitting-Close.jpg,,Study for review
+PROP-38,"Winch, cable and signal line","1.13, 1.16, 1.17, 1.20, 2.14",no,,,No reference requested
+PROP-39,The crab in her helmet,"1.16, 1.17",no,,,No reference requested
+PROP-40,Copper spool and altar,1.17,yes,Refs/07-Gates-Last-Hall-Behind-Neela-Before-Movement.jpg | Refs/42-Reef-Gate-Carving-And-Altar-Detail.jpg,,Study for review
+PROP-41,Falling carved beams,"1.17, 1.18",no,,,No reference requested
+PROP-42,Kiran's guide rope at the Gate,1.16,no,,,No reference requested
+PROP-43,Lost diver's lamp,1.17,no,,,No reference requested
+PROP-44,Sweets in white-and-gold paper,"2.3, 2.7",yes,Refs/39-Station-Cargo-Notes-Medicine-And-Sweet-Close.jpg,,Study for review
+PROP-45,Weighted capture nets,"2.8, 2.15",yes,Refs/43-Capture-Tools-Side-And-Net-In-Flight.jpg,,Study for review
+PROP-46,Hunter's short heavy weapon,2.8,yes,Refs/43-Capture-Tools-Side-And-Net-In-Flight.jpg,,Study for review
+PROP-47,Crate of copper,"2.14, 2.17",no,,,No reference requested
+PROP-48,Gopal's tin cup,2.13,no,,,No reference requested
+PROP-49,Marine growth kit,all underwater scenes,yes,Refs/05-Stone-Hand-Dawn-Split-Waterline.jpg | Refs/42-Reef-Gate-Carving-And-Altar-Detail.jpg,,Study for review
+PROP-50,Town dressing kit,"1.3-1.14, 2.1, 2.17",no,,,No reference requested
+PROP-51,Gate carving kit,"1.16, 1.17",yes,Refs/42-Reef-Gate-Carving-And-Altar-Detail.jpg,,Study for review
+FX-01,Jaladhi ocean surface,all Jaladhi scenes,yes,Refs/02-Harbour-Skiff-Eye-Level-Golden-Morning.jpg,,Study for review
+FX-02,Underwater look and depth light,"1.1, 1.16-1.18, 2.2, 2.13, 2.14",yes,Refs/06-Descent-Side-Elevation-Through-Three-Ages.jpg,,Study for review
+FX-03,Current specks and silt streaks,"1.1, 1.10, 1.17",no,,,No reference requested
+FX-04,Silt clouds,"1.1, 1.17, 1.18, 2.14",no,,,No reference requested
+FX-05,Bubbles,"1.1, 1.4, 1.17, 1.18, 2.10, 2.14",no,,,No reference requested
+FX-06,Trapped air,1.1,no,,,No reference requested
+FX-07,The Gate's breathing water,1.17,no,,,No reference requested
+FX-08,Gear lights,1.16-1.18,no,,,No reference requested
+FX-09,The eye reveal,1.18,yes,Refs/07-Gates-Last-Hall-Behind-Neela-Before-Movement.jpg | Refs/08-Sea-God-Eye-Behind-Neela-After-Movement.jpg,,Study for review
+FX-10,The god's light,1.18,yes,Refs/08-Sea-God-High-Three-Quarter-Against-Gate.jpg,,Study for review
+FX-11,Water lifts the beam,1.18,no,,,No reference requested
+FX-12,Thread of brightness with the straw,1.18,no,,,No reference requested
+FX-13,Column of calm light,"1.18, 1.19",yes,Refs/53-Column-Of-Light-Underwater-Long-Shot.jpg,,Study for review
+FX-14,Glass-flat circle,1.20,no,,,No reference requested
+FX-15,The sea holds her hand,"1.24, 2.17",no,,,No reference requested
+FX-16,Lanterns lit and rising,"1.21, 1.24, 2.4, 2.5, 2.17",yes,Refs/44-Festival-From-Skiff-And-Lantern-Folds.jpg,,Study for review
+FX-17,Smoke and cooking fires,"1.3, 2.9, 2.17",no,,,No reference requested
+FX-18,Prologue fire,P,yes,Refs/52-Prologue-Fire-Bird-Aerial-And-Needle-Low.jpg,,Study for review
+FX-19,Prologue sky and cracks,P,no,,,No reference requested
+FX-20,Prologue beam and chains of light,P,yes,Refs/52-Prologue-Fire-Bird-Aerial-And-Needle-Low.jpg,,Study for review
+FX-21,Kiran flash,1.7,no,,,No reference requested
+FX-22,The Standing Tide ring,"2.4, 2.5",yes,Refs/46-Standing-Tide-High-And-Drawdown-West.jpg,,Study for review
+FX-23,The stillness and colour flooding back,"2.4, 2.5",no,,,No reference requested
+FX-24,The sea rises round Neela,2.5,yes,Refs/47-Neela-Choosing-And-Hands-Close.jpg,,Study for review
+FX-25,The drawdown,2.5,yes,Refs/46-Standing-Tide-High-And-Drawdown-West.jpg,,Study for review
+FX-26,The Held Sea wall,2.5,yes,Refs/45-Held-Sea-NE-Water-Steps-Varun.jpg,Review/08-Held-Sea.jpg | Review/09-Market-Steps.jpg,Camera 2.5 controls the boat distance. West hand behind camera.
+FX-27,The ask look,"2.5, 2.8, 2.11, 2.13-2.16",yes,Refs/47-Neela-Choosing-And-Hands-Close.jpg,,Study for review
+FX-28,The command look,"2.11, 2.13-2.16",yes,Refs/47-Neela-Choosing-And-Hands-Close.jpg,,Study for review
+FX-29,Surge,"2.12, 2.13, 2.15",yes,Refs/09-Riding-the-Sea-Low-Three-Quarter-Harbour.jpg,,Study for review
+FX-30,Dive on the sea,2.13,no,,,No reference requested
+FX-31,Leap and plume,2.13,no,,,No reference requested
+FX-32,Ramp and arch,2.13,no,,,No reference requested
+FX-33,Lift,2.13,no,,,No reference requested
+FX-34,Fountain through the fingers,2.13,yes,Refs/32-Launch-Hand-Water-Level-And-Above.jpg,,Study for review
+FX-35,Currents that carry,"2.13, 2.16",no,,,No reference requested
+FX-36,Small kindnesses of the sea,"1.4, 2.7, 2.12, 2.13, 2.17",no,,,No reference requested
+FX-37,Hunt swells,2.8,no,,,No reference requested
+FX-38,The sea's playful no,2.14,no,,,No reference requested
+FX-39,The spire falls,2.7,yes,Refs/36-Abyss-Sunset-And-Spire-Fall-Horizon.jpg,,Study for review
+FX-40,The spire's light,2.15,no,,,No reference requested
+FX-41,The grey dead ring,2.15,yes,Refs/29-Spire-Aerial-Buoy-And-Clamp-Detail.jpg,,Study for review
+FX-42,Water presses to her legs,2.15,no,,,No reference requested
+FX-43,Wall of water against the nets,2.15,no,,,No reference requested
+FX-44,"Clamps torn out, lines caught",2.15,no,,,No reference requested
+FX-45,Spire drag and sinking,2.15,no,,,No reference requested
+FX-46,Inrush and whirl,"2.15, 2.16",yes,Refs/31-Rescue-Platform-And-Air-Pocket-Section.jpg,,Study for review
+FX-47,Platform fold and air pocket,2.16,no,,,No reference requested
+FX-48,Raft in the whirl,2.16,no,,,No reference requested
+FX-49,Lamps on night water,"1.21, 2.8",yes,Refs/48-Search-And-Celebration-Water-Level-Night.jpg,,Study for review
+FX-50,Ship-flank broadcast,2.7,yes,Refs/28-Station-Ship-Broadside-Tender-High.jpg,,Study for review
+FX-51,Wet and dripping,"1.2, 1.7, 1.20, 1.22, 2.6, 2.13",no,,,No reference requested
+FX-52,Running out of air,1.17,no,,,No reference requested
+SYS-01,Inkpot on Unreal 5.9,all,no,,,No reference requested
+SYS-02,Ink runner,all,no,,,No reference requested
+SYS-03,Command dispatcher,all,no,,,No reference requested
+SYS-04,Line player,all,no,,,No reference requested
+SYS-05,"Choices, hidden choices and timers","1.1, 1.5, 1.6, 1.7, 1.9, 1.11, 1.13, 1.23, 2.3, 2.11",no,,,No reference requested
+SYS-06,Decision-timer setting,"1.1, 1.7, 1.23",no,,,No reference requested
+SYS-07,Choice log,"1.1, 1.6, 1.7, 1.11, 1.13, 1.23, 2.11, 2.16",no,,,No reference requested
+SYS-08,Sea's counts and Heart sync,"2.13, 2.15, 2.16",no,,,No reference requested
+SYS-09,Save and load mid-scene,all,no,,,No reference requested
+SYS-10,Scene and level manager,all,no,,,No reference requested
+SYS-11,Control modes and camera rules,all,no,,,No reference requested
+SYS-12,Swimming,"1.1, 1.16-1.18, 2.14",no,,,No reference requested
+SYS-13,Free-dive breath by count,"1.1, 2.14",no,,,No reference requested
+SYS-14,Current field,"1.1, 1.17",no,,,No reference requested
+SYS-15,Deep-suit air gauge,1.16-1.18,no,,,No reference requested
+SYS-16,Suit sealing,1.16,no,,,No reference requested
+SYS-17,Buoyancy puzzle,1.1,no,,,No reference requested
+SYS-18,Hold interactions,"1.1, 1.17, 2.8",no,,,No reference requested
+SYS-19,Wave-mark gesture,1.1,no,,,No reference requested
+SYS-20,Rowing,"1.3, 1.6, 1.21",no,,,No reference requested
+SYS-21,The engine that won't start,1.2,no,,,No reference requested
+SYS-22,Walk and talk,"1.7-1.14, 2.1, 2.17",no,,,No reference requested
+SYS-23,Roam areas and triggers,"12 roams in Ch 1, 11 in Ch 2",no,,,No reference requested
+SYS-24,Reach markers,"34 in Ch 1, 15 in Ch 2",no,,,No reference requested
+SYS-25,Contextual prompts and do-actions,72 do-action ids,no,,,No reference requested
+SYS-26,Small actions library,"P, 1.2-1.24, 2.1-2.17",no,,,No reference requested
+SYS-27,"Hold and mash, and long holds","1.17, 1.24, 2.5",no,,,No reference requested
+SYS-28,Net mending,1.11,no,,,No reference requested
+SYS-29,Carrier check,1.13,no,,,No reference requested
+SYS-30,Winch and signal line,"1.16, 1.17, 1.20",no,,,No reference requested
+SYS-31,Lantern folding and release,"1.10, 2.4",no,,,No reference requested
+SYS-32,The kneel,1.7,no,,,No reference requested
+SYS-33,Varun companion,"1.4-1.14, 2.1-2.17",no,,,No reference requested
+SYS-34,Carrying and catching,"1.17, 1.20, 1.21, 1.22, 2.6, 2.12-2.13",no,,,No reference requested
+SYS-35,Crowds and harbour traffic,"1.3, 1.6, 1.7, 1.21, 2.1-2.7, 2.13, 2.17",no,,,No reference requested
+SYS-36,Barks,all,no,,,No reference requested
+SYS-37,Sea button input,"2.5, 2.8, 2.11, 2.13-2.16",no,,,No reference requested
+SYS-38,Sea power states and targets,2.5-2.16,no,,,No reference requested
+SYS-39,Riding the sea,"2.12, 2.13, 2.15, 2.16",no,,,No reference requested
+SYS-40,Lowering the Held Sea,2.5,no,,,No reference requested
+SYS-41,Spire encounter,2.15,no,,,No reference requested
+SYS-42,Rescue chosen by doing,2.16,no,,,No reference requested
+SYS-43,Boat physics and set-piece water,"1.3, 1.21, 2.5, 2.8, 2.13, 2.16",no,,,No reference requested
+SYS-44,Time of day and dressing controller,all Jaladhi scenes,no,,,No reference requested
+SYS-45,Audio states and mix moves,all,no,,,No reference requested
+SYS-46,Controller rumble,"P, 1.18, 2.5, 2.11, 2.13, 2.15",no,,,No reference requested
+SYS-47,Chapter flow and front end,"P, 1.1, 2.1",no,,,No reference requested
+SYS-48,Debug and test tools,all,no,,,No reference requested
+ANIM-01,Neela swimming and free-diving,"1.1, 1.2, 2.2, 2.14",no,,,No reference requested
+ANIM-02,Neela in the deep suit,1.16-1.18,no,,,No reference requested
+ANIM-03,Rowing,"1.3, 1.6, 1.21, 2.2, 2.3",no,,,No reference requested
+ANIM-04,Climbing,"1.2, 1.4, 1.7, 1.20, 1.22, 2.6",no,,,No reference requested
+ANIM-05,Kneeling,"1.7, 1.14, 2.3, 2.6, 2.8",no,,,No reference requested
+ANIM-06,Carrying Varun,"1.18, 1.20, 1.22, 2.6, 2.12, 2.13, 2.17",no,,,No reference requested
+ANIM-07,Work with the hands,"1.1, 1.6, 1.11, 1.13, 1.16, 1.17",no,,,No reference requested
+ANIM-08,Home life,"1.4, 1.5, 1.10, 1.22, 1.24, 2.9-2.11, 2.17",no,,,No reference requested
+ANIM-09,Riding the sea,"2.12, 2.13, 2.15, 2.16",yes,Refs/09-Riding-the-Sea-Low-Three-Quarter-Harbour.jpg,,Study for review
+ANIM-10,Open hand and closed fist,"2.5, 2.11, 2.13-2.16",no,,,No reference requested
+ANIM-11,The hunt,2.8,no,,,No reference requested
+ANIM-12,Bhairav's set,"1.7, 1.15, 1.19, 2.5, 2.8-2.17",no,,,No reference requested
+ANIM-13,Varun's set,"1.4-1.24, 2.1-2.17",no,,,No reference requested
+ANIM-14,Vasundhara's set,"2.3, 2.5-2.7",no,,,No reference requested
+ANIM-15,Ratnakar's death (and the hidden blade),2.4,no,,,No reference requested
+ANIM-16,Townsfolk signature actions,"1.3-1.21, 2.1-2.17",no,,,No reference requested
+ANIM-17,Crowd and harbour life,"1.3, 1.6, 1.7, 1.10, 1.21, 2.1-2.7, 2.17",no,,,No reference requested
+ANIM-18,The divers' sign and the wrist taps,"1.1, 1.3, 1.4, 1.16, 1.17, 2.2, 2.10, 2.13",no,,,No reference requested
+ANIM-19,Gopal's crab,"1.6, 1.8, 2.6, 2.17",no,,,No reference requested
+ANIM-20,The sea god,1.18,no,,,No reference requested
+ANIM-21,The fire bird,P,no,,,No reference requested
+ANIM-22,Prologue performances,P,no,,,No reference requested
+ANIM-23,Face performance for close-ups,"1.5, 1.7, 1.17, 1.18, 1.21, 1.23, 1.24, 2.3, 2.5-2.8, 2.11, 2.17",no,,,No reference requested
+ANIM-24,Lip sync for speaking roles,all,no,,,No reference requested
+MUS-01,The five-note theme,"P, 1.3, 2.5",no,,,No reference requested
+MUS-02,Jaladhi's theme,"1.1, 1.18, 1.24, 2.12-2.17",no,,,No reference requested
+MUS-03,The sea god's song,"1.18, 2.5, 2.13",no,,,No reference requested
+MUS-04,Prologue score,P,no,,,No reference requested
+MUS-05,The lullaby,"1.7, 1.15, 2.8",no,,,No reference requested
+MUS-06,The haul song,"1.2, 2.13",no,,,No reference requested
+MUS-07,The festival band tune,"1.3, 1.6, 1.10, 1.21, 2.1, 2.4, 2.17",no,,,No reference requested
+MUS-08,Short score pieces,"1.4, 1.16",no,,,No reference requested
+MUS-09,Command layer: drums and wind,"2.11, 2.13, 2.15, 2.16",no,,,No reference requested
+MUS-10,The spire drag,2.15,no,,,No reference requested
+MUS-11,Deliberate silences,"1.2, 1.5-1.17, 1.19-1.23, 2.1-2.4, 2.6-2.11",no,,,No reference requested
+SFX-01,Underwater and breath,"1.1, 1.4, 2.10, 2.14",no,,,No reference requested
+SFX-02,Inside the helmet,1.16-1.18,no,,,No reference requested
+SFX-03,The Gate,1.16-1.18,no,,,No reference requested
+SFX-04,Harbour beds,"1.2-1.14, 1.21, 2.1-2.7, 2.13, 2.17",no,,,No reference requested
+SFX-05,Boats and machinery,"1.2, 1.3, 1.13, 1.16, 1.20, 2.8, 2.14",no,,,No reference requested
+SFX-06,"Horns, bell and drum","1.6, 2.2, 2.3, 2.9",no,,,No reference requested
+SFX-07,The Palm,1.7,no,,,No reference requested
+SFX-08,Market and the crab,"1.8-1.10, 2.6",no,,,No reference requested
+SFX-09,Home,"1.4, 1.5, 1.22, 1.23, 2.9-2.11",no,,,No reference requested
+SFX-10,Prologue,P,no,,,No reference requested
+SFX-11,The ask,"2.5, 2.8, 2.11, 2.13-2.16",no,,,No reference requested
+SFX-12,The command,"2.11, 2.13-2.16",no,,,No reference requested
+SFX-13,The Choosing,"2.4, 2.5",no,,,No reference requested
+SFX-14,The hunt,2.8,no,,,No reference requested
+SFX-15,The spire,"2.7, 2.15, 2.16",no,,,No reference requested
+SFX-16,Riding the sea,"2.12, 2.13",no,,,No reference requested
+SFX-17,The palace door and crate,2.14,no,,,No reference requested
+SFX-18,Paper lanterns,"1.10, 2.4, 2.5",no,,,No reference requested
+SFX-19,The sea's hum as Varun hears it,"1.14, 1.17, 1.18, 2.4, 2.11, 2.13",no,,,No reference requested
+SFX-20,Voice processing,"1.16, 2.3, 2.4, 2.7",no,,,No reference requested
+VO-01,Neela: dialogue,"1.1-1.24, 2.1-2.17",no,,,No reference requested
+VO-02,Neela: breath counts and efforts,"1.1, 1.16-1.18, 2.8, 2.13, 2.14",no,,,No reference requested
+VO-03,Varun,"1.4-1.24, 2.1-2.17",no,,,No reference requested
+VO-04,Bhairav,"1.7, 2.8-2.17",no,,,No reference requested
+VO-05,Vasundhara,"2.3, 2.5-2.7",no,,,No reference requested
+VO-06,Kavi,"1.1-1.21, 2.2-2.17",no,,,No reference requested
+VO-07,Revati,"1.3-1.21, 2.1-2.17",no,,,No reference requested
+VO-08,Dhruv,"1.7-1.20, 2.1-2.17",no,,,No reference requested
+VO-09,Gopal,"1.6, 1.8, 2.1-2.17",no,,,No reference requested
+VO-10,Mohan,"1.12, 1.14, 2.1, 2.17",no,,,No reference requested
+VO-11,Tara,"1.3-1.14, 2.1-2.13",no,,,No reference requested
+VO-12,Jaya and her brother,"1.13-1.20, 2.1-2.17",no,,,No reference requested
+VO-13,Ratnakar,"2.3, 2.4",no,,,No reference requested
+VO-14,Shamsher,"1.7, 1.15, 2.8",no,,,No reference requested
+VO-15,Girish,2.7,no,,,No reference requested
+VO-16,"Small roles, Chapter 1",1.3-1.13,no,,,No reference requested
+VO-17,"Small roles, Chapter 2",2.1-2.17,no,,,No reference requested
+VO-18,Prologue voices,P,no,,,No reference requested
+VO-19,"Barks, Chapter 1",1.1-1.21,no,,,No reference requested
+VO-20,"Barks, Chapter 2",2.6-2.17,no,,,No reference requested
+VO-21,Crowd walla,"P, 1.3-1.10, 1.21, 2.1-2.7, 2.17",no,,,No reference requested
+VO-22,Scratch voice for the greybox,all,no,,,No reference requested
+UI-01,Title and place cards,P,yes,Screens.html#UI-01,,Study for review
+UI-02,Chapter cards,"1.1, 2.1",yes,Screens.html#UI-02,,Study for review
+UI-03,Prompts,all,no,,,No reference requested
+UI-04,Choice display,"1.1, 1.5, 1.6, 1.7, 1.9, 1.11, 1.13, 1.23, 2.3, 2.11",yes,Screens.html#UI-04,,Study for review
+UI-05,The lamplight ring,1.23,yes,Screens.html#UI-05,,Study for review
+UI-06,The air ring,1.16-1.18,no,,,No reference requested
+UI-07,Breath number (accessibility),"1.1, 2.14",no,,,No reference requested
+UI-08,Subtitles,all,no,,,No reference requested
+UI-09,Accessibility settings,all,no,,,No reference requested
+UI-10,Menus,all,yes,Screens.html#UI-10,,Study for review
+UI-11,The one marker,2.13,no,,,No reference requested
+UI-12,Diegetic readouts,"1.13, 1.16, 1.17",yes,Refs/21-Dhruv-Jaya-And-Brother-Front-Arm-Detail.jpg | Refs/49-Partner-Macro-Wrist-And-Seal-POV.jpg | Screens.html#UI-12,,Study for review
+UI-13,Input glyphs,all,no,,,No reference requested
