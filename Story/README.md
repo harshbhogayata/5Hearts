@@ -37,7 +37,8 @@ A line that starts with `>>>` is an instruction to the game, never shown to the 
 | `>>> reach <marker>` | Wait until the player reaches a place in the level |
 | `>>> wait <seconds>` | Wait: for timing in no-control stretches, or a written pause between lines |
 | `>>> cue <kind> <id>` | Start something and carry on without waiting. Kinds: `music`, `sound`, `camera`, `anim`, `vfx`, `light`, `text` (an on-screen title or caption, with the words after the id) |
-| `>>> roam <area>` | Free play in an area. The choices that follow are triggers, not dialogue options (see below). `nudge=<seconds> bark=<knot>` works here too: if the player lingers that long, the game plays the bark as a hint |
+| `>>> roam <area>` | Free play in an area. The choices that follow are triggers, not dialogue options (see below). `nudge=<seconds> bark=<knot>` works here too: if the player lingers that long, the game plays the bark as a hint. `auto=<seconds>` means the area closes by itself after that long (a band strikes up, a race starts): the game takes its one sticky exit for the player. The same roam line can come again later in the area with a different hint; play carries on |
+| `>>> stretch begin <id>` / `>>> stretch end <id>` | A counted stretch of sea use starts or ends (see "The sea's counts" below). Neither waits |
 
 ### Choices
 
@@ -48,7 +49,11 @@ A line that starts with `>>>` is an instruction to the game, never shown to the 
 - **Timed choices:** the line just before the choices carries `# timer: <seconds>` and `# timeout: <n>`, where `<n>` is the number of the choice (counting from 1) the game picks when time runs out. The decision-timer setting can stretch the time (extended) or remove it (paused). While a choice is paused, the game also stops anything that would otherwise run out, such as breath.
 - **Choices that close at a place:** instead of a timer, the line before the choices can carry `# until: <marker>` with `# timeout: <n>`. The choices stay up while the player moves, and if they reach the marker without choosing, the game picks choice `<n>`. Timer settings don't apply, because the player is in control.
 - **`@timeout`** is a hidden choice the game picks only when time runs out or the marker is reached, for a do-nothing answer that has no words and doesn't need showing when timers are paused.
-- **Roam areas** loop back to themselves after each trigger. Optional content uses once-only choices (`*`), so each plays once. The exit uses a sticky choice (`+`).
+- **Roam areas** loop back to themselves after each trigger. Optional content uses once-only choices (`*`), so each plays once. The exit uses a sticky choice (`+`). A trigger the player needs to get on (two of three must be done before the exit opens) is sticky with a test that hides it once it has played, `+ {not tara_turn} [@trigger:tara]`, so the area always offers a way on.
+
+### The sea button
+
+From Chapter 2, Neela has one sea button. Holding it keeps a current, carries a boat, lifts something or shields someone. A normal press, held, at any depth, asks: her hand is open, the water pulses once, twice, and the sea answers on the third. A quick tap, then a fresh press before the answer arrives, commands: her hand closes, and it's instant and twice as big. A full squeeze on a pressure-sensitive trigger is an optional shortcut for the command, calibrated per player and off unless they turn it on. In toggle mode a tap starts the hold and the next tap releases it, and the command has its own remappable input. A release used to leap, a completed ask, an interrupted hold and a scene change all clear a pending second press, so a command never carries over by accident. Diving has its own input. Ink only says `>>> do hold_sea`; which hand is the player's to decide. `pulses=2` waits only for the second pulse, so lines can play during a hold before the next `>>> do hold_sea` waits for the answer. Each chapter's script says when the command is live (in Chapter 2, from scene 11; before that, every press asks).
 
 ### What the game remembers
 
@@ -57,6 +62,24 @@ Every meaningful choice sets a variable declared in `globals.ink`, named for its
 Variables only one chapter needs stay in that chapter's file, not in `globals.ink`.
 
 Heart values change only through the `trust_` and `fear_` variables in `globals.ink`.
+
+#### The sea's counts
+
+The sea's trust and fear follow how Neela uses her hands over a stretch of play, not single presses. Each chapter's script says which stretches count, and Ink marks each one with `>>> stretch begin <id>` and `>>> stretch end <id>`. Only completed asks and commands count; a hold let go before the sea answers counts as nothing. After each counted stretch, when the game reaches `stretch end`, it writes the completed asks and commands it saw into `sea_asks` and `sea_commands`, before it carries on. Ink then adds the chapter's step to `trust_` (more asks) or `fear_` (more commands), adds neither on a tie, and sets both back to 0:
+
+```ink
+>>> stretch end spire
+{
+- sea_asks > sea_commands:
+    ~ trust_jaladhi += 2
+- sea_commands > sea_asks:
+    ~ fear_jaladhi += 2
+}
+~ sea_asks = 0
+~ sea_commands = 0
+```
+
+Keep at least one line between that block and the next choice: Ink runs the logic just before a choice early, before the game has written the counts. Nothing outside a stretch counts. The counts and the values are saved with each checkpoint, so reloading never applies a stretch twice.
 
 ### Barks
 

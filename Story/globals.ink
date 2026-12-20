@@ -32,9 +32,8 @@ VAR ch01_papa_how = ""   // "spoke" or "silent": how she protected him, for tuni
 VAR ch02_bhairav_sleeps = ""   // "inside" or "deck": where Bhairav sleeps the first night
 VAR ch02_rescue_first = ""     // "platform" or "raft": who Neela reaches first after the spire
 
-// The sea's counts. After each counted stretch (each chapter's script says which), the game
-// writes how many completed asks and commands it saw. Ink adds the chapter's step to trust_
-// or fear_ (a tie adds neither) and sets both back to 0. To document in README.md with
-// Chapter 2's Ink.
+// The sea's counts: see "The sea's counts" in README.md. At each ">>> stretch end" the game
+// writes the completed asks and commands it saw; Ink adds the chapter's step to trust_ or
+// fear_ (a tie adds neither) and sets both back to 0.
 VAR sea_asks = 0
 VAR sea_commands = 0

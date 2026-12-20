@@ -1732,7 +1732,14 @@ Both need declaring in `Story/globals.ink` under a "Chapter 2" heading, the way 
 
 ### Ink
 
-The chapter converts with the conventions in `Story/README.md`:
+**Converted.** The chapter is in `Story/chapter02.ink` and `Story/chapter02_barks.ink`, and `Scripts/ink/check_story.mjs` passes: every spoken line is in the Ink, every option of both choices is reached, and the sea's counts give exactly 6 trust on an all-ask run and 6 fear on an all-command run, with ties adding nothing and nothing counted before the joy ride. Two lines were added where the script calls for words it doesn't write, each marked `// NEW:` ("To Neela." from the harbour, and Jaya's "Neela! Under here!" as the rescue nudge). Where the conversion differs from the sketch below:
+- Counted stretches are marked with `>>> stretch begin` and `>>> stretch end`, so the game knows when to count and when to write `sea_asks` and `sea_commands`.
+- The joy-ride nudge is four barks (race, Tara, divers, fingers), so a hint never plays out of context; Tara, the fisherman and the divers hide themselves once done.
+- The first finger launch is the end of the kings' run-up (`>>> do leap`); Dhruv's hail comes once, after it, and heading north opens after the hail.
+- Small timings the script didn't give: the race and the band start on their own after 30 and 20 seconds; scene 3's pick waits 5 seconds; sending Varun to bed in scene 9 waits 6, and doing nothing plays the extra questions first.
+- A chapter card, "Chapter 2: The Choosing.", opens the chapter, as Chapter 1's does.
+
+The sketch the conversion was built from, kept for reference. It follows the conventions in `Story/README.md`:
 - **Choice A** is an ordinary dialogue choice: `* [Make room inside]` / `* [Give him a blanket for the deck]`, setting `~ ch02_bhairav_sleeps = "inside"` or `"deck"`.
 - **Choice B** is made by doing. Scene 16 plays the wide shot with no control, then runs `>>> roam spire_rescue nudge=10 bark=rescue_nudge` with Neela's speed zeroed. The two hidden triggers, `@trigger:platform` and `@trigger:raft`, fire on the first rescue action started at that target, never on entering an area. The first one fired sets `ch02_rescue_first` and is saved at once; then the scene plays that rescue, then the other. No timeout: nobody can die here.
 - **The joy ride's open harbour** is a roam area, `>>> roam harbour nudge=20 bark=joyride_nudge`, with once-only triggers `@trigger:tara`, `@trigger:fisherman` and `@trigger:divers`, a chapter-only count of how many are done, and the kings (`@trigger:kings`) offered once the count reaches two. The optional pieces are once-only triggers in the same area. `@trigger:first_finger_launch` closes the scored stretch. Dhruv's hail is a sticky option in the same roam, offered from then on whenever the game reports Neela at the surface with nothing under way; heading north (`@trigger:north`) is the roam's exit, and it's the player's choice.
