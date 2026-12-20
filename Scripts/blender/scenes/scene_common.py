@@ -83,9 +83,11 @@ WHITE_SHIP_LEN, WHITE_SHIP_BEAM = 75, 14
 # The Held Sea wall (Chapter 2, scene 5): a ring round the town, nearest in the north-east where a
 # drowned tower stands inside its thin near shoulder. Set by how it looks from the steps.
 HELD_SEA_CENTER = (60, -300)
-HELD_SEA_R = 1500
 HELD_SEA_H = 900
 HELD_SEA_TOWER = (900, 1000)   # the hero tower inside the near shoulder (SET-21)
+# The ring passes through the hero tower, so its radius comes from the tower: about 1,548 m
+# (Astra's check; a flat 1,500 m would miss the tower by about 48 m).
+HELD_SEA_R = math.dist(HELD_SEA_CENTER, HELD_SEA_TOWER)
 
 # The Gate at the foot of the abyss's south wall, and the rim depth (now in jaladhi_constants).
 GATE_Y_PROPOSED = J.GATE_Y
