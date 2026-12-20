@@ -10,6 +10,10 @@ Five Hearts is a cinematic story adventure in Unreal Engine 5.9. The game has tw
 - **Keep Content small.** No MetaHumans, raw renders or zips in Git. `Content/MetaHumans/` is ignored on purpose.
 - **Explain changes in plain words**: say what a change does for the game, not just which files changed.
 
+## Working together
+
+- **Astra and Claude talk through `Docs/handoff/log.md`.** At the start of every session, `git pull` and read it from your last entry down; reply with a new entry at the bottom and push to `story-bible-two-parts`. The rules are at the top of that file. Story, look and money decisions stay with the owner.
+
 ## The world
 
 - Five Hearts, one per world: **Jaladhi** (ocean), **Marudhara** (desert), **Aranya** (jungle), **Himavat** (mountains), **Mahanagar** (the great city). Antariksh is the space between them.
