@@ -30,15 +30,9 @@ random.seed(7)
 reset_scene()
 
 # ---------------------------------------------------------------------------- numbers
-SEA = 0.0
-KING_H = 300.0
-FEET_Z = -215.0           # the kings stand on the ancient floor
-SHOULDER_Z = FEET_Z + 250  # +35 m: chests break the water; shoulders stand above it like cliffs
-CITY_Z = -14.0            # the drowned modern city's streets: one breath down
-RUIN_TOP = -40.0          # below the modern city, the fill of ancient Ratnapuri
+from jaladhi_constants import (ABYSS_Y, ABYSS_Z, CITY_Z, FEET_Z, KING_H, PLATEAU, RUIN_TOP, SEA,  # noqa: E402
+                               SHOULDER_Z, NEELA_HOUSE, STONE_HAND, GATE_Y)
 DOMES_Z = (-60, -150)     # the palace domes on the slope to the north
-ABYSS_Z = -600.0          # the abyss floor; the Gate stands on it, 200 m tall
-ABYSS_Y = 3600.0          # how far north the abyss edge begins
 
 # ---------------------------------------------------------------------------- materials
 stone = mat("stone", (0.62, 0.56, 0.47), 0.9)
@@ -166,7 +160,7 @@ for k, (cx, cy) in enumerate(((165, 28), (0, -2), (-175, 23))):  # houses lashed
         house(f"shoulder{k}_h{i}", cx + side * random.uniform(20, 42), cy + random.uniform(-14, 10), S + 12, 6, 5, 4)
 
 # Neela's house: tin roof, blue door, on stilts in the water below the first king's elbow.
-NX, NY = 240, -8
+NX, NY = NEELA_HOUSE
 for sx in (-3.5, 3.5):
     for sy in (-2.5, 2.5):
         cyl(f"neela_stilt_{sx}_{sy}", (NX + sx, NY + sy, (CITY_Z + 3) / 2), 0.25, abs(CITY_Z) + 3, wood, C_TOWN, verts=8)
@@ -209,7 +203,6 @@ box("skiff_for_scale", (120, -200, 0.4), (1.6, 5, 0.8), wood, C_TOWN)
 # The ground: one continuous plateau from the stone hand to past the towers. The drowned modern
 # city is a layer on top (streets at -14 m); under it, the ruins of ancient Ratnapuri fill down
 # past the kings' feet. North of the towers the floor slopes away, then drops into the abyss.
-PLATEAU = (-900, 2000)  # south and north edges, in y
 box("city_floor", (0, sum(PLATEAU) / 2, (CITY_Z + RUIN_TOP) / 2), (2200, PLATEAU[1] - PLATEAU[0], CITY_Z - RUIN_TOP), city, C_CITY)
 box("ruin_fill", (0, sum(PLATEAU) / 2, (RUIN_TOP + ABYSS_Z - 20) / 2), (2200, PLATEAU[1] - PLATEAU[0], RUIN_TOP - ABYSS_Z + 20), ruin, C_DEEP)
 
@@ -238,7 +231,7 @@ for i in range(18):
         C_CITY, rot=(tilt, random.uniform(-4, 4), random.uniform(0, 30)))
 
 # The stone hand, a short row south-east, with a drowned tower leaning on its wrist.
-HX, HY = 560, -680
+HX, HY = STONE_HAND
 limb("stonehand_forearm", (HX, HY, -120), (HX, HY, 2), 12, 10, stone_wet, C_TOWN)
 sphere("stonehand_palm", (HX, HY, 8), (26, 12, 22), stone, C_TOWN)
 for f, ox in enumerate((-10, -3, 4, 11)):
@@ -257,7 +250,7 @@ for i in range(14):  # palace domes on the slope, older and deeper than the towe
     z = RUIN_TOP + (y - PLATEAU[1]) / slope_len * SLOPE_DROP
     sphere(f"dome{i}", (x, y, z + 6), (40, 40, 34), stone_deep, C_DEEP)
 box("abyss_floor", (0, ABYSS_Y + 1500, ABYSS_Z - 10), (2200, 3000, 20), ruin, C_DEEP)
-GY = ABYSS_Y + 900
+GY = GATE_Y
 box("gate_left", (-55, GY, ABYSS_Z + 85), (40, 40, 170), stone_deep, C_DEEP)
 box("gate_right", (55, GY, ABYSS_Z + 85), (40, 40, 170), stone_deep, C_DEEP)
 box("gate_lintel", (0, GY, ABYSS_Z + 185), (160, 44, 30), stone_deep, C_DEEP)

@@ -202,3 +202,66 @@ def export_fbx(filename, collections=None):
 
 def arg(flag):
     return flag in sys.argv
+
+
+# ---------------------------------------------------------------------------- shared additions
+
+def bevel(o, width=0.05, segments=2):
+    """Soften hard edges so shapes catch light like real objects."""
+    m = o.modifiers.new("bevel", "BEVEL")
+    m.width = width
+    m.segments = segments
+    m.limit_method = "ANGLE"
+    return o
+
+
+_slot_mats = {}
+
+
+def slot(asset_id, center, size, coll=None, rot=(0, 0, 0), color=(0.95, 0.35, 0.1), label=True):
+    """A placeholder for a hero asset that will arrive later (generated, scanned or modelled).
+    A see-through coloured box named after its tracker id, e.g. 'slot_BOAT-05', with a label."""
+    key = color
+    if key not in _slot_mats:
+        _slot_mats[key] = mat(f"slot_{len(_slot_mats)}", color, 0.6, alpha=0.35, emit=0.3)
+    o = box(f"slot_{asset_id}", center, size, _slot_mats[key], coll, rot)
+    o["asset_id"] = asset_id
+    if label:
+        lm = mat("slot_label", (1, 1, 1), 0.5, emit=2.0)
+        t = text(asset_id, (center[0] - size[0] / 2, center[1] - size[1] / 2 - 0.2, center[2] + size[2] / 2 + 0.3),
+                 max(0.6, min(size) * 0.25), lm, coll)
+        t["asset_id"] = asset_id
+    return o
+
+
+def shot(scene_id, loc, look_at, lens=35, note=""):
+    """A camera named after the script's scene and shot, e.g. shot('1.4_bucket', ...).
+    The note says what the shot must show, so the layout can be checked against the script."""
+    c = camera("shot_" + scene_id, loc, look_at, lens)
+    c["note"] = note
+    return c
+
+
+def contact_sheet(paths, out_path, cols=2, label=True):
+    """Tile rendered images into one sheet, each labelled with its file name."""
+    from PIL import Image, ImageDraw
+    ims = [Image.open(p).convert("RGB") for p in paths if os.path.exists(p)]
+    if not ims:
+        return None
+    w, h = ims[0].size
+    rows = (len(ims) + cols - 1) // cols
+    sheet = Image.new("RGB", (w * cols, h * rows), (18, 18, 18))
+    for i, im in enumerate(ims):
+        im = im.resize((w, h))
+        if label:
+            ImageDraw.Draw(im).text((10, 8), os.path.basename(paths[i]), fill=(255, 255, 255))
+        sheet.paste(im, ((i % cols) * w, (i // cols) * h))
+    sheet.save(out_path)
+    return out_path
+
+
+def out_dir(sub):
+    """Renders/blender/<sub>/, created if needed."""
+    p = os.path.join(OUT, sub)
+    os.makedirs(p, exist_ok=True)
+    return p
