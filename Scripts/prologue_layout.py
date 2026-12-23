@@ -14,9 +14,9 @@ APRON_R = 262.0        # the lower paving round it, out past the gates
 APRON_Z = -1.2
 DOOR_R = 55.0          # the paired doors over the machine's pit, 110 m across
 GOLD_RINGS = (70.0, 100.0, 128.0)
-GATE_R = 222.0
+GATE_R = 226.0
 GRANARY_R = 176.0
-KING_PLATFORM_Z = 130.0
+KING_PLATFORM_Z = 126.0
 
 
 def face_centre(x, y):
@@ -32,7 +32,7 @@ def layout(seed=11):
              -45: "SM_MO_Gate_C", -135: "SM_MO_Gate_B", -90: "SM_MO_Gate_A"}
     for ang, m in kinds.items():
         a = math.radians(ang)
-        r = GATE_R + (14 if ang == 90 else 0)
+        r = GATE_R + (26 if ang == 90 else 0)
         x, y = r * math.cos(a), r * math.sin(a)
         out.append(dict(mesh=m, x=x, y=y, z=APRON_Z, yaw=face_centre(x, y)))
     for i, ang in enumerate((67.5, 112.5, 22.5, 157.5, -22.5, -157.5)):

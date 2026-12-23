@@ -92,68 +92,94 @@ class Mesh:
         return o
 
 
-def unit(x, y):
-    n = math.hypot(x, y)
-    return x / n, y / n
+# ---------------------------------------------------------------------------- traced from A7a
+# Docs/references/round-2/A7a-gate-front.png, straight from the front. Each rib is a list of
+# (image row, centre of its front face), read off the left half; 6.56 pixels are one metre, the
+# centreline is x = 768 and the ground is y = 968. Then: how far forward its foot comes, where its
+# front face stands at the top, how wide the face is at the top and the foot, and its tip's row.
+PX, MID, GROUND = 6.56, 768.0, 968.0
+TRACE = {
+    "outer": dict(pts=[(968, 32), (950, 52), (900, 136), (850, 190), (800, 245), (750, 289), (700, 320), (650, 352), (600, 381),
+                       (550, 410), (500, 434), (450, 456), (400, 472), (350, 483), (300, 491), (250, 496), (122, 498)],
+                  fwd=5.0, y=-8.0, w=(3.4, 6.6), tip=122, depth=9.0),
+    "second": dict(pts=[(968, 222), (950, 236), (900, 283), (850, 314), (800, 346), (750, 369), (700, 391), (650, 412), (600, 431),
+                        (550, 449), (500, 465), (450, 480), (400, 490), (350, 499), (300, 505), (250, 509), (200, 512), (43, 515)],
+                   fwd=11.0, y=-13.5, w=(3.6, 6.2), tip=43, depth=9.0),
+    "third": dict(pts=[(968, 360), (950, 373), (900, 403), (850, 419), (800, 434), (750, 447), (700, 460), (650, 470), (600, 481),
+                       (550, 493), (500, 505), (450, 514), (400, 521), (350, 527), (300, 532), (250, 535), (200, 537), (62, 538)],
+                  fwd=15.0, y=-16.5, w=(4.0, 5.6), tip=62, depth=9.0),
+    "fourth": dict(pts=[(968, 477), (950, 488), (900, 502), (850, 507), (800, 512), (750, 516), (700, 520), (650, 525), (600, 531),
+                        (550, 538), (500, 544), (450, 550), (400, 556), (350, 559), (300, 562), (200, 562), (82, 561)],
+                   fwd=14.0, y=-16.8, w=(3.5, 5.4), tip=82, depth=9.0),
+    "straight": dict(pts=[(968, 584), (900, 586), (650, 591), (550, 595), (400, 600), (300, 598), (200, 590), (104, 582)],
+                     fwd=2.5, y=-15.2, w=(3.2, 4.4), tip=104, depth=8.0),
+    "inner": dict(pts=[(968, 584), (950, 593), (900, 604), (850, 606), (800, 609), (750, 612), (700, 615), (650, 620), (600, 627),
+                       (550, 637), (500, 647), (450, 657), (400, 666), (350, 674), (300, 680), (250, 684), (200, 685), (150, 685)],
+                  fwd=10.0, y=-19.0, w=(4.9, 5.4), tip=150, depth=7.0),
+    "inner_back": dict(pts=[(968, 612), (700, 634), (600, 656), (500, 681), (400, 698), (300, 707), (200, 712), (150, 711)],
+                       fwd=3.0, y=-16.4, w=(3.6, 4.2), tip=150, depth=6.0),
+}
 
 
-def flare(t, p=3.1):
-    """How far a rib has swept out at height t (0 at the ground, 1 at the platform)."""
-    return max(0.0, 1.0 - t / 0.94) ** p
+def smooth(rows, vals, z):
+    """Follow a trace smoothly: a cubic through the points that never overshoots them."""
+    zs = [(GROUND - r) / PX for r in rows]
+    n = len(zs)
+    d = [(vals[k + 1] - vals[k]) / (zs[k + 1] - zs[k]) for k in range(n - 1)]
+    m = [d[0]] + [0.0 if d[k - 1] * d[k] <= 0 else 2 * d[k - 1] * d[k] / (d[k - 1] + d[k]) for k in range(1, n - 1)] + [d[-1]]
+    if z <= zs[0]:
+        return vals[0]
+    if z >= zs[-1]:
+        return vals[-1] + m[-1] * (z - zs[-1])
+    k = max(q for q in range(n - 1) if zs[q] <= z)
+    h = zs[k + 1] - zs[k]
+    t = (z - zs[k]) / h
+    return ((2 * t ** 3 - 3 * t ** 2 + 1) * vals[k] + (t ** 3 - 2 * t ** 2 + t) * h * m[k]
+            + (-2 * t ** 3 + 3 * t ** 2) * vals[k + 1] + (t ** 3 - t ** 2) * h * m[k + 1])
 
 
-class Rib:
-    """One hollow blade of stone: a top position, the way it sweeps, and how far."""
-
-    def __init__(self, x, y, dx, dy, reach, tip, w=3.0, d=8.0, curl=1.5, p=3.1):
-        self.x, self.y = x, y
-        self.dx, self.dy = unit(dx, dy)
-        self.reach, self.tip, self.w, self.d, self.curl, self.p = reach, tip, w, d, curl, p
-
-    def out(self, z, H):
-        t = z / H
-        up = max(0.0, (t - 0.80) / 0.25)
-        return self.reach * flare(t, self.p) + self.curl * up * up
+def rib_x(name, z):
+    """Distance from the centreline to the middle of a rib's front face at height z, in metres."""
+    pts = TRACE[name]["pts"]
+    return smooth([r for r, _ in pts], [(MID - c) / PX for _, c in pts], z)
 
 
-def rib_mesh(mb, rb, H, rnd, block=3.2):
-    """Sweep the blade up its curve. Every course of blocks is a hair in or out, so the joints catch light."""
+def rib_mesh(mb, name, sx, sy, k, dtip=0.0, y_mul=1.0):
+    """One hollow rib. sx, sy: which quarter of the gate; k: the gate's size against the king's."""
+    tr = TRACE[name]
+    tip = (GROUND - tr["tip"]) / PX + dtip
+    w1, w0 = tr["w"]
     zs, z = [], 0.0
-    while z < rb.tip:
+    while z < tip - 0.3:
         zs.append(z)
-        z += 0.55 + 1.0 * min(1.0, z / (0.35 * H))
-    zs.append(rb.tip)
-    px, py = -rb.dy, rb.dx  # across the blade
+        z += 0.45 + 1.15 * min(1.0, z / 45.0)
+    zs.append(tip)
     rings = []
     for z in zs:
-        o = rb.out(z, H)
-        e = 0.4
-        slope = abs(rb.out(z + e, H) - rb.out(max(0, z - e), H)) / (2 * e if z > e else e)
-        k = math.sqrt(1 + slope * slope)
-        taper = 1.0 - 0.28 * (z / rb.tip) ** 1.6
-        w = rb.w * (1.0 + 0.55 * flare(z / H, 1.6)) * taper / 2
-        front, back = 0.30 * rb.d * k * taper, 0.70 * rb.d * min(k, 2.6) * taper
-        c = min(0.55, 0.32 * w)  # chamfered front corners
-        g = 0.22 * w             # a shallow channel down the front face
-        sec = [(front - c, -w), (front, -w + c), (front, -g - 0.18), (front - 0.35, -g), (front - 0.35, g),
-               (front, g + 0.18), (front, w - c), (front - c, w), (-back, w * 0.86), (-back, -w * 0.86)]
-        rings.append([(rb.x + rb.dx * (o + a) + px * b, rb.y + rb.dy * (o + a) + py * b, z) for a, b in sec])
+        x = rib_x(name, z)
+        f = max(0.0, 1 - z / 95.0) ** 2.6
+        yf = (abs(tr["y"]) + tr["fwd"] * f) * y_mul
+        w = (w1 + (w0 - w1) * max(0.0, 1 - z / 70.0) ** 1.5) / 2
+        dp = tr["depth"] * (1.0 - 0.22 * z / tip) + tr["fwd"] * f * 0.8
+        c = 0.28                                    # small worn corners
+        g = 0.30 * w                                # a shallow channel down the front face
+        sec = [(-w, 0 + c), (-w + c, 0), (-g - 0.12, 0), (-g, 0.22), (g, 0.22), (g + 0.12, 0), (w - c, 0), (w, c), (w, dp), (-w, dp)]
+        rings.append([(sx * (x + a) * k, sy * (yf - b) * k, z * k) for a, b in sec])
+    flip = sx * sy > 0
     for i in range(len(rings) - 1):
         n = len(rings[i])
         for j in range(n):
             q = (j + 1) % n
-            mb.quad(rings[i][j], rings[i][q], rings[i + 1][q], rings[i + 1][j], SHADE if j in (2, 3, 4) else STONE)
-    mb.poly(rings[-1], STONE)
-    # vent slots on the outer face, where the warm air once came out
-    for k in range(3):
-        zc = rb.tip * (0.83 + 0.045 * k)
-        o = rb.out(zc, H)
-        t = 1.0 - 0.28 * (zc / rb.tip) ** 1.6
-        f = 0.30 * rb.d * t - 0.33
-        hw = 0.16 * rb.w * t
-        hh = 0.012 * H
-        P = lambda b, zz: (rb.x + rb.dx * (o + f) + px * b, rb.y + rb.dy * (o + f) + py * b, zz)  # noqa: E731
-        mb.quad(P(-hw, zc - hh), P(hw, zc - hh), P(hw, zc + hh), P(-hw, zc + hh), DARK)
+            a, b, c_, d = rings[i][j], rings[i][q], rings[i + 1][q], rings[i + 1][j]
+            mb.quad(*((a, b, c_, d) if not flip else (d, c_, b, a)), SHADE if j in (2, 3, 4) else STONE)
+    mb.poly(rings[-1] if not flip else rings[-1][::-1], STONE)
+    if name in ("second", "third", "fourth", "straight"):  # the vents the warm air came out of
+        zc = tip * (0.855 if name in ("second", "third") else 0.90)
+        x = rib_x(name, zc)
+        yf = (abs(tr["y"])) * y_mul - 0.20
+        q = [(sx * (x - 0.32) * k, sy * yf * k, (zc - 1.7) * k), (sx * (x + 0.32) * k, sy * yf * k, (zc - 1.7) * k),
+             (sx * (x + 0.32) * k, sy * yf * k, (zc + 1.7) * k), (sx * (x - 0.32) * k, sy * yf * k, (zc + 1.7) * k)]
+        mb.quad(*(q if not flip else q[::-1]), DARK)
 
 
 def pillars(mb, x0, x1, y, z0, z1, n, s):
@@ -175,65 +201,81 @@ def slab(mb, hx, hy, z, t, lip=0.35):
         mb.box(x0, x1, -hy + 0.41, hy - 0.41, z + t, z + t + 1.05, STONE)
 
 
-def rib_gate(H=130.0, hx=25.0, hy=15.0, open_w=22.0, open_h=47.0, floors=6, reach=62.0, seed=1, ribs_side=5, scale=1.0):
-    """A gate. H is the height of the platform between the rib tips; hx, hy are half the core's size."""
+def rib_gate(k=1.0, seed=1, floors_skip=0):
+    """A gate, traced from A7a. k is its size against the god-king's gate (143 m to the highest tip)."""
     rnd = random.Random(seed)
     mb = Mesh()
-    g = open_w / 2
-    # the ribs: a fan round each side, from beside the opening on the front to beside it on the back
-    for sx in (-1, 1):
-        n = ribs_side * 2
-        for i in range(n):
-            f = i / (n - 1)                       # 0 = front inner, 1 = back inner
-            a = math.radians(-78 + 156 * f)       # the way it sweeps, as seen from above
-            dx, dy = math.cos(a), math.sin(a)
-            side = math.sin(math.pi * f)          # 0 at the front and back, 1 at the side
-            x = g + 2.4 * scale + (hx + 1.0 - g - 2.4 * scale) * min(1.0, side * 1.2)
-            y = (hy + 0.8) * math.copysign(min(1.0, abs(math.cos(math.pi * f)) * 1.35), dy)
-            rc = reach * (0.34 + 0.66 * side ** 1.2) * rnd.uniform(0.93, 1.07)
-            tip = H * (1.015 + 0.075 * rnd.random() + 0.03 * side) + (0.02 * H if sx > 0 else 0)
-            rib_mesh(mb, Rib(sx * x, y, sx * dx, dy, rc, tip, w=(3.6 + 1.0 * side) * scale * rnd.uniform(0.93, 1.07),
-                             d=(7.0 + 2.0 * side) * scale, curl=rnd.uniform(0.8, 2.4) * scale, p=rnd.uniform(2.9, 3.35)), H, rnd)
-    # the walls each side of the opening, with recessed bays
-    for s in (-1, 1):
-        x0, x1 = sorted((s * g, s * (hx - 1.5)))
-        mb.box(x0, x1, -hy + 2.5, hy - 2.5, 0, open_h + 1, SHADE)
-        x0, x1 = sorted((s * g, s * (g + 2.2 * scale)))
-        mb.box(x0, x1, -hy - 1.2, hy + 1.2, 0, open_h + 0.6, STONE)       # deep jambs
-        x0, x1 = sorted((s * (g + 0.01), s * (g + 0.9 * scale)))
-        mb.box(x0, x1, -hy - 1.9, hy + 1.9, 0, open_h + 0.3, STONE)
-        for k in range(1, 4):  # small lit galleries low in the side walls
-            zz = open_h * k / 4.2
-            x0, x1 = sorted((s * (g + 2.3 * scale), s * (hx - 0.6)))
-            mb.box(x0, x1, -hy + 0.6, hy - 0.6, zz, zz + 0.9, STONE)
-            mb.box(x0, x1 + 0.0, -hy + 0.35, hy - 0.35, zz + 0.3, zz + 0.5, GOLD)
-    # the straight lintel
-    mb.box(-g - 2.6 * scale, g + 2.6 * scale, -hy - 1.6, hy + 1.6, open_h, open_h + 4.4 * scale, STONE)
-    mb.box(-g - 3.0 * scale, g + 3.0 * scale, -hy - 2.0, hy + 2.0, open_h + 4.4 * scale, open_h + 4.85 * scale, GOLD)
-    mb.box(-g - 2.8 * scale, g + 2.8 * scale, -hy - 1.8, hy + 1.8, open_h + 4.85 * scale, open_h + 6.2 * scale, STONE)
-    # the core and its galleries
-    z = open_h + 6.2 * scale
-    fh = (H - 2.2 - z) / floors
-    mb.box(-hx + 6 * scale, hx - 6 * scale, -hy + 6.5 * scale, hy - 6.5 * scale, z, H - 1, DARK)
-    for i in range(floors):
-        zz = z + i * fh
-        if i:
-            slab(mb, hx - 1.4, hy - 1.0, zz, 1.1 * scale)
-        lo, hi = zz + (1.1 * scale if i else 0), zz + fh
+
+    def B(x0, x1, y0, y1, z0, z1, m):
+        mb.box(min(x0, x1) * k, max(x0, x1) * k, min(y0, y1) * k, max(y0, y1) * k, z0 * k, z1 * k, m)
+
+    for sy in (-1, 1):
+        for sx in (-1, 1):
+            for name in TRACE:
+                rib_mesh(mb, name, sx, sy, k, dtip=0.0 if "inner" in name else rnd.uniform(-2.2, 2.2) + (1.8 if sx > 0 else 0))
+    for sx in (-1, 1):                              # one more on each flank, between the two outer ribs
+        for sy, y in ((-1, 0.0),):
+            rib_mesh(mb, "outer", sx, sy, k, dtip=-5.0, y_mul=0.42)
+    g, top = 13.7, 45.9                             # the opening: half its width, and its height
+    D = 15.0                                        # half the core's depth
+    # solid stone behind the ribs, following the outer curve, with the opening left clear
+    z = 0.0
+    while z < 126.0:
+        dz = 1.6
+        xo = rib_x("outer", z + dz) - 1.2
+        inner = g if z < top else (24.0 if z > 52 else 0.0)
+        if z + dz > top > z:
+            dz = top - z
+        dd = 7.0 if z > 15 else 10.0
         for s in (-1, 1):
-            pillars(mb, -hx + 3, hx - 3, s * (hy - 3.2 * scale), lo, hi, 9, 0.62 * scale)
-            for k in range(3):
-                y = (-1 + k) * (hy - 6 * scale)
-                mb.box(s * (hx - 3.4 * scale) - 0.6 * scale, s * (hx - 3.4 * scale) + 0.6 * scale, y - 0.6, y + 0.6, lo, hi, STONE)
-    # the platform, flat, with a thin gold edge
-    mb.box(-hx - 0.5, hx + 0.5, -hy - 0.5, hy + 0.5, H - 2.2, H, STONE)
-    mb.box(-hx - 1.0, hx + 1.0, -hy - 1.0, hy + 1.0, H - 0.75, H - 0.30, GOLD)
-    # broad steps between the feet, front and back, and the floor of the passage
-    for s in (-1, 1):
-        for k in range(8):
-            y0, y1 = sorted((s * (hy + 1), s * (hy + 1 + (8 - k) * 1.15 * scale)))
-            mb.box(-g - 9 * scale, g + 9 * scale, y0, y1, 0.15 * k, 0.15 * (k + 1), STONE)
-    mb.box(-g, g, -hy - 1, hy + 1, 0, 1.2, FLOOR)
+            B(s * max(inner, 0.01), s * xo, -dd, dd, z - 0.01, z + dz, SHADE)
+        z += dz
+    # the door frame: three straight steps back into the opening
+    for t, (o, d) in enumerate(((0.0, D + 2.4), (2.6, D + 3.4), (5.0, D + 1.2))):
+        for s in (-1, 1):
+            B(s * (g + o), s * (g + o + 2.62), -d, d, 0, top + o * 0.55 - 0.01 * t, STONE)
+    B(-g - 7.4, g + 7.4, -D - 2.4, D + 2.4, top, top + 6.2, STONE)
+    B(-g - 7.0, g + 7.0, -D - 3.3, D + 3.3, top + 1.6, top + 5.6, STONE)
+    B(-g - 7.3, g + 7.3, -D - 3.7, D + 3.7, top + 5.6, top + 6.1, GOLD)
+    # open galleries over the lintel, and lower ones in the wings
+    levels = [52.7, 63.7, 74.7, 87.0, 98.8, 110.5]
+    if floors_skip:
+        levels = levels[:1] + levels[2::2]
+    tops = levels[1:] + [124.6]
+    for z0, z1 in zip(levels, tops):
+        hx = 28.0
+        B(-hx, hx, -D, D, z0 - 1.5, z0, STONE)
+        B(-hx - 0.3, hx + 0.3, -D - 0.35, D + 0.35, z0 - 0.75, z0 - 0.30, GOLD)
+        for s in (-1, 1):
+            B(-hx, hx, s * (D - 0.25), s * (D - 0.10), z0 + 1.02, z0 + 1.14, GOLD)      # thin rail
+            n = 36
+            for q in range(n + 1):
+                x = -hx + 2 * hx * q / n
+                B(x - 0.06, x + 0.06, s * (D - 0.24), s * (D - 0.12), z0, z0 + 1.02, BRONZE)
+            for q in range(10):                    # square pillars, set well back
+                x = -hx + 3.0 + (2 * hx - 6.0) * q / 9
+                B(x - 0.95, x + 0.95, s * (D - 5.2), s * (D - 3.3), z0, z1 - 1.4, STONE)
+                B(x - 1.25, x + 1.25, s * (D - 5.5), s * (D - 3.0), z1 - 2.3, z1 - 1.49, STONE)
+        B(-hx + 1, hx - 1, -D + 8.5, D - 8.5, z0, z1 - 1.4, DARK)
+    for z0 in (25.6, 38.6):
+        for s in (-1, 1):
+            B(s * (g + 7.7), s * 36, -D - 0.5, D + 0.5, z0 - 1.5, z0, STONE)
+            B(s * (g + 7.6), s * 36.2, -D - 0.9, D + 0.9, z0 - 0.75, z0 - 0.30, GOLD)
+            for t in (-1, 1):
+                B(s * (g + 7.7), s * 36, t * (D + 0.2), t * (D + 0.35), z0 + 1.02, z0 + 1.14, GOLD)
+    # the platform between the tips
+    B(-26.5, 26.5, -D - 3.5, D + 3.5, 124.4, 126.0, STONE)
+    B(-26.8, 26.8, -D - 3.9, D + 3.9, 125.2, 125.75, GOLD)
+    # broad stairs climbing back between the feet of the ribs
+    steps = 38
+    for q in range(steps):
+        z0, z1 = 15.2 * q / steps, 15.2 * (q + 1) / steps
+        y = 31.0 - 15.0 * q / steps
+        xo = rib_x("outer", z1) - 3.0
+        for s in (-1, 1):
+            for t in (-1, 1):
+                B(s * (g + 7.7), s * xo, t * 9.0, t * y, z0 - 0.01, z1, STONE)
+    B(-g, g, -D - 3, D + 3, 0, 0.25, FLOOR)
     return mb
 
 
@@ -492,10 +534,10 @@ def preview_materials():
 
 
 PIECES = {
-    "SM_MO_KingGate": lambda: rib_gate(H=KING_PLATFORM_Z, hx=32, hy=17, open_w=24, open_h=50, reach=78, seed=3, ribs_side=6, scale=1.12),
-    "SM_MO_Gate_A": lambda: rib_gate(H=86, hx=20, hy=12, open_w=14, open_h=28, floors=4, reach=46, seed=8, ribs_side=5, scale=0.86),
-    "SM_MO_Gate_B": lambda: rib_gate(H=98, hx=21, hy=13, open_w=15, open_h=34, floors=4, reach=50, seed=21, ribs_side=5, scale=0.92),
-    "SM_MO_Gate_C": lambda: rib_gate(H=76, hx=21, hy=12, open_w=16, open_h=25, floors=3, reach=48, seed=34, ribs_side=5, scale=0.86),
+    "SM_MO_KingGate": lambda: rib_gate(1.0, seed=3),
+    "SM_MO_Gate_A": lambda: rib_gate(0.64, seed=8),
+    "SM_MO_Gate_B": lambda: rib_gate(0.73, seed=21),
+    "SM_MO_Gate_C": lambda: rib_gate(0.57, seed=34, floors_skip=1),
     "SM_MO_Granary": granary,
     "SM_MO_Granary_Scalloped": lambda: granary(True),
     "SM_MO_Plaza": plaza,
@@ -563,9 +605,9 @@ def preview(objs):
     so.rotation_euler = (math.radians(77), 0, math.radians(-72))
     sc.collection.objects.link(so)
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
-    cam.data.lens = 28
-    cam.location = (-52, -196, 74)
-    cam.rotation_euler = (Vector((-22, 120, 34)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+    cam.data.lens = 28 if "--front" not in sys.argv else 95
+    cam.location = (-52, -196, 74) if "--front" not in sys.argv else (0, -420, 60)
+    cam.rotation_euler = (Vector((-22, 120, 34) if "--front" not in sys.argv else (0, 236, 62)) - cam.location).to_track_quat("-Z", "Y").to_euler()
     sc.collection.objects.link(cam)
     sc.camera = cam
     cam.data.clip_end = 8000
@@ -574,7 +616,7 @@ def preview(objs):
     sc.cycles.use_denoising = True
     sc.view_settings.view_transform = "AgX"
     sc.render.resolution_x, sc.render.resolution_y = 1280, 720
-    sc.render.filepath = os.path.join(DIR, "preview.png")
+    sc.render.filepath = os.path.join(DIR, "preview_front.png" if "--front" in sys.argv else "preview.png")
     bpy.ops.render.render(write_still=True)
     print("preview", sc.render.filepath)
 
