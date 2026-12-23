@@ -10,6 +10,7 @@ Scripts/blender/kits/mahanagar_old_kit.py --export. Unreal is left-handed and wo
 y is flipped and everything is multiplied by 100 on the way in.
 """
 import glob
+import hashlib
 import math
 import os
 import sys
@@ -38,8 +39,10 @@ class Graph:
     def __init__(self, name):
         path = f"{MATS}/{name}"
         if EAL.does_asset_exist(path):
-            EAL.delete_asset(path)
-        self.m = tools.create_asset(name, MATS, unreal.Material, unreal.MaterialFactoryNew())
+            self.m = EAL.load_asset(path)
+            MEL.delete_all_material_expressions(self.m)
+        else:
+            self.m = tools.create_asset(name, MATS, unreal.Material, unreal.MaterialFactoryNew())
         self.x = -1800
 
     def node(self, cls, **props):
@@ -199,10 +202,35 @@ def materials():
 
 
 # ------------------------------------------------------------------------------------ meshes
+def assign(sm, mats):
+    """Give every slot its material in one go: each separate change makes Unreal rebuild the whole piece."""
+    slots, names, changed = list(sm.get_editor_property("static_materials")), [], False
+    for sl in slots:
+        key = str(sl.get_editor_property("imported_material_slot_name") or sl.get_editor_property("material_slot_name"))
+        key = next((k for k in sorted(mats, key=len, reverse=True) if key.startswith(k)), None)
+        names.append(key)
+        if key and sl.get_editor_property("material_interface") != mats[key]:
+            sl.set_editor_property("material_interface", mats[key])
+            changed = True
+    if changed:
+        sm.set_editor_property("static_materials", slots)
+        EAL.save_loaded_asset(sm)
+    return names
+
+
 def import_meshes(mats):
     out = {}
     for f in sorted(glob.glob(os.path.join(KIT, "SM_MO_*.fbx"))):
         name = os.path.splitext(os.path.basename(f))[0]
+        with open(f, "rb") as fh:                  # the FBX header holds its save time, so hash what comes after it
+            stamp = hashlib.md5(fh.read()[4096:]).hexdigest()
+        if EAL.does_asset_exist(f"{MESHES}/{name}") and "--all" not in os.environ.get("FH_ARGS", ""):
+            old = EAL.load_asset(f"{MESHES}/{name}")
+            if EAL.get_metadata_tag(old, "fh_source") == stamp:
+                assign(old, mats)
+                out[name] = old
+                log(name, "unchanged")
+                continue
         t = unreal.AssetImportTask()
         for k, v in dict(filename=f, destination_path=MESHES, destination_name=name, replace_existing=True, automated=True, save=False).items():
             t.set_editor_property(k, v)
@@ -214,6 +242,7 @@ def import_meshes(mats):
         d.set_editor_property("combine_meshes", True)
         d.set_editor_property("generate_lightmap_u_vs", False)
         d.set_editor_property("auto_generate_collision", False)
+        d.set_editor_property("build_nanite", True)
         t.set_editor_property("options", ui)
         tools.import_asset_tasks([t])
         sm = EAL.load_asset(f"{MESHES}/{name}")
@@ -221,16 +250,11 @@ def import_meshes(mats):
             log("IMPORT FAILED", name)
             continue
         ns = sm.get_editor_property("nanite_settings")
-        ns.set_editor_property("enabled", True)
-        sm.set_editor_property("nanite_settings", ns)
-        slots = sm.get_editor_property("static_materials")
-        names = []
-        for i, sl in enumerate(slots):
-            key = str(sl.get_editor_property("imported_material_slot_name") or sl.get_editor_property("material_slot_name"))
-            key = next((k for k in sorted(mats, key=len, reverse=True) if key.startswith(k)), None)
-            names.append(key)
-            if key:
-                sm.set_material(i, mats[key])
+        if not ns.get_editor_property("enabled"):
+            ns.set_editor_property("enabled", True)
+            sm.set_editor_property("nanite_settings", ns)
+        names = assign(sm, mats)
+        EAL.set_metadata_tag(sm, "fh_source", stamp)
         EAL.save_loaded_asset(sm)
         b = sm.get_bounding_box()
         size = [round((getattr(b.max, a) - getattr(b.min, a)) / 100, 1) for a in "xyz"]
