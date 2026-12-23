@@ -171,6 +171,7 @@ Each Heart has its own temper and its own wants, and each should surprise us at 
   - **The pierced screens** let the glow through, so the whole city looked lit from inside.
   - **The granaries** were built to feed everyone.
   - **Every door is a small gate** (owner, 23 December 2026): a flat lintel, with sides that sweep outward at the foot like the ribs. No round arches; those are Jaladhi's. One granary keeps its scalloped entrance.
+  - **Every house is a small relation of the gates** (owner, 23 December 2026: the first houses looked like a modern city). Walls lean in and spread at the foot, stone ribs climb them, and hollow-backed roofs sweep up to a short flat-cut flue where the warm air came out. Openings are tall, narrow and few, or stand behind stone slats. No box blocks, rows of windows, balconies or lit-up streets.
   - **The gate's roof vanes move** (owner, 23 December 2026). Rising warm air held them open like feathers. They lie shut in the prologue and open again in the Covenant City.
   - **Every seat is against a rib,** and the stone there is polished dark where generations leaned.
   - **In the prologue it has all gone cold:** dark ribs, empty galleries, a few weak lamps. Show it; nobody explains it.

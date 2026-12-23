@@ -382,13 +382,13 @@ def plain(name, rgb, rough, metal=0.0):
 
 
 def windows(name):
-    """Dark openings. In the houses a few glow: one home in nine still has oil for its lamps."""
+    """Dark openings. In the city a few glow: here and there a home still has oil for one lamp."""
     g = Graph(name)
     g.out(g.color((0.020, 0.017, 0.015)), "MP_BASE_COLOR")
     g.out(g.node("Constant", r=0.95), "MP_ROUGHNESS")
-    lamp = g.node("Custom", code="float a = step(0.89, R) * step(R, 0.9995); float h = frac(sin(dot(floor(P / 270.0), float3(12.99, 78.23, 37.72))) * 43758.5);"
+    lamp = g.node("Custom", code="float a = step(0.60, R) * step(R, 0.9995); float h = frac(sin(dot(floor(P / 270.0), float3(12.99, 78.23, 37.72))) * 43758.5);"
                                  " float gate = step(R, 0.0005) * step(2200.0, P.z) * step(0.86, frac(h * 7.31));"        # and a few rooms high in the gates
-                                 " return max(a * step(0.45, h), gate) * (0.35 + 0.65 * h) * float3(1.0, 0.44, 0.15) * 1.7;",
+                                 " return max(a * step(0.86, h), gate) * (0.35 + 0.65 * h) * float3(1.0, 0.44, 0.15) * 1.7;",
                   output_type=unreal.CustomMaterialOutputType.CMOT_FLOAT3, description="Lamps")
     ins = []
     for nm in ("R", "P"):
@@ -441,10 +441,11 @@ def glass(name):
     return g.done()
 
 
-def dust(name, air, blaze=0.0, thick=0.62):
+def dust(name, air, blaze=0.0, thick=0.62, smoke=False):
     """One soft puff: thick in its middle, nothing at its rim, torn by noise that travels with it. It carries its own
     light, because Unreal lights see-through things only near the camera. air: its colour by dusk. blaze: how brightly
-    the needle's white light burns in it, on the side that faces the machine."""
+    the needle's white light burns in it, on the side that faces the machine. smoke: the same thing standing over the
+    outer city, so it isn't tied to the plaza's middle and its billows are far bigger."""
     g = Graph(name)
     m = g.m
     m.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
@@ -473,11 +474,11 @@ def dust(name, air, blaze=0.0, thick=0.62):
         n = g.node("Noise", scale=scale, levels=4, output_min=0.0, output_max=1.0, quality=1, turbulence=False, noise_function=unreal.NoiseFunction.NOISEFUNCTION_GRADIENT_ALU)
         return g.link(local, n, "Position")
 
-    big, small = torn(0.011), torn(0.038)
+    big, small = (torn(0.0009), torn(0.0032)) if smoke else (torn(0.011), torn(0.038))
     c = custom("float f = saturate((dot(normalize(N), normalize(V)) - 0.22) / 0.78); float r = length(P.xy) / 100.0;"
                " float body = saturate((A * 0.55 + B * 0.45) * 3.0 - 0.95);"
                " float soft = f * f * (3.0 - 2.0 * f);"
-               f" return saturate(soft * lerp(0.10, 1.0, body) * {thick}) * saturate(1.3 - r / 170.0) * saturate((P.z + 150.0) / 260.0) * saturate((D - 250.0) / 1600.0);",
+               f" return saturate(soft * lerp(0.10, 1.0, body) * {thick})" + (";" if smoke else " * saturate(1.3 - r / 170.0) * saturate((P.z + 150.0) / 260.0) * saturate((D - 250.0) / 1600.0);"),
                F1, {"P": world, "N": nor, "V": g.node("CameraVectorWS"), "A": big, "B": small, "D": g.node("PixelDepth")})
     e = custom("float3 n = normalize(N); float r = length(P.xy) / 100.0; float3 rad = float3(P.xy / max(length(P.xy), 1.0), 0.0);"
                f" float3 dusk = float3({air[0]}, {air[1]}, {air[2]}) * lerp(0.50, 1.25, n.z * 0.5 + 0.5) * lerp(0.75, 1.2, B);"
@@ -541,7 +542,7 @@ def materials():
         "M_MO_Bronze": cast("M_MO_Bronze", GREEN="0.8", BRIGHT="0.85"),
         "M_MO_Stain": plain("M_MO_Stain", (0.17, 0.105, 0.05), 0.85),
         "M_PE_Suit": cloth("M_PE_Suit", (0.76, 0.74, 0.70), 0.20, 0.9),
-        "M_PE_Patch": cloth("M_PE_Patch", (0.52, 0.49, 0.44), 0.30, 0.92),
+        "M_PE_Patch": cloth("M_PE_Patch", (0.60, 0.57, 0.51), 0.30, 0.92),
         "M_MO_Flame": glow("M_MO_Flame", (1.0, 0.50, 0.17), 14.0),
         "M_PE_White": plain("M_PE_White", (0.74, 0.72, 0.68), 0.5),
         "M_PE_Skin": cloth("M_PE_Skin", (0.20, 0.112, 0.070), 0.42, 0.55),
@@ -555,6 +556,11 @@ def materials():
         "M_MA_Iron": cast("M_MA_Iron", GREEN="0.35", BRIGHT="0.42", POLISH="-0.12"),
         "M_MA_Dust": dust("M_MA_Dust", (0.24, 0.205, 0.205), 3.6),
         "M_MA_DustDusk": dust("M_MA_DustDusk", (0.23, 0.165, 0.155), thick=0.40),
+        "M_CI_Earth": rock("M_CI_Earth", sheet="T_Plaster", BLOCKS="0.0", SCALE="6.0", RUNS="0.2", DUST="0.9", TINT="0.62, 0.60, 0.60", BUMP="1.4"),
+        "M_CI_Smoke": dust("M_CI_Smoke", (0.022, 0.016, 0.017), thick=0.55, smoke=True),
+        "M_PE_Eye": plain("M_PE_Eye", (0.46, 0.43, 0.40), 0.25),
+        "M_PE_Grey": cloth("M_PE_Grey", (0.27, 0.26, 0.25), 0.35, 0.75),
+        "M_PE_Ember": glow("M_PE_Ember", (1.0, 0.035, 0.012), 5.0),
         "M_MA_Beam": glow("M_MA_Beam", (0.86, 0.94, 1.0), 60.0),
     }
 
@@ -591,7 +597,7 @@ def import_meshes(mats):
     for f in sorted(glob.glob(os.path.join(KIT, "SM_??_*.fbx"))):
         name = os.path.splitext(os.path.basename(f))[0]
         with open(f, "rb") as fh:                  # the FBX header holds its save time, so hash what comes after it
-            stamp = hashlib.md5(fh.read()[4096:]).hexdigest() + ("-nanite" if NANITE else "-full") + ("-4" if "SM_PE_" in name else "")
+            stamp = hashlib.md5(fh.read()[4096:]).hexdigest() + ("-nanite" if NANITE else "-full") + ("-5" if "SM_PE_" in name else "")
         if EAL.does_asset_exist(f"{MESHES}/{name}") and "--all" not in os.environ.get("FH_ARGS", ""):
             old = EAL.load_asset(f"{MESHES}/{name}")
             if not list(old.get_editor_property("static_materials")) or max(size_m(old)) < 0.1:     # came in empty
@@ -627,12 +633,12 @@ def import_meshes(mats):
         if ns.get_editor_property("enabled") != NANITE:
             ns.set_editor_property("enabled", NANITE)
             sm.set_editor_property("nanite_settings", ns)
-        if "_PE_" in name or "_CI_" in name:       # thousands of these, so far ones drop to a few hundred triangles
+        if ("_PE_" in name or "_CI_" in name) and "Smoke" not in name:       # thousands of these, so far ones drop to a few hundred triangles
             try:
                 o = unreal.StaticMeshReductionOptions() if hasattr(unreal, "StaticMeshReductionOptions") else unreal.EditorScriptingMeshReductionOptions()
                 kind = unreal.StaticMeshReductionSettings if hasattr(unreal, "StaticMeshReductionSettings") else unreal.EditorScriptingMeshReductionSettings
                 o.set_editor_property("auto_compute_lod_screen_size", False)
-                o.set_editor_property("reduction_settings", [kind(a, b) for a, b in ((1.0, 1.0), (0.30, 0.45), (0.12, 0.18), (0.04, 0.10)) ] if "_PE_" in name else [kind(a, b) for a, b in ((1.0, 1.0), (0.45, 0.22), (0.14, 0.09), (0.045, 0.035))])
+                o.set_editor_property("reduction_settings", [kind(a, b) for a, b in ((1.0, 1.0), (0.34, 0.40), (0.13, 0.15), (0.045, 0.07)) ] if "_PE_" in name else [kind(a, b) for a, b in ((1.0, 1.0), (0.45, 0.22), (0.14, 0.09), (0.045, 0.035))])
                 log(name, "levels of detail", unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem).set_lods(sm, o))
             except Exception as e:  # noqa: BLE001
                 log(name, "kept at full detail:", str(e)[:120])
@@ -765,6 +771,8 @@ def build_level(sm):
                                rotation=unreal.Rotator(roll=0, pitch=0, yaw=-p["yaw"]),
                                scale=unreal.Vector(*(p["scale"],) * 3)) for p in items]
         comp.add_instances(tr, False, True)
+        if "Smoke" in m:
+            comp.set_editor_property("cast_shadow", False)
         log(label + m, len(items), "copies")
 
     for m, items in houses.items():

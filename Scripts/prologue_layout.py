@@ -8,6 +8,11 @@ import json
 import math
 import os
 import random
+import sys
+from functools import lru_cache
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import outer_city  # noqa: E402
 
 PLAZA_R = 135.0        # the upper plaza; 270 m across
 APRON_R = 262.0        # the lower paving round it, out past the gates
@@ -17,6 +22,7 @@ GOLD_RINGS = (70.0, 100.0, 128.0)
 GATE_R = 232.0
 GRANARY_R = 176.0
 KING_PLATFORM_Z = 126.0
+GATE_SIZE = {"SM_MO_KingGate": 1.0, "SM_MO_Gate_A": 0.64, "SM_MO_Gate_B": 0.73, "SM_MO_Gate_C": 0.57}
 
 
 def face_centre(x, y):
@@ -24,8 +30,8 @@ def face_centre(x, y):
     return math.degrees(math.atan2(-y, -x)) + 90.0
 
 
-def layout(seed=11):
-    rnd = random.Random(seed)
+@lru_cache(None)
+def layout():
     out = [dict(mesh="SM_MO_Plaza", x=0, y=0, z=0, yaw=0), dict(mesh="SM_MO_Door_W", x=0, y=0, z=0, yaw=0),
            dict(mesh="SM_MO_Door_E", x=0, y=0, z=0, yaw=0)]
     kinds = {90: "SM_MO_KingGate", 45: "SM_MO_Gate_B", 135: "SM_MO_Gate_A", 0: "SM_MO_Gate_A", 180: "SM_MO_Gate_C",
@@ -40,44 +46,9 @@ def layout(seed=11):
         x, y = GRANARY_R * math.cos(a), GRANARY_R * math.sin(a)
         out.append(dict(mesh="SM_MO_Granary_Scalloped" if i == 1 else "SM_MO_Granary", x=x, y=y, z=APRON_Z,
                         yaw=face_centre(x, y)))
-    out += streets(rnd)
-    return out
-
-
-def streets(rnd):
-    """The city behind: ring streets and lanes with houses shoulder to shoulder facing them, thinning into haze.
-    Wide avenues run out through every gate."""
-    out = []
-    r, ring = 306.0, 0
-    while r < 1980:
-        street = 7.5 if ring % 3 else 13.0
-        for face in (1, -1):                               # both sides of the street
-            q = r + street / 2 + 7.5 if face > 0 else r - street / 2 - 7.5
-            if q < 296:
-                continue
-            a = rnd.uniform(0, 0.05)
-            while a < 2 * math.pi:
-                kind = rnd.choice("AABBCCDEEFGGH")
-                k = rnd.uniform(0.86, 1.12) * (1 + 0.10 * (r > 900))
-                w = {"A": 21, "B": 21.5, "C": 21, "D": 22, "E": 24.5, "F": 22, "G": 13.5, "H": 22.5}[kind] * k * rnd.uniform(0.90, 0.99)
-                step = w / q
-                m = a + step / 2
-                a += step + (rnd.uniform(2.2, 4.5) / q if rnd.random() < 0.28 else rnd.uniform(-0.6, 0.4) / q)
-                if abs((math.degrees(m) + 22.5) % 45 - 22.5) < 0.9 + 1150 / q:              # the avenues
-                    continue
-                if rnd.random() < 0.035 + 0.10 * (r / 2000) ** 2:                           # yards and fallen houses
-                    continue
-                if r > 950:                                                                  # far off, roofs hide the streets: fewer will do
-                    a += rnd.uniform(0.2, 1.4) * step
-                    if r > 1400 and rnd.random() < 0.30:
-                        continue
-                x, y = q * math.cos(m), q * math.sin(m)
-                yaw = math.degrees(m) - 90 if face > 0 else math.degrees(m) + 90            # fronts look onto the street
-                out.append(dict(mesh=f"SM_CI_House_{kind}", x=x + rnd.gauss(0, 0.35), y=y + rnd.gauss(0, 0.35), z=APRON_Z,
-                                yaw=yaw + rnd.gauss(0, 1.6), scale=k))
-        r += street + 30.0 * (1.0 if r < 950 else 1.55 if r < 1400 else 2.1)
-        ring += 1
-    return out
+    out.append(dict(mesh="SM_MO_Land", x=0, y=0, z=0, yaw=0))
+    gates = tuple((p["x"], p["y"], p["yaw"], 114 * GATE_SIZE[p["mesh"]], 47 * GATE_SIZE[p["mesh"]]) for p in out if p["mesh"] in GATE_SIZE)
+    return out + outer_city.city(gates)
 
 
 PARAPET = (-124.3, -171.3, 29.75, 114.8)
@@ -128,10 +99,10 @@ def clutter(seed=23):
     return out
 
 
-ADULTS = ("Stand_A", "Stand_A", "Stand_B", "Stand_C", "Stand_C", "Bowl_A", "Bowl_B", "Bowl_B", "Old", "Mother")
-KIDS = ("Child_A", "Child_B")
-SEATED = ("Sit_A", "Sit_A", "Sit_B", "Crouch")
-GATE_SIZE = {"SM_MO_KingGate": 1.0, "SM_MO_Gate_A": 0.64, "SM_MO_Gate_B": 0.73, "SM_MO_Gate_C": 0.57}
+ADULTS = ("Stand_A", "Stand_B", "Stand_C", "Stand_D", "Stand_F", "Bowl_A", "Bowl_B", "Bowl_B", "Bowl_C", "Stand_E", "Stand_A", "Stand_C", "Old", "Old_B", "Mother")
+UPRIGHT = ("Stand_A", "Stand_B", "Stand_C", "Stand_D", "Stand_E", "Stand_F")
+KIDS = ("Child_A", "Child_B", "Child_C")
+SEATED = ("Sit_A", "Sit_B", "Sit_C", "Crouch")
 GATE_FLOORS = (52.7, 63.7, 74.7, 87.0, 98.8, 110.5)
 
 
@@ -198,7 +169,7 @@ def crowd(seed=5):
             b = 2 * math.pi * i / size + rnd.uniform(-0.5, 0.5)
             q = 0.0 if size == 1 else 0.42 + 0.13 * size + rnd.uniform(-0.12, 0.2)
             x, y = gx + q * math.cos(b), gy + q * math.sin(b)
-            kind = rnd.choice(SEATED[:3]) if sit and rnd.random() < 0.8 else (rnd.choice(KIDS) if rnd.random() < 0.2 else ("Walk" if size == 1 and rnd.random() < 0.7 else rnd.choice(ADULTS)))
+            kind = rnd.choice(SEATED[:3]) if sit and rnd.random() < 0.8 else (rnd.choice(KIDS) if rnd.random() < 0.2 else (rnd.choice(("Walk", "Walk_B")) if size == 1 and rnd.random() < 0.7 else rnd.choice(ADULTS)))
             put(kind, x, y, ground(x, y), math.degrees(b) - 90 + rnd.gauss(0, 22) if size > 1 else rnd.uniform(0, 360))
             n += 1
     for g in pieces:                                   # people still live in the gates
@@ -209,13 +180,13 @@ def crowd(seed=5):
         for _ in range(26 if k == 1 else 15):
             z = rnd.choice(GATE_FLOORS[:5] if k > 0.6 else (52.7, 74.7, 98.8))
             u, v = rnd.uniform(-21, 21) * k, -(16.4 + 2.0) * k
-            put(rnd.choice(ADULTS[:6]), g["x"] + u * c - v * s, g["y"] + u * s + v * c, g["z"] + z * k, g["yaw"] + rnd.gauss(0, 40))
+            put(rnd.choice(UPRIGHT), g["x"] + u * c - v * s, g["y"] + u * s + v * c, g["z"] + z * k, g["yaw"] + rnd.gauss(0, 40))
     # the ones who came nearest, south of the doors, watching. The needle's last shot looks over their shoulders.
     ox, oy = 30.7, -95.0
     fx, fy = -ox / math.hypot(ox, oy), -oy / math.hypot(ox, oy)
-    for kind, ahead, across in (("Mother", 7.4, -3.3), ("Stand_A", 8.3, -4.3), ("Child_A", 7.9, -2.5), ("Stand_C", 11.5, -6.6), ("Old", 12.4, -5.6), ("Stand_B", 13.5, -9.6),
-                                ("Stand_C", 8.8, 4.0), ("Child_B", 9.3, 3.2), ("Stand_A", 9.7, 5.2), ("Bowl_B", 13.2, 7.6), ("Stand_B", 14.3, 8.7), ("Stand_A", 17.5, -3.4),
-                                ("Mother", 18.6, 4.4), ("Stand_C", 19.2, 5.4), ("Stand_A", 21.0, -8.0), ("Crouch", 6.6, 6.4)):
+    for kind, ahead, across in (("Mother", 7.4, -3.3), ("Stand_A", 8.3, -4.3), ("Child_A", 7.9, -2.5), ("Stand_E", 11.5, -6.6), ("Old", 12.4, -5.6), ("Stand_B", 13.5, -9.6),
+                                ("Stand_C", 8.8, 4.0), ("Child_C", 9.3, 3.2), ("Stand_F", 9.7, 5.2), ("Bowl_B", 13.2, 7.6), ("Stand_D", 14.3, 8.7), ("Walk_B", 17.5, -3.4),
+                                ("Mother", 18.6, 4.4), ("Old_B", 19.2, 5.4), ("Stand_A", 21.0, -8.0), ("Crouch", 6.6, 6.4)):
         x, y = ox + fx * ahead + fy * across, oy + fy * ahead - fx * across
         put(kind, x, y, 0.0, math.degrees(math.atan2(-y, -x)) + 90 + rnd.gauss(0, 9))
     return out

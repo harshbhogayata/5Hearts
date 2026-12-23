@@ -658,7 +658,6 @@ def plaza():
     annulus(mb, PLAZA_R, PLAZA_R + 1.6, -0.6, STONE)
     drop(mb, PLAZA_R + 1.6, APRON_Z, -0.6, STONE)
     annulus(mb, PLAZA_R + 1.6, APRON_R, APRON_Z, FLOOR)
-    annulus(mb, APRON_R, 2600, APRON_Z - 0.02, SHADE)
     drop(mb, DOOR_R + 0.12, -34, 0, DARK, inward=True)
     return mb
 

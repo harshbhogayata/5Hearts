@@ -70,8 +70,8 @@ def crew(seed=4):
             continue
         x, y, h = on_rim(a, r + rnd.uniform(-0.2, 0.7), z)
         inward = rnd.random() < 0.55
-        out.append(dict(mesh="SM_PE_" + rnd.choice(("Stand_A", "Stand_C", "Stand_B", "Walk")), x=x, y=y, z=h,
+        out.append(dict(mesh="SM_PE_" + rnd.choice(("Stand_A", "Stand_C", "Stand_B", "Stand_E", "Stand_F", "Stand_D", "Walk", "Walk_B")), x=x, y=y, z=h,
                         yaw=a + (-90 if inward else 90) + rnd.gauss(0, 25), scale=rnd.uniform(0.95, 1.04)))
     x, y, h = on_rim(PULPIT, r + 0.2, z + PULPIT_Z)
-    out.append(dict(mesh="SM_PE_Stand_A", x=x, y=y - 0.7, z=h + 0.12, yaw=0.0, scale=0.98))
+    out.append(dict(mesh="SM_PE_Woman", x=x, y=y - 0.7, z=h + 0.12, yaw=0.0, scale=0.98))
     return out

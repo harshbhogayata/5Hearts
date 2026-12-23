@@ -1,7 +1,10 @@
-"""The lived-in half of old Mahanagar: eight city houses with real rooms behind their windows, and the plaza's clutter.
+"""The lived-in half of old Mahanagar: ten city houses with real rooms behind their openings, and the plaza's clutter.
 
-The famine shows here (Docs/bible/character-look.md): everything is white city stone and plaster that nobody has had
-the strength to mend. Shutters hang open, awnings are patched, carts stand empty. Nothing ornate, nothing medieval.
+Every house is a small relation of the gates (owner, 23 December 2026: the first ones looked like a modern city). Its
+walls lean in and spread at the foot, stone ribs climb them and sweep on up a hollow-backed roof to a short flue, where
+the bird's warm air once came out. Openings are tall, narrow and few, or stand behind stone slats. No box blocks, no
+rows of windows, no balconies, no pipes. The famine shows in what nobody has had the strength to mend: cracked ribs,
+patched awnings, empty carts. Nothing ornate, nothing medieval, no round arches.
 
     python3 Scripts/blender/kits/city_kit.py --preview
     python3 Scripts/blender/kits/city_kit.py --export      # FBX in Renders/blender/city_kit/
@@ -20,11 +23,10 @@ from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from fh_common import OUT, reset_scene  # noqa: E402
-from machine_kit import bar, pipe, sag  # noqa: E402
+from machine_kit import bar, pipe  # noqa: E402
 from mahanagar_old_kit import (BRONZE, CLOTH, DARK, EDGE, FLOOR, GOLD, PLASTER, SHADE, STONE, WOOD, Mesh, preview_materials)  # noqa: E402
 
 DIR = os.path.join(OUT, "city_kit")
-FL = 3.4                                                    # one storey
 
 
 def wall(mb, at, L, z0, z1, holes, m, rnd, deep=0.42):
@@ -84,169 +86,212 @@ def awning(mb, at, u0, u1, z, out, rnd):
         pipe(mb, [(p[0], p[1], 0.0), (p[0], p[1], p[2] + 0.1)], 0.035, WOOD, 5)
 
 
-def window(mb, at, c, hw, lo, hi, rnd, rich):
-    lump(mb, at, c - hw - 0.14, c + hw + 0.14, 0.0, 0.14, lo - 0.13, lo, EDGE)              # sill
-    lump(mb, at, c - hw - 0.20, c + hw + 0.20, 0.0, 0.10, hi, hi + 0.24, STONE)              # lintel
-    k = rnd.random()
-    if k < 0.55:                                                                             # shutters, few of them straight
-        for s in (-1, 1):
-            if rnd.random() < 0.18:
-                continue
-            ang = rnd.choice((0.06, 0.2, 0.9, 1.35)) + rnd.uniform(-0.05, 0.15)
-            drop = 0.0 if rnd.random() < 0.8 else rnd.uniform(0.06, 0.2)
-            u0, w = c + s * hw, hw * 0.98
-            a, b = (u0, 0.06), (u0 - s * w * math.cos(ang + math.pi * 0) * 1.0, 0.06 + w * math.sin(ang))
-            if ang < 0.5:
-                b = (u0 + s * w * math.cos(ang), 0.05 + w * math.sin(ang))
-            for t0, t1 in ((0.0, 0.47), (0.53, 1.0)):
-                z0, z1 = lo + (hi - lo) * t0 + 0.02 - drop, lo + (hi - lo) * t1 - 0.02 - drop
-                q = [at(a[0], a[1], z0), at(b[0], b[1], z0 - drop * 0.4), at(b[0], b[1], z1 - drop * 0.4), at(a[0], a[1], z1)]
-                mb.quad(*q, WOOD)
-                mb.quad(*q[::-1], WOOD)
-    elif k < 0.68:                                                                           # boarded over
-        for t in (0.15, 0.42, 0.7):
-            z = lo + (hi - lo) * t
-            lump(mb, at, c - hw - 0.1, c + hw + 0.1, 0.02, 0.06, z + rnd.uniform(-0.05, 0.05), z + 0.2, WOOD)
-    elif k < 0.80:                                                                           # a cloth for a curtain
-        n = 5
-        for i in range(n):
-            a, b = c - hw + 2 * hw * i / n, c - hw + 2 * hw * (i + 1) / n
-            mb.quad(at(a, -0.12 + 0.05 * (i % 2), lo + 0.1 + rnd.uniform(0, 0.3)), at(b, -0.12 + 0.05 * ((i + 1) % 2), lo + 0.1 + rnd.uniform(0, 0.3)),
-                    at(b, -0.12 + 0.05 * ((i + 1) % 2), hi), at(a, -0.12 + 0.05 * (i % 2), hi), CLOTH)
+def slats(mb, at, c, hw, lo, hi):
+    """A screen of upright stone slats: once the glow of the warm rooms came out between them."""
+    n = max(2, int(2 * hw / 0.27))
+    for i in range(1, n):
+        u = c - hw + 2 * hw * i / n
+        lump(mb, at, u - 0.045, u + 0.045, -0.26, -0.10, lo, hi, STONE)
 
 
-def block(mb, x0, x1, y0, y1, floors, rnd, base, street=True, m=PLASTER):
-    """One mass of a house: four walls with rooms, a plinth, string courses and a parapet that has started to go."""
-    sides = ((lambda u, o, z: (x0 + u, y0 - o, z), x1 - x0), (lambda u, o, z: (x1 + o, y0 + u, z), y1 - y0),
-             (lambda u, o, z: (x1 - u, y1 + o, z), x1 - x0), (lambda u, o, z: (x0 - o, y1 - u, z), y1 - y0))
-    top = base + floors * FL
-    for si, (at, L) in enumerate(sides):
+def doorway(mb, at, c, hw, hi):
+    """A small gate: a flat lintel on two slim ribs that spread at the foot."""
+    for sx in (-1, 1):
+        prev = None
+        for k in range(8):
+            z = -0.4 + (hi + 0.55) * k / 7
+            f = max(0.0, 1 - max(z, 0) / (hi * 0.62)) ** 2.3
+            u, o = c + sx * (hw + 0.13 + 0.55 * f), 0.22 + 0.42 * f
+            cur = [at(u - 0.15, 0, z), at(u - 0.15, o, z), at(u + 0.15, o, z), at(u + 0.15, 0, z)]
+            if prev:
+                for q in range(3):
+                    mb.quad(prev[q], prev[q + 1], cur[q + 1], cur[q], STONE)
+            prev = cur
+    lump(mb, at, c - hw - 0.34, c + hw + 0.34, 0.0, 0.30, hi, hi + 0.34, STONE)
+
+
+def cell(mb, cx, cy, hx, hy, floors, rnd, roof="sweep", lean=0.07, n=12, rise=None, flue=None, m=PLASTER, open_=0.62, storey=3.3, doors=(0,), cracked=0.12):
+    """One room-stack of a house: a rounded plan, leaning walls between ribs, and a roof that sweeps up to its flue or
+    lies flat with a low vent in it. Returns the height of the eaves."""
+    H = floors * storey + 0.5
+    R = min(hx, hy)
+    rise = rise if rise is not None else R * rnd.uniform(0.34, 0.56)
+    pw = lambda c, h: h * math.copysign(abs(c) ** (2 / 4.6), c)  # noqa: E731
+    P = [(pw(math.cos(t), hx), pw(math.sin(t), hy)) for t in (-math.pi / 2 + (i - 0.5) * 2 * math.pi / n for i in range(n))]
+    k = lambda z: 1 - lean * max(0.0, z) / H  # noqa: E731
+    for i in range(n):
+        A, B = P[i], P[(i + 1) % n]
+        L = math.dist(A, B)
+        nx, ny = (B[1] - A[1]) / L, -(B[0] - A[0]) / L
+
+        def at(u, o, z, A=A, B=B, L=L, nx=nx, ny=ny):
+            t, q = u / L, k(z)
+            return (cx + (A[0] + (B[0] - A[0]) * t) * q + nx * o, cy + (A[1] + (B[1] - A[1]) * t) * q + ny * o, z)
+
         for f in range(floors):
-            z = base + f * FL
-            n = max(1, int(L / rnd.uniform(2.5, 3.3)))
-            holes, kinds = [], []
-            for i in range(n):
-                c = (i + 0.5) * L / n + rnd.uniform(-0.25, 0.25)
-                if rnd.random() < 0.20 or c < 0.9 or c > L - 0.9:
-                    continue
-                if f == 0 and base == 0:
-                    if rnd.random() < (0.45 if si == 0 else 0.15):
-                        holes.append((c, rnd.uniform(0.55, 0.75) if rnd.random() < 0.7 else min(1.15, L / n * 0.38), 0.12, rnd.uniform(2.3, 2.7)))
-                        kinds.append("door")
-                        continue
-                    if rnd.random() < 0.45:
-                        continue
-                hw, lo = rnd.choice((0.38, 0.45, 0.55)), rnd.choice((0.85, 0.95, 1.05))
-                holes.append((c, hw, z + lo, z + lo + rnd.choice((1.35, 1.6, 1.75))))
-                kinds.append("window")
-            z0 = z if (f or base) else -2.0
-            wall(mb, at, L, z0, z + FL, holes, m, rnd)
-            for (c, hw, lo, hi), kind in zip(holes, kinds):
-                if kind == "window":
-                    window(mb, at, c, hw, lo, hi, rnd, f)
-                    if f and rnd.random() < 0.10:                                            # a small balcony
-                        lump(mb, at, c - hw - 0.55, c + hw + 0.55, 0.0, 1.05, lo - 0.98, lo - 0.82, STONE)
-                        for u in (c - hw - 0.5, c + hw + 0.5):
-                            lump(mb, at, u - 0.06, u + 0.06, 0.0, 1.0, lo - 0.82, lo + 0.12, STONE)
-                        lump(mb, at, c - hw - 0.55, c + hw + 0.55, 0.95, 1.05, lo - 0.82, lo + 0.12, STONE)
-                else:
-                    lump(mb, at, c - hw - 0.24, c + hw + 0.24, 0.0, 0.16, hi, hi + 0.36, STONE)
-                    for s in (-1, 1):
-                        u = c + s * (hw + 0.13)
-                        lump(mb, at, u - 0.12, u + 0.12, 0.0, 0.12, 0.0, hi, STONE)
-                    for q in range(2):
-                        lump(mb, at, c - hw - 0.3, c + hw + 0.3, 0.0, 0.7 - 0.32 * q, -0.2 + 0.0 * q, 0.02 + 0.10 * q, STONE)
-                    if hw > 0.9 or rnd.random() < 0.25:
-                        awning(mb, at, c - hw - 0.7, c + hw + 0.7, hi + 0.75, rnd.uniform(1.5, 2.2), rnd)
-                    elif rnd.random() < 0.7:
-                        lump(mb, at, c - hw, c + hw, -0.30, -0.24, 0.12, hi, WOOD)
-        if base == 0:                                                                        # plinth
-            lump(mb, at, -0.12, L + 0.12, 0.0, 0.12, -2.0, 0.55, STONE)
-        for f in range(1, floors):
-            if rnd.random() < 0.55:
-                lump(mb, at, -0.06, L + 0.06, 0.0, 0.07, base + f * FL - 0.1, base + f * FL + 0.08, EDGE)
-        # parapet, bitten away in places
-        lump(mb, at, -0.16, L + 0.16, 0.0, 0.18, top - 0.05, top + 0.14, EDGE)
-        u = 0.0
-        while u < L:
-            w = min(L - u, rnd.uniform(0.7, 1.9))
-            h = 1.0 if rnd.random() < 0.8 else rnd.uniform(0.25, 0.8)
-            lump(mb, at, u, u + w, -0.26, 0.0, top + 0.14, top + 0.14 + h, m)
-            lump(mb, at, u - 0.02, u + w + 0.02, -0.30, 0.04, top + 0.14 + h, top + 0.22 + h, EDGE)
-            u += w
-        if rnd.random() < 0.6:                                                               # a rainwater pipe
-            u = rnd.choice((0.35, L - 0.35))
-            pipe(mb, [at(u, 0.14, top - 0.1), at(u, 0.14, base + 0.2 if base else 0.2)], 0.07, BRONZE, 6)
-    mb.quad((x0, y0, top + 0.1), (x1, y0, top + 0.1), (x1, y1, top + 0.1), (x0, y1, top + 0.1), FLOOR)
-    return top
+            z0, z1 = f * storey, (f + 1) * storey + (0.5 if f == floors - 1 else 0)
+            holes, kinds, c = [], [], L / 2 + rnd.uniform(-0.08, 0.08) * L
+            if f == 0 and (i in doors or rnd.random() < 0.06) and L > 1.9:
+                holes.append((L / 2, 0.55, 0.10, 2.35))
+                kinds.append("door")
+            elif L > 1.5 and rnd.random() < open_ * (0.55 if f == 0 else 1.0):
+                q = rnd.random()
+                if q < 0.30 and L > 2.6:                                     # a screened opening
+                    lo = z0 + rnd.uniform(0.7, 1.1)
+                    holes.append((c, min(0.85, L * 0.27), lo, lo + rnd.uniform(1.3, 1.7)))
+                    kinds.append("screen")
+                else:                                                         # one tall slit, or two, or three stepping up
+                    many = 1 if L < 2.6 else rnd.choice((1, 1, 2, 2, 3))
+                    lo, h, step = z0 + rnd.uniform(0.45, 0.8), rnd.uniform(1.7, 2.15), rnd.choice((0, 0, 0.22, -0.22))
+                    for j in range(many):
+                        o = (j - (many - 1) / 2)
+                        holes.append((c + o * 0.80, 0.19, lo + o * step, lo + o * step + h))
+                        kinds.append("slit")
+            wall(mb, at, L, z0 if f else -2.0, z1, holes, m, rnd, 0.55)
+            for (c_, hw, lo, hi), kind in zip(holes, kinds):
+                if kind == "door":
+                    doorway(mb, at, c_, hw, hi)
+                elif kind == "screen":
+                    slats(mb, at, c_, hw, lo, hi)
+                    lump(mb, at, c_ - hw - 0.2, c_ + hw + 0.2, 0.0, 0.14, hi, hi + 0.26, STONE)
+                    lump(mb, at, c_ - hw - 0.12, c_ + hw + 0.12, 0.0, 0.16, lo - 0.14, lo, STONE)
+    # the roof
+    rf = 0.19 + 0.42 / R
+    fl = flue if flue is not None else rnd.uniform(0.5, 1.7)
+    scale = lambda q: 1 - q * (1 - rf)  # noqa: E731
+    top = lambda q: H + 0.32 + rise * q ** 2.3  # noqa: E731
+    ring = lambda sc, z: [(cx + x * sc, cy + y * sc, z) for x, y in P]  # noqa: E731
+    e = k(H)
 
+    def band(a, b, mat):
+        for i in range(n):
+            j = (i + 1) % n
+            mb.quad(a[i], a[j], b[j], b[i], mat)
 
-def roof_life(mb, x0, x1, y0, y1, z, rnd, hut=True):
-    z += 0.1
-    w, d = x1 - x0, y1 - y0
-    if hut and w > 6 and d > 6:
-        cx, cy = rnd.uniform(x0 + 2.2, x1 - 2.2), rnd.uniform(y0 + 2.4, y1 - 2.2)
-        at = lambda u, o, zz: (cx - 1.5 + u, cy - 1.4 - o, z + zz)  # noqa: E731
-        wall(mb, at, 3.0, 0, 2.6, [(1.2, 0.5, 0.05, 2.1)], PLASTER, rnd, 0.25)
-        mb.box(cx - 1.5, cx + 1.5, cy - 1.1, cy + 1.5, z, z + 2.6, PLASTER)
-        mb.box(cx - 1.7, cx + 1.7, cy - 1.65, cy + 1.7, z + 2.6, z + 2.8, EDGE)
-    for _ in range(rnd.randint(1, 3)):                                                       # water jars and tanks, long dry
-        x, y = rnd.uniform(x0 + 0.9, x1 - 0.9), rnd.uniform(y0 + 0.9, y1 - 0.9)
-        r, h = rnd.uniform(0.35, 0.75), rnd.uniform(0.7, 1.5)
-        n = 12
-        prof = [(r * 0.7, 0), (r, h * 0.35), (r * 0.95, h * 0.75), (r * 0.6, h), (r * 0.62, h + 0.06), (0.02, h + 0.04)]
-        for (ra, za), (rb, zb) in zip(prof, prof[1:]):
-            for i in range(n):
-                u, v = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
-                mb.quad((x + ra * math.cos(u), y + ra * math.sin(u), z + za), (x + ra * math.cos(v), y + ra * math.sin(v), z + za),
-                        (x + rb * math.cos(v), y + rb * math.sin(v), z + zb), (x + rb * math.cos(u), y + rb * math.sin(u), z + zb), STONE)
-    if rnd.random() < 0.75 and w > 5:                                                        # a washing line with not much on it
-        y = rnd.uniform(y0 + 1, y1 - 1)
-        a, b = (x0 + 0.6, y, z), (x1 - 0.6, y, z)
-        for p in (a, b):
-            pipe(mb, [p, (p[0], p[1], z + 2.3)], 0.035, WOOD, 5)
-        line = sag((a[0], a[1], z + 2.2), (b[0], b[1], z + 2.2), 0.18, 12)
-        pipe(mb, line, 0.012, WOOD, 3)
-        for i in range(1, 11):
-            if rnd.random() < 0.5:
-                p, q = line[i], line[i + 1]
-                h = rnd.uniform(0.5, 1.2)
-                f = p.lerp(q, 0.12), p.lerp(q, 0.88)
-                sw = rnd.uniform(-0.12, 0.12)
-                c = [(f[0].x, f[0].y + sw, f[0].z - h), (f[1].x, f[1].y + sw, f[1].z - h * rnd.uniform(0.85, 1)), tuple(f[1]), tuple(f[0])]
-                mb.quad(*c, CLOTH)
-                mb.quad(*c[::-1], CLOTH)
-
-
-def house(seed, tall=1.0):
-    rnd = random.Random(seed)
-    mb = Mesh()
-    w, d, f = rnd.uniform(10, 17), rnd.uniform(9, 14), max(2, int(round(rnd.uniform(2, 4) * tall)))
-    x0, x1, y0, y1 = -w / 2, w / 2, -d / 2, d / 2
-    top = block(mb, x0, x1, y0, y1, f, rnd, 0.0)
-    if rnd.random() < 0.75 and w > 9:                                                        # an upper storey added later
-        s = rnd.choice((0, 1))
-        a, b = (x0 + 0.3, x0 + w * rnd.uniform(0.45, 0.65)) if s else (x1 - w * rnd.uniform(0.45, 0.65), x1 - 0.3)
-        g = rnd.randint(1, 2 if tall < 1.3 else 3)
-        t2 = block(mb, a, b, y0 + rnd.uniform(0.3, 2.0), y1 - 0.3, g, rnd, top + 0.1)
-        roof_life(mb, a, b, y0 + 2, y1 - 0.3, t2, rnd, False)
-        if s:
-            roof_life(mb, b + 0.2, x1, y0, y1, top, rnd, False)
-        else:
-            roof_life(mb, x0, a - 0.2, y0, y1, top, rnd, False)
+    lip = 1 + 0.34 / R
+    band(ring(e, H - 0.02), ring(e * lip, H + 0.10), STONE)
+    band(ring(e * lip, H + 0.10), ring(e * lip, H + 0.32), EDGE)
+    steps = 7
+    if roof == "sweep":
+        prev = ring(e * lip, H + 0.32)
+        for q in range(1, steps + 1):
+            cur = ring(e * scale(q / steps), top(q / steps))
+            band(prev, cur, m)
+            prev = cur
+        z = top(1)
+        a, b = ring(e * rf, z), ring(e * rf * 0.86, z + fl)
+        band(a, b, m)
+        band(b, ring(e * rf * 1.12, z + fl + 0.04), EDGE)
+        band(ring(e * rf * 1.12, z + fl + 0.04), ring(e * rf * 1.12, z + fl + 0.30), EDGE)
+        band(ring(e * rf * 1.12, z + fl + 0.30), ring(e * rf * 0.72, z + fl + 0.30), EDGE)
+        mb.poly(ring(e * rf * 0.72, z + fl + 0.12), DARK)
     else:
-        roof_life(mb, x0, x1, y0, y1, top, rnd)
-    if rnd.random() < 0.8:                                                                   # a lower wing beside it
-        s = rnd.choice((-1, 1))
-        ww, dd = rnd.uniform(5, 9), rnd.uniform(6, d)
-        a, b = (x1 - 0.02, x1 + ww) if s > 0 else (x0 - ww, x0 + 0.02)
-        y = rnd.uniform(y0, y1 - dd) if d > dd else y0
-        t3 = block(mb, a, b, y, y + dd, max(1, f - rnd.randint(1, 2)), rnd, 0.0)
-        roof_life(mb, a, b, y, y + dd, t3, rnd, False)
-    if rnd.random() < 0.6:                                                                   # an outside stair up the back
-        n = 18
-        for k in range(n):
-            mb.box(x0 + 0.5 + 0.3 * k, x0 + 0.8 + 0.3 * k + 0.02, y1, y1 + 1.15, -0.2, 0.19 * (k + 1), STONE)
+        band(ring(e * lip, H + 0.32), ring(e * lip * 0.93, H + 0.95), m)                # the edge leans in, like the walls
+        band(ring(e * lip * 0.93, H + 0.95), ring(e * lip * 0.93 - 0.35 / R, H + 0.95), EDGE)
+        band(ring(e * lip * 0.93 - 0.35 / R, H + 0.95), ring(e * lip * 0.93 - 0.37 / R, H + 0.2), m)
+        mb.poly(ring(e * lip * 0.93 - 0.37 / R, H + 0.2), FLOOR)
+        vx, vy, r0 = cx + rnd.uniform(-0.25, 0.25) * hx, cy + rnd.uniform(-0.1, 0.3) * hy, min(1.7, R * 0.3)
+        prev = None                                                           # the vent, a tiny riser
+        for r, z in ((r0 * 1.5, 0.2), (r0 * 0.95, 0.55), (r0 * 0.62, 1.2), (r0 * 0.45, 2.1), (r0 * 0.40, 2.9)):
+            cur = [(vx + r * math.cos(2 * math.pi * i / 8), vy + r * math.sin(2 * math.pi * i / 8), H + z) for i in range(8)]
+            if prev:
+                for i in range(8):
+                    mb.quad(prev[i], prev[(i + 1) % 8], cur[(i + 1) % 8], cur[i], m)
+            prev = cur
+        mb.poly(prev, DARK)
+        for _ in range(rnd.randint(0, 2)):                                     # water jars, long dry
+            jar(mb, cx + rnd.uniform(-0.55, 0.55) * hx, cy - rnd.uniform(0.2, 0.55) * hy, H + 0.2, rnd)
+    # the ribs: up the wall, and on over the roof
+    for i, (x, y) in enumerate(P):
+        d = math.hypot(x, y)
+        ux, uy = x / d, y / d
+        w0 = rnd.uniform(0.17, 0.24)
+        path = []
+        for j in range(12):
+            z = -2.0 + (H + 2.3) * j / 11
+            g = max(0.0, 1 - max(z, 0) / min(6.5, H * 0.72)) ** 2.6
+            path.append((d * k(z) - 0.12, d * k(z) + 0.24 + min(1.5, R * 0.25) * g, z, w0 + 0.12 * g))
+        if roof == "sweep":
+            stop = steps if rnd.random() > cracked else rnd.randint(1, 4)      # some have lost their upper half
+            path += [(d * e * scale(q / steps) * (1.0 if q else lip) - 0.05, d * e * scale(q / steps) + 0.30, top(q / steps) + (0.24 if q else 0.1), w0 * (1 - 0.35 * q / steps)) for q in range(1, stop + 1)]
+            if stop == steps:
+                path.append((d * e * rf * 0.9, d * e * rf + 0.22, top(1) + fl * rnd.uniform(0.75, 1.25), w0 * 0.6))
+        else:
+            path.append((d * e * lip * 0.95, d * e * lip + 0.16, H + 0.30, w0))
+        prev = None
+        for r0, r1, z, w in path:
+            cur = [(cx + ux * r + -uy * s, cy + uy * r + ux * s, z) for r, s in ((r0, -w), (r1, -w), (r1, w), (r0, w))]
+            if prev:
+                for q in range(3):
+                    mb.quad(prev[q], prev[q + 1], cur[q + 1], cur[q], STONE)
+            prev = cur
+        mb.quad(*prev, EDGE)
+    return H
+
+
+def jar(mb, x, y, z, rnd):
+    r, h, n = rnd.uniform(0.35, 0.6), rnd.uniform(0.7, 1.2), 10
+    prof = [(r * 0.7, 0), (r, h * 0.35), (r * 0.95, h * 0.75), (r * 0.6, h), (r * 0.62, h + 0.06), (0.02, h + 0.04)]
+    for (ra, za), (rb, zb) in zip(prof, prof[1:]):
+        for i in range(n):
+            u, v = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
+            mb.quad((x + ra * math.cos(u), y + ra * math.sin(u), z + za), (x + ra * math.cos(v), y + ra * math.sin(v), z + za),
+                    (x + rb * math.cos(v), y + rb * math.sin(v), z + zb), (x + rb * math.cos(u), y + rb * math.sin(u), z + zb), STONE)
+
+
+def yard(mb, x0, x1, y0, y1, h, rnd):
+    """A low leaning wall round a yard, with a gap to walk in by."""
+    pts = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    for i in range(4):
+        (ax, ay), (bx, by) = pts[i], pts[(i + 1) % 4]
+        L = math.dist((ax, ay), (bx, by))
+        ux, uy = (bx - ax) / L, (by - ay) / L
+        at = lambda u, o, z: (ax + ux * u + uy * o, ay + uy * u - ux * o, z)  # noqa: E731, B023
+        u = 0.0
+        while u < L - 0.1:
+            w = min(L - u, rnd.uniform(1.6, 3.2))
+            if not (i == 0 and u < L / 2 < u + w):
+                lump(mb, at, u, u + w, -0.38, 0.0, -1.5, h * (1 if rnd.random() < 0.85 else rnd.uniform(0.3, 0.8)), PLASTER)
+            u += w
+
+
+def house(kind):
+    """The ten houses. The street is toward -Y."""
+    rnd = random.Random("old city " + kind)
+    mb = Mesh()
+    if kind == "A":                                                            # a family house with one good roof, and a yard
+        cell(mb, 2.2, 0, 6.3, 5.6, 2, rnd, n=12)
+        cell(mb, -6.6, 0.8, 3.4, 4.4, 1, rnd, "flat", n=8)
+        awning(mb, lambda u, o, z: (-9.4 + u, -3.8 - o, z), 0, 4.0, 2.5, 1.7, rnd)
+    elif kind == "B":                                                          # two roofs of different height, grown together
+        cell(mb, -3.6, 0.3, 5.5, 5.9, 3, rnd, n=12)
+        cell(mb, 5.6, -0.2, 4.7, 5.2, 2, rnd, n=10)
+    elif kind == "C":                                                          # one long low roof with a walled yard beside it
+        cell(mb, -2.4, 0, 6.6, 5.2, 1, rnd, n=12, rise=2.7, flue=1.4)
+        yard(mb, 4.4, 9.4, -4.8, 4.8, 2.1, rnd)
+        jar(mb, 7.4, 2.6, 0, rnd)
+    elif kind == "D":                                                          # tall and narrow
+        cell(mb, 0.6, 0, 5.2, 4.9, 4, rnd, n=10, lean=0.15, rise=3.0, flue=1.8)
+        cell(mb, -7.0, 0.4, 3.0, 3.8, 1, rnd, n=8)
+        cell(mb, 7.6, 0.3, 2.6, 3.7, 2, rnd, "flat", n=8)
+    elif kind == "E":                                                          # a long house with two flues
+        cell(mb, -5.9, 0, 5.9, 6.0, 2, rnd, n=12)
+        cell(mb, 5.6, 0.2, 6.2, 5.8, 2, rnd, n=12, rise=2.4)
+        cell(mb, -0.2, -3.8, 2.4, 2.2, 1, rnd, "flat", n=8)
+    elif kind == "F":                                                          # three stacks climbing
+        cell(mb, -5.8, 0.4, 4.9, 5.6, 4, rnd, n=12, lean=0.10)
+        cell(mb, 2.0, 0.2, 4.3, 5.4, 3, rnd, n=10)
+        cell(mb, 8.2, -0.2, 3.1, 4.8, 1, rnd, "flat", n=8)
+    elif kind == "G":                                                          # the smallest: one room above another
+        cell(mb, 0, 0, 5.2, 5.2, 2, rnd, n=10, rise=2.3)
+    elif kind == "I":                                                          # squeezed in between, so it could only go up
+        cell(mb, 0, 0, 3.9, 4.2, 4, rnd, n=8, lean=0.16, rise=2.0, flue=1.2)
+    elif kind == "J":                                                          # one flat-roofed room with cloth over the door
+        cell(mb, 0, 0.3, 4.9, 4.3, 1, rnd, "flat", n=10)
+        awning(mb, lambda u, o, z: (-2.6 + u, -4.2 - o, z), 0, 5.2, 2.7, 1.9, rnd)
+    else:                                                                      # H: a broad terrace house, people once slept on its roof
+        cell(mb, -1.9, 0, 7.4, 6.0, 3, rnd, "flat", n=14, lean=0.09)
+        cell(mb, 7.6, 0.6, 3.6, 4.6, 2, rnd, n=8)
     return mb
 
 
@@ -459,19 +504,17 @@ class Parapet:
         return o
 
 
-PIECES = {**{f"SM_CI_House_{c}": (lambda k=i: house(200 + 7 * k, (1, 1, 0.8, 1.25, 1, 1.6, 0.8, 1.35)[k])) for i, c in enumerate("ABCDEFGH")},
+PIECES = {**{f"SM_CI_House_{c}": (lambda c=c: house(c)) for c in "ABCDEFGHIJ"},
           "SM_CI_Cart": cart, "SM_CI_Rubble_A": lambda: rubble(1), "SM_CI_Rubble_B": lambda: rubble(2, 2.6, 60), "SM_CI_Rubble_C": lambda: rubble(3, 0.9, 20),
           "SM_CI_Baskets": baskets, "SM_CI_Trough": trough, "SM_CI_LampPost": lamp_post, "SM_CI_Shelter": shelter,
           "SM_CI_Parapet": Parapet}
 
 
-def main():
-    os.makedirs(DIR, exist_ok=True)
-    reset_scene()
-    mats = preview_materials()
-    mats.append(bpy.data.materials.new("M_MO_LimestonePlain"))
+def finish_and_export(pieces, mats, folder, export):
+    """Build every piece, cut it into triangles, and write one FBX each."""
+    os.makedirs(folder, exist_ok=True)
     objs = {}
-    for n, fn in PIECES.items():
+    for n, fn in pieces.items():
         o = fn().build(n, mats, 0)
         o.modifiers.clear()
         bm = bmesh.new()
@@ -482,39 +525,48 @@ def main():
         print(f"{n}: {len(bm.faces)} triangles, size {tuple(round(v, 1) for v in o.dimensions)}")
         bm.free()
         objs[n] = o
-    if "--export" in sys.argv:
+    if export:
         for o in objs.values():
             bpy.ops.object.select_all(action="DESELECT")
             o.select_set(True)
             bpy.context.view_layer.objects.active = o
-            bpy.ops.export_scene.fbx(filepath=os.path.join(DIR, o.name + ".fbx"), use_selection=True, mesh_smooth_type="FACE", add_leaf_bones=False, bake_anim=False)
-        print("exported to", DIR)
+            bpy.ops.export_scene.fbx(filepath=os.path.join(folder, o.name + ".fbx"), use_selection=True, mesh_smooth_type="FACE", add_leaf_bones=False, bake_anim=False)
+        print("exported to", folder)
+    return objs
+
+
+def preview_row(folder, eye, look, mm, size=(1400, 700)):
+    sc = bpy.context.scene
+    bpy.ops.mesh.primitive_plane_add(size=900)
+    w = bpy.data.worlds.new("w")
+    sc.world = w
+    w.use_nodes = True
+    w.node_tree.nodes["Background"].inputs[0].default_value = (0.42, 0.40, 0.44, 1)
+    L = bpy.data.lights.new("s", "SUN")
+    L.energy, L.angle, L.color = 2.2, 0.15, (1, 0.78, 0.66)
+    lo = bpy.data.objects.new("s", L)
+    lo.rotation_euler = (1.0, 0, -0.9)
+    sc.collection.objects.link(lo)
+    cam = bpy.data.objects.new("c", bpy.data.cameras.new("c"))
+    cam.location, cam.data.lens, cam.data.clip_end = eye, mm, 3000
+    cam.rotation_euler = (Vector(look) - cam.location).to_track_quat("-Z", "Y").to_euler()
+    sc.collection.objects.link(cam)
+    sc.camera = cam
+    sc.render.engine, sc.cycles.samples, sc.cycles.use_denoising = "CYCLES", 20, True
+    sc.render.resolution_x, sc.render.resolution_y = size
+    sc.render.filepath = os.path.join(folder, "preview.png")
+    bpy.ops.render.render(write_still=True)
+
+
+def main():
+    reset_scene()
+    mats = preview_materials()
+    mats.append(bpy.data.materials.new("M_MO_LimestonePlain"))
+    objs = finish_and_export(PIECES, mats, DIR, "--export" in sys.argv)
     if "--preview" in sys.argv:
         for i, (n, o) in enumerate(objs.items()):
-            if "House" in n:
-                o.location = (-54 + 31 * (i % 4), 34 * (i // 4), 0)
-            else:
-                o.location = (-19 + 5.2 * (i - 8), -19, 0)
-        sc = bpy.context.scene
-        bpy.ops.mesh.primitive_plane_add(size=400)
-        w = bpy.data.worlds.new("w")
-        sc.world = w
-        w.use_nodes = True
-        w.node_tree.nodes["Background"].inputs[0].default_value = (0.42, 0.40, 0.44, 1)
-        L = bpy.data.lights.new("s", "SUN")
-        L.energy, L.angle, L.color = 2.2, 0.15, (1, 0.78, 0.66)
-        lo = bpy.data.objects.new("s", L)
-        lo.rotation_euler = (1.0, 0, -0.9)
-        sc.collection.objects.link(lo)
-        cam = bpy.data.objects.new("c", bpy.data.cameras.new("c"))
-        cam.location, cam.data.lens = (0, -62, 19), 30
-        cam.rotation_euler = (Vector((-4, 6, 5)) - cam.location).to_track_quat("-Z", "Y").to_euler()
-        sc.collection.objects.link(cam)
-        sc.camera = cam
-        sc.render.engine, sc.cycles.samples, sc.cycles.use_denoising = "CYCLES", 20, True
-        sc.render.resolution_x, sc.render.resolution_y = 1400, 700
-        sc.render.filepath = os.path.join(DIR, "preview.png")
-        bpy.ops.render.render(write_still=True)
+            o.location = (-54 + 27 * (i % 5), 34 * (i // 5), 0) if "House" in n else (-19 + 5.2 * (i - 10), -19, 0)
+        preview_row(DIR, (0, -66, 24), (-4, 8, 5), 30)
 
 
 if __name__ == "__main__":

@@ -10,6 +10,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import machine_layout as ml  # noqa: E402
+import outer_city as oc  # noqa: E402
 import prologue_layout as pl  # noqa: E402
 
 NEEDLE = {"risen": ml.NEEDLE_UP, "strike": ml.NEEDLE_DOWN}
@@ -81,6 +82,11 @@ def shots():
     add("Cam_A2", "strike", (68, 74), (0, -172, 50), (0, 6, 27), (0, -164, 47), (0, 6, 27), 24.0, "The needle drives into the stone")
     add("Cam_Strike", "strike", (68, 74), (31, -96, 1.7), (-3, 0, 25), (30, -92, 1.7), (-3, 0, 25), 22.0, "The same moment from the crowd's height")
     add("Cam_Ground", "sealed", None, (30, -118, 1.7), (-6, 210, 52), (30, -118, 1.7), (-6, 210, 52), 24.0, "A test view from standing height")
+    add("Cam_City", "sealed", None, (-60, -190, 118), (-520, -900, -10), (-60, -190, 118), (-520, -900, -10), 26.0, "A test view of the outer city: the dry river, the bridges and the hungry districts")
+    w = min((w for w in oc.wards() if w["mid"] == "Riser_A" and w["ring"] == 1), key=lambda w: w["y"])
+    q = math.radians(w["yaw"] + 22.5 + 45 * 3)
+    sx, sy = w["x"] + (w["open"] + 1.0) * math.cos(q), w["y"] + (w["open"] + 1.0) * math.sin(q)
+    add("Cam_Street", "sealed", None, (sx, sy, oc.ground(sx, sy) + 1.7), (w["x"] - 6, w["y"] - 6, oc.ground(sx, sy) + 17), (sx, sy, oc.ground(sx, sy) + 1.7), (w["x"], w["y"], oc.ground(sx, sy) + 17), 20.0, "A test view from a square in the outer city")
     add("Cam_Gate", "sealed", None, (44, 96, 12), (0, 236, 66), (44, 96, 12), (0, 236, 66), 28.0, "A test view of the king's gate")
     return S
 
