@@ -13,4 +13,7 @@ timeout "${FH_TIMEOUT:-2400}" "${UE_ROOT}/Engine/Binaries/Linux/UnrealEditor" "$
   -stdout -FullStdOutLogOutput > "${HOME}/render-opening.log" 2>&1
 echo "ended with code $?, $(ls "${OUT}" | wc -l) frames"
 grep -E 'LogMovieRenderPipeline: (Error|Warning)|Fatal|DEVICE_LOST' "${HOME}/render-opening.log" | cut -c1-200 | tail -5
-[ -n "$(ls -A "${OUT}")" ] && ffmpeg -v error -y -framerate 24 -pattern_type glob -i "${OUT}/*.jpeg" -c:v libx264 -crf 21 -pix_fmt yuv420p -movflags +faststart "${HOME}/opening.mp4" && ls -la "${HOME}/opening.mp4"
+PY="${HOME}/workspace/blender-env/bin/python"
+"${PY}" "${HERE}/Scripts/opening_sound.py" "${HOME}/opening.wav"
+[ -n "$(ls -A "${OUT}")" ] && ffmpeg -v error -y -framerate 24 -pattern_type glob -i "${OUT}/*.jpeg" -i "${HOME}/opening.wav" -c:v libx264 -crf 21 -pix_fmt yuv420p \
+  -c:a aac -b:a 160k -shortest -movflags +faststart "${HOME}/opening.mp4" && ls -la "${HOME}/opening.mp4"
