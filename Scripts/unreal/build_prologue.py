@@ -240,7 +240,7 @@ float4 M1 = Texture2DSampleGrad(M, MSampler, fuv, dx * 5.3 / SCALE, dy * 5.3 / S
 C0.rgb = lerp(mean, C0.rgb, calm) * lerp(1.0, C1.rgb / max(mean, 0.05), 0.55 * close);
 float knock = saturate(g3.b * 1.5 - 0.62) * 0.065;                                  // corners knocked off here and there
 float gap = (1.0 - M0.a) * 0.012;
-float joint = 1.0 - (1.0 - smoothstep(0.003, max(0.015, px * 0.9), e - gap)) * BLOCKS * saturate(0.020 / max(px, 0.001)) * lerp(0.55, 1.0, near);
+float joint = 1.0 - (1.0 - smoothstep(0.003, max(0.015, px * 0.9), e - gap)) * BLOCKS * saturate(0.045 / max(px, 0.001)) * lerp(0.55, 1.0, near);
 float broken = (1.0 - smoothstep(-0.012, 0.010, e - knock - gap)) * near * BLOCKS * step(0.004, knock);
 float3 col = C0.rgb;
 col *= lerp(1.0, lerp(0.80, 1.13, id3), lerp(0.22, 1.0, near) * BLOCKS);                // from far off, blocks melt into one wall
@@ -658,7 +658,7 @@ def build_machine(sm, spawn, many):
         c = a.get_component_by_class(unreal.PointLightComponent)
         c.set_mobility(unreal.ComponentMobility.MOVABLE)
         for k, v in dict(intensity_units=unreal.LightUnits.CANDELAS, intensity=cd, light_color=unreal.Color(r=214, g=232, b=255),
-                         attenuation_radius=radius, source_radius=src, soft_source_radius=src, volumetric_scattering_intensity=1.6).items():
+                         attenuation_radius=radius, source_radius=src, soft_source_radius=src, volumetric_scattering_intensity=0.35).items():
             c.set_editor_property(k, v)
 
 
@@ -769,7 +769,7 @@ def build_level(sm):
     fog = spawn(unreal.ExponentialHeightFog, z=-1, label="Haze")
     f = fog.get_component_by_class(unreal.ExponentialHeightFogComponent)
     for k, v in dict(fog_density=0.0048, fog_height_falloff=0.035, start_distance=16000.0, fog_cutoff_distance=2000000.0, fog_max_opacity=0.86,
-                     enable_volumetric_fog=True, volumetric_fog_distance=42000.0, volumetric_fog_extinction_scale=1.0,
+                     enable_volumetric_fog=True, volumetric_fog_distance=42000.0, volumetric_fog_extinction_scale=0.55,
                      volumetric_fog_scattering_distribution=0.35).items():
         try:
             f.set_editor_property(k, v)
@@ -777,7 +777,7 @@ def build_level(sm):
             log("fog setting skipped", k, str(e)[:80])
     try:                                         # a second, even haze, so the far city fades into the sky instead of ending in a line
         far = f.get_editor_property("second_fog_data")
-        for k, v in dict(fog_density=0.0075, fog_height_falloff=0.002, fog_height_offset=0.0).items():
+        for k, v in dict(fog_density=0.0045, fog_height_falloff=0.002, fog_height_offset=0.0).items():
             far.set_editor_property(k, v)
         f.set_editor_property("second_fog_data", far)
     except Exception as e:  # noqa: BLE001
