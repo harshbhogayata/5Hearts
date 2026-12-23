@@ -69,7 +69,7 @@ class Head:
         s = np.stack([x, p[..., 1], p[..., 2]], -1)
         man = 0.0 if f or kid else 1.0
         old = np.clip((w["age"] - 45) / 30, 0, 1)
-        d = ell(s, (0, 0.018, 0.036), (0.0735 + 0.002 * kid, 0.094, 0.082))
+        d = ell(s, (0, 0.0145, 0.033), (0.0725 + 0.002 * kid, 0.0895, 0.0795))
         d = add(d, ell(s, (0, -0.030, -0.022), (0.0585, 0.0590, 0.084 - 0.010 * kid)), 0.022)
         jz = -0.074 if not kid else -0.064
         d = add(d, ell(s, (0, -0.038, jz), ((0.0485 + 0.0075 * man) * w["jaw"], 0.047, 0.035)), 0.020)
@@ -128,7 +128,7 @@ class Head:
         inside = np.clip((p[:, 2] - edge) / 0.013, -1, 1)
         if style == "bald":                                             # a fringe round the back and sides only
             inside = np.minimum(inside, np.clip((0.074 - p[:, 2] + 0.02 * (a > 140)) / 0.012, -1, 1))
-        thick = {"crop": .0050, "short": .0100, "shaggy": .0165, "receding": .0065, "bald": .0055, "tied": .0085, "bob": .0140, "curls": .0190}[style]
+        thick = {"crop": .0035, "short": .0070, "shaggy": .0155, "receding": .0050, "bald": .0050, "tied": .0065, "bob": .0140, "curls": .0190}[style]
         ph = np.arctan2(p[:, 0], p[:, 1] - 0.02)
         lock = np.sin(ph * 34 + 3 * np.sin(p[:, 2] * 60)) * 0.5 + np.sin(ph * 61 + 5 * n(60)) * 0.3
         t = thick * (0.80 + 0.42 * n(70, 1.0)) + lock * (0.0011 + thick * 0.10) + 0.0030 * (n(120, rnd.uniform(0, 6)) - 0.5)

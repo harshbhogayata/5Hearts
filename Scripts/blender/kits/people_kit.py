@@ -222,7 +222,7 @@ def creases(me, Js, seed, clean=False):
 def dress(b, J, sc, p, who, rnd):
     """Head, neck, collar, hands and boots: everything of the person that isn't suit. Returns the bare head, to be thinned."""
     kid = bool(who.get("child"))
-    big = sc * (1.0 if not kid else 1.17 if sc > 0.62 else 1.22) * who.get("size", 1.0)
+    big = sc * (0.965 if not kid else 1.17 if sc > 0.62 else 1.22) * who.get("size", 1.0)
     up = J["head"] - J["neck"]
     lean = -math.atan2(up.y, up.z) * 0.62 + 0.10 + p.get("nod", 0.0)
     M = (Matrix.Translation(J["head"] + Vector((0, 0, 0.010 * sc))) @ Matrix.Rotation(math.radians(who.get("turn", 0)), 4, "Z") @ Matrix.Rotation(lean, 4, "X")
@@ -365,7 +365,7 @@ def figure(name, p, s=1.0, who=None, carry=None, mats=None):
     return o
 
 
-BUN, LOW = (0, 0.104, 0.028), (0, 0.108, -0.022)
+BUN, LOW = (0, 0.099, 0.026), (0, 0.102, -0.022)
 WHO = {
     "Stand_A": dict(age=36, hair="short", beard=0.006, turn=14, jaw=1.05),
     "Stand_B": dict(age=48, hair="receding", beard=0.011, turn=-10, wide=1.04, nose=1.12, thin=0.8),

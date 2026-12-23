@@ -135,7 +135,7 @@ def crowd(seed=5):
             t = min(1.0, i / 9)
             r = r1 + (r_end - r1) * t * t * (3 - 2 * t) + 1.1 * math.sin(i * 0.33)
             line.append((r * math.cos(a1 + turn * i * 1.6 / r_end), r * math.sin(a1 + turn * i * 1.6 / r_end)))
-        seg, k, d = 0.0, 0, 0.0
+        seg, k, d, last = 0.0, 0, 0.0, []
         for i in range(n):
             d = (i // 2) * rnd.uniform(0.60, 0.66)
             while k < len(line) - 2 and d > seg + math.dist(line[k], line[k + 1]):
@@ -148,7 +148,8 @@ def crowd(seed=5):
             side = (0.34 if i % 2 else -0.34) + rnd.gauss(0, 0.13)
             x, y = x0 + (x1 - x0) * t + nx * side, y0 + (y1 - y0) * t + ny * side
             face = math.degrees(math.atan2(y0 - y1, x0 - x1)) + 90 + rnd.gauss(0, 16)
-            kind = rnd.choice(KIDS) if rnd.random() < 0.13 else (rnd.choice(SEATED) if i > 40 and rnd.random() < 0.05 else rnd.choice(ADULTS))
+            kind = rnd.choice(KIDS) if rnd.random() < 0.13 else (rnd.choice(SEATED) if i > 40 and rnd.random() < 0.05 else rnd.choice([k_ for k_ in ADULTS if k_ not in last]))
+            last = (last + [kind])[-7:]                                  # nobody stands beside their own double
             put(kind, x, y, ground(x, y), face)
         for _ in range(13):                            # resting against the wall, where it used to be warm
             b = math.radians(rnd.choice((rnd.uniform(48, 150), rnd.uniform(-150, -28))))
