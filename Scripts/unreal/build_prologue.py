@@ -1,0 +1,353 @@
+"""Build the prologue's plaza in Unreal: import the old-Mahanagar pieces, make their materials, place
+everything from Scripts/prologue_layout.py, and light it for the famine dusk in A1 v2.
+
+Run it inside the editor without opening a window (see Cloud/unreal-python.sh):
+
+    bash Cloud/unreal-python.sh Scripts/unreal/build_prologue.py
+
+It can be run again at any time: it replaces what it made before. The pieces come from
+Scripts/blender/kits/mahanagar_old_kit.py --export. Unreal is left-handed and works in centimetres, so
+y is flipped and everything is multiplied by 100 on the way in.
+"""
+import glob
+import math
+import os
+import sys
+
+import unreal
+
+ROOT = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())
+sys.path.insert(0, os.path.join(ROOT, "Scripts"))
+import prologue_layout as pl  # noqa: E402
+
+KIT = os.path.join(ROOT, "Renders", "blender", "mahanagar_old_kit")
+MESHES, MATS, MAP = "/Game/Prologue/Meshes", "/Game/Prologue/Materials", "/Game/Maps/Prologue_Plaza"
+EAL = unreal.EditorAssetLibrary
+MEL = unreal.MaterialEditingLibrary
+tools = unreal.AssetToolsHelpers.get_asset_tools()
+
+
+def log(*a):
+    unreal.log("FH: " + " ".join(str(x) for x in a))
+
+
+# ------------------------------------------------------------------------------------ materials
+class Graph:
+    """A few shorthands for wiring a material by script."""
+
+    def __init__(self, name):
+        path = f"{MATS}/{name}"
+        if EAL.does_asset_exist(path):
+            EAL.delete_asset(path)
+        self.m = tools.create_asset(name, MATS, unreal.Material, unreal.MaterialFactoryNew())
+        self.x = -1800
+
+    def node(self, cls, **props):
+        e = MEL.create_material_expression(self.m, getattr(unreal, "MaterialExpression" + cls), self.x, len(props) * 40)
+        self.x += 60
+        for k, v in props.items():
+            e.set_editor_property(k, v)
+        return e
+
+    def link(self, a, b, pin, out=""):
+        MEL.connect_material_expressions(a, out, b, pin)
+        return b
+
+    def op(self, cls, a, b, **props):
+        e = self.node(cls, **props)
+        if hasattr(a, "get_class"):
+            self.link(a, e, "A")
+        else:
+            e.set_editor_property("const_a", a)
+        if hasattr(b, "get_class"):
+            self.link(b, e, "B")
+        else:
+            e.set_editor_property("const_b", b)
+        return e
+
+    def noise(self, scale, levels=5, stretch=None, lo=0.0, hi=1.0):
+        pos = self.node("WorldPosition")
+        if stretch:
+            v = self.node("Constant3Vector", constant=unreal.LinearColor(*stretch, 1))
+            m = self.node("Multiply")
+            self.link(pos, m, "A")
+            self.link(v, m, "B")
+            pos = m
+        n = self.node("Noise", scale=scale, levels=levels, output_min=lo, output_max=hi, quality=1, turbulence=False,
+                      noise_function=unreal.NoiseFunction.NOISEFUNCTION_GRADIENT_ALU)
+        self.link(pos, n, "Position")
+        return n
+
+    def color(self, rgb):
+        return self.node("Constant3Vector", constant=unreal.LinearColor(*rgb, 1))
+
+    def lerp(self, a, b, t):
+        e = self.node("LinearInterpolate")
+        self.link(a, e, "A") if hasattr(a, "get_class") else e.set_editor_property("const_a", a)
+        self.link(b, e, "B") if hasattr(b, "get_class") else e.set_editor_property("const_b", b)
+        self.link(t, e, "Alpha")
+        return e
+
+    def out(self, node, prop):
+        MEL.connect_material_property(node, "", getattr(unreal.MaterialProperty, prop))
+
+    def done(self):
+        MEL.recompile_material(self.m)
+        EAL.save_loaded_asset(self.m)
+        return self.m
+
+
+JOINTS = """
+// Courses of big stone blocks on every upright face, and slabs on every flat one. Returns 0 in a joint, 1 on a block.
+float3 p = P / 100.0;
+float3 n = abs(N);
+float2 uv; float2 size;
+if (n.z > 0.7) { uv = p.xy; size = float2(SX, SX); }
+else { uv = float2(n.x > n.y ? p.y : p.x, p.z); size = float2(SX, SZ); }
+float row = floor(uv.y / size.y);
+uv.x += frac(sin(row * 12.9898) * 43758.5453) * size.x;
+float2 c = frac(uv / size);
+float2 d = min(c, 1 - c) * size;
+float e = min(d.x, d.y);
+float id = frac(sin(dot(floor(uv / size), float2(127.1, 311.7))) * 43758.5453);
+return float3(smoothstep(0.004, 0.035, e), id, saturate(e / 0.25));
+"""
+
+
+def stone(name, light, dark, sx, sz, rough, tint=0.10, joint_dark=0.55, wet=0.0):
+    g = Graph(name)
+    j = g.node("Custom", code=JOINTS.replace("SX", f"{sx:.3f}").replace("SZ", f"{sz:.3f}"),
+               output_type=unreal.CustomMaterialOutputType.CMOT_FLOAT3, description="Blocks")
+    ins = []
+    for nm in ("P", "N"):
+        ci = unreal.CustomInput()
+        ci.set_editor_property("input_name", nm)
+        ins.append(ci)
+    j.set_editor_property("inputs", ins)
+    g.link(g.node("WorldPosition"), j, "P")
+    g.link(g.node("VertexNormalWS"), j, "N")
+
+    def ch(k):
+        m = g.node("ComponentMask", r=k == 0, g=k == 1, b=k == 2, a=False)
+        g.link(j, m, "")
+        return m
+
+    joint, ident = ch(0), ch(1)
+    big = g.noise(0.0011, 6)                               # broad weathering, tens of metres
+    streak = g.noise(0.004, 5, stretch=(1.0, 1.0, 0.10))   # rain and soot running down
+    fine = g.noise(0.06, 5)                                # pitting
+    w = g.op("Multiply", big, streak)
+    w = g.link(g.op("Multiply", w, 2.6), g.node("Saturate"), "")
+    col = g.lerp(g.color(dark), g.color(light), w)
+    shade = g.op("Add", g.op("Multiply", ident, tint * 2), 1.0 - tint)
+    shade = g.op("Multiply", shade, g.op("Add", g.op("Multiply", fine, 0.22), 0.86))
+    shade = g.op("Multiply", shade, g.op("Add", g.op("Multiply", joint, 1.0 - joint_dark), joint_dark))
+    g.out(g.op("Multiply", col, shade), "MP_BASE_COLOR")
+    r = g.op("Add", g.op("Multiply", fine, 0.18), rough - 0.09)
+    if wet:                                                # worn smooth in patches, so the sky catches in it
+        r = g.op("Subtract", r, g.op("Multiply", big, wet))
+    g.out(r, "MP_ROUGHNESS")
+    # bump from the joints and the pitting
+    h = g.op("Add", g.op("Multiply", joint, 1.0), g.op("Multiply", fine, 0.5))
+    nrm = g.node("Custom", code="float hx = ddx(H), hy = ddy(H); float3 dx = ddx(P), dy = ddy(P); float3 n = normalize(N);"
+                                " float3 a = cross(dy, n), b = cross(n, dx); float det = dot(dx, a);"
+                                " float3 s = sign(det) * (hx * a + hy * b); return normalize(max(abs(det), 1e-4) * n - S * s);",
+                 output_type=unreal.CustomMaterialOutputType.CMOT_FLOAT3, description="Bump")
+    ins = []
+    for nm in ("H", "P", "N", "S"):
+        ci = unreal.CustomInput()
+        ci.set_editor_property("input_name", nm)
+        ins.append(ci)
+    nrm.set_editor_property("inputs", ins)
+    g.link(h, nrm, "H")
+    g.link(g.node("WorldPosition"), nrm, "P")
+    g.link(g.node("VertexNormalWS"), nrm, "N")
+    g.link(g.node("Constant", r=2.2), nrm, "S")
+    g.m.set_editor_property("tangent_space_normal", False)
+    g.out(nrm, "MP_NORMAL")
+    return g.done()
+
+
+def gold(name):
+    """Thin gold leaf, rubbed through to the stone in places."""
+    g = Graph(name)
+    worn = g.link(g.op("Multiply", g.op("Subtract", g.noise(0.02, 6), 0.36), 7.0), g.node("Saturate"), "")
+    g.out(g.lerp(g.color((0.40, 0.35, 0.28)), g.color((0.86, 0.55, 0.18)), worn), "MP_BASE_COLOR")
+    g.out(worn, "MP_METALLIC")
+    g.out(g.lerp(g.node("Constant", r=0.8), g.node("Constant", r=0.30), worn), "MP_ROUGHNESS")
+    return g.done()
+
+
+def plain(name, rgb, rough, metal=0.0):
+    g = Graph(name)
+    n = g.op("Add", g.op("Multiply", g.noise(0.02, 5), 0.5), 0.7)
+    g.out(g.op("Multiply", g.color(rgb), n), "MP_BASE_COLOR")
+    g.out(g.node("Constant", r=rough), "MP_ROUGHNESS")
+    g.out(g.node("Constant", r=metal), "MP_METALLIC")
+    return g.done()
+
+
+def materials():
+    return {
+        "M_MO_Limestone": stone("M_MO_Limestone", (0.60, 0.55, 0.48), (0.27, 0.24, 0.21), 2.6, 1.35, 0.80),
+        "M_MO_LimestoneRecess": stone("M_MO_LimestoneRecess", (0.36, 0.32, 0.28), (0.15, 0.13, 0.12), 2.2, 1.1, 0.88),
+        "M_MO_Marble": stone("M_MO_Marble", (0.50, 0.47, 0.44), (0.24, 0.22, 0.21), 3.2, 3.2, 0.50, tint=0.13, joint_dark=0.45, wet=0.26),
+        "M_MO_GoldLeaf": gold("M_MO_GoldLeaf"),
+        "M_MO_Interior": plain("M_MO_Interior", (0.020, 0.017, 0.015), 0.95),
+        "M_MO_Bronze": plain("M_MO_Bronze", (0.22, 0.13, 0.06), 0.46, 1.0),
+    }
+
+
+# ------------------------------------------------------------------------------------ meshes
+def import_meshes(mats):
+    out = {}
+    for f in sorted(glob.glob(os.path.join(KIT, "SM_MO_*.fbx"))):
+        name = os.path.splitext(os.path.basename(f))[0]
+        t = unreal.AssetImportTask()
+        for k, v in dict(filename=f, destination_path=MESHES, destination_name=name, replace_existing=True, automated=True, save=False).items():
+            t.set_editor_property(k, v)
+        ui = unreal.FbxImportUI()
+        for k, v in dict(import_mesh=True, import_as_skeletal=False, import_materials=False, import_textures=False, import_animations=False,
+                         mesh_type_to_import=unreal.FBXImportType.FBXIT_STATIC_MESH).items():
+            ui.set_editor_property(k, v)
+        d = ui.static_mesh_import_data
+        d.set_editor_property("combine_meshes", True)
+        d.set_editor_property("generate_lightmap_u_vs", False)
+        d.set_editor_property("auto_generate_collision", False)
+        t.set_editor_property("options", ui)
+        tools.import_asset_tasks([t])
+        sm = EAL.load_asset(f"{MESHES}/{name}")
+        if not sm:
+            log("IMPORT FAILED", name)
+            continue
+        ns = sm.get_editor_property("nanite_settings")
+        ns.set_editor_property("enabled", True)
+        sm.set_editor_property("nanite_settings", ns)
+        slots = sm.get_editor_property("static_materials")
+        names = []
+        for i, sl in enumerate(slots):
+            key = str(sl.get_editor_property("imported_material_slot_name") or sl.get_editor_property("material_slot_name"))
+            key = next((k for k in sorted(mats, key=len, reverse=True) if key.startswith(k)), None)
+            names.append(key)
+            if key:
+                sm.set_material(i, mats[key])
+        EAL.save_loaded_asset(sm)
+        b = sm.get_bounding_box()
+        size = [round((getattr(b.max, a) - getattr(b.min, a)) / 100, 1) for a in "xyz"]
+        log(name, "size m", size, "slots", names)
+        out[name] = sm
+    return out
+
+
+# ------------------------------------------------------------------------------------ the level
+def build_level(sm):
+    les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+    eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    if EAL.does_asset_exist(MAP):
+        les.load_level(MAP)
+        eas.destroy_actors([a for a in eas.get_all_level_actors() if not isinstance(a, (unreal.WorldSettings,))])
+    else:
+        les.new_level(MAP)
+
+    def spawn(cls, x=0, y=0, z=0, pitch=0, yaw=0, label=None):
+        a = eas.spawn_actor_from_class(cls, unreal.Vector(x * 100, -y * 100, z * 100), unreal.Rotator(roll=0, pitch=pitch, yaw=-yaw))
+        if label:
+            a.set_actor_label(label)
+        return a
+
+    houses = {}
+    n = 0
+    for p in pl.layout():
+        m = p["mesh"]
+        if m not in sm:
+            continue
+        if "House" in m:
+            houses.setdefault(m, []).append(p)
+            continue
+        a = spawn(unreal.StaticMeshActor, p["x"], p["y"], p["z"], yaw=p["yaw"], label=f"{m}_{n:03d}")
+        a.static_mesh_component.set_static_mesh(sm[m])
+        n += 1
+    for m, ps in houses.items():               # thousands of houses, one actor per kind
+        a = spawn(unreal.Actor, label=f"City_{m}")
+        sub = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+        root = sub.k2_gather_subobject_data_for_instance(a)[0]
+        h, why = sub.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=root, new_class=unreal.HierarchicalInstancedStaticMeshComponent))
+        comp = a.get_component_by_class(unreal.HierarchicalInstancedStaticMeshComponent)
+        comp.set_static_mesh(sm[m])
+        tr = [unreal.Transform(location=unreal.Vector(p["x"] * 100, -p["y"] * 100, p["z"] * 100),
+                               rotation=unreal.Rotator(roll=0, pitch=0, yaw=-p["yaw"]),
+                               scale=unreal.Vector(*(p["scale"],) * 3)) for p in ps]
+        comp.add_instances(tr, False, True)
+        log(m, len(ps), "houses")
+
+    # dusk: the sun has just gone, low on the left (west); the sky is a deep torn red
+    sun = spawn(unreal.DirectionalLight, z=200, pitch=-3.2, yaw=0, label="Sun_Dusk")
+    sun.set_actor_rotation(unreal.Rotator(roll=0, pitch=-3.2, yaw=-22), False)
+    c = sun.get_component_by_class(unreal.DirectionalLightComponent)
+    for k, v in dict(intensity=2.2, light_color=unreal.Color(r=255, g=104, b=66), light_source_angle=2.5, atmosphere_sun_light=True,
+                     volumetric_scattering_intensity=1.6, cast_cloud_shadows=False).items():
+        c.set_editor_property(k, v)
+    c.set_mobility(unreal.ComponentMobility.MOVABLE)
+    sky = spawn(unreal.SkyAtmosphere, label="Sky")
+    s = sky.get_component_by_class(unreal.SkyAtmosphereComponent)
+    s.set_editor_property("rayleigh_scattering", unreal.LinearColor(0.42, 0.085, 0.075, 1))     # a red sky, not Earth's blue
+    s.set_editor_property("rayleigh_scattering_scale", 0.05)
+    s.set_editor_property("mie_scattering_scale", 0.02)
+    s.set_editor_property("multi_scattering_factor", 1.6)
+    s.set_editor_property("sky_luminance_factor", unreal.LinearColor(1.5, 0.9, 0.95, 1))
+    cloud = spawn(unreal.VolumetricCloud, label="Clouds")
+    vc = cloud.get_component_by_class(unreal.VolumetricCloudComponent)
+    vc.set_editor_property("layer_bottom_altitude", 1.9)
+    vc.set_editor_property("layer_height", 3.0)
+    light = spawn(unreal.SkyLight, z=100, label="SkyLight")
+    lc = light.get_component_by_class(unreal.SkyLightComponent)
+    lc.set_mobility(unreal.ComponentMobility.MOVABLE)
+    lc.set_editor_property("real_time_capture", True)
+    lc.set_editor_property("intensity", 1.5)
+    fog = spawn(unreal.ExponentialHeightFog, z=-1, label="Haze")
+    f = fog.get_component_by_class(unreal.ExponentialHeightFogComponent)
+    for k, v in dict(fog_density=0.010, fog_height_falloff=0.055, start_distance=9000.0, enable_volumetric_fog=True,
+                     volumetric_fog_scattering_distribution=0.5, volumetric_fog_extinction_scale=1.2, volumetric_fog_distance=60000.0).items():
+        f.set_editor_property(k, v)
+    pp = spawn(unreal.PostProcessVolume, label="Grade")
+    pp.set_editor_property("unbound", True)
+    st = pp.get_editor_property("settings")
+    for k, v in dict(auto_exposure_method=unreal.AutoExposureMethod.AEM_MANUAL, auto_exposure_bias=11.0,
+                     auto_exposure_apply_physical_camera_exposure=False, bloom_intensity=0.45, vignette_intensity=0.35,
+                     film_grain_intensity=0.12, lumen_final_gather_quality=2.0, lumen_scene_detail=2.0,
+                     lumen_scene_view_distance=120000.0, lumen_max_trace_distance=60000.0).items():
+        st.set_editor_property("override_" + k, True)
+        st.set_editor_property(k, v)
+    pp.set_editor_property("settings", st)
+    # cameras: A1's view, and one down in the crowd
+    for name, loc, look, mm in (("Cam_A1", (-52, -196, 74), (-22, 120, 34), 24.0), ("Cam_Ground", (30, -118, 1.7), (-6, 210, 52), 24.0),
+                                ("Cam_Gate", (44, 96, 12), (0, 236, 66), 28.0)):
+        d = [b - a for a, b in zip(loc, look)]
+        yaw = math.degrees(math.atan2(-d[1], d[0]))
+        pitch = math.degrees(math.atan2(d[2], math.hypot(d[0], d[1])))
+        cam = spawn(unreal.CineCameraActor, *loc, label=name)
+        cam.set_actor_rotation(unreal.Rotator(roll=0, pitch=pitch, yaw=yaw), False)
+        cc = cam.get_cine_camera_component()
+        cc.set_editor_property("current_focal_length", mm)
+        fb = cc.get_editor_property("filmback")
+        fb.set_editor_property("sensor_width", 36.0)
+        fb.set_editor_property("sensor_height", 20.25)
+        cc.set_editor_property("filmback", fb)
+        fs = cc.get_editor_property("focus_settings")
+        fs.set_editor_property("focus_method", unreal.CameraFocusMethod.DISABLE)
+        cc.set_editor_property("focus_settings", fs)
+    les.save_current_level()
+    log("level saved", MAP, "actors", len(eas.get_all_level_actors()))
+
+
+def main():
+    for d in (MESHES, MATS, "/Game/Maps"):
+        EAL.make_directory(d)
+    mats = materials()
+    log("materials", len(mats))
+    build_level(import_meshes(mats))
+    EAL.save_directory("/Game/Prologue", only_if_is_dirty=True, recursive=True)
+    log("DONE")
+
+
+main()
