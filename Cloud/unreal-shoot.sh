@@ -8,6 +8,7 @@ UE_ROOT="${UE_ROOT:-$HOME/workspace/UnrealEngine}"
 LOG="$HOME/unreal-shoot.log"
 timeout "${FH_TIMEOUT:-1500}" "${UE_ROOT}/Engine/Binaries/Linux/UnrealEditor" "${HERE}/FiveHearts.uproject" \
   -ExecCmds="py ${HERE}/Scripts/unreal/shoot.py" -RenderOffscreen -unattended -nosplash -nosound \
+  -dpcvars="${FH_CVARS:-r.RDG.AsyncCompute=0,r.Lumen.HardwareRayTracing=0,r.LumenScene.Lighting.AsyncCompute=0}" \
   -ResX=1920 -ResY=1080 -stdout -FullStdOutLogOutput > "${LOG}" 2>&1
 CODE=$?
 grep -E 'FH: |LogPython: Error|Traceback|Fatal|Failed to compile Material|LogShaderCompilers: Error' "${LOG}" | sed -E 's/^\[[^]]*\]\[ *[0-9]*\]//' | cut -c1-230 | tail -30
