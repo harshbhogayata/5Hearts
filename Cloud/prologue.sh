@@ -12,7 +12,7 @@ PY="${HOME}/workspace/blender-env/bin/python"
 for K in mahanagar_old_kit people_kit machine_kit; do
   [ -f "Scripts/blender/kits/${K}.py" ] && "${PY}" "Scripts/blender/kits/${K}.py" --export 2>&1 | grep -E 'exported|rror' | head -3
 done
-LINES_MAX=14 bash Cloud/unreal-python.sh Scripts/unreal/build_prologue.py | grep -vE 'unchanged| houses' | cut -c1-170
+LINES_MAX=14 bash Cloud/unreal-python.sh Scripts/unreal/build_prologue.py | grep -vE 'unchanged| copies' | cut -c1-170
 bash Cloud/unreal-shoot.sh | tail -8
 for C in Renders/unreal/Cam_*.png; do ffmpeg -v error -y -i "${C}" -vf scale=900:-1 -q:v 3 "${HOME}/$(basename "${C}" .png).jpg"; done
 date

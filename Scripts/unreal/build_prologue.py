@@ -21,7 +21,7 @@ ROOT = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())
 sys.path.insert(0, os.path.join(ROOT, "Scripts"))
 import prologue_layout as pl  # noqa: E402
 
-KIT = os.path.join(ROOT, "Renders", "blender", "mahanagar_old_kit")
+KIT = os.path.join(ROOT, "Renders", "blender", "*_kit")
 MESHES, MATS, MAP = "/Game/Prologue/Meshes", "/Game/Prologue/Materials", "/Game/Maps/Prologue_Plaza"
 EAL = unreal.EditorAssetLibrary
 MEL = unreal.MaterialEditingLibrary
@@ -210,6 +210,46 @@ def windows(name):
     return g.done()
 
 
+def cloth(name, rgb, spread, rough):
+    """Crowd materials: each person gets their own shade, so two thousand copies don't look like copies."""
+    g = Graph(name)
+    v = g.node("PerInstanceRandom")
+    a, b = tuple(c * (1 - spread) for c in rgb), tuple(min(1.0, c * (1 + spread)) for c in rgb)
+    grime = g.op("Add", g.op("Multiply", g.noise(0.05, 4), 0.55), 0.68)
+    g.out(g.op("Multiply", g.lerp(g.color(a), g.color(b), v), grime), "MP_BASE_COLOR")
+    g.out(g.node("Constant", r=rough), "MP_ROUGHNESS")
+    return g.done()
+
+
+def bronze(name, bright, dark, green, rough):
+    """Old cast bronze: dark, green where water sits, bright only where hands and cables have rubbed."""
+    g = Graph(name)
+    n = g.link(g.op("Multiply", g.op("Subtract", g.noise(0.006, 6), 0.33), 3.2), g.node("Saturate"), "")
+    m = g.link(g.op("Multiply", g.op("Subtract", g.noise(0.018, 6, stretch=(1.0, 1.0, 0.35)), 0.55), 7.0), g.node("Saturate"), "")
+    g.out(g.lerp(g.lerp(g.color(dark), g.color(bright), n), g.color(green), m), "MP_BASE_COLOR")
+    inv = g.link(m, g.node("OneMinus"), "")
+    g.out(g.op("Multiply", inv, 0.92), "MP_METALLIC")
+    g.out(g.op("Add", g.op("Multiply", m, 0.35), rough), "MP_ROUGHNESS")
+    return g.done()
+
+
+def glass(name):
+    """Thick old glass, faintly green. Kept opaque and glossy for now: it reads as glass at this size."""
+    g = Graph(name)
+    n = g.noise(0.012, 4)
+    g.out(g.lerp(g.color((0.035, 0.060, 0.052)), g.color((0.10, 0.155, 0.135)), n), "MP_BASE_COLOR")
+    g.out(g.op("Add", g.op("Multiply", n, 0.16), 0.05), "MP_ROUGHNESS")
+    g.out(g.node("Constant", r=0.9), "MP_SPECULAR")
+    return g.done()
+
+
+def glow(name, rgb, k):
+    g = Graph(name)
+    g.m.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
+    g.out(g.color(tuple(c * k for c in rgb)), "MP_EMISSIVE_COLOR")
+    return g.done()
+
+
 def import_sky(name):
     """Bring in one of the HDR panoramas from Scripts/unreal/make_dusk_sky.py as a cube texture."""
     f = os.path.join(ROOT, "Renders", "sky", name + ".hdr")
@@ -244,6 +284,17 @@ def materials():
         "M_MO_Interior": windows("M_MO_Interior"),
         "M_MO_Bronze": plain("M_MO_Bronze", (0.22, 0.13, 0.06), 0.46, 1.0),
         "M_MO_Stain": plain("M_MO_Stain", (0.17, 0.105, 0.05), 0.85),
+        "M_PE_Suit": cloth("M_PE_Suit", (0.40, 0.375, 0.33), 0.34, 0.9),
+        "M_PE_Skin": cloth("M_PE_Skin", (0.20, 0.112, 0.070), 0.42, 0.55),
+        "M_PE_Hair": cloth("M_PE_Hair", (0.030, 0.025, 0.023), 0.75, 0.6),
+        "M_PE_Trim": gold("M_PE_Trim"),
+        "M_PE_Brass": plain("M_PE_Brass", (0.48, 0.32, 0.12), 0.34, 1.0),
+        "M_PE_Boot": cloth("M_PE_Boot", (0.075, 0.064, 0.054), 0.3, 0.85),
+        "M_MA_Bronze": bronze("M_MA_Bronze", (0.30, 0.175, 0.080), (0.095, 0.058, 0.032), (0.10, 0.155, 0.120), 0.36),
+        "M_MA_Worn": bronze("M_MA_Worn", (0.62, 0.40, 0.19), (0.28, 0.165, 0.075), (0.12, 0.15, 0.11), 0.26),
+        "M_MA_Glass": glass("M_MA_Glass"),
+        "M_MA_Iron": plain("M_MA_Iron", (0.055, 0.050, 0.046), 0.62, 0.8),
+        "M_MA_Beam": glow("M_MA_Beam", (0.86, 0.94, 1.0), 60.0),
     }
 
 
@@ -276,7 +327,7 @@ def import_meshes(mats):
     """Bring in each piece. One that comes in empty is deleted and left out: an empty Nanite piece placed in
     the level is the likely cause of the graphics card crashes on 23 December 2026."""
     out = {}
-    for f in sorted(glob.glob(os.path.join(KIT, "SM_MO_*.fbx"))):
+    for f in sorted(glob.glob(os.path.join(KIT, "SM_??_*.fbx"))):
         name = os.path.splitext(os.path.basename(f))[0]
         with open(f, "rb") as fh:                  # the FBX header holds its save time, so hash what comes after it
             stamp = hashlib.md5(fh.read()[4096:]).hexdigest() + ("-nanite" if NANITE else "-full")
@@ -341,11 +392,11 @@ def build_level(sm):
 
     houses = {}
     n = 0
-    for p in pl.layout():
+    for p in pl.layout() + pl.crowd():
         m = p["mesh"]
         if m not in sm:
             continue
-        if "House" in m:
+        if "House" in m or "_PE_" in m:
             houses.setdefault(m, []).append(p)
             continue
         a = spawn(unreal.StaticMeshActor, p["x"], p["y"], p["z"], yaw=p["yaw"], label=f"{m}_{n:03d}")
@@ -359,8 +410,8 @@ def build_level(sm):
                              attenuation_radius=2600.0, inner_cone_angle=4.0, outer_cone_angle=9.0, source_radius=60.0,
                              volumetric_scattering_intensity=2.5).items():
                 hc.set_editor_property(k, v)
-    for m, ps in houses.items():               # thousands of houses, one actor per kind
-        a = spawn(unreal.Actor, label=f"City_{m}")
+    for m, ps in houses.items():               # thousands of houses and people, one actor per kind
+        a = spawn(unreal.Actor, label=("Crowd_" if "_PE_" in m else "City_") + m)
         sub = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
         root = sub.k2_gather_subobject_data_for_instance(a)[0]
         h, why = sub.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=root, new_class=unreal.HierarchicalInstancedStaticMeshComponent))
@@ -370,7 +421,7 @@ def build_level(sm):
                                rotation=unreal.Rotator(roll=0, pitch=0, yaw=-p["yaw"]),
                                scale=unreal.Vector(*(p["scale"],) * 3)) for p in ps]
         comp.add_instances(tr, False, True)
-        log(m, len(ps), "houses")
+        log(m, len(ps), "copies")
 
     # dusk, after A1 v2: a painted dark red sky, and separate cool light on the stone (see make_dusk_sky.py)
     dome = spawn(unreal.StaticMeshActor, label="SkyDome")
