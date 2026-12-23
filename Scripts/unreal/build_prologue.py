@@ -505,8 +505,8 @@ def materials():
         "M_MO_Interior": windows("M_MO_Interior"),
         "M_MO_Bronze": cast("M_MO_Bronze", GREEN="0.8", BRIGHT="0.85"),
         "M_MO_Stain": plain("M_MO_Stain", (0.17, 0.105, 0.05), 0.85),
-        "M_PE_Suit": cloth("M_PE_Suit", (0.60, 0.57, 0.51), 0.30, 0.9),
-        "M_PE_Patch": cloth("M_PE_Patch", (0.40, 0.37, 0.32), 0.30, 0.92),
+        "M_PE_Suit": cloth("M_PE_Suit", (0.76, 0.74, 0.70), 0.20, 0.9),
+        "M_PE_Patch": cloth("M_PE_Patch", (0.52, 0.49, 0.44), 0.30, 0.92),
         "M_MO_Flame": glow("M_MO_Flame", (1.0, 0.50, 0.17), 14.0),
         "M_PE_White": plain("M_PE_White", (0.74, 0.72, 0.68), 0.5),
         "M_PE_Skin": cloth("M_PE_Skin", (0.20, 0.112, 0.070), 0.42, 0.55),
@@ -701,7 +701,7 @@ def build_level(sm):
             soft = spawn(unreal.SpotLight, p["x"], p["y"], p["z"] + 15.4, pitch=-90, label=f"HatchSoft_{n:03d}")      # what it scatters round the walls
             sc = soft.get_component_by_class(unreal.SpotLightComponent)
             sc.set_mobility(unreal.ComponentMobility.MOVABLE)
-            for k, v in dict(intensity_units=unreal.LightUnits.CANDELAS, intensity=55.0, light_color=unreal.Color(r=255, g=168, b=140),
+            for k, v in dict(intensity_units=unreal.LightUnits.CANDELAS, intensity=190.0, light_color=unreal.Color(r=255, g=172, b=146),
                              attenuation_radius=4200.0, inner_cone_angle=20.0, outer_cone_angle=72.0, source_radius=120.0, cast_shadows=True).items():
                 sc.set_editor_property(k, v)
             for k, v in dict(intensity_units=unreal.LightUnits.CANDELAS, intensity=5200.0, light_color=unreal.Color(r=255, g=176, b=150),
