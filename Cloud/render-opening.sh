@@ -19,7 +19,9 @@ FONT="$(fc-match -f '%{file}' 'DejaVu Serif' 2>/dev/null)"
 CARD="fade=t=in:st=0:d=1.6,fade=t=out:st=56:d=1"
 [ -f "${FONT}" ] && CARD="fade=t=in:st=0:d=1.6,drawtext=fontfile=${FONT}:text='Mahanagar. A thousand years ago.':fontsize=30:fontcolor=0xF0E8DC:x=(w-tw)/2:y=h*0.80:alpha='if(lt(t,2.2),0,if(lt(t,3.2),t-2.2,if(lt(t,6.4),1,if(lt(t,7.4),7.4-t,0))))',fade=t=out:st=56:d=1"
 if [ -n "$(ls -A "${OUT}")" ]; then
-  ffmpeg -v error -y -framerate 24 -pattern_type glob -i "${OUT}/*.jp*g" -i "${HOME}/opening.wav" -vf "${CARD}" -c:v libx264 -crf 21 -pix_fmt yuv420p \
+  SEQ="$(mktemp -d)"; I=0                                 # number the frames from zero, whatever Unreal called them
+  for F in $(ls "${OUT}"/*.jp*g | sort -V); do ln -s "${F}" "${SEQ}/$(printf %05d "${I}").jpg"; I=$((I + 1)); done
+  ffmpeg -v error -y -framerate 24 -i "${SEQ}/%05d.jpg" -i "${HOME}/opening.wav" -vf "${CARD}" -c:v libx264 -crf 21 -pix_fmt yuv420p \
     -c:a aac -b:a 160k -shortest -movflags +faststart "${HOME}/opening.mp4"
   ffmpeg -v error -y -i "${HOME}/opening.mp4" -vf "fps=16/57,scale=320:-1,tile=4x4" -frames:v 1 -q:v 2 "${HOME}/opening-sheet.jpg"      # sixteen frames to check it by
   ls -la "${HOME}/opening.mp4"
