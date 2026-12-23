@@ -226,7 +226,9 @@ def import_meshes(mats):
             stamp = hashlib.md5(fh.read()[4096:]).hexdigest()
         if EAL.does_asset_exist(f"{MESHES}/{name}") and "--all" not in os.environ.get("FH_ARGS", ""):
             old = EAL.load_asset(f"{MESHES}/{name}")
-            if EAL.get_metadata_tag(old, "fh_source") == stamp:
+            if not list(old.get_editor_property("static_materials")):     # left empty by a run that was stopped
+                EAL.delete_asset(f"{MESHES}/{name}")
+            elif EAL.get_metadata_tag(old, "fh_source") == stamp:
                 assign(old, mats)
                 out[name] = old
                 log(name, "unchanged")
