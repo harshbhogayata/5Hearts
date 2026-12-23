@@ -14,7 +14,7 @@ Use a Brev GPU machine for the jobs a modest PC can't do: building MetaHumans, t
 1. Create the machine in the Brev console and open a terminal on it.
 2. Clone this repo into `/home/ubuntu/workspace` (that folder survives stops).
 3. Run `bash Cloud/setup-brev.sh` once. It installs a desktop, Git LFS and Sunshine, and gives the GPU a virtual screen.
-4. Download the Linux build of Unreal Engine 5.9 from https://www.unrealengine.com/linux (needs your Epic login), then run `bash Cloud/install-unreal.sh /path/to/the.zip`.
+4. Run `bash Cloud/download-unreal.sh` and paste the Unreal 5.9.0 link copied from https://www.unrealengine.com/linux (sign in with Epic first, then right-click Download and copy the link address). It downloads about 41 GB straight to the machine and unpacks it.
 5. Each session: run `bash Cloud/start-desktop.sh`, then connect from your laptop with Moonlight.
 6. Renders: `bash Cloud/render-sequence.sh` (see the comments at the top of the script).
 7. When you finish: download your outputs, then stop the machine in the Brev console.
@@ -28,5 +28,6 @@ In the instance's Access settings on Brev, open these ports to your own IP addre
 
 ## Notes
 
-- These scripts are a first draft. Run them on the test session first and fix anything that fails.
+- `setup-brev.sh` ran cleanly on 23 December 2026. Brev's image has a compute-only driver, so the script adds the graphics libraries Unreal needs.
+- Mumbai L4 machines sometimes fail to start with "internal server error". It costs nothing: create the machine again.
 - Brev's `port-forward` command doesn't carry UDP, so streaming needs the ports opened in the console.
