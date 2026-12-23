@@ -22,6 +22,23 @@ def _granary():
     return g, lambda u, v, z: (g["x"] + u * c - v * s, g["y"] + u * s + v * c, g["z"] + z)
 
 
+def strike_dust(sec, crowd=None):
+    """How big the blow's dust is (across, up). sec: seconds after the blow. crowd: 0 to 1 through the last shot, which
+    shows the same moment again from the crowd's height, until the dust stands right in front of the camera."""
+    if crowd is None:
+        return 1.3 + 13.0 * (1 - math.exp(-sec * 0.75)), 0.8 + 6.2 * (1 - math.exp(-sec * 1.3))
+    return 3.4 + 4.9 * crowd ** 0.8, 3.4 + 4.6 * crowd
+
+
+def granary_lights():
+    """Light inside the old man's granary, in the building's own measure (door toward -v). The sun has set, so only a dim
+    reddish shaft falls through the hatch. What it scatters is stronger here than in life, so his hands can be seen."""
+    red, soft = (255, 176, 150), (255, 200, 182)
+    return [dict(name="Hatch", at=(0, 0, 15.3), cd=5200.0, rgb=red, inner=4.0, outer=9.0, size=60.0),
+            dict(name="HatchSoft", at=(0, 0, 15.2), cd=420.0, rgb=soft, inner=60.0, outer=82.0, size=120.0),
+            dict(name="Pool", at=(1.5, -4.0, 1.6), cd=110.0, rgb=soft, inner=None, outer=None, size=140.0)]
+
+
 def cast():
     """People the shots need, on top of the crowd. MetaHumans replace them later."""
     g, at = _granary()

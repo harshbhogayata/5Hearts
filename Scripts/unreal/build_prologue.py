@@ -441,14 +441,15 @@ def glass(name):
     return g.done()
 
 
-def dust(name, air, blaze=0.0):
-    """Rolling dust that carries its own light, because Unreal lights see-through things only near the camera.
-    air: how bright it is by dusk. blaze: how brightly the needle's white light burns in it, strongest in the middle."""
+def dust(name, air, blaze=0.0, thick=0.62):
+    """One soft puff: thick in its middle, nothing at its rim, torn by noise that travels with it. It carries its own
+    light, because Unreal lights see-through things only near the camera. air: its colour by dusk. blaze: how brightly
+    the needle's white light burns in it, on the side that faces the machine."""
     g = Graph(name)
     m = g.m
     m.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
     m.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
-    m.set_editor_property("two_sided", True)
+    m.set_editor_property("two_sided", False)
 
     def custom(code, out, inputs):
         c = g.node("Custom", code=code, output_type=out, description="Dust")
@@ -459,21 +460,37 @@ def dust(name, air, blaze=0.0):
             ins.append(ci)
         c.set_editor_property("inputs", ins)
         for nm, src in inputs.items():
-            g.link(src(), c, nm)
+            g.link(src, c, nm)
         return c
 
-    pos = lambda: g.node("WorldPosition")  # noqa: E731
-    big, small = (lambda: g.noise(0.0011, 5)), (lambda: g.noise(0.0048, 5))
-    c = custom("float f = saturate(abs(dot(normalize(N), normalize(V)))); float r = length(P.xy) / 100.0;"
-               " float body = saturate((A * 0.65 + B * 0.35) * 3.0 - 1.02);"
-               " return saturate(body * pow(f, 1.3) * 1.25) * saturate(1.25 - r / 170.0) * saturate((P.z + 120.0) / 320.0) * 0.86;",
-               unreal.CustomMaterialOutputType.CMOT_FLOAT1,
-               {"P": pos, "N": lambda: g.node("VertexNormalWS"), "V": lambda: g.node("CameraVectorWS"), "A": big, "B": small})
-    e = custom(f"float r = length(P.xy) / 100.0; float3 dusk = float3({air[0]}, {air[1]}, {air[2]}) * lerp(0.62, 1.25, saturate(B * 1.6 - 0.3)) * lerp(0.8, 1.15, saturate(P.z / 900.0));"
-               f" return dusk + float3(0.84, 0.92, 1.0) * {blaze} * exp(-r / 34.0) * lerp(0.6, 1.3, B);",
-               unreal.CustomMaterialOutputType.CMOT_FLOAT3, {"P": pos, "B": small})
+    F1, F3 = unreal.CustomMaterialOutputType.CMOT_FLOAT1, unreal.CustomMaterialOutputType.CMOT_FLOAT3
+    world, nor = g.node("WorldPosition"), g.node("VertexNormalWS")
+    t = g.node("TransformPosition", transform_source_type=unreal.MaterialPositionTransformSource.TRANSFORMPOSSOURCE_WORLD,
+               transform_type=unreal.MaterialPositionTransformSource.TRANSFORMPOSSOURCE_LOCAL)
+    local = custom("return L + float3(0.0, 0.0, -14.0 * T);", F3, {"L": g.link(world, t, ""), "T": g.node("Time")})      # it boils slowly
+
+    def torn(scale):
+        n = g.node("Noise", scale=scale, levels=4, output_min=0.0, output_max=1.0, quality=1, turbulence=False, noise_function=unreal.NoiseFunction.NOISEFUNCTION_GRADIENT_ALU)
+        return g.link(local, n, "Position")
+
+    big, small = torn(0.011), torn(0.038)
+    c = custom("float f = saturate((dot(normalize(N), normalize(V)) - 0.22) / 0.78); float r = length(P.xy) / 100.0;"
+               " float body = saturate((A * 0.55 + B * 0.45) * 3.0 - 0.95);"
+               " float soft = f * f * (3.0 - 2.0 * f);"
+               f" return saturate(soft * lerp(0.10, 1.0, body) * {thick}) * saturate(1.3 - r / 170.0) * saturate((P.z + 150.0) / 260.0) * saturate((D - 250.0) / 1600.0);",
+               F1, {"P": world, "N": nor, "V": g.node("CameraVectorWS"), "A": big, "B": small, "D": g.node("PixelDepth")})
+    e = custom("float3 n = normalize(N); float r = length(P.xy) / 100.0; float3 rad = float3(P.xy / max(length(P.xy), 1.0), 0.0);"
+               f" float3 dusk = float3({air[0]}, {air[1]}, {air[2]}) * lerp(0.50, 1.25, n.z * 0.5 + 0.5) * lerp(0.75, 1.2, B);"
+               " float lit = pow(saturate(dot(n, normalize(float3(-rad.xy, 0.25))) * 0.5 + 0.5), 1.4);"
+               f" return dusk + float3(0.84, 0.92, 1.0) * {blaze} * exp(-r / 42.0) * (0.16 + 0.84 * lit) * lerp(0.7, 1.25, B);",
+               F3, {"P": world, "N": nor, "B": small})
     g.out(e, "MP_EMISSIVE_COLOR")
-    g.out(c, "MP_OPACITY")
+    fade = g.node("DepthFade", fade_distance_default=320.0)                    # no hard line where a puff meets the paving
+    if MEL.connect_material_expressions(c, "", fade, "InOpacity") or MEL.connect_material_expressions(c, "", fade, "Opacity"):
+        g.out(fade, "MP_OPACITY")
+    else:
+        log("depth fade skipped for", name)
+        g.out(c, "MP_OPACITY")
     return g.done()
 
 
@@ -536,8 +553,8 @@ def materials():
         "M_MA_Worn": cast("M_MA_Worn", GREEN="0.25", BRIGHT="1.75", POLISH="0.14"),
         "M_MA_Glass": glass("M_MA_Glass"),
         "M_MA_Iron": cast("M_MA_Iron", GREEN="0.35", BRIGHT="0.42", POLISH="-0.12"),
-        "M_MA_Dust": dust("M_MA_Dust", (0.24, 0.205, 0.205), 3.2),
-        "M_MA_DustDusk": dust("M_MA_DustDusk", (0.23, 0.165, 0.155)),
+        "M_MA_Dust": dust("M_MA_Dust", (0.24, 0.205, 0.205), 3.6),
+        "M_MA_DustDusk": dust("M_MA_DustDusk", (0.23, 0.165, 0.155), thick=0.40),
         "M_MA_Beam": glow("M_MA_Beam", (0.86, 0.94, 1.0), 60.0),
     }
 
@@ -658,7 +675,8 @@ def build_machine(sm, spawn, many):
     if "SM_MA_Dust" in sm:
         d = put("SM_MA_Dust", label="Strike_Dust")
         d.static_mesh_component.set_editor_property("cast_shadow", False)
-        d.set_actor_scale3d(unreal.Vector(6.4, 6.4, 5.0))        # as it stands half a second after the blow; the sequence grows it
+        w, h = ps.strike_dust(0.7)
+        d.set_actor_scale3d(unreal.Vector(w, w, h))        # as it stands half a second after the blow; the sequence grows it
         d = put("SM_MA_Dust", z=-2500.0, label="Rise_Dust")       # waits far below; the sequence brings it up as the doors move
         d.static_mesh_component.set_material(0, EAL.load_asset(f"{MATS}/M_MA_DustDusk"))
         d.static_mesh_component.set_editor_property("cast_shadow", False)
@@ -694,6 +712,7 @@ def build_level(sm):
 
     houses = {}
     n = 0
+    star = ps._granary()[0]
     for p in pl.layout() + pl.clutter() + pl.crowd():
         m = p["mesh"]
         if m not in sm:
@@ -719,20 +738,22 @@ def build_level(sm):
                 bulb.static_mesh_component.set_material(0, EAL.load_asset(f"{MATS}/M_MO_Flame"))
                 bulb.static_mesh_component.set_editor_property("cast_shadow", False)
                 bulb.set_actor_scale3d(unreal.Vector(0.13, 0.13, 0.2))
-        if "Granary" in m:                     # what is left of the daylight, falling through the hatch onto a bare floor
-            hatch = spawn(unreal.SpotLight, p["x"], p["y"], p["z"] + 15.6, pitch=-90, label=f"Hatch_{n:03d}")
-            hc = hatch.get_component_by_class(unreal.SpotLightComponent)
-            hc.set_mobility(unreal.ComponentMobility.MOVABLE)
-            soft = spawn(unreal.SpotLight, p["x"], p["y"], p["z"] + 15.4, pitch=-90, label=f"HatchSoft_{n:03d}")      # what it scatters round the walls
-            sc = soft.get_component_by_class(unreal.SpotLightComponent)
-            sc.set_mobility(unreal.ComponentMobility.MOVABLE)
-            for k, v in dict(intensity_units=unreal.LightUnits.CANDELAS, intensity=520.0, light_color=unreal.Color(r=255, g=176, b=152),
-                             attenuation_radius=4200.0, inner_cone_angle=20.0, outer_cone_angle=72.0, source_radius=120.0, cast_shadows=True).items():
-                sc.set_editor_property(k, v)
-            for k, v in dict(intensity_units=unreal.LightUnits.CANDELAS, intensity=5200.0, light_color=unreal.Color(r=255, g=176, b=150),
-                             attenuation_radius=2600.0, inner_cone_angle=4.0, outer_cone_angle=9.0, source_radius=60.0,
-                             volumetric_scattering_intensity=2.5).items():
-                hc.set_editor_property(k, v)
+        if "Granary" in m and math.hypot(p["x"] - star["x"], p["y"] - star["y"]) < 1:      # what is left of the daylight, inside the one we enter
+            yaw = math.radians(p["yaw"])
+            for w in ps.granary_lights():
+                u, v, h = w["at"]
+                cls, comp = (unreal.SpotLight, unreal.SpotLightComponent) if w["inner"] else (unreal.PointLight, unreal.PointLightComponent)
+                a = spawn(cls, p["x"] + u * math.cos(yaw) - v * math.sin(yaw), p["y"] + u * math.sin(yaw) + v * math.cos(yaw), p["z"] + h, pitch=-90 if w["inner"] else 0, label=w["name"])
+                lc = a.get_component_by_class(comp)
+                lc.set_mobility(unreal.ComponentMobility.MOVABLE)
+                r, g, b = w["rgb"]
+                put = dict(intensity_units=unreal.LightUnits.CANDELAS, intensity=w["cd"], light_color=unreal.Color(r=r, g=g, b=b), attenuation_radius=4200.0,
+                           source_radius=w["size"], cast_shadows=True, volumetric_scattering_intensity=2.5 if w["name"] == "Hatch" else 0.2)
+                if w["inner"]:
+                    put.update(inner_cone_angle=w["inner"], outer_cone_angle=w["outer"])
+                for k, val in put.items():
+                    lc.set_editor_property(k, val)
+
     def many(label, m, items):                 # thousands of houses and people, one actor per kind
         a = spawn(unreal.Actor, label=label + m)
         sub = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)

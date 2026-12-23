@@ -36,6 +36,67 @@ def flat(name, col, rough=0.8, metal=0.0, emit=0.0):
     return m
 
 
+def puffs(name, air, blaze, thick):
+    """The same sums as the dust material in Scripts/unreal/build_prologue.py, for Cycles."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    N = lambda k, **p: [n := nt.nodes.new("ShaderNode" + k), [setattr(n, a, v) for a, v in p.items()]][0]  # noqa: E731
+    L = nt.links.new
+
+    def math_(op, a, b=0.0, clamp=False):
+        n = N("Math", operation=op, use_clamp=clamp)
+        for i, v in enumerate((a, b)):
+            L(v, n.inputs[i]) if hasattr(v, "node") else setattr(n.inputs[i], "default_value", v)
+        return n.outputs[0]
+
+    def dot(a, b):
+        n = N("VectorMath", operation="DOT_PRODUCT")
+        L(a, n.inputs[0])
+        L(b, n.inputs[1])
+        return n.outputs["Value"]
+
+    geo, tex, cam = N("NewGeometry"), N("TexCoord"), N("CameraData")
+    noise = []
+    for scale in (1.1, 3.8):
+        n = N("TexNoise")
+        n.inputs["Scale"].default_value, n.inputs["Detail"].default_value = scale, 4
+        L(tex.outputs["Object"], n.inputs["Vector"])
+        noise.append(n.outputs["Fac"] if "Fac" in n.outputs else n.outputs[0])
+    A, B = noise
+    f = math_("DIVIDE", math_("SUBTRACT", dot(geo.outputs["Normal"], geo.outputs["Incoming"]), 0.22), 0.78, True)      # gone before the outline, so no facets show
+    soft = math_("MULTIPLY", math_("MULTIPLY", f, f), math_("SUBTRACT", 3.0, math_("MULTIPLY", f, 2.0)))
+    body = math_("SUBTRACT", math_("MULTIPLY", math_("ADD", math_("MULTIPLY", A, 0.55), math_("MULTIPLY", B, 0.45)), 3.0), 0.95, True)
+    body = math_("ADD", math_("MULTIPLY", body, 0.9), 0.10)
+    xyz = N("SeparateXYZ")
+    L(geo.outputs["Position"], xyz.inputs[0])
+    rad = math_("SQRT", math_("ADD", math_("MULTIPLY", xyz.outputs[0], xyz.outputs[0]), math_("MULTIPLY", xyz.outputs[1], xyz.outputs[1])))
+    near = math_("DIVIDE", math_("SUBTRACT", cam.outputs["View Distance"], 2.5), 16.0, True)
+    low = math_("DIVIDE", math_("ADD", xyz.outputs[2], 1.5), 2.6, True)
+    alpha = math_("MULTIPLY", math_("MULTIPLY", math_("MULTIPLY", soft, body), math_("MULTIPLY", near, low)), thick, True)
+    alpha = math_("MULTIPLY", alpha, math_("SUBTRACT", 1.0, geo.outputs["Backfacing"]))
+    inward = N("CombineXYZ")
+    L(math_("MULTIPLY", math_("DIVIDE", xyz.outputs[0], rad), -0.97), inward.inputs[0])
+    L(math_("MULTIPLY", math_("DIVIDE", xyz.outputs[1], rad), -0.97), inward.inputs[1])
+    inward.inputs[2].default_value = 0.243
+    lit = math_("POWER", math_("ADD", math_("MULTIPLY", dot(geo.outputs["Normal"], inward.outputs[0]), 0.5), 0.5, True), 1.4)
+    white = math_("MULTIPLY", math_("MULTIPLY", math_("EXPONENT", math_("DIVIDE", rad, -42.0)), blaze), math_("ADD", math_("MULTIPLY", lit, 0.84), 0.16))
+    nz = N("SeparateXYZ")
+    L(geo.outputs["Normal"], nz.inputs[0])
+    dusk = math_("MULTIPLY", math_("ADD", math_("MULTIPLY", nz.outputs[2], 0.375), 0.875), math_("ADD", math_("MULTIPLY", B, 0.45), 0.75))
+    col = N("CombineXYZ")
+    for i, w in enumerate((0.84, 0.92, 1.0)):
+        L(math_("ADD", math_("MULTIPLY", white, w), math_("MULTIPLY", dusk, air[i])), col.inputs[i])
+    em, tr, mix, out = N("Emission"), N("BsdfTransparent"), N("MixShader"), N("OutputMaterial")
+    L(col.outputs[0], em.inputs[0])
+    L(alpha, mix.inputs[0])
+    L(tr.outputs[0], mix.inputs[1])
+    L(em.outputs[0], mix.inputs[2])
+    L(mix.outputs[0], out.inputs[0])
+    return m
+
+
 def main():
     os.makedirs(DIR, exist_ok=True)
     reset_scene()
@@ -92,6 +153,21 @@ def main():
     lo.visible_camera = False
     sc.collection.objects.link(lo)
     groups["strike"].append(lo)
+    ring = put(dict(mesh="SM_MA_Dust", x=0, y=0, z=0, yaw=0), "strike")
+    ring.data.materials.clear()
+    ring.data.materials.append(puffs("dust", (.24, .205, .205), 3.6, 0.62))
+    for f in ring.data.polygons:
+        f.material_index, f.use_smooth = 0, True
+    ring.visible_shadow = ring.visible_diffuse = ring.visible_glossy = False
+    g, at = ps._granary()
+    for q in ps.granary_lights():
+        l = bpy.data.lights.new(q["name"], "SPOT" if q["inner"] else "POINT")
+        l.energy, l.color, l.shadow_soft_size = q["cd"] * 4 * math.pi, [(c / 255) ** 2.2 for c in q["rgb"]], q["size"] / 100
+        if q["inner"]:
+            l.spot_size, l.spot_blend = math.radians(2 * q["outer"]), 1 - q["inner"] / q["outer"]
+        o = bpy.data.objects.new(q["name"], l)
+        o.location, o.visible_camera = at(*q["at"]), False
+        sc.collection.objects.link(o)
     w = bpy.data.worlds.new("dusk")
     sc.world = w
     w.use_nodes = True
@@ -108,7 +184,7 @@ def main():
     sc.collection.objects.link(cam)
     sc.camera = cam
     sc.render.engine = "CYCLES"
-    sc.cycles.samples, sc.cycles.use_denoising, sc.cycles.max_bounces = 14, True, 4
+    sc.cycles.samples, sc.cycles.use_denoising, sc.cycles.max_bounces, sc.cycles.transparent_max_bounces = 14, True, 4, 200
     sc.render.use_persistent_data = True
     sc.view_settings.view_transform = "AgX"
     sc.view_settings.exposure = 0.9
@@ -125,6 +201,9 @@ def main():
         for o in groups["doors"]:
             side = -1 if "_W" in o.name else 1
             o.location = (0, 0, 0) if s["state"] == "sealed" else (side * ml.DOOR_SLIDE, 0, ml.DOOR_DROP)
+        if s["state"] == "strike":
+            across, up = ps.strike_dust(float(os.environ.get("SEC", 0.7))) if s["name"] == "Cam_A2" else ps.strike_dust(0, float(os.environ.get("T", 0.4)))
+            ring.scale = (across, across, up)
         if s["state"] != "sealed":
             needle.location.z = ps.NEEDLE[s["state"]]
         cam.data.lens = s["mm"]

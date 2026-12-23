@@ -210,6 +210,14 @@ def crowd(seed=5):
             z = rnd.choice(GATE_FLOORS[:5] if k > 0.6 else (52.7, 74.7, 98.8))
             u, v = rnd.uniform(-21, 21) * k, -(16.4 + 2.0) * k
             put(rnd.choice(ADULTS[:6]), g["x"] + u * c - v * s, g["y"] + u * s + v * c, g["z"] + z * k, g["yaw"] + rnd.gauss(0, 40))
+    # the ones who came nearest, south of the doors, watching. The needle's last shot looks over their shoulders.
+    ox, oy = 30.7, -95.0
+    fx, fy = -ox / math.hypot(ox, oy), -oy / math.hypot(ox, oy)
+    for kind, ahead, across in (("Mother", 7.4, -3.3), ("Stand_A", 8.3, -4.3), ("Child_A", 7.9, -2.5), ("Stand_C", 11.5, -6.6), ("Old", 12.4, -5.6), ("Stand_B", 13.5, -9.6),
+                                ("Stand_C", 8.8, 4.0), ("Child_B", 9.3, 3.2), ("Stand_A", 9.7, 5.2), ("Bowl_B", 13.2, 7.6), ("Stand_B", 14.3, 8.7), ("Stand_A", 17.5, -3.4),
+                                ("Mother", 18.6, 4.4), ("Stand_C", 19.2, 5.4), ("Stand_A", 21.0, -8.0), ("Crouch", 6.6, 6.4)):
+        x, y = ox + fx * ahead + fy * across, oy + fy * ahead - fx * across
+        put(kind, x, y, 0.0, math.degrees(math.atan2(-y, -x)) + 90 + rnd.gauss(0, 9))
     return out
 
 

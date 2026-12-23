@@ -637,16 +637,33 @@ def beam():
 
 
 def dust():
-    """A soft ring of dust that the blow throws out. Ten metres across the middle here; Unreal grows it."""
+    """The dust the blow throws out: hundreds of soft puffs in a ring, tall where it billows, with a low toe running
+    ahead and thinner dust trailing behind. Ten metres to the middle of the ring here; Unreal grows it."""
     mb = Mesh()
-    U, V, R = 96, 14, 10.0
-    p = lambda u, v: ((R + 2.6 * math.cos(v) * (1 + 0.18 * math.sin(5 * u) + 0.10 * math.sin(13 * u))) * math.cos(u),  # noqa: E731
-                      (R + 2.6 * math.cos(v) * (1 + 0.18 * math.sin(5 * u) + 0.10 * math.sin(13 * u))) * math.sin(u),
-                      1.5 * max(-0.1, math.sin(v)) * (1 + 0.35 * math.sin(7 * u + 1) + 0.2 * math.sin(17 * u)))
-    for i in range(U):
+    rnd = random.Random(12)
+    U, V, R = 18, 12, 10.0
+    wave = [(rnd.uniform(0.10, 0.30), n, rnd.uniform(0, 6.28)) for n in (2, 3, 5, 8, 13)]
+    tall = lambda u: 1.0 + sum(w * math.sin(n * u + q) for w, n, q in wave)  # noqa: E731
+    puffs = []
+    for k in range(300):                                                       # the wall itself
+        u = 2 * math.pi * (k + rnd.random()) / 300
+        h = max(0.25, tall(u))
+        z = h * rnd.random() ** 0.8 * 1.15
+        size = rnd.uniform(0.50, 0.95) * (0.75 + 0.35 * h) * (1.0 - 0.25 * z / (h * 1.15))
+        puffs.append((R + rnd.gauss(0, 0.40) - 0.35 * z, u, z, size, rnd.uniform(0.75, 1.0)))
+    for k in range(130):                                                       # the toe
+        puffs.append((R + rnd.uniform(0.5, 1.5), rnd.uniform(0, 2 * math.pi), rnd.uniform(0.02, 0.16), rnd.uniform(0.28, 0.60), rnd.uniform(0.45, 0.8)))
+    for k in range(150):                                                       # what hangs behind it
+        puffs.append((rnd.uniform(4.6, 9.4), rnd.uniform(0, 2 * math.pi), rnd.uniform(0.0, 0.55), rnd.uniform(0.7, 1.5), rnd.uniform(0.35, 0.6)))
+    for r, u, z, s, flat in puffs:
+        c = Vector((r * math.cos(u), r * math.sin(u), z))
+        turn = Matrix.Rotation(rnd.uniform(0, 6.28), 3, "Z") @ Matrix.Rotation(rnd.uniform(-0.5, 0.5), 3, "X")
+        dims = (s * rnd.uniform(0.85, 1.25), s * rnd.uniform(0.85, 1.25), s * flat)
+        g = [[tuple(c + turn @ Vector((dims[0] * math.sin(math.pi * j / V) * math.cos(2 * math.pi * i / U), dims[1] * math.sin(math.pi * j / V) * math.sin(2 * math.pi * i / U),
+                                       dims[2] * math.cos(math.pi * j / V)))) for i in range(U)] for j in range(V + 1)]
         for j in range(V):
-            a, b, c, d = 2 * math.pi * i / U, 2 * math.pi * (i + 1) / U, 2 * math.pi * j / V, 2 * math.pi * (j + 1) / V
-            mb.quad(p(a, c), p(b, c), p(b, d), p(a, d), DUST)
+            for i in range(U):
+                mb.quad(g[j][i], g[j + 1][i], g[j + 1][(i + 1) % U], g[j][(i + 1) % U], DUST)
     return mb
 
 
@@ -706,6 +723,8 @@ def main():
         bmesh.ops.triangulate(bm, faces=bm.faces)
         bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.calc_area() < 1e-7], context="FACES_ONLY")
         bm.to_mesh(o.data)
+        if n == "SM_MA_Dust":
+            o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons))      # round puffs, not faceted ones
         total += len(bm.faces)
         print(f"{n}: {len(bm.faces)} triangles, size {tuple(round(v, 1) for v in o.dimensions)}")
         bm.free()
