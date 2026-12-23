@@ -139,8 +139,8 @@ def stone(name, light, dark, sx, sz, rough, tint=0.10, joint_dark=0.55, wet=0.0)
     big = g.noise(0.0011, 6)                               # broad weathering, tens of metres
     streak = g.noise(0.004, 5, stretch=(1.0, 1.0, 0.10))   # rain and soot running down
     fine = g.noise(0.06, 5)                                # pitting
-    w = g.op("Multiply", big, streak)
-    w = g.link(g.op("Multiply", w, 2.6), g.node("Saturate"), "")
+    w = g.op("Add", g.op("Multiply", big, 0.8), g.op("Multiply", streak, 1.0))
+    w = g.link(g.op("Subtract", w, 0.32), g.node("Saturate"), "")
     col = g.lerp(g.color(dark), g.color(light), w)
     shade = g.op("Add", g.op("Multiply", ident, tint * 2), 1.0 - tint)
     shade = g.op("Multiply", shade, g.op("Add", g.op("Multiply", fine, 0.22), 0.86))
@@ -190,13 +190,58 @@ def plain(name, rgb, rough, metal=0.0):
     return g.done()
 
 
+def windows(name):
+    """Dark openings. In the houses a few glow: one home in nine still has oil for its lamps."""
+    g = Graph(name)
+    g.out(g.color((0.020, 0.017, 0.015)), "MP_BASE_COLOR")
+    g.out(g.node("Constant", r=0.95), "MP_ROUGHNESS")
+    lamp = g.node("Custom", code="float a = step(0.89, R) * step(R, 0.9995); float h = frac(sin(dot(floor(P / 270.0), float3(12.99, 78.23, 37.72))) * 43758.5);"
+                                 " return a * step(0.45, h) * (0.35 + 0.65 * h) * float3(1.0, 0.44, 0.15) * 1.7;",
+                  output_type=unreal.CustomMaterialOutputType.CMOT_FLOAT3, description="Lamps")
+    ins = []
+    for nm in ("R", "P"):
+        ci = unreal.CustomInput()
+        ci.set_editor_property("input_name", nm)
+        ins.append(ci)
+    lamp.set_editor_property("inputs", ins)
+    g.link(g.node("PerInstanceRandom"), lamp, "R")
+    g.link(g.node("WorldPosition"), lamp, "P")
+    g.out(lamp, "MP_EMISSIVE_COLOR")
+    return g.done()
+
+
+def import_sky(name):
+    """Bring in one of the HDR panoramas from Scripts/unreal/make_dusk_sky.py as a cube texture."""
+    f = os.path.join(ROOT, "Renders", "sky", name + ".hdr")
+    t = unreal.AssetImportTask()
+    for k, v in dict(filename=f, destination_path=MATS, destination_name=name, replace_existing=True, automated=True, save=True).items():
+        t.set_editor_property(k, v)
+    tools.import_asset_tasks([t])
+    tex = EAL.load_asset(f"{MATS}/{name}")
+    log("sky", name, type(tex).__name__)
+    return tex
+
+
+def sky_dome():
+    """An unlit shell round the world showing the painted sky. It gives no light: T_DuskLight does that."""
+    tex = import_sky("T_DuskSky")
+    g = Graph("M_MO_SkyDome")
+    g.m.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
+    g.m.set_editor_property("two_sided", True)
+    s = g.node("TextureSampleParameterCube", texture=tex, sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)
+    d = g.op("Multiply", g.node("CameraVectorWS"), -1.0)
+    g.link(d, s, "UVs")
+    g.out(s, "MP_EMISSIVE_COLOR")
+    return g.done()
+
+
 def materials():
     return {
-        "M_MO_Limestone": stone("M_MO_Limestone", (0.60, 0.55, 0.48), (0.27, 0.24, 0.21), 1.3, 0.55, 0.80),
-        "M_MO_LimestoneRecess": stone("M_MO_LimestoneRecess", (0.36, 0.32, 0.28), (0.15, 0.13, 0.12), 1.2, 0.55, 0.88),
-        "M_MO_Marble": stone("M_MO_Marble", (0.50, 0.47, 0.44), (0.24, 0.22, 0.21), 1.6, 1.6, 0.50, tint=0.13, joint_dark=0.45, wet=0.26),
+        "M_MO_Limestone": stone("M_MO_Limestone", (0.53, 0.505, 0.475), (0.325, 0.305, 0.285), 1.3, 0.55, 0.80),
+        "M_MO_LimestoneRecess": stone("M_MO_LimestoneRecess", (0.40, 0.38, 0.355), (0.235, 0.22, 0.205), 1.2, 0.55, 0.88),
+        "M_MO_Marble": stone("M_MO_Marble", (0.46, 0.44, 0.42), (0.315, 0.30, 0.29), 1.6, 1.6, 0.56, tint=0.11, joint_dark=0.55, wet=0.20),
         "M_MO_GoldLeaf": gold("M_MO_GoldLeaf"),
-        "M_MO_Interior": plain("M_MO_Interior", (0.020, 0.017, 0.015), 0.95),
+        "M_MO_Interior": windows("M_MO_Interior"),
         "M_MO_Bronze": plain("M_MO_Bronze", (0.22, 0.13, 0.06), 0.46, 1.0),
         "M_MO_Stain": plain("M_MO_Stain", (0.17, 0.105, 0.05), 0.85),
     }
@@ -327,40 +372,47 @@ def build_level(sm):
         comp.add_instances(tr, False, True)
         log(m, len(ps), "houses")
 
-    # dusk: the sun has just gone, low on the left (west); the sky is a deep torn red
-    sun = spawn(unreal.DirectionalLight, z=200, pitch=-3.2, yaw=0, label="Sun_Dusk")
-    sun.set_actor_rotation(unreal.Rotator(roll=0, pitch=-3.2, yaw=-22), False)
+    # dusk, after A1 v2: a painted dark red sky, and separate cool light on the stone (see make_dusk_sky.py)
+    dome = spawn(unreal.StaticMeshActor, label="SkyDome")
+    dm = dome.static_mesh_component
+    dm.set_static_mesh(EAL.load_asset("/Engine/BasicShapes/Sphere"))
+    dm.set_material(0, sky_dome())
+    dome.set_actor_scale3d(unreal.Vector(60000, 60000, 60000))
+    for k, v in dict(cast_shadow=False, affect_distance_field_lighting=False, affect_dynamic_indirect_lighting=False,
+                     visible_in_ray_tracing=False, visible_in_real_time_sky_captures=False).items():
+        try:
+            dm.set_editor_property(k, v)
+        except Exception as e:  # noqa: BLE001
+            log("sky dome setting skipped", k, str(e)[:80])
+    sun = spawn(unreal.DirectionalLight, z=200, label="Sun_Dusk")
+    sun.set_actor_rotation(unreal.Rotator(roll=0, pitch=-5.0, yaw=28), False)       # it set in the north-west; this is its afterglow
     c = sun.get_component_by_class(unreal.DirectionalLightComponent)
-    for k, v in dict(intensity=2.2, light_color=unreal.Color(r=255, g=104, b=66), light_source_angle=2.5, atmosphere_sun_light=True,
-                     volumetric_scattering_intensity=1.6, cast_cloud_shadows=False).items():
+    for k, v in dict(intensity=0.55, light_color=unreal.Color(r=255, g=146, b=112), light_source_angle=14.0, atmosphere_sun_light=False,
+                     volumetric_scattering_intensity=0.6).items():
         c.set_editor_property(k, v)
     c.set_mobility(unreal.ComponentMobility.MOVABLE)
-    sky = spawn(unreal.SkyAtmosphere, label="Sky")
-    s = sky.get_component_by_class(unreal.SkyAtmosphereComponent)
-    s.set_editor_property("rayleigh_scattering", unreal.LinearColor(0.42, 0.085, 0.075, 1))     # a red sky, not Earth's blue
-    s.set_editor_property("rayleigh_scattering_scale", 0.05)
-    s.set_editor_property("mie_scattering_scale", 0.02)
-    s.set_editor_property("multi_scattering_factor", 1.6)
-    s.set_editor_property("sky_luminance_factor", unreal.LinearColor(1.5, 0.9, 0.95, 1))
-    cloud = spawn(unreal.VolumetricCloud, label="Clouds")
-    vc = cloud.get_component_by_class(unreal.VolumetricCloudComponent)
-    vc.set_editor_property("layer_bottom_altitude", 1.9)
-    vc.set_editor_property("layer_height", 3.0)
     light = spawn(unreal.SkyLight, z=100, label="SkyLight")
     lc = light.get_component_by_class(unreal.SkyLightComponent)
     lc.set_mobility(unreal.ComponentMobility.MOVABLE)
-    lc.set_editor_property("real_time_capture", True)
-    lc.set_editor_property("intensity", 1.5)
+    lc.set_editor_property("source_type", unreal.SkyLightSourceType.SLS_SPECIFIED_CUBEMAP)
+    lc.set_editor_property("cubemap", import_sky("T_DuskLight"))
+    lc.set_editor_property("intensity", 1.0)
+    lc.set_editor_property("lower_hemisphere_is_black", False)
     fog = spawn(unreal.ExponentialHeightFog, z=-1, label="Haze")
     f = fog.get_component_by_class(unreal.ExponentialHeightFogComponent)
-    for k, v in dict(fog_density=0.010, fog_height_falloff=0.055, start_distance=9000.0, enable_volumetric_fog=True,
-                     volumetric_fog_scattering_distribution=0.5, volumetric_fog_extinction_scale=1.2, volumetric_fog_distance=60000.0).items():
+    for k, v in dict(fog_density=0.0065, fog_height_falloff=0.035, start_distance=16000.0, fog_cutoff_distance=2000000.0, fog_max_opacity=0.86).items():
         f.set_editor_property(k, v)
+    for k in ("fog_inscattering_luminance", "fog_inscattering_color"):
+        try:
+            f.set_editor_property(k, unreal.LinearColor(0.085, 0.040, 0.044, 1))
+            break
+        except Exception:  # noqa: BLE001
+            continue
     pp = spawn(unreal.PostProcessVolume, label="Grade")
     pp.set_editor_property("unbound", True)
     st = pp.get_editor_property("settings")
-    for k, v in dict(auto_exposure_method=unreal.AutoExposureMethod.AEM_MANUAL, auto_exposure_bias=7.6,
-                     auto_exposure_apply_physical_camera_exposure=False, bloom_intensity=0.45, vignette_intensity=0.35,
+    for k, v in dict(auto_exposure_method=unreal.AutoExposureMethod.AEM_MANUAL, auto_exposure_bias=0.55,
+                     auto_exposure_apply_physical_camera_exposure=False, bloom_intensity=0.35, vignette_intensity=0.45,
                      film_grain_intensity=0.12, lumen_final_gather_quality=2.0, lumen_scene_detail=2.0,
                      lumen_scene_view_distance=120000.0, lumen_max_trace_distance=60000.0).items():
         st.set_editor_property("override_" + k, True)
