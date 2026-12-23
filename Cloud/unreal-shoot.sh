@@ -7,7 +7,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 UE_ROOT="${UE_ROOT:-$HOME/workspace/UnrealEngine}"
 LOG="$HOME/unreal-shoot.log"
 timeout "${FH_TIMEOUT:-1500}" "${UE_ROOT}/Engine/Binaries/Linux/UnrealEditor" "${HERE}/FiveHearts.uproject" \
-  -ExecutePythonScript="${HERE}/Scripts/unreal/shoot.py" -RenderOffscreen -unattended -nosplash -nosound \
+  -ExecCmds="py ${HERE}/Scripts/unreal/shoot.py" -RenderOffscreen -unattended -nosplash -nosound \
   -ResX=1920 -ResY=1080 -stdout -FullStdOutLogOutput > "${LOG}" 2>&1
 CODE=$?
 grep -E 'FH: |LogPython: Error|Traceback|Fatal|Failed to compile Material|LogShaderCompilers: Error' "${LOG}" | sed -E 's/^\[[^]]*\]\[ *[0-9]*\]//' | cut -c1-230 | tail -30
