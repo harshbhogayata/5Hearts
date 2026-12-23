@@ -15,7 +15,9 @@ NOW="$(md5sum < Scripts/unreal/make_textures.py)"
 for K in mahanagar_old_kit people_kit machine_kit city_kit; do
   [ -f "Scripts/blender/kits/${K}.py" ] || continue
   MARK="Renders/blender/${K}.md5"                       # skip a kit whose scripts haven't changed since last time
-  NOW="$(cat "Scripts/blender/kits/${K}.py" Scripts/blender/kits/mahanagar_old_kit.py Scripts/blender/fh_common.py Scripts/machine_layout.py | md5sum)"
+  DEPS="Scripts/blender/kits/${K}.py Scripts/blender/fh_common.py"
+  case "${K}" in machine_kit) DEPS="${DEPS} Scripts/machine_layout.py";; city_kit) DEPS="${DEPS} Scripts/blender/kits/machine_kit.py";; esac
+  NOW="$(cat ${DEPS} | md5sum)"
   [ "$(cat "${MARK}" 2>/dev/null)" = "${NOW}" ] && { echo "${K}: same as last time"; continue; }
   "${PY}" "Scripts/blender/kits/${K}.py" --export 2>&1 | grep -E 'exported|rror' | head -3 && echo "${NOW}" > "${MARK}"
 done
