@@ -12,16 +12,24 @@ sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
   git git-lfs unzip ffmpeg curl jq
 git lfs install
 
-echo "== 2/4 NVIDIA driver for the X server"
+echo "== 2/4 NVIDIA graphics libraries"
+# Brev's machines come with a compute-only driver: CUDA works, but Vulkan and OpenGL fall back to
+# the slow software renderer (llvmpipe) and Unreal can't use the GPU. Add the graphics, video and X
+# parts in exactly the version that is already installed. (Found on the first session, 23 December 2026.)
 DRIVER_VERSION="$(nvidia-smi --query-gpu=driver_version --format=csv,noheader | head -n1)"
 DRIVER_MAJOR="${DRIVER_VERSION%%.*}"
-echo "GPU driver: ${DRIVER_VERSION}"
-if ! find /usr/lib /usr/lib64 -name 'nvidia_drv.so' 2>/dev/null | grep -q .; then
-  echo "X driver missing, trying xserver-xorg-video-nvidia-${DRIVER_MAJOR}"
-  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y "xserver-xorg-video-nvidia-${DRIVER_MAJOR}" || {
-    echo "Could not install the X driver for driver ${DRIVER_VERSION}. Install the matching NVIDIA X driver by hand, then rerun."
-    exit 1
-  }
+FLAVOUR=""
+if dpkg -l "nvidia-utils-${DRIVER_MAJOR}-server" 2>/dev/null | grep -q '^ii'; then FLAVOUR="-server"; fi
+PKG_VERSION="$(dpkg-query -W -f='${Version}' "nvidia-utils-${DRIVER_MAJOR}${FLAVOUR}")"
+echo "GPU driver: ${DRIVER_VERSION} (packages ${PKG_VERSION})"
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -y libvulkan1 vulkan-tools \
+  "libnvidia-gl-${DRIVER_MAJOR}${FLAVOUR}=${PKG_VERSION}" \
+  "libnvidia-encode-${DRIVER_MAJOR}${FLAVOUR}=${PKG_VERSION}" \
+  "libnvidia-decode-${DRIVER_MAJOR}${FLAVOUR}=${PKG_VERSION}" \
+  "xserver-xorg-video-nvidia-${DRIVER_MAJOR}${FLAVOUR}=${PKG_VERSION}"
+if ! vulkaninfo --summary 2>/dev/null | grep -q 'deviceName.*NVIDIA'; then
+  echo "Vulkan still can't see the NVIDIA GPU. Unreal won't render properly until this is fixed."
+  exit 1
 fi
 
 echo "== 3/4 Virtual screen"
