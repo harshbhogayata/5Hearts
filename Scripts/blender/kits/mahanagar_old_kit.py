@@ -1,10 +1,11 @@
 """Old Mahanagar kit: the white city of the prologue, a thousand years ago.
 
-Builds the gateway tower (three variants and the god-king's), the granary, the plaza and plain city
-blocks as detailed meshes for Unreal (Nanite), at true scale in metres. The look follows
-Docs/image-prompts-round-2.md (A1, A7, A8): white limestone, straight lintels, receding storeys with deep
-mouldings and blank niches, one thin worn band of gold on every lip. No figures, no arches, no domes
-except the granaries' low ones.
+Builds the ribbed gates (three sizes and the god-king's), the granaries, the plaza with its doors, and
+plain city houses as detailed meshes for Unreal (Nanite), at true scale in metres. The look follows the
+approved A1 v2 (Docs/references/round-2/A1-old-mahanagar-v2.png): continuous white stone ribs that stand
+almost straight at the top and sweep outward at the foot, open galleries between them with a thin worn
+gold edge, one high straight-lintelled opening, and low ribbed granaries. The ribs are hollow: they once
+carried the fire bird's warm air to the city, so they have dark vent slots near the top.
 
     python3 Scripts/blender/kits/mahanagar_old_kit.py --preview     # a test render of the tower
     python3 Scripts/blender/kits/mahanagar_old_kit.py --export      # FBX per piece for Unreal
@@ -20,7 +21,9 @@ import bpy  # noqa: I001
 from mathutils import Vector
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 from fh_common import OUT, reset_scene  # noqa: E402
+from prologue_layout import APRON_R, APRON_Z, DOOR_R, GOLD_RINGS, KING_PLATFORM_Z, PLAZA_R, layout  # noqa: E402
 
 DIR = os.path.join(OUT, "mahanagar_old_kit")
 STONE, SHADE, GOLD, DARK, BRONZE, FLOOR = range(6)
@@ -89,233 +92,337 @@ class Mesh:
         return o
 
 
-def outline(w, d, cw, cp, sw, sp):
-    """A tower's footprint: a rectangle with a projecting centre bay (cw wide, cp deep) on the front and
-    back, and a shallower one (sw, sp) on the sides. Anticlockwise from above."""
-    x, y, c, s = w / 2, d / 2, cw / 2, sw / 2
-    return [(-x, -y), (-c, -y), (-c, -y - cp), (c, -y - cp), (c, -y), (x, -y),
-            (x, -s), (x + sp, -s), (x + sp, s), (x, s), (x, y),
-            (c, y), (c, y + cp), (-c, y + cp), (-c, y), (-x, y),
-            (-x, s), (-x - sp, s), (-x - sp, -s), (-x, -s)]
+def unit(x, y):
+    n = math.hypot(x, y)
+    return x / n, y / n
 
 
-def cornice(z, u):
-    """The lip on top of a storey, with its one thin gold band. u is the storey's unit of detail.
-    Kept shallow on purpose: wide lips turn the tower into a pagoda."""
-    return [(0.00 * u, z, STONE), (0.08 * u, z + 0.06 * u, STONE), (0.08 * u, z + 0.24 * u, STONE),
-            (0.16 * u, z + 0.32 * u, STONE), (0.16 * u, z + 0.40 * u, STONE), (0.30 * u, z + 0.56 * u, STONE),
-            (0.34 * u, z + 0.58 * u, GOLD), (0.34 * u, z + 0.70 * u, STONE), (0.28 * u, z + 0.74 * u, STONE),
-            (0.28 * u, z + 0.86 * u, STONE), (0.02 * u, z + 0.92 * u, STONE)]
+def flare(t, p=3.1):
+    """How far a rib has swept out at height t (0 at the ground, 1 at the platform)."""
+    return max(0.0, 1.0 - t / 0.94) ** p
 
 
-def plinth(z, u):
-    return [(0.26 * u, z, STONE), (0.26 * u, z + 0.26 * u, STONE), (0.18 * u, z + 0.32 * u, STONE),
-            (0.18 * u, z + 0.42 * u, STONE), (0.06 * u, z + 0.56 * u, STONE), (0.06 * u, z + 0.60 * u, STONE),
-            (0.00, z + 0.66 * u, STONE)]
+class Rib:
+    """One hollow blade of stone: a top position, the way it sweeps, and how far."""
+
+    def __init__(self, x, y, dx, dy, reach, tip, w=3.0, d=8.0, curl=1.5, p=3.1):
+        self.x, self.y = x, y
+        self.dx, self.dy = unit(dx, dy)
+        self.reach, self.tip, self.w, self.d, self.curl, self.p = reach, tip, w, d, curl, p
+
+    def out(self, z, H):
+        t = z / H
+        up = max(0.0, (t - 0.80) / 0.25)
+        return self.reach * flare(t, self.p) + self.curl * up * up
 
 
-def bays(mb, a, b, z0, z1, rec, kind):
-    """Fill one straight run of recessed wall.
-    kind "pier": heavy plain masonry with one narrow slot. kind "centre": three tall niches between piers,
-    the middle one widest. Short runs are filled solid, which closes the corners."""
-    ax, ay = a
-    bx, by = b
-    L = math.hypot(bx - ax, by - ay)
-    tx, ty = (bx - ax) / L, (by - ay) / L
-    nx, ny = ty, -tx
-    h = z1 - z0
-
-    def bar(s0, s1, d0, d1, lo, hi, m):
-        """A box on the wall: along s0..s1, standing out from d0 to d1, from lo to hi."""
-        P = lambda s, o, z: (ax + tx * s + nx * o, ay + ty * s + ny * o, z)  # noqa: E731
-        A, B, C, D = P(s0, d1, lo), P(s1, d1, lo), P(s1, d1, hi), P(s0, d1, hi)
-        E, F, G, H = P(s0, d0, lo), P(s1, d0, lo), P(s1, d0, hi), P(s0, d0, hi)
-        mb.quad(A, B, C, D, m)
-        if s0 > 1e-4:  # at a corner the neighbouring run already has this face
-            mb.quad(E, A, D, H, m)
-        if s1 < L - 1e-4:
-            mb.quad(B, F, G, C, m)
-        mb.quad(D, C, G, H, m)
-        mb.quad(E, F, B, A, m)
-
-    def niche(s0, s1, lo, hi):
-        """A blank recess with a stepped frame and a straight lintel."""
-        f = 0.14 * (s1 - s0)
-        bar(s0, s0 + f, -rec, -0.40 * rec, lo, hi, STONE)
-        bar(s1 - f, s1, -rec, -0.40 * rec, lo, hi, STONE)
-        bar(s0, s1, -rec, -0.20 * rec, hi, hi + 0.6 * f + 0.02 * h, STONE)
-        bar(s0, s1, -rec, -0.15 * rec, lo - 0.03 * h, lo, STONE)
-
-    if L < 3.2 or (kind == "pier" and L < 4.5):
-        bar(0, L, -rec, 0.0, z0, z1, STONE)
-        return
-    if kind == "pier":
-        g = min(0.16 * L, 1.7)
-        c = L / 2
-        bar(0, c - g / 2, -rec, 0.0, z0, z1, STONE)
-        bar(c + g / 2, L, -rec, 0.0, z0, z1, STONE)
-        bar(c - g / 2, c + g / 2, -rec, 0.0, z0, z0 + 0.12 * h, STONE)
-        bar(c - g / 2, c + g / 2, -rec, 0.0, z1 - 0.12 * h, z1, STONE)
-        return
-    # centre: pier | niche | pier | wide niche | pier | niche | pier
-    pr, nn, nw = 0.075 * L, 0.18 * L, 0.34 * L
-    at = 0.0
-    for k, wd in enumerate((pr, nn, pr, nw, pr, nn, pr)):
-        if k % 2 == 0:
-            bar(at, at + wd, -rec, 0.0, z0, z1, STONE)
-            bar(at - 0.0, at + wd, 0.0, 0.10 * wd, z1 - 0.07 * h, z1, STONE)
-        else:
-            lo, hi = z0 + 0.09 * h, z0 + (0.84 if wd > nn else 0.76) * h
-            bar(at, at + wd, -rec, 0.0, hi + 0.05 * h, z1, STONE)
-            bar(at, at + wd, -rec, 0.0, z0, lo - 0.03 * h, STONE)
-            niche(at, at + wd, lo, hi)
-        at += wd
+def rib_mesh(mb, rb, H, rnd, block=3.2):
+    """Sweep the blade up its curve. Every course of blocks is a hair in or out, so the joints catch light."""
+    zs, z = [], 0.0
+    while z < rb.tip:
+        zs.append(z)
+        z += 0.55 + 1.0 * min(1.0, z / (0.35 * H))
+    zs.append(rb.tip)
+    px, py = -rb.dy, rb.dx  # across the blade
+    rings = []
+    for z in zs:
+        o = rb.out(z, H)
+        e = 0.4
+        slope = abs(rb.out(z + e, H) - rb.out(max(0, z - e), H)) / (2 * e if z > e else e)
+        k = math.sqrt(1 + slope * slope)
+        taper = 1.0 - 0.28 * (z / rb.tip) ** 1.6
+        w = rb.w * (1.0 + 0.55 * flare(z / H, 1.6)) * taper / 2
+        front, back = 0.30 * rb.d * k * taper, 0.70 * rb.d * min(k, 2.6) * taper
+        c = min(0.55, 0.32 * w)  # chamfered front corners
+        g = 0.22 * w             # a shallow channel down the front face
+        sec = [(front - c, -w), (front, -w + c), (front, -g - 0.18), (front - 0.35, -g), (front - 0.35, g),
+               (front, g + 0.18), (front, w - c), (front - c, w), (-back, w * 0.86), (-back, -w * 0.86)]
+        rings.append([(rb.x + rb.dx * (o + a) + px * b, rb.y + rb.dy * (o + a) + py * b, z) for a, b in sec])
+    for i in range(len(rings) - 1):
+        n = len(rings[i])
+        for j in range(n):
+            q = (j + 1) % n
+            mb.quad(rings[i][j], rings[i][q], rings[i + 1][q], rings[i + 1][j], SHADE if j in (2, 3, 4) else STONE)
+    mb.poly(rings[-1], STONE)
+    # vent slots on the outer face, where the warm air once came out
+    for k in range(3):
+        zc = rb.tip * (0.83 + 0.045 * k)
+        o = rb.out(zc, H)
+        t = 1.0 - 0.28 * (zc / rb.tip) ** 1.6
+        f = 0.30 * rb.d * t - 0.33
+        hw = 0.16 * rb.w * t
+        hh = 0.012 * H
+        P = lambda b, zz: (rb.x + rb.dx * (o + f) + px * b, rb.y + rb.dy * (o + f) + py * b, zz)  # noqa: E731
+        mb.quad(P(-hw, zc - hh), P(hw, zc - hh), P(hw, zc + hh), P(-hw, zc + hh), DARK)
 
 
-def kind_of(i, n):
-    """Which runs of the 20-sided footprint are centre bays: front, back and the two sides."""
-    return "centre" if n == 20 and i in (2, 7, 12, 17) else "pier"
+def pillars(mb, x0, x1, y, z0, z1, n, s):
+    for i in range(n):
+        x = x0 + (x1 - x0) * (i + 0.5) / n
+        mb.box(x - s, x + s, y - s, y + s, z0, z1, STONE)
+        mb.box(x - 1.35 * s, x + 1.35 * s, y - 1.35 * s, y + 1.35 * s, z1 - 0.5, z1 - 0.01, STONE)
 
 
-def storey(mb, ol, z, h, u, rec):
-    """One storey: plinth, a wall of piers and niches, and the gold-lipped cornice."""
-    zp, zc = z + 0.66 * u, z + h - 0.92 * u
-    mb.sweep(ol, plinth(z, u) + [(-rec, zp, SHADE), (-rec, zc, STONE)] + cornice(zc, u))
-    for i in range(len(ol)):
-        bays(mb, ol[i], ol[(i + 1) % len(ol)], zp, zc, rec, kind_of(i, len(ol)))
-    return z + h
+def slab(mb, hx, hy, z, t, lip=0.35):
+    """A gallery floor with a stone edge, a thin gold line and a low solid parapet."""
+    mb.box(-hx, hx, -hy, hy, z, z + t, STONE)
+    mb.box(-hx - lip, hx + lip, -hy - lip, hy + lip, z + 0.28 * t, z + 0.55 * t, GOLD)
+    mb.box(-hx - 0.12, hx + 0.12, -hy - 0.12, hy + 0.12, z + 0.58 * t, z + t + 0.02, STONE)
+    for s in (-1, 1):
+        y0, y1 = sorted((s * hy, s * (hy - 0.4)))
+        mb.box(-hx, hx, y0, y1, z + t, z + t + 1.05, STONE)
+        x0, x1 = sorted((s * hx, s * (hx - 0.4)))
+        mb.box(x0, x1, -hy + 0.41, hy - 0.41, z + t, z + t + 1.05, STONE)
 
 
-def gate_tower(w, d, h, tiers, crest=True):
-    """A gateway tower with a real passage through its base."""
+def rib_gate(H=130.0, hx=25.0, hy=15.0, open_w=22.0, open_h=47.0, floors=6, reach=62.0, seed=1, ribs_side=5, scale=1.0):
+    """A gate. H is the height of the platform between the rib tips; hx, hy are half the core's size."""
+    rnd = random.Random(seed)
     mb = Mesh()
-    # broad steps
-    for k in range(5):
-        g = 4.2 - 0.8 * k
-        mb.box(-w / 2 - g, w / 2 + g, -d / 2 - g - 2.2, d / 2 + g + 2.2, 0.36 * k, 0.36 * (k + 1), STONE)
-    z0 = 1.8
-    base_h = 0.29 * h
-    door_w, door_h = 0.20 * w, 0.72 * base_h
-    cp = 0.09 * d
-    u = 0.10 * base_h
-    # the base, in two halves with the passage between them
-    x, y, c = w / 2, d / 2, 0.23 * w
-    g = door_w / 2
-    ztop = z0 + door_h
-    for sgn in (-1, 1):
-        half = [(g, -y - cp), (c, -y - cp), (c, -y), (x, -y), (x, y), (c, y), (c, y + cp), (g, y + cp)]
-        if sgn < 0:
-            half = [(-px, py) for px, py in reversed(half)]
-        rec = 0.9
-        mb.sweep(half, plinth(z0, u) + [(-rec, z0 + 0.66 * u, SHADE), (-rec, ztop, STONE), (0, ztop, STONE)])
-        for i in range(len(half)):
-            a, b = half[i], half[(i + 1) % len(half)]
-            if abs(a[0]) == g and abs(b[0]) == g:
-                continue  # leave the passage walls plain
-            bays(mb, a, b, z0 + 0.66 * u, ztop, rec, "pier")
-    mb.box(-g - 0.4, g + 0.4, -y - cp, y + cp, z0 - 0.02, z0 + 0.02, DARK)
-    # stepped door frame, front and back: three nested steps, each a little further out
-    for sd in (-1, 1):
-        for k, (inner, outer, t) in enumerate(((0.9, 1.6, 0.55), (0.35, 1.0, 1.0), (0.0, 0.45, 1.45))):
-            yy = sd * (y + cp - 0.2 - 0.013 * k)
-            y0, y1 = sorted((yy, sd * (y + cp + t)))
-            zi = ztop + inner
-            mb.box(-g - outer, -g - inner, y0, y1, z0 - 0.01, zi - 0.011, STONE)
-            mb.box(g + inner, g + outer, y0, y1, z0 - 0.01, zi - 0.011, STONE)
-            mb.box(-g - outer - 0.013, g + outer + 0.013, y0 - 0.007, y1 + 0.007, zi, ztop + outer, STONE)
-        y0, y1 = sorted((sd * (y + cp - 0.1), sd * (y + cp + 1.7)))
-        mb.box(-g - 2.1, g + 2.1, y0, y1, ztop + 1.62, ztop + 1.82, GOLD)
-    # over the door: the full footprint carries the frieze and the first gold lip
-    ol = outline(w, d, 2 * c, cp, 0.4 * d, 0.05 * d)
-    fr = z0 + base_h - 0.92 * u
-    mb.cap([(px, py, ztop) for px, py in reversed(ol)], SHADE)
-    mb.sweep(ol, [(0, ztop, STONE), (0, ztop + 0.35 * (fr - ztop), STONE), (-0.3, ztop + 0.40 * (fr - ztop), SHADE),
-                  (-0.3, fr - 0.1 * (fr - ztop), STONE), (0, fr - 0.05 * (fr - ztop), STONE)] + cornice(fr, u))
-    z = z0 + base_h
-    # storeys, each smaller and shorter than the last
-    top = h - 0.055 * h * (1 if crest else 0.3)
-    ratio = 0.87
-    first = (top - z) * (1 - ratio) / (1 - ratio ** tiers)
-    for i in range(tiers):
-        th = first * ratio ** i
-        k = 0.93 - 0.50 * (i / max(1, tiers - 1)) ** 0.95
-        tw, td = w * k, d * (0.22 + 0.76 * k)
-        ol = outline(tw, td, 0.40 * tw, 0.085 * td, 0.40 * td, 0.05 * td)
-        uu = 0.17 * th
-        prev = w if i == 0 else pw_
-        mb.box(-prev / 2, prev / 2, -pd_ / 2 if i else -d / 2, pd_ / 2 if i else d / 2, z - 0.10 * u, z + 0.02, SHADE)
-        z = storey(mb, ol, z, th, uu, 0.5 + 0.035 * th)
-        pw_, pd_ = tw, td
-    if crest:  # a smooth, low, rounded gold crest along the ridge
-        rx, ry, rz = tw * 0.44, td * 0.34, h - z
-        mb.box(-tw * 0.47, tw * 0.47, -td * 0.40, td * 0.40, z - 0.1, z + 0.12 * rz, STONE)
-        N, M = 40, 14
-        P = [[(rx * (abs(math.cos(a)) ** 0.55) * math.copysign(1, math.cos(a)) * math.cos(b),
-               ry * (abs(math.sin(a)) ** 0.8) * math.copysign(1, math.sin(a)) * math.cos(b),
-               z + 0.12 * rz + 0.88 * rz * math.sin(b)) for a in (2 * math.pi * i / N for i in range(N))]
-             for b in (math.pi / 2 * j / M for j in range(M + 1))]
-        for j in range(M):
-            for i in range(N):
-                mb.quad(P[j][i], P[j][(i + 1) % N], P[j + 1][(i + 1) % N], P[j + 1][i], GOLD)
-    else:  # the god-king's platform
-        mb.box(-tw / 2 - 1, tw / 2 + 1, -td / 2 - 1, td / 2 + 1, z - 0.1, z + 0.7, STONE)
-        mb.box(-tw / 2 - 0.6, tw / 2 + 0.6, -td / 2 - 0.6, td / 2 + 0.6, z + 0.7, z + 0.85, GOLD)
+    g = open_w / 2
+    # the ribs: a fan round each side, from beside the opening on the front to beside it on the back
+    for sx in (-1, 1):
+        n = ribs_side * 2
+        for i in range(n):
+            f = i / (n - 1)                       # 0 = front inner, 1 = back inner
+            a = math.radians(-78 + 156 * f)       # the way it sweeps, as seen from above
+            dx, dy = math.cos(a), math.sin(a)
+            side = math.sin(math.pi * f)          # 0 at the front and back, 1 at the side
+            x = g + 2.4 * scale + (hx + 1.0 - g - 2.4 * scale) * min(1.0, side * 1.2)
+            y = (hy + 0.8) * math.copysign(min(1.0, abs(math.cos(math.pi * f)) * 1.35), dy)
+            rc = reach * (0.34 + 0.66 * side ** 1.2) * rnd.uniform(0.93, 1.07)
+            tip = H * (1.015 + 0.075 * rnd.random() + 0.03 * side) + (0.02 * H if sx > 0 else 0)
+            rib_mesh(mb, Rib(sx * x, y, sx * dx, dy, rc, tip, w=(3.6 + 1.0 * side) * scale * rnd.uniform(0.93, 1.07),
+                             d=(7.0 + 2.0 * side) * scale, curl=rnd.uniform(0.8, 2.4) * scale, p=rnd.uniform(2.9, 3.35)), H, rnd)
+    # the walls each side of the opening, with recessed bays
+    for s in (-1, 1):
+        x0, x1 = sorted((s * g, s * (hx - 1.5)))
+        mb.box(x0, x1, -hy + 2.5, hy - 2.5, 0, open_h + 1, SHADE)
+        x0, x1 = sorted((s * g, s * (g + 2.2 * scale)))
+        mb.box(x0, x1, -hy - 1.2, hy + 1.2, 0, open_h + 0.6, STONE)       # deep jambs
+        x0, x1 = sorted((s * (g + 0.01), s * (g + 0.9 * scale)))
+        mb.box(x0, x1, -hy - 1.9, hy + 1.9, 0, open_h + 0.3, STONE)
+        for k in range(1, 4):  # small lit galleries low in the side walls
+            zz = open_h * k / 4.2
+            x0, x1 = sorted((s * (g + 2.3 * scale), s * (hx - 0.6)))
+            mb.box(x0, x1, -hy + 0.6, hy - 0.6, zz, zz + 0.9, STONE)
+            mb.box(x0, x1 + 0.0, -hy + 0.35, hy - 0.35, zz + 0.3, zz + 0.5, GOLD)
+    # the straight lintel
+    mb.box(-g - 2.6 * scale, g + 2.6 * scale, -hy - 1.6, hy + 1.6, open_h, open_h + 4.4 * scale, STONE)
+    mb.box(-g - 3.0 * scale, g + 3.0 * scale, -hy - 2.0, hy + 2.0, open_h + 4.4 * scale, open_h + 4.85 * scale, GOLD)
+    mb.box(-g - 2.8 * scale, g + 2.8 * scale, -hy - 1.8, hy + 1.8, open_h + 4.85 * scale, open_h + 6.2 * scale, STONE)
+    # the core and its galleries
+    z = open_h + 6.2 * scale
+    fh = (H - 2.2 - z) / floors
+    mb.box(-hx + 6 * scale, hx - 6 * scale, -hy + 6.5 * scale, hy - 6.5 * scale, z, H - 1, DARK)
+    for i in range(floors):
+        zz = z + i * fh
+        if i:
+            slab(mb, hx - 1.4, hy - 1.0, zz, 1.1 * scale)
+        lo, hi = zz + (1.1 * scale if i else 0), zz + fh
+        for s in (-1, 1):
+            pillars(mb, -hx + 3, hx - 3, s * (hy - 3.2 * scale), lo, hi, 9, 0.62 * scale)
+            for k in range(3):
+                y = (-1 + k) * (hy - 6 * scale)
+                mb.box(s * (hx - 3.4 * scale) - 0.6 * scale, s * (hx - 3.4 * scale) + 0.6 * scale, y - 0.6, y + 0.6, lo, hi, STONE)
+    # the platform, flat, with a thin gold edge
+    mb.box(-hx - 0.5, hx + 0.5, -hy - 0.5, hy + 0.5, H - 2.2, H, STONE)
+    mb.box(-hx - 1.0, hx + 1.0, -hy - 1.0, hy + 1.0, H - 0.75, H - 0.30, GOLD)
+    # broad steps between the feet, front and back, and the floor of the passage
+    for s in (-1, 1):
+        for k in range(8):
+            y0, y1 = sorted((s * (hy + 1), s * (hy + 1 + (8 - k) * 1.15 * scale)))
+            mb.box(-g - 9 * scale, g + 9 * scale, y0, y1, 0.15 * k, 0.15 * (k + 1), STONE)
+    mb.box(-g, g, -hy - 1, hy + 1, 0, 1.2, FLOOR)
     return mb
 
 
-def granary(r=17.0, wall=10.0, rise=7.0):
-    """A round store with a low dome and tall bronze doors standing open on a bare floor."""
+def scallop(half, rise, lobes=7, n=6):
+    """The outline of a scalloped entrance head, from the right spring to the left, as (x, z above the spring)."""
+    pts = []
+    for i in range(lobes):
+        a0, a1 = math.pi * i / lobes, math.pi * (i + 1) / lobes
+        p0, p1 = (half * math.cos(a0), rise * math.sin(a0)), (half * math.cos(a1), rise * math.sin(a1))
+        mx, mz = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
+        ux, uz = (p0[0] - p1[0]) / 2, (p0[1] - p1[1]) / 2
+        nx, nz = -uz, ux
+        if nx * mx + nz * (mz + 0.4 * rise) < 0:
+            nx, nz = -nx, -nz
+        for k in range(n):
+            t = math.pi * k / n
+            pts.append((mx + ux * math.cos(t) + 0.8 * nx * math.sin(t), mz + uz * math.cos(t) + 0.8 * nz * math.sin(t)))
+    pts.append((-half, 0.0))
+    return pts
+
+
+def granary(scalloped=False, r=24.0, wall=11.0, rise=5.2):
+    """A low round store with a ribbed shell roof, a square porch and open doors on a bare floor."""
     mb = Mesh()
-    N = 96
-    half = math.asin(3.0 / r)
-    ang = lambda i: -math.pi / 2 + half + (2 * math.pi - 2 * half) * i / N  # noqa: E731  (gap at the front)
-    prof = [(1.0, 0, STONE), (1.0, 0.7, STONE), (0.6, 1.0, STONE), (0.6, 1.3, STONE), (0.15, 1.7, STONE),
-            (0.0, 1.9, STONE), (0.0, wall - 1.5, STONE), (0.25, wall - 1.3, STONE), (0.25, wall - 0.9, STONE),
-            (0.75, wall - 0.5, STONE), (0.85, wall - 0.5, GOLD), (0.85, wall - 0.2, STONE), (0.7, wall - 0.1, STONE),
-            (0.7, wall + 0.2, STONE), (-0.6, wall + 0.35, STONE)]
-    P = lambda i, o, z: ((r + o) * math.cos(ang(i)), (r + o) * math.sin(ang(i)), z)  # noqa: E731
+    N = 144
+    gate = 5.0                                   # half the porch's opening zone
+    half = math.asin((gate + 1.0) / r)
+    A = lambda i: -math.pi / 2 + half + (2 * math.pi - 2 * half) * i / N  # noqa: E731
+    P = lambda i, o, z: ((r + o) * math.cos(A(i)), (r + o) * math.sin(A(i)), z)  # noqa: E731
+    prof = [(1.3, 0, STONE), (1.3, 0.8, STONE), (0.8, 1.1, STONE), (0.8, 1.5, STONE), (0.0, 1.9, STONE), (0.0, 5.6, STONE),
+            (0.18, 5.7, STONE), (0.18, 6.0, STONE), (0.0, 6.1, STONE), (0.0, 8.3, STONE), (0.18, 8.4, STONE), (0.18, 8.7, STONE),
+            (0.0, 8.8, STONE), (0.0, wall - 0.9, STONE), (0.7, wall - 0.5, STONE), (0.85, wall - 0.5, GOLD),
+            (0.85, wall - 0.28, STONE), (0.75, wall - 0.2, STONE), (0.75, wall + 0.15, STONE), (-0.3, wall + 0.35, STONE)]
     for (o0, z0, m), (o1, z1, _) in zip(prof, prof[1:]):
         for i in range(N):
             mb.quad(P(i, o0, z0), P(i + 1, o0, z0), P(i + 1, o1, z1), P(i, o1, z1), m)
-    for i in range(0, N + 1, 4):  # shallow ribs up the drum
-        a = ang(i)
-        da = 0.35 / r
-        q = lambda b, o, z: ((r + o) * math.cos(b), (r + o) * math.sin(b), z)  # noqa: E731
-        mb.quad(q(a - da, 0.3, 1.8), q(a + da, 0.3, 1.8), q(a + da, 0.3, wall - 1.4), q(a - da, 0.3, wall - 1.4), STONE)
-        mb.quad(q(a - da, 0, 1.8), q(a - da, 0.3, 1.8), q(a - da, 0.3, wall - 1.4), q(a - da, 0, wall - 1.4), STONE)
-        mb.quad(q(a + da, 0.3, 1.8), q(a + da, 0, 1.8), q(a + da, 0, wall - 1.4), q(a + da, 0.3, wall - 1.4), STONE)
-    for i in range(N):  # the inside wall and the bare floor
-        mb.quad(P(i + 1, -1.2, 0.3), P(i, -1.2, 0.3), P(i, -1.2, wall), P(i + 1, -1.2, wall), DARK)
-    full = [((r - 0.1) * math.cos(2 * math.pi * i / 96), (r - 0.1) * math.sin(2 * math.pi * i / 96), 0.3) for i in range(96)]
-    mb.poly(full, FLOOR)
-    M = 20
-    D = [[((r - 0.6) * math.cos(b) * math.cos(a), (r - 0.6) * math.cos(b) * math.sin(a), wall + 0.35 + rise * math.sin(b))
-          for a in (2 * math.pi * i / 96 for i in range(96))] for b in (math.pi / 2 * 0.94 * j / M for j in range(M + 1))]
+    if scalloped:  # one band of pierced stone screen, on the front half only
+        for i in range(2, 44):
+            mb.quad(P(i, 0.03, 6.15), P(i + 1, 0.03, 6.15), P(i + 1, 0.03, 8.25), P(i, 0.03, 8.25), DARK)
+        q = lambda u, v, o: ((r + o) * math.cos(A(u)), (r + o) * math.sin(A(u)), v)  # noqa: E731
+        for i in range(2, 44):
+            for k in range(3):
+                z0 = 6.15 + 0.7 * k
+                for u0, u1 in ((i, i + 1), (i + 1, i)):   # a plain diagonal lattice
+                    t = 0.09
+                    mb.quad(q(u0, z0 - t, 0.14), q(u1, z0 + 0.7 - t, 0.14), q(u1, z0 + 0.7 + t, 0.14), q(u0, z0 + t, 0.14), STONE)
+            if i % 7 == 2:
+                w = 0.012 * 24 / r
+                a = A(i)
+                c = lambda b, o, z: ((r + o) * math.cos(b), (r + o) * math.sin(b), z)  # noqa: E731
+                mb.quad(c(a - w, 0.22, 6.1), c(a + w, 0.22, 6.1), c(a + w, 0.22, 8.3), c(a - w, 0.22, 8.3), STONE)
+    for i in range(N):
+        mb.quad(P(i + 1, -1.4, 0.3), P(i, -1.4, 0.3), P(i, -1.4, wall), P(i + 1, -1.4, wall), DARK)
+    mb.poly([((r - 0.1) * math.cos(2 * math.pi * i / 96), (r - 0.1) * math.sin(2 * math.pi * i / 96), 0.3) for i in range(96)], FLOOR)
+    # the shell roof, with thin raised ribs
+    K, M, RN = 192, 24, 32
+    R0 = r - 0.3
+
+    def dome(a, b, lift=0.0):
+        rr = R0 * math.cos(b)
+        return (rr * math.cos(a), rr * math.sin(a), wall + 0.35 + rise * math.sin(b) + lift)
+
+    bs = [math.pi / 2 * 0.95 * j / M for j in range(M + 1)]
     for j in range(M):
-        for i in range(96):
-            mb.quad(D[j][i], D[j][(i + 1) % 96], D[j + 1][(i + 1) % 96], D[j + 1][i], STONE)
-    zt = D[-1][0][2]
-    cap = [(2.1 * math.cos(2 * math.pi * i / 32), 2.1 * math.sin(2 * math.pi * i / 32)) for i in range(32)]
-    for i in range(32):
-        j = (i + 1) % 32
-        mb.quad((*cap[i], zt - 0.4), (*cap[j], zt - 0.4), (*cap[j], zt + 0.7), (*cap[i], zt + 0.7), STONE)
-    mb.poly([(*c, zt + 0.7) for c in cap], GOLD)
-    # square-headed porch, and the doors swung open
-    yf = -r - 1.6
+        for i in range(K):
+            a0, a1 = 2 * math.pi * i / K, 2 * math.pi * (i + 1) / K
+            mb.quad(dome(a0, bs[j]), dome(a1, bs[j]), dome(a1, bs[j + 1]), dome(a0, bs[j + 1]), STONE)
+    for i in range(RN):
+        a = 2 * math.pi * i / RN
+        for j in range(M):
+            w0, w1 = 0.45 / max(2.0, R0 * math.cos(bs[j])), 0.45 / max(2.0, R0 * math.cos(bs[j + 1]))
+            L0, L1 = 0.32, 0.32
+            mb.quad(dome(a - w0, bs[j], L0), dome(a + w0, bs[j], L0), dome(a + w1, bs[j + 1], L1), dome(a - w1, bs[j + 1], L1), STONE)
+            mb.quad(dome(a - w0, bs[j]), dome(a - w0, bs[j], L0), dome(a - w1, bs[j + 1], L1), dome(a - w1, bs[j + 1]), STONE)
+            mb.quad(dome(a + w0, bs[j], L0), dome(a + w0, bs[j]), dome(a + w1, bs[j + 1]), dome(a + w1, bs[j + 1], L1), STONE)
+    zt = wall + 0.35 + rise
+    ring = [(2.6 * math.cos(2 * math.pi * i / 40), 2.6 * math.sin(2 * math.pi * i / 40)) for i in range(40)]
+    for i in range(40):
+        j = (i + 1) % 40
+        mb.quad((*ring[i], zt - 0.6), (*ring[j], zt - 0.6), (*ring[j], zt + 0.75), (*ring[i], zt + 0.75), STONE)
+    mb.poly([(*c, zt + 0.75) for c in ring], STONE)
+    # the porch
+    yf, yb, top = -r - 3.2, -r + 2.2, wall + 1.6
+    hw, pw = 3.6, gate + 2.6
+    spring = 5.4 if scalloped else 7.4
     for s in (-1, 1):
-        x0, x1 = sorted((s * 3.0, s * 4.6))
-        mb.box(x0, x1, yf, -r + 1.8, 0, 6.89, STONE)
-        x0, x1 = sorted((s * 3.0, s * 3.12))
-        mb.box(x0, x1, yf - 3.0, yf - 0.05, 0.35, 6.7, BRONZE)
-        for zz in (1.0, 2.6, 4.2, 5.8):
-            x0, x1 = sorted((s * 2.94, s * 3.18))
-            mb.box(x0, x1, yf - 3.0, yf - 0.05, zz, zz + 0.22, BRONZE)
-    mb.box(-4.65, 4.65, yf - 0.05, -r + 1.83, 6.9, 7.88, STONE)
-    mb.box(-3.6, 3.6, -r - 0.45, -r + 1.6, 7.87, wall + 0.3, STONE)  # the wall over the door
-    mb.box(-4.95, 4.95, yf - 0.33, -r + 1.93, 7.89, 8.13, GOLD)
-    mb.box(-4.9, 4.9, yf - 0.3, -r + 1.9, 8.14, 8.6, STONE)
+        x0, x1 = sorted((s * hw, s * pw))
+        mb.box(x0, x1, yf, yb, 0, top - 0.01, STONE)
+        x0, x1 = sorted((s * (hw + 0.02), s * (hw + 0.14)))
+        mb.box(x0, x1, yf - 3.4, yf - 0.1, 0.35, spring + 1.6, BRONZE)      # the open doors
+        for zz in (1.2, 3.0, 4.8, 6.4):
+            x0, x1 = sorted((s * (hw - 0.05), s * (hw + 0.2)))
+            mb.box(x0, x1, yf - 3.4, yf - 0.1, zz, zz + 0.2, BRONZE)
+    if scalloped:
+        arc = scallop(hw, 3.6)
+        for (xa, za), (xb, zb) in zip(arc, arc[1:]):
+            for y, flip in ((yf, False), (yb, True)):
+                q = [(xb, y, spring + zb), (xa, y, spring + za), (xa, y, top - 0.02), (xb, y, top - 0.02)]
+                mb.quad(*(q if not flip else q[::-1]), STONE)
+            mb.quad((xa, yf, spring + za), (xb, yf, spring + zb), (xb, yb, spring + zb), (xa, yb, spring + za), STONE)
+    else:
+        mb.box(-hw - 0.01, hw + 0.01, yf - 0.02, yb, spring, top - 0.02, STONE)
+    mb.box(-pw - 0.35, pw + 0.35, yf - 0.35, yb + 0.2, top, top + 0.24, GOLD)
+    mb.box(-pw - 0.3, pw + 0.3, yf - 0.3, yb + 0.15, top + 0.25, top + 0.9, STONE)
     for k in range(3):
-        mb.box(-5.4 - k * 0.0, 5.4, yf - 3.4 + k * 0.6, -r + 1.0, 0.1 * k, 0.1 * (k + 1), STONE)
+        mb.box(-pw - 1, pw + 1, yf - 4.6 + 0.6 * k, yb, 0.1 * k, 0.1 * (k + 1) + 0.002, STONE)
+    return mb
+
+
+def annulus(mb, r0, r1, z, m, n=192, a0=0.0, a1=2 * math.pi):
+    for i in range(n):
+        u, v = a0 + (a1 - a0) * i / n, a0 + (a1 - a0) * (i + 1) / n
+        mb.quad((r0 * math.cos(u), r0 * math.sin(u), z), (r1 * math.cos(u), r1 * math.sin(u), z),
+                (r1 * math.cos(v), r1 * math.sin(v), z), (r0 * math.cos(v), r0 * math.sin(v), z), m)
+
+
+def drop(mb, r, z0, z1, m, n=192, inward=False):
+    for i in range(n):
+        u, v = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
+        if inward:
+            u, v = v, u
+        mb.quad((r * math.cos(u), r * math.sin(u), z0), (r * math.cos(v), r * math.sin(v), z0),
+                (r * math.cos(v), r * math.sin(v), z1), (r * math.cos(u), r * math.sin(u), z1), m)
+
+
+def plaza():
+    """The upper plaza with three flush gold rings, its rounded kerb, and the lower paving round it."""
+    mb = Mesh()
+    edges = [DOOR_R + 0.12]
+    for g in GOLD_RINGS:
+        edges += [g - 0.32, g + 0.32]
+    edges.append(PLAZA_R - 0.6)
+    for k in range(len(edges) - 1):
+        gold = k % 2 == 1
+        annulus(mb, edges[k], edges[k + 1], 0.012 if gold else 0.0, GOLD if gold else FLOOR)
+    annulus(mb, PLAZA_R - 0.6, PLAZA_R, 0.16, STONE)
+    drop(mb, PLAZA_R - 0.6, 0.0, 0.16, STONE, inward=True)
+    drop(mb, PLAZA_R, -0.6, 0.16, STONE)
+    annulus(mb, PLAZA_R, PLAZA_R + 1.6, -0.6, STONE)
+    drop(mb, PLAZA_R + 1.6, APRON_Z, -0.6, STONE)
+    annulus(mb, PLAZA_R + 1.6, APRON_R, APRON_Z, FLOOR)
+    annulus(mb, APRON_R, 2600, APRON_Z - 0.02, SHADE)
+    drop(mb, DOOR_R + 0.12, -34, 0, DARK, inward=True)
+    return mb
+
+
+def door(side):
+    """One of the two half-circle doors over the machine's pit. A hairline seam shows where they meet."""
+    mb = Mesh()
+    a0, a1 = (math.pi / 2, 3 * math.pi / 2) if side < 0 else (-math.pi / 2, math.pi / 2)
+    s = 0.07 * side
+    n = 96
+    pts = [(DOOR_R * math.cos(a0 + (a1 - a0) * i / n) + s, DOOR_R * math.sin(a0 + (a1 - a0) * i / n)) for i in range(n + 1)]
+    mb.poly([(x, y, 0.0) for x, y in pts], FLOOR)
+    mb.poly([(x, y, -1.6) for x, y in reversed(pts)], DARK)
+    for i in range(n + 1):
+        (xa, ya), (xb, yb) = pts[i], pts[(i + 1) % (n + 1)]
+        mb.quad((xa, ya, -1.6), (xb, yb, -1.6), (xb, yb, 0), (xa, ya, 0), STONE)
+    return mb
+
+
+def house(seed):
+    """A plain flat-roofed city house: stacked boxes, deep small windows, a roof wall and a stair hut."""
+    rnd = random.Random(seed)
+    mb = Mesh()
+    parts = [(0, 0, rnd.uniform(16, 24), rnd.uniform(12, 18), rnd.uniform(9, 20))]
+    for _ in range(rnd.choice((1, 2, 2))):
+        w, d, h = rnd.uniform(8, 13), rnd.uniform(8, 12), rnd.uniform(6, 26)
+        parts.append((rnd.uniform(-7, 7), rnd.uniform(-5, 5), w, d, h))
+    for cx, cy, w, d, h in parts:
+        x0, x1, y0, y1 = cx - w / 2, cx + w / 2, cy - d / 2, cy + d / 2
+        mb.box(x0, x1, y0, y1, -1, h, STONE)
+        mb.box(x0 - 0.25, x1 + 0.25, y0 - 0.25, y1 + 0.25, h, h + 0.35, STONE)
+        for (a, b, c, e) in ((x0, x1, y0, y0 + 0.4), (x0, x1, y1 - 0.4, y1), (x0, x0 + 0.4, y0 + 0.41, y1 - 0.41), (x1 - 0.4, x1, y0 + 0.41, y1 - 0.41)):
+            mb.box(a, b, c, e, h + 0.35, h + 1.35, STONE)
+        for fl in range(int(h // 3.4)):
+            z = 1.3 + 3.4 * fl
+            n = int(w // 2.7)
+            for i in range(n):
+                if rnd.random() < 0.28:
+                    continue
+                x = x0 + (i + 0.5) * w / n
+                for y, s in ((y0, -1), (y1, 1)):
+                    a, b = sorted((y + 0.02 * s, y - 0.3 * s))
+                    mb.box(x - 0.42, x + 0.42, a, b, z, z + 1.55, DARK)
+                    a, b = sorted((y + 0.16 * s, y - 0.1 * s))
+                    mb.box(x - 0.6, x + 0.6, a, b, z + 1.58, z + 1.78, STONE)
+    cx, cy, w, d, h = parts[0]
+    mb.box(cx - 1.6, cx + 1.4, cy - 1.5, cy + 1.7, h + 0.3, h + 3.0, STONE)
     return mb
 
 
@@ -338,7 +445,7 @@ def preview_materials():
             big.inputs["Detail"].default_value = 9
             streak = nt.nodes.new("ShaderNodeTexNoise")
             mp = nt.nodes.new("ShaderNodeMapping")
-            mp.inputs["Scale"].default_value = (0.35, 0.35, 0.06)
+            mp.inputs["Scale"].default_value = (0.16, 0.16, 0.05)
             streak.inputs["Detail"].default_value = 6
             nt.links.new(geo.outputs["Position"], big.inputs["Vector"])
             nt.links.new(geo.outputs["Position"], mp.inputs["Vector"])
@@ -349,7 +456,7 @@ def preview_materials():
             nt.links.new(streak.outputs[0], mul.inputs[1])
             ramp = nt.nodes.new("ShaderNodeValToRGB")
             ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[1].position = 0.10, 0.30
-            dark = tuple(c * (0.45 if n != 2 else 0.35) for c in col)
+            dark = tuple(c * (0.66 if n != 2 else 0.35) for c in col)
             ramp.color_ramp.elements[0].color = (*dark, 1)
             ramp.color_ramp.elements[1].color = (*col, 1)
             nt.links.new(mul.outputs[0], ramp.inputs[0])
@@ -385,11 +492,16 @@ def preview_materials():
 
 
 PIECES = {
-    "SM_MO_GateTower_A": lambda: gate_tower(34, 22, 90, 6),
-    "SM_MO_GateTower_B": lambda: gate_tower(36, 23, 104, 7),
-    "SM_MO_GateTower_C": lambda: gate_tower(32, 21, 80, 5),
-    "SM_MO_KingTower": lambda: gate_tower(52, 36, 143, 9, crest=False),
+    "SM_MO_KingGate": lambda: rib_gate(H=KING_PLATFORM_Z, hx=32, hy=17, open_w=24, open_h=50, reach=78, seed=3, ribs_side=6, scale=1.12),
+    "SM_MO_Gate_A": lambda: rib_gate(H=86, hx=20, hy=12, open_w=14, open_h=28, floors=4, reach=46, seed=8, ribs_side=5, scale=0.86),
+    "SM_MO_Gate_B": lambda: rib_gate(H=98, hx=21, hy=13, open_w=15, open_h=34, floors=4, reach=50, seed=21, ribs_side=5, scale=0.92),
+    "SM_MO_Gate_C": lambda: rib_gate(H=76, hx=21, hy=12, open_w=16, open_h=25, floors=3, reach=48, seed=34, ribs_side=5, scale=0.86),
     "SM_MO_Granary": granary,
+    "SM_MO_Granary_Scalloped": lambda: granary(True),
+    "SM_MO_Plaza": plaza,
+    "SM_MO_Door_W": lambda: door(-1),
+    "SM_MO_Door_E": lambda: door(1),
+    **{f"SM_MO_House_{c}": (lambda k=i: house(100 + k)) for i, c in enumerate("ABCDE")},
 }
 
 
@@ -399,10 +511,10 @@ def main():
     mats = preview_materials()
     objs = {}
     for n, fn in PIECES.items():
-        o = fn().build(n, mats, 0.06)
+        flat = any(k in n for k in ("Plaza", "Door", "House"))
+        o = fn().build(n, mats, 0 if flat else 0.07)
         objs[n] = o
-        dg = bpy.context.evaluated_depsgraph_get()
-        e = o.evaluated_get(dg)
+        e = o.evaluated_get(bpy.context.evaluated_depsgraph_get())
         print(f"{n}: {len(e.data.polygons)} faces, size {tuple(round(v, 1) for v in e.dimensions)}")
     if "--export" in sys.argv:
         for n, o in objs.items():
@@ -413,47 +525,58 @@ def main():
                                      mesh_smooth_type="FACE", add_leaf_bones=False, bake_anim=False)
         print("exported to", DIR)
     if "--preview" in sys.argv:
-        objs["SM_MO_GateTower_B"].location = (62, 26, 0)
-        objs["SM_MO_GateTower_C"].location = (-60, 38, 0)
-        objs["SM_MO_KingTower"].location = (4, 130, 0)
-        objs["SM_MO_Granary"].location = (36, -14, 0)
-        fl = Mesh()
-        fl.box(-600, 600, -400, 600, -1, 0, FLOOR)
-        fl.build("floor", mats, 0)
-        sc = bpy.context.scene
-        w = bpy.data.worlds.new("dusk")
-        sc.world = w
-        w.use_nodes = True
-        nt = w.node_tree
-        bg = nt.nodes["Background"]
-        tc, sep, rp = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeSeparateXYZ"), nt.nodes.new("ShaderNodeValToRGB")
-        nt.links.new(tc.outputs["Generated"], sep.inputs[0])
-        nt.links.new(sep.outputs["Z"], rp.inputs[0])
-        rp.color_ramp.elements[0].color = (0.75, 0.16, 0.07, 1)
-        rp.color_ramp.elements[1].color = (0.10, 0.06, 0.10, 1)
-        rp.color_ramp.elements[1].position = 0.55
-        nt.links.new(rp.outputs[0], bg.inputs[0])
-        bg.inputs[1].default_value = 0.8
-        s = bpy.data.lights.new("sun", "SUN")
-        s.energy, s.color, s.angle = 3.4, (1.0, 0.50, 0.30), math.radians(2)
-        so = bpy.data.objects.new("sun", s)
-        so.rotation_euler = (math.radians(78), 0, math.radians(-58))
-        sc.collection.objects.link(so)
-        cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
-        cam.data.lens = 32
-        cam.location = (-30, -128, 12)
-        cam.rotation_euler = (Vector((12, 20, 46)) - cam.location).to_track_quat("-Z", "Y").to_euler()
-        sc.collection.objects.link(cam)
-        sc.camera = cam
-        cam.data.clip_end = 5000
-        sc.render.engine = "CYCLES"
-        sc.cycles.samples = 40
-        sc.cycles.use_denoising = True
-        sc.view_settings.view_transform = "AgX"
-        sc.render.resolution_x, sc.render.resolution_y = 1120, 630
-        sc.render.filepath = os.path.join(DIR, "preview.png")
-        bpy.ops.render.render(write_still=True)
-        print("preview", sc.render.filepath)
+        preview(objs)
+
+
+def preview(objs):
+    """A test render from A1's camera, at dusk."""
+    sc = bpy.context.scene
+    for o in objs.values():
+        o.hide_render = True
+    for p in layout():
+        o = bpy.data.objects.new(p["mesh"] + "_i", objs[p["mesh"]].data)
+        for md in objs[p["mesh"]].modifiers:
+            if md.type == "WELD":
+                o.modifiers.new("weld", "WELD").merge_threshold = 0.001
+        if "House" in p["mesh"]:
+            o.modifiers.clear()
+        o.location = (p["x"], p["y"], p["z"])
+        o.rotation_euler.z = math.radians(p["yaw"])
+        o.scale = (p.get("scale", 1),) * 3
+        sc.collection.objects.link(o)
+    w = bpy.data.worlds.new("dusk")
+    sc.world = w
+    w.use_nodes = True
+    nt = w.node_tree
+    bg = nt.nodes["Background"]
+    tc, sep, rp = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeSeparateXYZ"), nt.nodes.new("ShaderNodeValToRGB")
+    nt.links.new(tc.outputs["Generated"], sep.inputs[0])
+    nt.links.new(sep.outputs["Z"], rp.inputs[0])
+    rp.color_ramp.elements[0].color = (0.50, 0.07, 0.05, 1)
+    rp.color_ramp.elements[1].color = (0.16, 0.11, 0.14, 1)
+    rp.color_ramp.elements[1].position = 0.5
+    nt.links.new(rp.outputs[0], bg.inputs[0])
+    bg.inputs[1].default_value = 0.9
+    s = bpy.data.lights.new("sun", "SUN")
+    s.energy, s.color, s.angle = 1.5, (1.0, 0.46, 0.30), math.radians(6)
+    so = bpy.data.objects.new("sun", s)
+    so.rotation_euler = (math.radians(77), 0, math.radians(-72))
+    sc.collection.objects.link(so)
+    cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
+    cam.data.lens = 28
+    cam.location = (-52, -196, 74)
+    cam.rotation_euler = (Vector((-22, 120, 34)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+    sc.collection.objects.link(cam)
+    sc.camera = cam
+    cam.data.clip_end = 8000
+    sc.render.engine = "CYCLES"
+    sc.cycles.samples = 32
+    sc.cycles.use_denoising = True
+    sc.view_settings.view_transform = "AgX"
+    sc.render.resolution_x, sc.render.resolution_y = 1280, 720
+    sc.render.filepath = os.path.join(DIR, "preview.png")
+    bpy.ops.render.render(write_still=True)
+    print("preview", sc.render.filepath)
 
 
 if __name__ == "__main__":
