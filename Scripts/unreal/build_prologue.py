@@ -644,6 +644,8 @@ def build_machine(sm, spawn, many):
         d = put("SM_MA_Dust", label="Strike_Dust")
         d.static_mesh_component.set_editor_property("cast_shadow", False)
         d.set_actor_scale3d(unreal.Vector(6.4, 6.4, 2.6))        # as it stands half a second after the blow; the sequence grows it
+        d = put("SM_MA_Dust", z=-2500.0, label="Rise_Dust")       # waits far below; the sequence brings it up as the doors move
+        d.static_mesh_component.set_editor_property("cast_shadow", False)
     by = {}
     for p in ml.crew():
         by.setdefault(p["mesh"], []).append(p)

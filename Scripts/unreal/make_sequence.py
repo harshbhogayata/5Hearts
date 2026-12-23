@@ -99,6 +99,11 @@ def main():
                 p[2] += 0.10 * k * math.sin(fr * 2.9)
                 l[0] += 0.9 * k * math.sin(fr * 2.1)
                 l[2] += 0.7 * k * math.sin(fr * 3.3)
+            if s["state"] == "risen" and s["name"] == "Cam_Rise":      # and trembles while the doors and the machine move
+                k = min(1.0, (fr - a) / 20) * min(1.0, max(0, b - 20 - fr) / 60)
+                p[2] += 0.035 * k * math.sin(fr * 2.3)
+                l[0] += 0.22 * k * math.sin(fr * 1.7)
+                l[2] += 0.26 * k * math.sin(fr * 2.9)
             d = [v - u for u, v in zip(p, l)]
             pos[fr] = (p[0] * 100, -p[1] * 100, p[2] * 100)
             rot[fr] = (0.0, math.degrees(math.atan2(d[2], math.hypot(d[0], d[1]))), math.degrees(math.atan2(-d[1], d[0])))
@@ -148,6 +153,11 @@ def main():
         a = actors["Machine_" + g["name"]]
         move(a, {fr: (0, 0, (ml.Z0 + lift(fr)) * 100) for fr in marks}, rots[i])
 
+    # a thousand years of dust lifts off the doors' rim as they go, hangs, and sinks back into the pit
+    if "Rise_Dust" in actors:
+        k = [(0, AWAY, 5.0, 0.4), (r0 - 1, AWAY, 5.0, 0.4), (r0, -380, 5.0, 0.4), (r0 + 26, 0, 5.3, 1.5), (r0 + 80, 0, 6.0, 2.3), (r0 + 175, -420, 7.2, 1.4), (r0 + 176, AWAY, 7.2, 1.4)]
+        move(actors["Rise_Dust"], {fr: (0, 0, z) for fr, z, _, _ in k}, size={fr: (w, w, h) for fr, _, w, h in k})
+
     # white light, from the blow on
     for n, a in actors.items():
         if n.startswith("Strike_"):
@@ -167,27 +177,28 @@ def HIT(span):
 
 
 def make_config():
-    """The render preset: 1280x720 frames for a quick watchable cut."""
-    path = f"{DIR}/Cfg_Draft"
-    if EAL.does_asset_exist(path):
-        EAL.delete_asset(path)
-    cfg = unreal.AssetToolsHelpers.get_asset_tools().create_asset("Cfg_Draft", DIR, unreal.MoviePipelinePrimaryConfig, unreal.MoviePipelinePrimaryConfigFactory())
-    out = cfg.find_or_add_setting_by_class(unreal.MoviePipelineOutputSetting)
-    out.set_editor_property("output_resolution", unreal.IntPoint(1280, 720))
-    out.set_editor_property("output_directory", unreal.DirectoryPath(os.path.join(ROOT, "Renders", "opening")))
-    out.set_editor_property("file_name_format", "{frame_number}")
-    out.set_editor_property("override_existing_output", True)
-    cfg.find_or_add_setting_by_class(unreal.MoviePipelineDeferredPassBase)
-    cfg.find_or_add_setting_by_class(unreal.MoviePipelineImageSequenceOutput_JPG)
-    aa = cfg.find_or_add_setting_by_class(unreal.MoviePipelineAntiAliasingSetting)
-    aa.set_editor_property("spatial_sample_count", 1)
-    aa.set_editor_property("temporal_sample_count", 2)
-    aa.set_editor_property("render_warm_up_count", 48)
-    aa.set_editor_property("engine_warm_up_count", 48)
-    aa.set_editor_property("render_warm_up_frames", True)
-    aa.set_editor_property("use_camera_cut_for_warm_up", False)
-    EAL.save_loaded_asset(cfg)
-    log("render preset saved", path)
+    """Two render presets: Cfg_Draft, 1280x720 for a quick look, and Cfg_Final, 1920x1080 with twice the smoothing."""
+    for name, w, h, n in (("Cfg_Draft", 1280, 720, 2), ("Cfg_Final", 1920, 1080, 4)):
+        path = f"{DIR}/{name}"
+        if EAL.does_asset_exist(path):
+            EAL.delete_asset(path)
+        cfg = unreal.AssetToolsHelpers.get_asset_tools().create_asset(name, DIR, unreal.MoviePipelinePrimaryConfig, unreal.MoviePipelinePrimaryConfigFactory())
+        out = cfg.find_or_add_setting_by_class(unreal.MoviePipelineOutputSetting)
+        out.set_editor_property("output_resolution", unreal.IntPoint(w, h))
+        out.set_editor_property("output_directory", unreal.DirectoryPath(os.path.join(ROOT, "Renders", "opening")))
+        out.set_editor_property("file_name_format", "{frame_number}")
+        out.set_editor_property("override_existing_output", True)
+        cfg.find_or_add_setting_by_class(unreal.MoviePipelineDeferredPassBase)
+        cfg.find_or_add_setting_by_class(unreal.MoviePipelineImageSequenceOutput_JPG)
+        aa = cfg.find_or_add_setting_by_class(unreal.MoviePipelineAntiAliasingSetting)
+        aa.set_editor_property("spatial_sample_count", 1)
+        aa.set_editor_property("temporal_sample_count", n)
+        aa.set_editor_property("render_warm_up_count", 48)
+        aa.set_editor_property("engine_warm_up_count", 48)
+        aa.set_editor_property("render_warm_up_frames", True)
+        aa.set_editor_property("use_camera_cut_for_warm_up", False)
+        EAL.save_loaded_asset(cfg)
+        log("render preset saved", path)
 
 
 main()
