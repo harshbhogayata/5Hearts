@@ -1,8 +1,8 @@
 """The prologue's crowd: thirteen still poses at true human size, for filling the plaza by the thousand.
 
-They're for distances of about ten metres and more; close shots use MetaHumans. Everyone wears the fitted,
-mended white suit from Docs/bible/character-look.md: no robes, shawls or head coverings. They're thin, because
-it's the third year without a harvest. Each figure is built from a small skeleton, fused into one skin, then
+They're for distances of about ten metres and more; close shots use MetaHumans. Everyone wears the white work
+suit from Docs/bible/character-look.md, worn, patched and hanging loose on a thin body: no robes, shawls or
+head coverings. It's the third year without a harvest. Each figure is built from a small skeleton, fused into one skin, then
 thinned to about two thousand triangles.
 
     python3 Scripts/blender/kits/people_kit.py --preview    # all poses in a row
@@ -15,14 +15,14 @@ import sys
 
 import bpy  # noqa: I001
 import bmesh  # noqa: I001
-from mathutils import Matrix, Vector
+from mathutils import Matrix, Vector, noise
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from fh_common import OUT, reset_scene  # noqa: E402
 
 DIR = os.path.join(OUT, "people_kit")
-SUIT, SKIN, HAIR, TRIM, BRASS, BOOT = range(6)
-NAMES = ["M_PE_Suit", "M_PE_Skin", "M_PE_Hair", "M_PE_Trim", "M_PE_Brass", "M_PE_Boot"]
+SUIT, SKIN, HAIR, TRIM, BRASS, BOOT, PATCH = range(7)
+NAMES = ["M_PE_Suit", "M_PE_Skin", "M_PE_Hair", "M_PE_Trim", "M_PE_Brass", "M_PE_Boot", "M_PE_Patch"]
 
 STAND = dict(pelvis=(0, 0.01, 0.95), chest=(0, 0.0, 1.31), neck=(0, 0.012, 1.475), head=(0, -0.02, 1.605),
              shL=(0.175, 0.01, 1.41), shR=(-0.175, 0.01, 1.41), elL=(0.225, 0.035, 1.13), elR=(-0.225, 0.035, 1.13),
@@ -73,6 +73,17 @@ def tube(bm, a, b, ra, rb, seg=12):
         bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=8, radius=r, matrix=Matrix.Translation(c))
 
 
+def sleeve(bm, a, b, ra, rb, wide=1.0, seg=16):
+    """An open-ended piece of loose cloth round a limb or the body, cut off square at its hem. wide stretches it sideways."""
+    a, b = Vector(a), Vector(b)
+    d = b - a
+    z = d.normalized()
+    y = z.cross(Vector((1, 0, 0))).normalized()
+    x = y.cross(z)
+    m = Matrix.Translation((a + b) / 2) @ Matrix((x * wide, y, z)).transposed().to_4x4()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=seg, radius1=ra, radius2=rb, depth=d.length, matrix=m)
+
+
 def ball(bm, c, s, rot=0.0):
     m = Matrix.Translation(c) @ Matrix.Rotation(rot, 4, "X") @ Matrix.Diagonal((*s, 1))
     bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=12, radius=1.0, matrix=m)
@@ -92,15 +103,59 @@ def body(bm, p, s=1.0, at=(0, 0, 0), child=False):
     up = (J["head"] - J["neck"])
     ball(bm, J["head"] + Vector((0, 0, 0.008 * s)), (0.076 * s, 0.096 * s, 0.116 * s), -math.atan2(up.y, up.z) * 0.6)
     ball(bm, J["head"] + Vector((0, -0.045, -0.058)) * s, (0.047 * s, 0.045 * s, 0.050 * s))           # jaw
+    ball(bm, J["head"] + Vector((0, -0.094, -0.016)) * s, (0.015 * s, 0.022 * s, 0.028 * s))           # nose
+    # the jacket hangs from the shoulders past the hips, unless the body is folded
+    down = -spine.normalized()
+    upright = spine.normalized().z > 0.93 and J["knL"].z < J["pelvis"].z - 0.2 * s
+    sleeve(bm, J["pelvis"] + down * g(0.13 if upright else 0.0), J["chest"] + spine * 0.10, g(0.120), g(0.100), 1.42)
     for k in "LR":
-        tube(bm, J["hip" + k], J["kn" + k], g(0.074), g(0.047))
-        tube(bm, J["kn" + k], J["an" + k], g(0.047), g(0.036))
-        tube(bm, J["an" + k], J["to" + k], g(0.042), g(0.034))
-        tube(bm, J["sh" + k], J["el" + k], g(0.046), g(0.034))
-        tube(bm, J["el" + k], J["ha" + k], g(0.034), g(0.026))
+        tube(bm, J["neck"].lerp(J["chest"], 0.18), J["sh" + k], g(0.058), g(0.056))                      # shoulders that slope
+        tube(bm, J["hip" + k], J["kn" + k], g(0.080), g(0.062))
+        shin = (J["an" + k] - J["kn" + k])
+        sleeve(bm, J["kn" + k], J["an" + k] - shin.normalized() * 0.035 * s, g(0.063), g(0.067))
+        tube(bm, J["an" + k], J["to" + k], g(0.043), g(0.036))
+        tube(bm, J["sh" + k], J["el" + k], g(0.058), g(0.047))
+        arm = (J["ha" + k] - J["el" + k])
+        sleeve(bm, J["el" + k], J["ha" + k] - arm.normalized() * 0.030 * s, g(0.047), g(0.046))
+        tube(bm, J["el" + k], J["ha" + k], g(0.030), g(0.024))
         d = (J["ha" + k] - J["el" + k]).normalized()
         ball(bm, J["ha" + k] + d * 0.035 * s, (0.030 * s, 0.034 * s, 0.046 * s))
     return J
+
+
+def creases(me, Js, seed):
+    """Folds in the cloth: slack rings where a sleeve or a trouser leg bunches, and drag lines across the back."""
+    push = []
+    for v in me.vertices:
+        c = v.co
+        J, sc = min(Js, key=lambda q: (c - q[0]["chest"]).length / q[1])
+        if (c - J["head"]).length < 0.15 * sc or min((c - J["ha" + k]).length for k in "LR") < 0.07 * sc or min((c - J["to" + k].lerp(J["an" + k], 0.4)).length for k in "LR") < 0.11 * sc:
+            push.append(0.0)
+            continue
+        joint = min((c - J[j]).length for j in ("elL", "elR", "knL", "knR", "anL", "anR", "pelvis")) / sc
+        q = Vector((c.x * 6 + seed, c.y * 6, c.z * 19 + c.x * 7)) / sc
+        a = 1 - 2 * abs(noise.noise(q))
+        push.append((a - 0.55) * (0.020 if joint < 0.14 else 0.011) * sc)
+    for v, d in zip(me.vertices, push):
+        v.co += v.normal * d
+
+
+def face(me, Js, child=False):
+    """Brows and eyes, so a head at ten metres reads as a face and not a mask."""
+    b = bmesh.new()
+    b.from_mesh(me)
+    for J, sc in Js:
+        big = 1.19 if child and sc == Js[0][1] else 1.0
+        up = J["head"] - J["neck"]
+        tilt = Matrix.Rotation(-math.atan2(up.y, up.z) * 0.6, 4, "X")
+        for sx in (-1, 1):
+            for at, size in (((0.029, -0.0855, 0.006), (0.0125, 0.006, 0.0058)), ((0.030, -0.0865, 0.027), (0.018, 0.007, 0.0042))):
+                m = Matrix.Translation(J["head"]) @ tilt @ Matrix.Translation(Vector((sx * at[0], at[1], at[2])) * sc * big) @ Matrix.Diagonal((*(q * sc for q in size), 1))
+                for v in bmesh.ops.create_icosphere(b, subdivisions=1, radius=1.0, matrix=m)["verts"]:
+                    for f in v.link_faces:
+                        f.material_index = HAIR
+    b.to_mesh(me)
+    b.free()
 
 
 def figure(name, p, s=1.0, child=False, carry=False, mats=None):
@@ -124,17 +179,24 @@ def figure(name, p, s=1.0, child=False, carry=False, mats=None):
     r = o.modifiers.new("skin", "REMESH")
     r.mode, r.voxel_size, r.use_smooth_shade = "VOXEL", 0.0125 * max(s, 0.75), True
     m = o.modifiers.new("smooth", "SMOOTH")
-    m.factor, m.iterations = 0.5, 4
-    d = o.modifiers.new("thin", "DECIMATE")
-    d.ratio = 0.13
+    m.factor, m.iterations = 0.5, 3
     for md in list(o.modifiers):
         bpy.ops.object.modifier_apply(modifier=md.name)
+    creases(o.data, Js, sum(map(ord, name)))
+    d = o.modifiers.new("thin", "DECIMATE")
+    d.ratio = 0.17
+    bpy.ops.object.modifier_apply(modifier="thin")
     me = o.data
     for mt in mats:
         me.materials.append(mt)
+    marks = []                                      # mended places: a knee, an elbow, the jacket's side
+    for i, (J, sc) in enumerate(Js):
+        k = "LR"[(len(name) + i) % 2]
+        marks += [(J["kn" + k] + Vector((0, -0.06, 0.01)) * sc, 0.062 * sc), (J["el" + k] + Vector((0, 0.045, -0.02)) * sc, 0.050 * sc),
+                  (J["pelvis"].lerp(J["chest"], 0.45) + Vector((-0.12 if k == "L" else 0.12, 0.09, 0)) * sc, 0.075 * sc)]
     for f in me.polygons:
         c = f.center
-        f.material_index = SUIT
+        f.material_index = PATCH if any(max(abs(c.x - q.x), abs(c.z - q.z)) < d and abs(c.y - q.y) < d * 1.3 for q, d in marks) else SUIT
         f.use_smooth = True
         for J, sc in Js:
             h = J["head"]
@@ -165,6 +227,7 @@ def figure(name, p, s=1.0, child=False, carry=False, mats=None):
         f.material_index = BRASS
         b.to_mesh(me)
         b.free()
+    face(me, Js, child)
     z = min(v.co.z for v in me.vertices)
     for v in me.vertices:
         v.co.z -= z
@@ -182,7 +245,7 @@ def build_all(mats):
 
 def materials():
     out = []
-    for n, c, r, m in zip(NAMES, ((0.56, 0.53, 0.48), (0.24, 0.13, 0.08), (0.02, 0.016, 0.014), (0.55, 0.36, 0.12), (0.55, 0.38, 0.14), (0.10, 0.085, 0.07)), (0.85, 0.55, 0.6, 0.45, 0.35, 0.8), (0, 0, 0, 1, 1, 0)):
+    for n, c, r, m in zip(NAMES, ((0.56, 0.53, 0.48), (0.24, 0.13, 0.08), (0.02, 0.016, 0.014), (0.55, 0.36, 0.12), (0.55, 0.38, 0.14), (0.10, 0.085, 0.07), (0.36, 0.33, 0.28)), (0.85, 0.55, 0.6, 0.45, 0.35, 0.8, 0.9), (0, 0, 0, 1, 1, 0, 0)):
         mt = bpy.data.materials.new(n)
         mt.use_nodes = True
         b = mt.node_tree.nodes["Principled BSDF"]

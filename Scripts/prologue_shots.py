@@ -28,7 +28,7 @@ def cast():
     x, y, z = at(-0.9, -17.2, 0.05)
     kx, ky, kz = pl.king_position()
     out = [dict(mesh="SM_PE_Crouch", x=x, y=y, z=z, yaw=g["yaw"] + 150, scale=0.96, who="OldMan"),
-           dict(mesh="SM_PE_Stand_C", x=kx, y=ky - 6.0, z=kz, yaw=0.0, scale=1.10, who="GodKing")]
+           dict(mesh="SM_PE_Stand_C", x=kx, y=ky - 21.3, z=kz, yaw=4.0, scale=1.08, who="GodKing")]
     x, y, z = at(2.1, -21.0, 0.05)
     out.append(dict(mesh="SM_PE_Child_B", x=x, y=y, z=z, yaw=g["yaw"] + 170, scale=1.0, who="WaitingChild"))
     return out
@@ -51,13 +51,13 @@ def shots():
     add("Cam_A1", "sealed", (5, 14), (-52, -196, 74), (-22, 120, 34), (-46, -176, 66), (-22, 120, 34), 24.0, "The white city, a thousand years ago")
     add("Cam_Crowd", "sealed", (14, 21), (c0[0], c0[1], pl.APRON_Z + 1.55), (c1[0], c1[1], pl.APRON_Z + 1.5),
         (c0[0] + 0.8, c0[1] + 0.8, pl.APRON_Z + 1.5), (c1[0], c1[1], pl.APRON_Z + 1.5), 35.0, "In the queue: thin people, empty bowls, a shutter that stays shut")
-    add("Cam_Grains", "sealed", (21, 27), at(-3.2, -9.6, 1.0), at(-0.2, -21.0, 1.35), at(-2.3, -11.6, 0.8), at(-0.4, -21.0, 1.2), 28.0,
+    add("Cam_Grains", "sealed", (21, 27), at(-3.0, -11.4, 0.8), at(-0.3, -21.0, 1.55), at(-2.3, -12.8, 0.65), at(-0.5, -21.0, 1.4), 28.0,
         "Inside an empty granary, an old man picks grains out of the dust")
-    add("Cam_King", "sealed", (27, 33), (kx + 3.6, ky + 1.5, kz + 2.2), (kx - 4.5, ky - 26, kz - 3.5), (kx + 2.8, ky - 0.6, kz + 2.0), (kx - 4.5, ky - 26, kz - 4.5), 28.0,
+    add("Cam_King", "sealed", (27, 33), (kx + 3.7, ky - 18.0, kz + 2.7), (kx - 20.0, ky - 60, kz - 12.5), (kx + 3.0, ky - 18.6, kz + 2.4), (kx - 18.0, ky - 60, kz - 14.0), 28.0,
         "On the highest gate the god-king looks down on all of it")
     add("Cam_Sky", "sealed", (33, 37), (18, 118, 1.7), (-10, 262, 122), (18, 116, 1.7), (-10, 262, 134), 18.0, "Up between the ribs, the red sky")
     add("Cam_Rise", "risen", (52, 60), (-30, -176, 40), (0, 0, 22), (-24, -150, 32), (0, 0, 26), 26.0, "From under the plaza rises an ancient machine")
-    add("Cam_Woman", "risen", (60, 68), (wx + 4.6, wy - 8.6, wz - 0.6), (wx - 1.5, wy + 6, wz + 5.0), (wx + 2.4, wy - 5.2, wz + 0.6), (wx - 0.6, wy + 4, wz + 3.4), 28.0,
+    add("Cam_Woman", "risen", (60, 68), (wx + 4.6, wy - 8.6, wz - 0.6), (wx - 1.5, wy + 6, wz + 5.0), (wx + 2.4, wy - 5.2, wz + 0.6), (wx - 0.6, wy + 4, wz + 3.4), 35.0,
         "A woman on a high platform turns to the crowd")
     add("Cam_A2", "strike", (68, 74), (0, -172, 50), (0, 6, 27), (0, -164, 47), (0, 6, 27), 24.0, "The needle drives into the stone")
     add("Cam_Strike", "strike", (68, 74), (31, -96, 1.7), (-3, 0, 25), (30, -92, 1.7), (-3, 0, 25), 22.0, "The same moment from the crowd's height")

@@ -287,6 +287,7 @@ def materials():
         "M_MO_Bronze": plain("M_MO_Bronze", (0.22, 0.13, 0.06), 0.46, 1.0),
         "M_MO_Stain": plain("M_MO_Stain", (0.17, 0.105, 0.05), 0.85),
         "M_PE_Suit": cloth("M_PE_Suit", (0.40, 0.375, 0.33), 0.34, 0.9),
+        "M_PE_Patch": cloth("M_PE_Patch", (0.255, 0.235, 0.20), 0.30, 0.92),
         "M_PE_Skin": cloth("M_PE_Skin", (0.20, 0.112, 0.070), 0.42, 0.55),
         "M_PE_Hair": cloth("M_PE_Hair", (0.030, 0.025, 0.023), 0.75, 0.6),
         "M_PE_Trim": gold("M_PE_Trim"),
@@ -368,6 +369,15 @@ def import_meshes(mats):
         if ns.get_editor_property("enabled") != NANITE:
             ns.set_editor_property("enabled", NANITE)
             sm.set_editor_property("nanite_settings", ns)
+        if "_PE_" in name:                         # two thousand of these stand about, so far ones drop to a few hundred triangles
+            try:
+                o = unreal.StaticMeshReductionOptions() if hasattr(unreal, "StaticMeshReductionOptions") else unreal.EditorScriptingMeshReductionOptions()
+                kind = unreal.StaticMeshReductionSettings if hasattr(unreal, "StaticMeshReductionSettings") else unreal.EditorScriptingMeshReductionSettings
+                o.set_editor_property("auto_compute_lod_screen_size", False)
+                o.set_editor_property("reduction_settings", [kind(a, b) for a, b in ((1.0, 1.0), (0.38, 0.16), (0.12, 0.05))])
+                log(name, "levels of detail", unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem).set_lods(sm, o))
+            except Exception as e:  # noqa: BLE001
+                log(name, "kept at full detail:", str(e)[:120])
         names = assign(sm, mats)
         EAL.set_metadata_tag(sm, "fh_source", stamp)
         EAL.save_loaded_asset(sm)
@@ -397,7 +407,7 @@ def build_machine(sm, spawn, many):
         put("SM_MA_" + g["name"], ml.Z0, rot)
     put("SM_MA_Legs")
     put("SM_MA_Shaft")
-    put("SM_MA_Needle", ml.NEEDLE_DOWN)
+    put("SM_MA_Needle", ml.NEEDLE_DOWN).static_mesh_component.set_editor_property("cast_shadow", False)    # the strike's light sits inside its point
     b = put("SM_MA_Beam", label="Strike_Beam")
     b.static_mesh_component.set_editor_property("cast_shadow", False)
     by = {}
