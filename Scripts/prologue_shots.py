@@ -1,0 +1,71 @@
+"""The prologue's opening cameras, and what the plaza looks like in each. One source for the level, the stills and,
+later, the Level Sequence. The order and timing follow Docs/build/prologue-animatic.md.
+
+Metres, +Y north. state: "sealed" (doors shut, no machine), "risen" (machine up, needle high) or
+"strike" (needle down, white light). Each shot has a start and an end, so it can become a slow move.
+"""
+import math
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import machine_layout as ml  # noqa: E402
+import prologue_layout as pl  # noqa: E402
+
+NEEDLE = {"risen": ml.NEEDLE_UP, "strike": ml.NEEDLE_DOWN}
+
+
+def _granary():
+    """The granary whose doorway faces the plaza from the north-west, and a way to turn its own measure into the plaza's."""
+    g = [p for p in pl.layout() if "Granary" in p["mesh"]][3]
+    c, s = math.cos(math.radians(g["yaw"])), math.sin(math.radians(g["yaw"]))
+    return g, lambda u, v, z: (g["x"] + u * c - v * s, g["y"] + u * s + v * c, g["z"] + z)
+
+
+def cast():
+    """People the shots need, on top of the crowd. MetaHumans replace them later."""
+    g, at = _granary()
+    x, y, z = at(-0.9, -17.2, 0.05)
+    kx, ky, kz = pl.king_position()
+    out = [dict(mesh="SM_PE_Crouch", x=x, y=y, z=z, yaw=g["yaw"] + 150, scale=0.96, who="OldMan"),
+           dict(mesh="SM_PE_Stand_C", x=kx, y=ky - 6.0, z=kz, yaw=0.0, scale=1.10, who="GodKing")]
+    x, y, z = at(2.1, -21.0, 0.05)
+    out.append(dict(mesh="SM_PE_Child_B", x=x, y=y, z=z, yaw=g["yaw"] + 170, scale=1.0, who="WaitingChild"))
+    return out
+
+
+def shots():
+    g, at = _granary()
+    kx, ky, kz = pl.king_position()
+    wx, wy, wz = ml.on_rim(ml.PULPIT, ml.rim_walk()[0] + 0.2, ml.rim_walk()[1] + ml.PULPIT_Z)
+    q = [p for p in pl.crowd() if p["mesh"].startswith("SM_PE_") and p["z"] < 0]
+    # a spot beside the north-west queue, looking along it toward its granary's counter
+    s = math.radians(30)
+    c0, c1 = at(27.5 * math.sin(s) + 7.5, -27.5 * math.cos(s) - 11.5, 0), at(25 * math.sin(s), -25 * math.cos(s), 0)
+    assert q
+    S = []
+
+    def add(name, state, t, p0, l0, p1, l1, mm, note):
+        S.append(dict(name=name, state=state, time=t, p0=p0, l0=l0, p1=p1, l1=l1, mm=mm, note=note))
+
+    add("Cam_A1", "sealed", (5, 14), (-52, -196, 74), (-22, 120, 34), (-46, -176, 66), (-22, 120, 34), 24.0, "The white city, a thousand years ago")
+    add("Cam_Crowd", "sealed", (14, 21), (c0[0], c0[1], pl.APRON_Z + 1.55), (c1[0], c1[1], pl.APRON_Z + 1.5),
+        (c0[0] + 0.8, c0[1] + 0.8, pl.APRON_Z + 1.5), (c1[0], c1[1], pl.APRON_Z + 1.5), 35.0, "In the queue: thin people, empty bowls, a shutter that stays shut")
+    add("Cam_Grains", "sealed", (21, 27), at(-3.2, -9.6, 1.0), at(-0.2, -21.0, 1.35), at(-2.3, -11.6, 0.8), at(-0.4, -21.0, 1.2), 28.0,
+        "Inside an empty granary, an old man picks grains out of the dust")
+    add("Cam_King", "sealed", (27, 33), (kx + 3.6, ky + 1.5, kz + 2.2), (kx - 4.5, ky - 26, kz - 3.5), (kx + 2.8, ky - 0.6, kz + 2.0), (kx - 4.5, ky - 26, kz - 4.5), 28.0,
+        "On the highest gate the god-king looks down on all of it")
+    add("Cam_Sky", "sealed", (33, 37), (18, 118, 1.7), (-10, 262, 122), (18, 116, 1.7), (-10, 262, 134), 18.0, "Up between the ribs, the red sky")
+    add("Cam_Rise", "risen", (52, 60), (-30, -176, 40), (0, 0, 22), (-24, -150, 32), (0, 0, 26), 26.0, "From under the plaza rises an ancient machine")
+    add("Cam_Woman", "risen", (60, 68), (wx + 4.6, wy - 8.6, wz - 0.6), (wx - 1.5, wy + 6, wz + 5.0), (wx + 2.4, wy - 5.2, wz + 0.6), (wx - 0.6, wy + 4, wz + 3.4), 28.0,
+        "A woman on a high platform turns to the crowd")
+    add("Cam_A2", "strike", (68, 74), (0, -172, 50), (0, 6, 27), (0, -164, 47), (0, 6, 27), 24.0, "The needle drives into the stone")
+    add("Cam_Strike", "strike", (68, 74), (31, -96, 1.7), (-3, 0, 25), (30, -92, 1.7), (-3, 0, 25), 22.0, "The same moment from the crowd's height")
+    add("Cam_Ground", "sealed", None, (30, -118, 1.7), (-6, 210, 52), (30, -118, 1.7), (-6, 210, 52), 24.0, "A test view from standing height")
+    add("Cam_Gate", "sealed", None, (44, 96, 12), (0, 236, 66), (44, 96, 12), (0, 236, 66), 28.0, "A test view of the king's gate")
+    return S
+
+
+if __name__ == "__main__":
+    for s in shots():
+        print(s["name"].ljust(11), s["state"].ljust(7), str(s["time"]).ljust(9), tuple(round(v, 1) for v in s["p0"]), s["note"])

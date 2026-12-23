@@ -1,12 +1,18 @@
 """Take a still from each named camera in the prologue level. Run with Cloud/unreal-shoot.sh."""
 import os
+import sys
 
 import unreal
 
 ROOT = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())
 OUT = os.path.join(ROOT, "Renders", "unreal")
 W, H = (int(v) for v in os.environ.get("FH_RES", "1920x1080").split("x"))
-CAMS = [c for c in os.environ.get("FH_CAMS", "Cam_A1,Cam_Ground,Cam_Gate").split(",") if c]
+sys.path.insert(0, os.path.join(ROOT, "Scripts"))
+import machine_layout as ml  # noqa: E402
+import prologue_shots as ps  # noqa: E402
+
+STATE = {s["name"]: s["state"] for s in ps.shots()}
+CAMS = [c for c in os.environ.get("FH_CAMS", ",".join(STATE)).split(",") if c]
 WARM = int(os.environ.get("FH_WARM", "240"))       # frames to let light, clouds and Lumen settle
 os.makedirs(OUT, exist_ok=True)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
@@ -26,6 +32,24 @@ if os.environ.get("FH_PLAIN"):                                      # same shape
     unreal.log("FH: plain material on everything")
 cams = {a.get_actor_label(): a for a in eas.get_all_level_actors() if isinstance(a, unreal.CineCameraActor)}
 unreal.log(f"FH: {len(cams)} cameras, shooting {CAMS}")
+
+
+def dress(look):
+    """Set the plaza for a shot: doors shut and no machine, the machine risen, or the needle's strike. Never saved."""
+    for a in eas.get_all_level_actors():
+        n = a.get_actor_label()
+        if n.startswith(("Machine_", "Strike_")):
+            on = look != "sealed" and (n.startswith("Machine_") or look == "strike")
+            for c in a.get_components_by_class(unreal.SceneComponent):
+                c.set_visibility(on)
+            if n == "Machine_Needle" and look != "sealed":
+                a.set_actor_location(unreal.Vector(0, 0, ps.NEEDLE[look] * 100), False, True)
+        elif "SM_MO_Door_" in n:
+            side = -1 if "Door_W" in n else 1
+            a.static_mesh_component.set_mobility(unreal.ComponentMobility.MOVABLE)
+            a.set_actor_location(unreal.Vector(*((0, 0, 0) if look == "sealed" else (side * ml.DOOR_SLIDE * 100, 0, ml.DOOR_DROP * 100))), False, True)
+
+
 state = {"i": -1, "f": 0, "task": None}
 
 
@@ -39,6 +63,7 @@ def tick(dt):
                 unreal.log("FH: shots done")
                 unreal.SystemLibrary.quit_editor()
                 return
+            dress(os.environ.get("FH_STATE") or STATE.get(CAMS[st["i"]], "sealed"))
             c = cams.get(CAMS[st["i"]])          # a map without our cameras is shot from the editor's own view
             if c is None:
                 st["f"] = 1

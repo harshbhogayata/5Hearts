@@ -19,7 +19,9 @@ import unreal
 
 ROOT = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())
 sys.path.insert(0, os.path.join(ROOT, "Scripts"))
+import machine_layout as ml  # noqa: E402
 import prologue_layout as pl  # noqa: E402
+import prologue_shots as ps  # noqa: E402
 
 KIT = os.path.join(ROOT, "Renders", "blender", "*_kit")
 MESHES, MATS, MAP = "/Game/Prologue/Meshes", "/Game/Prologue/Materials", "/Game/Maps/Prologue_Plaza"
@@ -375,6 +377,44 @@ def import_meshes(mats):
 
 
 # ------------------------------------------------------------------------------------ the level
+def build_machine(sm, spawn, many):
+    """The machine under the plaza, each ring turned on its own axle. Everything of it is named Machine_*, and
+    shoot.py shows it only in the shots where it has risen. Strike_* is the white light, for the strike alone."""
+    if "SM_MA_Ring_1" not in sm:
+        log("no machine pieces yet")
+        return
+
+    def put(m, z=0.0, rot=None, label=None):
+        a = spawn(unreal.StaticMeshActor, 0, 0, z, label=label or "Machine_" + m[6:])
+        a.static_mesh_component.set_static_mesh(sm[m])
+        a.static_mesh_component.set_mobility(unreal.ComponentMobility.MOVABLE)
+        if rot:                                # Blender's right-handed turn, mirrored in y for Unreal
+            ax = [unreal.Vector(*(rot[i][k] * (-1 if (i == 1) != (k == 1) else 1) for i in range(3))) for k in range(3)]
+            a.set_actor_rotation(unreal.MathLibrary.make_rotation_from_axes(*ax), False)
+        return a
+
+    for g, rot in zip(ml.RINGS, ml.poses()):
+        put("SM_MA_" + g["name"], ml.Z0, rot)
+    put("SM_MA_Legs")
+    put("SM_MA_Shaft")
+    put("SM_MA_Needle", ml.NEEDLE_DOWN)
+    b = put("SM_MA_Beam", label="Strike_Beam")
+    b.static_mesh_component.set_editor_property("cast_shadow", False)
+    by = {}
+    for p in ml.crew():
+        by.setdefault(p["mesh"], []).append(p)
+    for m, items in by.items():
+        if m in sm:
+            many("Machine_Crew_", m, items)
+    for name, z, cd, radius, src in (("Strike_Light", 2.6, 420000.0, 42000.0, 45.0), ("Strike_Pit", -14.0, 160000.0, 9000.0, 80.0)):
+        a = spawn(unreal.PointLight, 0, 0, z, label=name)
+        c = a.get_component_by_class(unreal.PointLightComponent)
+        c.set_mobility(unreal.ComponentMobility.MOVABLE)
+        for k, v in dict(intensity_units=unreal.LightUnits.CANDELAS, intensity=cd, light_color=unreal.Color(r=214, g=232, b=255),
+                         attenuation_radius=radius, source_radius=src, soft_source_radius=src, volumetric_scattering_intensity=1.6).items():
+            c.set_editor_property(k, v)
+
+
 def build_level(sm):
     les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
@@ -410,8 +450,8 @@ def build_level(sm):
                              attenuation_radius=2600.0, inner_cone_angle=4.0, outer_cone_angle=9.0, source_radius=60.0,
                              volumetric_scattering_intensity=2.5).items():
                 hc.set_editor_property(k, v)
-    for m, ps in houses.items():               # thousands of houses and people, one actor per kind
-        a = spawn(unreal.Actor, label=("Crowd_" if "_PE_" in m else "City_") + m)
+    def many(label, m, items):                 # thousands of houses and people, one actor per kind
+        a = spawn(unreal.Actor, label=label + m)
         sub = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
         root = sub.k2_gather_subobject_data_for_instance(a)[0]
         h, why = sub.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=root, new_class=unreal.HierarchicalInstancedStaticMeshComponent))
@@ -419,9 +459,18 @@ def build_level(sm):
         comp.set_static_mesh(sm[m])
         tr = [unreal.Transform(location=unreal.Vector(p["x"] * 100, -p["y"] * 100, p["z"] * 100),
                                rotation=unreal.Rotator(roll=0, pitch=0, yaw=-p["yaw"]),
-                               scale=unreal.Vector(*(p["scale"],) * 3)) for p in ps]
+                               scale=unreal.Vector(*(p["scale"],) * 3)) for p in items]
         comp.add_instances(tr, False, True)
-        log(m, len(ps), "copies")
+        log(label + m, len(items), "copies")
+
+    for m, items in houses.items():
+        many("Crowd_" if "_PE_" in m else "City_", m, items)
+    for p in ps.cast():
+        if p["mesh"] in sm:
+            a = spawn(unreal.StaticMeshActor, p["x"], p["y"], p["z"], yaw=p["yaw"], label="Cast_" + p["who"])
+            a.static_mesh_component.set_static_mesh(sm[p["mesh"]])
+            a.set_actor_scale3d(unreal.Vector(*(p["scale"],) * 3))
+    build_machine(sm, spawn, many)
 
     # dusk, after A1 v2: a painted dark red sky, and separate cool light on the stone (see make_dusk_sky.py)
     dome = spawn(unreal.StaticMeshActor, label="SkyDome")
@@ -469,9 +518,9 @@ def build_level(sm):
         st.set_editor_property("override_" + k, True)
         st.set_editor_property(k, v)
     pp.set_editor_property("settings", st)
-    # cameras: A1's view, and one down in the crowd
-    for name, loc, look, mm in (("Cam_A1", (-52, -196, 74), (-22, 120, 34), 24.0), ("Cam_Ground", (30, -118, 1.7), (-6, 210, 52), 24.0),
-                                ("Cam_Gate", (44, 96, 12), (0, 236, 66), 28.0)):
+    # the opening's cameras, from Scripts/prologue_shots.py
+    for shot in ps.shots():
+        name, loc, look, mm = shot["name"], shot["p0"], shot["l0"], shot["mm"]
         d = [b - a for a, b in zip(loc, look)]
         yaw = math.degrees(math.atan2(-d[1], d[0]))
         pitch = math.degrees(math.atan2(d[2], math.hypot(d[0], d[1])))
