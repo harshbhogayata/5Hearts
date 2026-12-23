@@ -10,7 +10,7 @@ faults() { sudo dmesg 2>/dev/null | grep -c 'NVRM: Xid'; }
 BEFORE="$(faults)"
 timeout "${FH_TIMEOUT:-1500}" "${UE_ROOT}/Engine/Binaries/Linux/UnrealEditor" "${HERE}/FiveHearts.uproject" \
   -ExecCmds="py ${HERE}/Scripts/unreal/shoot.py" -RenderOffscreen -unattended -nosplash -nosound \
-  -dpcvars="${FH_CVARS:-r.RDG.AsyncCompute=0,r.Lumen.HardwareRayTracing=0,r.LumenScene.Lighting.AsyncCompute=0}" \
+  -dpcvars="${FH_CVARS:-r.RDG.AsyncCompute=0,r.Lumen.HardwareRayTracing=0,r.LumenScene.Lighting.AsyncCompute=0,r.Nanite=0}" \
   -ResX=1920 -ResY=1080 -stdout -FullStdOutLogOutput > "${LOG}" 2>&1
 CODE=$?
 grep -E 'FH: |LogPython: Error|Traceback|Fatal|Failed to compile Material|LogShaderCompilers: Error' "${LOG}" | sed -E 's/^\[[^]]*\]\[ *[0-9]*\]//' | cut -c1-230 | tail -30

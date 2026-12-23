@@ -219,6 +219,9 @@ def assign(sm, mats):
     return names
 
 
+NANITE = os.environ.get("FH_NANITE", "0") == "1"     # off: it crashes the L4 on Linux. Pieces then keep every triangle.
+
+
 def size_m(sm):
     b = sm.get_bounding_box()
     return [round((getattr(b.max, a) - getattr(b.min, a)) / 100, 1) for a in "xyz"]
@@ -231,7 +234,7 @@ def import_meshes(mats):
     for f in sorted(glob.glob(os.path.join(KIT, "SM_MO_*.fbx"))):
         name = os.path.splitext(os.path.basename(f))[0]
         with open(f, "rb") as fh:                  # the FBX header holds its save time, so hash what comes after it
-            stamp = hashlib.md5(fh.read()[4096:]).hexdigest()
+            stamp = hashlib.md5(fh.read()[4096:]).hexdigest() + ("-nanite" if NANITE else "-full")
         if EAL.does_asset_exist(f"{MESHES}/{name}") and "--all" not in os.environ.get("FH_ARGS", ""):
             old = EAL.load_asset(f"{MESHES}/{name}")
             if not list(old.get_editor_property("static_materials")) or max(size_m(old)) < 0.1:     # came in empty
@@ -252,7 +255,7 @@ def import_meshes(mats):
         d.set_editor_property("combine_meshes", True)
         d.set_editor_property("generate_lightmap_u_vs", False)
         d.set_editor_property("auto_generate_collision", False)
-        d.set_editor_property("build_nanite", True)
+        d.set_editor_property("build_nanite", NANITE)
         t.set_editor_property("options", ui)
         tools.import_asset_tasks([t])
         sm = EAL.load_asset(f"{MESHES}/{name}")
@@ -264,8 +267,8 @@ def import_meshes(mats):
             log("REJECTED, came in empty:", name)
             continue
         ns = sm.get_editor_property("nanite_settings")
-        if not ns.get_editor_property("enabled"):
-            ns.set_editor_property("enabled", True)
+        if ns.get_editor_property("enabled") != NANITE:
+            ns.set_editor_property("enabled", NANITE)
             sm.set_editor_property("nanite_settings", ns)
         names = assign(sm, mats)
         EAL.set_metadata_tag(sm, "fh_source", stamp)
@@ -356,7 +359,7 @@ def build_level(sm):
     pp = spawn(unreal.PostProcessVolume, label="Grade")
     pp.set_editor_property("unbound", True)
     st = pp.get_editor_property("settings")
-    for k, v in dict(auto_exposure_method=unreal.AutoExposureMethod.AEM_MANUAL, auto_exposure_bias=11.0,
+    for k, v in dict(auto_exposure_method=unreal.AutoExposureMethod.AEM_MANUAL, auto_exposure_bias=7.6,
                      auto_exposure_apply_physical_camera_exposure=False, bloom_intensity=0.45, vignette_intensity=0.35,
                      film_grain_intensity=0.12, lumen_final_gather_quality=2.0, lumen_scene_detail=2.0,
                      lumen_scene_view_distance=120000.0, lumen_max_trace_distance=60000.0).items():

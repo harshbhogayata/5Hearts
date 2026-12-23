@@ -7,7 +7,7 @@
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 [ "$#" -gt 0 ] || set -- "SM_MO,City_" "Clouds,SkyLight,Haze,Sky,Grade" "City_" "SM_MO" "Clouds" "SkyLight" "Haze"
-BASE="r.RDG.AsyncCompute=0,r.Lumen.HardwareRayTracing=0,r.LumenScene.Lighting.AsyncCompute=0"
+BASE="r.RDG.AsyncCompute=0,r.Lumen.HardwareRayTracing=0,r.LumenScene.Lighting.AsyncCompute=0,r.Nanite=0"
 for DROP in "$@"; do
   unset FH_DROP FH_PLAIN FH_CVARS
   case "${DROP}" in

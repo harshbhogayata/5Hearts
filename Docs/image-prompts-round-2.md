@@ -22,6 +22,7 @@ The owner has seen quality drop at about the third image in a chat. Each new ver
 - There is somewhere empty for the eye to rest.
 - All the light comes from where the prompt says it does.
 - With the impossible part covered, it could pass for a photograph.
+- **It looks as big as it is.** Something of known size is in the picture (a person is 1.7 m), and doors, counters, railings and stone rows agree with it. A stone row is about 55 cm, a railing 1.1 m, an ordinary door 2.4 m.
 
 If any one of these fails, start a new chat.
 
@@ -30,6 +31,7 @@ If any one of these fails, start a new chat.
 - **No Mughal architecture,** with one exception. **Old Mahanagar may carry a subtle hint of it in a few places** (owner's decision, 23 December 2026): in A1 that's one scalloped entrance and one pierced screen, and that's about the right amount. **The rebuilt Covenant City may carry a subtle Hindu influence.** Everywhere else, including the desert platform: no onion or pointed domes, cusped or pointed arches, star-lattice screens, domed kiosks or stepped battlements.
 - **Old Mahanagar's doors are small gates** (owner, 23 December 2026): a flat lintel, with sides that sweep outward at the foot. No round arches there; those are Jaladhi's. The one scalloped granary entrance is the exception.
 - **No robes, shawls, drapes, capes or crowns** on living people.
+- **Every building needs people in it, and sizes given as shares of the building.** "The counter reaches a tenth of the way up the wall" works; "a 1.1 m counter" often doesn't. Found with the granary on 23 December 2026: with nobody in the picture, a 48 m building read as 16 m.
 - **Gold light only on Jaladhi. Giant statues only on Jaladhi. Planets in the sky only on Himavat and in space.**
 - **Dune's sand and Avatar's water are the quality bar, not the design.** We want sand that heavy and water that alive. No creature, plant, ship, costume or building should be recognisable from either film.
 
@@ -45,7 +47,7 @@ If any one of these fails, start a new chat.
 | A6 | The god-king | Costume and face for the MetaHuman. |
 | A7a | Model sheet: one gate, straight from the front | I trace the ribs' curves from this one, so it must be flat-on, with no perspective. |
 | A7b | Model sheet: the same gate from the corner | Shows how deep the ribs are and how the feet spread toward the back. |
-| A8 | Model sheet: one granary (second version) | Goes into 3D modelling, and into the old man's close-up. |
+| A8 | Model sheet: one granary (done: v2 and the scale view) | Goes into 3D modelling, and into the old man's close-up. |
 | A9 | Model sheet: a section of the machine | For the ring joints, the glass and the rivets. |
 | B1 | Jaladhi from the air | The opening look of the ocean world, with the kings in armour. |
 | B2 | The reef on the stone hand, by day | The water benchmark. If one image sets how Jaladhi feels to swim in, it's this one. |
@@ -201,27 +203,9 @@ Photographed as a museum-quality physical model under soft even daylight on a pl
 
 **Reject it if you see:** any change to the number or shape of the ribs; a thin flat gate like a stage set; dramatic light.
 
-### A8. Model sheet: one granary (second version, 23 December 2026)
+### A8. Model sheet: one granary (done, waiting for the owner)
 
-**Attach:** `round-2/A7a-gate-front-v2.png` (only for how the ribs stand and sweep) and `round-2/A8-granary.png` (only for the doorway).
-
-```
-A single low round stone granary from an ancient city, 48 metres across in reality, seen from the height of a standing person about forty metres away, slightly to the right of its entrance, 40mm lens. We look a little up at it. The whole building is in frame.
-
-Its shape comes from holding a great weight of grain. Twenty-four stone ribs start at a flat cap in the middle of the low domed roof, run out over the roof as raised spines, turn over the edge and carry on down the outside of the wall, then sweep outward at the foot in short concave curves, like small versions of the ribs on the great gate. Roof and wall read as one ribbed shell, wide and heavy, pressed into the ground. The wall between the ribs is set back a hand's depth and leans in slightly.
-
-Along the foot of the wall, between the ribs, is a row of low dark slots at ankle height with small bronze flaps, once used to keep the grain dry with warm air. Old brown and grey heat stains fan up the stone above them.
-
-The entrance is a small version of the great gate: a flat lintel eight metres up, and on each side three close ribs that sweep outward at the foot. Two tall dark bronze doors stand open against the inside walls, the gold nearly rubbed off them. Beside the entrance, one bay of the wall holds a stone counter at waist height under a bronze shutter pulled three quarters down, its front edge worn into a shallow dip.
-
-Through the doorway we see that it is empty. An open hatch in the roof cap drops one soft shaft of light onto a bare swept floor. On the pale back wall are old level marks, one under another like rings in a bath, showing where the grain once reached: the highest near the roof, the lowest a hand above the floor. A few grains lie by the threshold.
-
-A thousand years of use show in the stone. The threshold is patched and has two smooth cart ruts. The paving in front is worn into a long, shallow, curving channel where people have always queued, and the wall beside it is darker and polished at shoulder height. No two blocks are the same size, and several are replacements in a slightly different white.
-
-Photographed as a museum-quality physical model under soft even daylight on a plain light grey background, no cast shadow behind it, no other objects, no people. The whole object is in frame with clear space on every side. Neutral colour, sharp from front to back. One object, one view, one frame: no panels, no labels, no text, no watermark.
-```
-
-**Reject it if you see:** a smooth blank drum; a tent, stadium or water-tank look; round arches; bright gold; grain on the floor in any amount; writing or symbols; ribs that stop at the roof edge.
+Nothing to make. Use `round-2/A8-granary-v2.png` for the design and `round-2/A8-granary-scale.png` for how big it feels. The 3D model follows both, with the true sizes from `Scripts/blender/kits/mahanagar_old_kit.py`.
 
 ### A9. Model sheet: a section of the machine
 

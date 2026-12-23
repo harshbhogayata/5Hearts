@@ -29,5 +29,22 @@ In the instance's Access settings on Brev, open these ports to your own IP addre
 ## Notes
 
 - `setup-brev.sh` ran cleanly on 23 December 2026. Brev's image has a compute-only driver, so the script adds the graphics libraries Unreal needs.
+- **Nanite is off on this machine, on purpose.** On 23 December 2026 every render of the prologue level crashed within about 20 frames. The driver logged "uncorrectable error in the L2 cache" (Xid 48 and 172), which looks like a broken card but wasn't one. What we tried, on the same card:
+
+  | Test | Result |
+  | --- | --- |
+  | Blender at full power for four minutes | no faults |
+  | Unreal with an almost empty scene | no faults |
+  | Our level without the buildings | no faults |
+  | Our level without the sky, clouds and fog | crash |
+  | Only the gates, or only the houses | crash |
+  | A plain material on everything | crash |
+  | Lumen off, virtual shadows off, or other Nanite options | crash |
+  | NVIDIA driver 580 instead of 595 | crash, but the card no longer needs a restart after it |
+  | **Nanite off** | **no faults** |
+
+  So Unreal 5.9's Nanite and this card's Linux driver don't work together. We don't know which of the two has the bug. `Config/Linux/LinuxEngine.ini` turns Nanite off for Linux only; Windows keeps it. After an Unreal or driver update, try again with `FH_NANITE=1` for the build and `r.Nanite=1` in the ini.
+- **Finding the next crash faster:** `gpu-check.sh` tests the card without Unreal, and `unreal-bisect.sh` renders the level with one part left out at a time.
+- `use-driver-580.sh` swaps the NVIDIA driver. Not needed for a normal session, but it saves a restart after each crash.
 - Mumbai L4 machines sometimes fail to start with "internal server error". It costs nothing: create the machine again.
 - Brev's `port-forward` command doesn't carry UDP, so streaming needs the ports opened in the console.
