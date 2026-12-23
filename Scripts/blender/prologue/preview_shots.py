@@ -43,6 +43,7 @@ def main():
     stone = [flat(n, c, r, m) for n, c, r, m in zip(old.NAMES, ((.48, .46, .43), (.36, .34, .32), (.7, .46, .16), (.03, .027, .025), (.2, .12, .06), (.42, .40, .38), (.17, .10, .05),
                                                                (.55, .52, .48), (.46, .43, .39), (.40, .33, .25), (.12, .075, .045)),
                                                    (.8, .88, .4, .9, .46, .5, .85, .8, .9, .95, .8), (0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0))]
+    stone.append(flat("M_MO_LimestonePlain", (.48, .46, .43)))
     mach = mk.materials()
     fbx = {}
     pieces = {n: fn().build(n, stone, 0) for n, fn in old.PIECES.items()}
@@ -127,9 +128,11 @@ def main():
         if s["state"] != "sealed":
             needle.location.z = ps.NEEDLE[s["state"]]
         cam.data.lens = s["mm"]
-        cam.location = s["p0"]
-        cam.rotation_euler = (Vector(s["l0"]) - Vector(s["p0"])).to_track_quat("-Z", "Y").to_euler()
-        sc.render.filepath = os.path.join(DIR, s["name"] + ".jpg")
+        t = float(os.environ.get("T", 0))                     # how far through its move, 0 to 1
+        a, b = Vector(s["p0"]).lerp(Vector(s["p1"]), t), Vector(s["l0"]).lerp(Vector(s["l1"]), t)
+        cam.location = a
+        cam.rotation_euler = (b - a).to_track_quat("-Z", "Y").to_euler()
+        sc.render.filepath = os.path.join(DIR, s["name"] + (f"-{t:g}" if t else "") + ".jpg")
         bpy.ops.render.render(write_still=True)
         print("shot", s["name"], flush=True)
 

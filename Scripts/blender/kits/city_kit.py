@@ -14,6 +14,7 @@ import sys
 
 import bpy  # noqa: I001
 import bmesh  # noqa: I001
+import numpy as np  # noqa: I001
 from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -358,15 +359,117 @@ def shelter():
     return mb
 
 
+PLAIN = 11                                                   # limestone with no painted-on joints: this piece models its own
+
+
+def noise(shape, cell, rnd):
+    """Smooth random bumps, 0 to 1, on a grid of points; cell is their size in grid steps along each side."""
+    gy, gx = (int(n / c) + 3 for n, c in zip(shape, cell))
+    g = rnd.random((gy, gx))
+    y, x = np.arange(shape[0]) / cell[0], np.arange(shape[1]) / cell[1]
+    j, i = y.astype(int), x.astype(int)
+    fy, fx = (v - v.astype(int) for v in (y, x))
+    fy, fx = (fy * fy * (3 - 2 * fy))[:, None], (fx * fx * (3 - 2 * fx))[None]
+    q = lambda a, b: g[np.ix_(j + a, i + b)]  # noqa: E731
+    return (q(0, 0) * (1 - fx) + q(0, 1) * fx) * (1 - fy) + (q(1, 0) * (1 - fx) + q(1, 1) * fx) * fy
+
+
+class Parapet:
+    """The balcony wall the first shot rises over. The camera passes within a metre, so every joint, chip and bite is
+    real shape: coping stones on two courses, their edges knocked off, one stone cracked through and one half gone.
+    The city side faces -Y; the balcony's floor is z = 0 and the wall's top 1.15."""
+    X0, X1, TH, TOP, DOWN, STEP = -8.0, 9.0, 0.72, 1.15, -0.75, 0.025
+
+    def build(self, name, mats, _bevel=0):
+        rnd = np.random.default_rng(41)
+        h, d = self.TH / 2, self.STEP
+        prof = [(-h - 0.05, z) for z in np.arange(self.DOWN, 0.80, d)] + [(-h - 0.05 - 0.07, z) for z in np.arange(0.80, self.TOP - 0.03, d)]
+        prof += [(y, self.TOP) for y in np.arange(-h - 0.09, h + 0.09, d)]
+        prof += [(h + 0.12, z) for z in np.arange(self.TOP - 0.03, 0.80, -d)] + [(h + 0.05, z) for z in np.arange(0.80, -0.05, -d)]
+        P = np.array(prof)
+        x = np.arange(self.X0, self.X1, d)
+        n, m = len(x), len(P)
+        N = np.zeros((m, 2))                                    # which way is out, turning at the corners
+        N[:, 0] = np.where(P[:, 0] < -h - 0.04, -1, np.where(P[:, 0] > h + 0.04, 1, 0))
+        N[:, 1] = np.where(P[:, 1] >= self.TOP - 1e-6, 1, 0)
+        for _ in range(3):
+            N[1:-1] = (N[:-2] + N[1:-1] * 2 + N[2:]) / 4
+        N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-6)
+        cope = P[:, 1] > 0.79
+        s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
+        corner = np.minimum(np.abs(s - s[np.argmax(P[:, 1] >= self.TOP - 1e-6)]), np.abs(s - s[m - 1 - np.argmax(P[::-1, 1] >= self.TOP - 1e-6)]))
+        fb = sum(noise((n, m), (c, c), rnd) * w for c, w in ((34, 0.5), (13, 0.28), (5, 0.14), (2.2, 0.08)))
+        dent = (fb - 0.5) * 0.030
+        gap = np.zeros((n, m))
+        shift = np.zeros((n, m, 3))
+        for on, size, lo in ((cope, (1.25, 1.9), 3), (~cope, (0.9, 1.5), 7)):    # each stone sits a little out of line with the next
+            cuts = [self.X0 - 0.4]
+            while cuts[-1] < self.X1:
+                cuts.append(cuts[-1] + rnd.uniform(*size))
+            cuts = np.array(cuts)
+            k = np.searchsorted(cuts, x, side="right") - 1
+            wob = noise((n, m), (9, 9), rnd) * 0.010
+            near = np.minimum(x - cuts[k], cuts[np.minimum(k + 1, len(cuts) - 1)] - x)[:, None] + wob - 0.005
+            gap = np.where(on[None], np.maximum(gap, np.clip(1 - near / 0.016, 0, 1)), gap)
+            j = rnd.normal(0, 1, (len(cuts), 4))
+            along = (x - cuts[k] - 0.7)[:, None]
+            dy = (j[k, 0][:, None] * 0.010 + j[k, 1][:, None] * 0.007 * along)
+            dz = (j[k, 2][:, None] * 0.005 + j[k, 3][:, None] * 0.005 * along) * (P[:, 1] > 0.5)
+            shift[..., 1] += np.where(on[None], dy, 0)
+            shift[..., 2] += np.where(on[None], dz, 0)
+        bed = np.clip(1 - np.abs(P[:, 1] - 0.80) / 0.018, 0, 1)[None] * (0.7 + 0.6 * noise((n, m), (20, 20), rnd))
+        bed2 = np.clip(1 - np.abs(P[:, 1] - 0.02) / 0.016, 0, 1)[None] * (P[:, 0] < 0)
+        gap = np.maximum(np.maximum(gap, bed), bed2)
+        edge = noise((n, 1), (11, 1), rnd) * 0.6 + noise((n, 1), (4, 1), rnd) * 0.4
+        side = np.where(P[:, 0] < 0, 0, 1)
+        other = noise((n, 1), (15, 1), rnd) * 0.6 + noise((n, 1), (5, 1), rnd) * 0.4
+        bite = np.where(side[None] == 0, edge, other)
+        size = np.clip(bite - 0.50, 0, 1) * 0.42                  # how much of the corner is gone here
+        for at, big, sd in ((-3.1, 0.30, 0), (1.35, 0.24, 1), (2.9, 0.34, 0), (6.0, 0.26, 0)):      # and four great bites
+            r = np.exp(-((x - at) / (big * 1.25)) ** 4)[:, None] * big
+            size = np.maximum(size, r * (side[None] == sd) * (0.75 + 0.5 * noise((n, m), (7, 7), rnd)))
+        chip = np.clip(size - corner[None], 0, None) * 0.72
+        rough = chip > 0.006
+        chip += rough * (noise((n, m), (3.2, 3.2), rnd) - 0.5) * 0.030 + rough * (noise((n, m), (8, 6), rnd) - 0.5) * 0.045
+        crack = np.abs(x[:, None] - (4.35 + 0.35 * (s[None] - 1.9) + 0.18 * (noise((n, m), (9, 9), rnd) - 0.5)))       # one stone split right through
+        gap = np.maximum(gap, np.clip(1 - crack / 0.010, 0, 1) * cope[None])
+        push = dent - gap * 0.035 - np.clip(chip, 0, None)
+        V = np.zeros((n, m, 3))
+        V[..., 0] = x[:, None]
+        V[..., 1] = P[None, :, 0] + N[None, :, 0] * push + shift[..., 1]
+        V[..., 2] = P[None, :, 1] + N[None, :, 1] * push + shift[..., 2]
+        idx = np.arange(n * m).reshape(n, m)
+        F = np.stack([idx[:-1, :-1], idx[1:, :-1], idx[1:, 1:], idx[:-1, 1:]], -1).reshape(-1, 4)
+        mi = np.where(rough[:-1, :-1] | rough[1:, 1:], EDGE, PLAIN).reshape(-1)
+        k0 = n * m
+        extra = Mesh()
+        extra.box(self.X0, self.X1, h, 5.2, -0.45, 0.0, FLOOR)          # the balcony it guards
+        extra.box(self.X0, self.X1, -h - 0.05, 5.2, self.DOWN - 0.35, self.DOWN, STONE)
+        for u in np.arange(self.X0 + 1.2, self.X1, 2.6):                 # and what carries it
+            for q in range(4):
+                extra.box(u - 0.38, u + 0.38, -h + 0.25 + 0.62 * q, 5.2, self.DOWN - 0.35 - 0.62 * (q + 1), self.DOWN - 0.35 - 0.62 * q, STONE)
+        me = bpy.data.meshes.new(name)
+        me.from_pydata([tuple(v) for v in V.reshape(-1, 3)] + list(extra.v), [], [tuple(int(i) for i in f) for f in F] + [tuple(i + k0 for i in f) for f in extra.f])
+        for mt in mats:
+            me.materials.append(mt)
+        me.polygons.foreach_set("material_index", list(int(i) for i in mi) + list(extra.m))
+        me.polygons.foreach_set("use_smooth", [True] * len(F) + [False] * len(extra.f))
+        o = bpy.data.objects.new(name, me)
+        bpy.context.scene.collection.objects.link(o)
+        return o
+
+
 PIECES = {**{f"SM_CI_House_{c}": (lambda k=i: house(200 + 7 * k, (1, 1, 0.8, 1.25, 1, 1.6, 0.8, 1.35)[k])) for i, c in enumerate("ABCDEFGH")},
           "SM_CI_Cart": cart, "SM_CI_Rubble_A": lambda: rubble(1), "SM_CI_Rubble_B": lambda: rubble(2, 2.6, 60), "SM_CI_Rubble_C": lambda: rubble(3, 0.9, 20),
-          "SM_CI_Baskets": baskets, "SM_CI_Trough": trough, "SM_CI_LampPost": lamp_post, "SM_CI_Shelter": shelter}
+          "SM_CI_Baskets": baskets, "SM_CI_Trough": trough, "SM_CI_LampPost": lamp_post, "SM_CI_Shelter": shelter,
+          "SM_CI_Parapet": Parapet}
 
 
 def main():
     os.makedirs(DIR, exist_ok=True)
     reset_scene()
     mats = preview_materials()
+    mats.append(bpy.data.materials.new("M_MO_LimestonePlain"))
     objs = {}
     for n, fn in PIECES.items():
         o = fn().build(n, mats, 0)

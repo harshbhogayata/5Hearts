@@ -494,6 +494,7 @@ def sky_dome():
 def materials():
     return {
         "M_MO_Limestone": rock("M_MO_Limestone", SX="2.2", SZ="0.95", TINT="1.28, 1.42, 1.52", BUMP="1.15", RUNS="0.8"),
+        "M_MO_LimestonePlain": rock("M_MO_LimestonePlain", BLOCKS="0.0", SCALE="2.6", TINT="1.28, 1.42, 1.52", BUMP="1.3", RUNS="0.7", DUST="0.35"),
         "M_MO_LimestoneEdge": rock("M_MO_LimestoneEdge", BLOCKS="0.0", RUNS="0.35", TINT="1.38, 1.50, 1.58", BUMP="1.7", SCALE="1.7"),
         "M_MO_LimestoneRecess": rock("M_MO_LimestoneRecess", SX="1.8", SZ="0.95", RUNS="1.1", TINT="0.96, 1.05, 1.12"),
         "M_MO_Plaster": rock("M_MO_Plaster", sheet="T_Plaster", BLOCKS="0.0", RUNS="1.0", TINT="1.14, 1.24, 1.32"),

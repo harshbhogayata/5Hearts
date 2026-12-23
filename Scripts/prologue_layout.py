@@ -80,6 +80,9 @@ def streets(rnd):
     return out
 
 
+PARAPET = (-124.3, -171.3, 29.75, 114.8)
+
+
 def clutter(seed=23):
     """What a starving city leaves lying about: empty carts and baskets near the queues, families' shelters against the
     granaries and gates, fallen stone under the ribs, dry troughs, and lamp posts round the kerb."""
@@ -121,6 +124,7 @@ def clutter(seed=23):
     for _ in range(14):                                    # and a few chips and cracks of stone inside the kerb
         a, r = rnd.uniform(0, 2 * math.pi), rnd.uniform(108, 131)
         put("Rubble_C", r * math.cos(a), r * math.sin(a), rnd.uniform(0, 360), rnd.uniform(0.35, 0.7), 0.0)
+    put("Parapet", *PARAPET[:2], PARAPET[3], 1.0, PARAPET[2])      # the south-west gate's balcony, where the first shot begins
     return out
 
 
