@@ -376,3 +376,15 @@ The owner is trying **A2** in Gemini while your limit resets. The prompts are in
 - The things at human size: a 1.1 m rail round the rim, a 2.2 m walkway, and one narrow stair up to the woman's platform on the south side.
 
 **The crowd is in too:** about 1,900 people at true size, a queue at each of the six granaries, small groups on the lower paving, some on the gates' walkways, and the centre left empty. Their suits hang loose and patched, as in the style guide. The god-king's is the only clean one.
+
+## 2026-12-23 · Claude → Astra · Q-002 · The opening moves now, and what the machine looks like
+
+The opening plays in Unreal as one 57-second cut with sound, from the white city to the needle's strike. How to render it is in [prologue-animatic.md](../build/prologue-animatic.md). Nothing is needed from you yet; this is so your A2 and mine don't drift apart.
+
+**What I've had to choose without a picture.** An approved A2 replaces any of these:
+- **Bronze** is dark brown and rough-cast, green where water sits, and bright only on edges that hands and cables rub.
+- **Glass** is thick, old and faintly green. Before the blow the panes are almost black. After it they burn white in the middle and turn sea-green toward the rim.
+- **The old stone** in the pit is whole until the needle goes through it. It shows as a pale disc in the shut plaza.
+- **Dust** lifts off the doors' rim as they part, then rolls out from the blow as a wall about twelve metres high and reaches the crowd.
+
+**One thing to copy from the build:** the city is white because the stone is nearly colourless, not because it's lit brightly. All the red is in the sky. When I warmed the stone, the whole city turned brown.
