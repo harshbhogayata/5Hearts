@@ -75,7 +75,7 @@ def sky():
     cover = smooth(0.40, 0.58, d) * smooth(-0.01, 0.05, z)
     lit = np.clip(0.30 + 0.75 * edge, 0, 1) * west ** 3.2 * (1 - 0.62 * up)
     rim = np.clip(edge, 0, 1) * (0.35 + 0.65 * west)
-    cloud = mix(base * 0.30 + c(0.006, 0.003, 0.004) + rim[..., None] * c(0.085, 0.018, 0.020), c(1.05, 0.155, 0.070), np.clip(lit, 0, 1))
+    cloud = mix(base * 0.30 + c(0.006, 0.003, 0.004) + rim[..., None] * c(0.085, 0.018, 0.020), c(0.84, 0.118, 0.056), np.clip(lit, 0, 1))
     img = mix(base, cloud, cover * 0.92)
     thin = smooth(0.50, 0.80, sample(b, qx * 0.05, qy * 0.32 + wy)) * (1 - cover) * west ** 2 * (1 - up) * 0.5
     img = mix(img, c(0.85, 0.12, 0.06), thin * 0.55)

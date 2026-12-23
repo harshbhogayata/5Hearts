@@ -459,6 +459,12 @@ def build_level(sm):
             hatch = spawn(unreal.SpotLight, p["x"], p["y"], p["z"] + 15.6, pitch=-90, label=f"Hatch_{n:03d}")
             hc = hatch.get_component_by_class(unreal.SpotLightComponent)
             hc.set_mobility(unreal.ComponentMobility.MOVABLE)
+            soft = spawn(unreal.SpotLight, p["x"], p["y"], p["z"] + 15.4, pitch=-90, label=f"HatchSoft_{n:03d}")      # what it scatters round the walls
+            sc = soft.get_component_by_class(unreal.SpotLightComponent)
+            sc.set_mobility(unreal.ComponentMobility.MOVABLE)
+            for k, v in dict(intensity_units=unreal.LightUnits.CANDELAS, intensity=55.0, light_color=unreal.Color(r=255, g=168, b=140),
+                             attenuation_radius=4200.0, inner_cone_angle=20.0, outer_cone_angle=72.0, source_radius=120.0, cast_shadows=True).items():
+                sc.set_editor_property(k, v)
             for k, v in dict(intensity_units=unreal.LightUnits.CANDELAS, intensity=5200.0, light_color=unreal.Color(r=255, g=176, b=150),
                              attenuation_radius=2600.0, inner_cone_angle=4.0, outer_cone_angle=9.0, source_radius=60.0,
                              volumetric_scattering_intensity=2.5).items():
@@ -513,7 +519,7 @@ def build_level(sm):
     lc.set_editor_property("lower_hemisphere_is_black", False)
     fog = spawn(unreal.ExponentialHeightFog, z=-1, label="Haze")
     f = fog.get_component_by_class(unreal.ExponentialHeightFogComponent)
-    for k, v in dict(fog_density=0.0065, fog_height_falloff=0.035, start_distance=16000.0, fog_cutoff_distance=2000000.0, fog_max_opacity=0.86).items():
+    for k, v in dict(fog_density=0.0048, fog_height_falloff=0.035, start_distance=16000.0, fog_cutoff_distance=2000000.0, fog_max_opacity=0.86).items():
         f.set_editor_property(k, v)
     for k in ("fog_inscattering_luminance", "fog_inscattering_color"):
         try:
@@ -526,7 +532,7 @@ def build_level(sm):
     st = pp.get_editor_property("settings")
     for k, v in dict(auto_exposure_method=unreal.AutoExposureMethod.AEM_MANUAL, auto_exposure_bias=0.55,
                      auto_exposure_apply_physical_camera_exposure=False, bloom_intensity=0.35, vignette_intensity=0.45,
-                     film_grain_intensity=0.12, lumen_final_gather_quality=2.0, lumen_scene_detail=2.0,
+                     film_grain_intensity=0.12, color_contrast=unreal.Vector4(1.0, 1.0, 1.0, 1.09), color_saturation=unreal.Vector4(1.0, 1.0, 1.0, 0.97), lumen_final_gather_quality=2.0, lumen_scene_detail=2.0,
                      lumen_scene_view_distance=120000.0, lumen_max_trace_distance=60000.0).items():
         st.set_editor_property("override_" + k, True)
         st.set_editor_property(k, v)
