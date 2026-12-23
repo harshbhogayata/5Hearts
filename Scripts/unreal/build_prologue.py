@@ -185,7 +185,7 @@ TEX = os.path.join(ROOT, "Renders", "textures")
 def texture(name, colour):
     f = os.path.join(TEX, name + ".png")
     with open(f, "rb") as fh:
-        stamp = hashlib.md5(fh.read()).hexdigest()
+        stamp = hashlib.md5(fh.read()).hexdigest() + "-whole"
     path = f"{MATS}/{name}"
     if EAL.does_asset_exist(path):
         old = EAL.load_asset(path)
@@ -199,6 +199,7 @@ def texture(name, colour):
     tex.set_editor_property("srgb", colour)
     tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_BC7)
     tex.set_editor_property("virtual_texture_streaming", False)
+    tex.set_editor_property("never_stream", True)            # Unreal can't tell how close these are seen, and would load a blurred copy
     EAL.set_metadata_tag(tex, "fh_source", stamp)
     EAL.save_loaded_asset(tex)
     log("texture", name, tex.blueprint_get_size_x())
