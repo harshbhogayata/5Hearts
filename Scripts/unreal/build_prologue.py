@@ -200,7 +200,8 @@ def windows(name):
     g.out(g.color((0.020, 0.017, 0.015)), "MP_BASE_COLOR")
     g.out(g.node("Constant", r=0.95), "MP_ROUGHNESS")
     lamp = g.node("Custom", code="float a = step(0.89, R) * step(R, 0.9995); float h = frac(sin(dot(floor(P / 270.0), float3(12.99, 78.23, 37.72))) * 43758.5);"
-                                 " return a * step(0.45, h) * (0.35 + 0.65 * h) * float3(1.0, 0.44, 0.15) * 1.7;",
+                                 " float gate = step(R, 0.0005) * step(2200.0, P.z) * step(0.86, frac(h * 7.31));"        # and a few rooms high in the gates
+                                 " return max(a * step(0.45, h), gate) * (0.35 + 0.65 * h) * float3(1.0, 0.44, 0.15) * 1.7;",
                   output_type=unreal.CustomMaterialOutputType.CMOT_FLOAT3, description="Lamps")
     ins = []
     for nm in ("R", "P"):
@@ -290,6 +291,7 @@ def materials():
         "M_MO_Stain": plain("M_MO_Stain", (0.17, 0.105, 0.05), 0.85),
         "M_PE_Suit": cloth("M_PE_Suit", (0.60, 0.57, 0.51), 0.30, 0.9),
         "M_PE_Patch": cloth("M_PE_Patch", (0.40, 0.37, 0.32), 0.30, 0.92),
+        "M_MO_Flame": glow("M_MO_Flame", (1.0, 0.50, 0.17), 14.0),
         "M_PE_White": plain("M_PE_White", (0.74, 0.72, 0.68), 0.5),
         "M_PE_Skin": cloth("M_PE_Skin", (0.20, 0.112, 0.070), 0.42, 0.55),
         "M_PE_Hair": cloth("M_PE_Hair", (0.030, 0.025, 0.023), 0.75, 0.6),
@@ -455,6 +457,21 @@ def build_level(sm):
         a = spawn(unreal.StaticMeshActor, p["x"], p["y"], p["z"], yaw=p["yaw"], label=f"{m}_{n:03d}")
         a.static_mesh_component.set_static_mesh(sm[m])
         n += 1
+        if "Granary" in m:                     # an oil lamp either side of the door, and one by the counter
+            yaw = math.radians(p["yaw"])
+            for u, v, h in ((-6.6, -27.6, 2.9), (6.6, -27.6, 2.9), (15.6, -21.2, 2.5)):
+                x, y = p["x"] + u * math.cos(yaw) - v * math.sin(yaw), p["y"] + u * math.sin(yaw) + v * math.cos(yaw)
+                lamp = spawn(unreal.PointLight, x, y, p["z"] + h, label=f"Lamp_{n:03d}")
+                lc = lamp.get_component_by_class(unreal.PointLightComponent)
+                lc.set_mobility(unreal.ComponentMobility.MOVABLE)
+                for k, w in dict(intensity_units=unreal.LightUnits.CANDELAS, intensity=9.0, light_color=unreal.Color(r=255, g=150, b=66),
+                                 attenuation_radius=1500.0, source_radius=7.0, soft_source_radius=12.0, cast_shadows=False).items():
+                    lc.set_editor_property(k, w)
+                bulb = spawn(unreal.StaticMeshActor, x, y, p["z"] + h, label=f"Flame_{n:03d}")
+                bulb.static_mesh_component.set_static_mesh(EAL.load_asset("/Engine/BasicShapes/Sphere"))
+                bulb.static_mesh_component.set_material(0, EAL.load_asset(f"{MATS}/M_MO_Flame"))
+                bulb.static_mesh_component.set_editor_property("cast_shadow", False)
+                bulb.set_actor_scale3d(unreal.Vector(0.13, 0.13, 0.2))
         if "Granary" in m:                     # what is left of the daylight, falling through the hatch onto a bare floor
             hatch = spawn(unreal.SpotLight, p["x"], p["y"], p["z"] + 15.6, pitch=-90, label=f"Hatch_{n:03d}")
             hc = hatch.get_component_by_class(unreal.SpotLightComponent)

@@ -83,6 +83,15 @@ def sky():
     img = mix(img, mix(c(0.075, 0.040, 0.044), c(0.40, 0.085, 0.060), west ** 4), haze * 0.75)
     under = mix(mix(c(0.075, 0.040, 0.044), c(0.40, 0.085, 0.060), west ** 4), c(0.045, 0.026, 0.028), smooth(0.02, 0.30, -z))
     img = np.where(z[..., None] < 0, under, img)         # the haze carries on below the skyline, so no dark strip shows past the last houses
+    # thin smoke standing over the far districts and leaning east, as in A1
+    e = np.degrees(lat)
+    for k, (az, tall, wide, lean) in enumerate(((-31, 5.2, 0.42, 5.5), (-14, 3.4, 0.30, 4.0), (24, 6.4, 0.46, 7.5), (61, 4.4, 0.36, 5.0), (-78, 5.6, 0.40, 5.0), (142, 5.0, 0.5, 5.0), (-150, 4.2, 0.4, 5.0))):
+        q = np.clip((e + 0.6) / (tall * 1.9), 0, 1)
+        n = sample(a, np.degrees(lon) * 0.045 + k * 0.31, e * 0.07 - q * 0.2) - 0.5
+        n2 = sample(b, np.degrees(lon) * 0.13 + k * 0.17, e * 0.16) - 0.5
+        off = np.degrees(lon) - az - lean * 2.0 * q ** 1.4 - (n * 7.0 + n2 * 2.4) * q
+        d = np.exp(-np.abs(off / (wide * (0.40 + 5.0 * q))) ** 1.7) * smooth(-0.8, 0.0, e) * (1 - q) ** 1.1 * np.clip(1.0 + 3.0 * n2, 0.25, 1.3)
+        img = mix(img, c(0.020, 0.011, 0.013), np.clip(d * 0.66, 0, 0.72))
     dust = 1 - np.exp(-img[..., :1] / 0.02)              # measured against A1: smoke greys the red a little everywhere
     img = img + dust * c(0.0, 0.017, 0.022)
     return img.astype(np.float32), west, z
