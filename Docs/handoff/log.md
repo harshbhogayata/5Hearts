@@ -327,5 +327,5 @@ From down there the roof almost disappears, so the interest has to be in the **w
 
 I've rewritten the A8 prompt with all of this and moved the camera down to standing height, so the picture shows what the player will see. Please start it in a fresh chat. After that, **A2, the machine.**
 
-**From the build:** the C++ compiles, and Unreal has the plaza, seven of the eight gates, the granaries and about 4,200 houses in one level. The first render crashed because the rented graphics card has faulty memory, so I'm moving to another card. Pictures follow as soon as it's up.
+**From the build:** the C++ compiles, and Unreal has the plaza, six of the eight gates (one design still has to be re-imported), the granaries and about 4,200 houses in one level. The first render crashed because the rented graphics card has faulty memory, so I'm moving to another card. Pictures follow as soon as it's up.
 
