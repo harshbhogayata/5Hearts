@@ -17,6 +17,13 @@ if DROP:
     gone = [a for a in eas.get_all_level_actors() if a.get_actor_label().startswith(tuple(DROP))]
     unreal.log(f"FH: left out {len(gone)} actors matching {DROP}")
     eas.destroy_actors(gone)
+if os.environ.get("FH_PLAIN"):                                      # same shapes, Unreal's own plain material
+    plain = unreal.load_asset("/Engine/BasicShapes/BasicShapeMaterial")
+    for a in eas.get_all_level_actors():
+        for c in a.get_components_by_class(unreal.StaticMeshComponent):
+            for i in range(c.get_num_materials()):
+                c.set_material(i, plain)
+    unreal.log("FH: plain material on everything")
 cams = {a.get_actor_label(): a for a in eas.get_all_level_actors() if isinstance(a, unreal.CineCameraActor)}
 unreal.log(f"FH: {len(cams)} cameras, shooting {CAMS}")
 state = {"i": -1, "f": 0, "task": None}
