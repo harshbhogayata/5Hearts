@@ -31,5 +31,5 @@ fi
 sudo -E "${PLAN[@]}"
 sudo update-initramfs -u -k "${KERNEL}"
 echo
-modinfo -k "${KERNEL}" nvidia | grep -E '^(filename|version)'
+sudo /usr/sbin/modinfo -k "${KERNEL}" nvidia | grep -E '^(filename|version)'
 echo "Installed. Now stop the machine in the Brev console and start it again; a stop also clears the card."

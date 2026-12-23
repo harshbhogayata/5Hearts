@@ -192,12 +192,13 @@ def plain(name, rgb, rough, metal=0.0):
 
 def materials():
     return {
-        "M_MO_Limestone": stone("M_MO_Limestone", (0.60, 0.55, 0.48), (0.27, 0.24, 0.21), 2.6, 1.35, 0.80),
-        "M_MO_LimestoneRecess": stone("M_MO_LimestoneRecess", (0.36, 0.32, 0.28), (0.15, 0.13, 0.12), 2.2, 1.1, 0.88),
-        "M_MO_Marble": stone("M_MO_Marble", (0.50, 0.47, 0.44), (0.24, 0.22, 0.21), 3.2, 3.2, 0.50, tint=0.13, joint_dark=0.45, wet=0.26),
+        "M_MO_Limestone": stone("M_MO_Limestone", (0.60, 0.55, 0.48), (0.27, 0.24, 0.21), 1.3, 0.55, 0.80),
+        "M_MO_LimestoneRecess": stone("M_MO_LimestoneRecess", (0.36, 0.32, 0.28), (0.15, 0.13, 0.12), 1.2, 0.55, 0.88),
+        "M_MO_Marble": stone("M_MO_Marble", (0.50, 0.47, 0.44), (0.24, 0.22, 0.21), 1.6, 1.6, 0.50, tint=0.13, joint_dark=0.45, wet=0.26),
         "M_MO_GoldLeaf": gold("M_MO_GoldLeaf"),
         "M_MO_Interior": plain("M_MO_Interior", (0.020, 0.017, 0.015), 0.95),
         "M_MO_Bronze": plain("M_MO_Bronze", (0.22, 0.13, 0.06), 0.46, 1.0),
+        "M_MO_Stain": plain("M_MO_Stain", (0.17, 0.105, 0.05), 0.85),
     }
 
 
@@ -218,7 +219,14 @@ def assign(sm, mats):
     return names
 
 
+def size_m(sm):
+    b = sm.get_bounding_box()
+    return [round((getattr(b.max, a) - getattr(b.min, a)) / 100, 1) for a in "xyz"]
+
+
 def import_meshes(mats):
+    """Bring in each piece. One that comes in empty is deleted and left out: an empty Nanite piece placed in
+    the level is the likely cause of the graphics card crashes on 23 December 2026."""
     out = {}
     for f in sorted(glob.glob(os.path.join(KIT, "SM_MO_*.fbx"))):
         name = os.path.splitext(os.path.basename(f))[0]
@@ -226,7 +234,7 @@ def import_meshes(mats):
             stamp = hashlib.md5(fh.read()[4096:]).hexdigest()
         if EAL.does_asset_exist(f"{MESHES}/{name}") and "--all" not in os.environ.get("FH_ARGS", ""):
             old = EAL.load_asset(f"{MESHES}/{name}")
-            if not list(old.get_editor_property("static_materials")):     # left empty by a run that was stopped
+            if not list(old.get_editor_property("static_materials")) or max(size_m(old)) < 0.1:     # came in empty
                 EAL.delete_asset(f"{MESHES}/{name}")
             elif EAL.get_metadata_tag(old, "fh_source") == stamp:
                 assign(old, mats)
@@ -251,6 +259,10 @@ def import_meshes(mats):
         if not sm:
             log("IMPORT FAILED", name)
             continue
+        if max(size_m(sm)) < 0.1:
+            EAL.delete_asset(f"{MESHES}/{name}")
+            log("REJECTED, came in empty:", name)
+            continue
         ns = sm.get_editor_property("nanite_settings")
         if not ns.get_editor_property("enabled"):
             ns.set_editor_property("enabled", True)
@@ -258,9 +270,7 @@ def import_meshes(mats):
         names = assign(sm, mats)
         EAL.set_metadata_tag(sm, "fh_source", stamp)
         EAL.save_loaded_asset(sm)
-        b = sm.get_bounding_box()
-        size = [round((getattr(b.max, a) - getattr(b.min, a)) / 100, 1) for a in "xyz"]
-        log(name, "size m", size, "slots", names)
+        log(name, "size m", size_m(sm), "slots", names)
         out[name] = sm
     return out
 
@@ -293,6 +303,14 @@ def build_level(sm):
         a = spawn(unreal.StaticMeshActor, p["x"], p["y"], p["z"], yaw=p["yaw"], label=f"{m}_{n:03d}")
         a.static_mesh_component.set_static_mesh(sm[m])
         n += 1
+        if "Granary" in m:                     # what is left of the daylight, falling through the hatch onto a bare floor
+            hatch = spawn(unreal.SpotLight, p["x"], p["y"], p["z"] + 15.6, pitch=-90, label=f"Hatch_{n:03d}")
+            hc = hatch.get_component_by_class(unreal.SpotLightComponent)
+            hc.set_mobility(unreal.ComponentMobility.MOVABLE)
+            for k, v in dict(intensity_units=unreal.LightUnits.CANDELAS, intensity=700.0, light_color=unreal.Color(r=255, g=176, b=150),
+                             attenuation_radius=2600.0, inner_cone_angle=4.0, outer_cone_angle=9.0, source_radius=60.0,
+                             volumetric_scattering_intensity=2.5).items():
+                hc.set_editor_property(k, v)
     for m, ps in houses.items():               # thousands of houses, one actor per kind
         a = spawn(unreal.Actor, label=f"City_{m}")
         sub = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
