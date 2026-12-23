@@ -14,6 +14,7 @@ for d in ("..", "../kits", "../.."):
 import bpy  # noqa: E402
 import machine_kit as mk  # noqa: E402
 import machine_layout as ml  # noqa: E402
+import city_kit as ck  # noqa: E402
 import mahanagar_old_kit as old  # noqa: E402
 import people_kit as pk  # noqa: E402
 import prologue_layout as pl  # noqa: E402
@@ -39,12 +40,14 @@ def main():
     os.makedirs(DIR, exist_ok=True)
     reset_scene()
     sc = bpy.context.scene
-    stone = [flat(n, c, r, m) for n, c, r, m in zip(old.NAMES, ((.48, .46, .43), (.36, .34, .32), (.7, .46, .16), (.03, .027, .025), (.2, .12, .06), (.42, .40, .38), (.17, .10, .05)),
-                                                   (.8, .88, .4, .9, .46, .5, .85), (0, 0, 1, 0, 1, 0, 0))]
+    stone = [flat(n, c, r, m) for n, c, r, m in zip(old.NAMES, ((.48, .46, .43), (.36, .34, .32), (.7, .46, .16), (.03, .027, .025), (.2, .12, .06), (.42, .40, .38), (.17, .10, .05),
+                                                               (.55, .52, .48), (.46, .43, .39), (.40, .33, .25), (.12, .075, .045)),
+                                                   (.8, .88, .4, .9, .46, .5, .85, .8, .9, .95, .8), (0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0))]
     mach = mk.materials()
     fbx = {}
     pieces = {n: fn().build(n, stone, 0) for n, fn in old.PIECES.items()}
     pieces.update({n: fn().build(n, mach, 0) for n, fn in mk.PIECES.items()})
+    pieces.update({n: fn().build(n, stone, 0) for n, fn in ck.PIECES.items()})
     people = os.path.join(OUT, "people_kit")
     for f in sorted(os.listdir(people)):
         if f.endswith(".fbx"):
@@ -70,13 +73,13 @@ def main():
             groups[group].append(o)
         return o
 
-    for p in pl.layout() + pl.crowd() + ps.cast():
+    for p in pl.layout() + pl.clutter() + pl.crowd() + ps.cast():
         put(p, "doors" if "Door_" in p["mesh"] else None)
     for p in ml.crew():
         put(p, "machine")
     for g, m in zip(ml.RINGS, ml.poses()):
         put(dict(mesh="SM_MA_" + g["name"], x=0, y=0, z=0, yaw=0), "machine").matrix_world = Matrix.Translation((0, 0, ml.Z0)) @ Matrix(m).to_4x4()
-    for n in ("Legs", "Shaft"):
+    for n in ("Legs", "Shaft", "Lifts"):
         put(dict(mesh="SM_MA_" + n, x=0, y=0, z=0, yaw=0), "machine")
     needle = put(dict(mesh="SM_MA_Needle", x=0, y=0, z=0, yaw=0), "machine")
     b = put(dict(mesh="SM_MA_Beam", x=0, y=0, z=0, yaw=0), "strike")

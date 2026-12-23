@@ -535,14 +535,18 @@ def shaft():
         lathe(mb, [(P - 1.1, z - 0.5), (P - 1.1, z + 0.5), (P + 0.05, z + 0.5), (P + 0.05, z - 0.5)], BRONZE, n=160)
     lathe(mb, [(P, ml.PIT_Z - 1), (P, ml.PIT_Z), (3.0, ml.PIT_Z), (3.0, ml.PIT_Z - 1)], DARK, n=96)
     g = ml.RINGS[0]
-    for k in range(6):
+    for k in range(6):                                                    # the fixed cylinders; the rods inside them are lifts()
         a = 30 + 60 * k
-        x, y, z = ml.on_rim(a, g["R"], -g["h"] / 2 + 0.2)
-        for z0, z1, r, m in ((ml.PIT_Z, -14, 2.3, BRONZE), (-14.6, -13.4, 2.8, WORN), (-14, 1.5, 1.7, WORN), (0.6, 1.9, 2.1, BRONZE), (1.5, z, 1.25, WORN), (z - 1.4, z, 2.2, BRONZE)):
+        x, y, _ = ml.on_rim(a, g["R"], -g["h"] / 2 + 0.2)
+        for z0, z1, r, m in ((ml.PIT_Z, -7.5, 2.3, BRONZE), (-8.6, -7.2, 2.8, WORN), (-20.0, -19.2, 2.7, WORN)):
             rod(mb, (x, y, z0), (x, y, z1), r, r, m, 28)
+        for q in range(14):
+            b = 2 * math.pi * q / 14
+            rivet(mb, (x + 2.55 * math.cos(b), y + 2.55 * math.sin(b), -7.2), (0, 0, 1), 0.16, 0.14, WORN)
         for s in (-1, 1):                                                    # braces back to the wall
             b = D(a + s * 7)
             bar(mb, (x, y, -15), cylp(P - 0.5, b, -22), 0.8, 0.8, 0.8, 0.8, IRON)
+        pipe(mb, [(x + 2.6, y, -31), (x + 2.6, y, -9.5), (x + 2.2, y, -8.8)], 0.16, IRON, 8)
     z = -9.0                                                             # a gallery round the wall for the people who keep it
     lathe(mb, [(P - 1.0, z - 0.14), (P - 1.0, z), (P - 3.1, z), (P - 3.1, z - 0.14)], [BRONZE, WORN, BRONZE, IRON], n=200)
     rail(mb, [cylp(P - 3.0, 2 * math.pi * k / 150, z) for k in range(150)], True)
@@ -590,6 +594,21 @@ def shaft():
     return mb
 
 
+def lifts():
+    """The six polished rods that push the outer ring up. They travel with it, so the shut plaza is flat."""
+    mb = Built()
+    g = ml.RINGS[0]
+    for k in range(6):
+        a = 30 + 60 * k
+        x, y, z = ml.on_rim(a, g["R"], -g["h"] / 2 + 0.2)
+        for z0, z1, r, m in ((-24.0, -1.0, 1.75, WORN), (-1.6, 0.1, 2.1, BRONZE), (-1.0, z, 1.25, WORN), (z - 1.4, z, 2.2, BRONZE), (z - 2.0, z - 1.4, 1.7, IRON)):
+            rod(mb, (x, y, z0), (x, y, z1), r, r, m, 28)
+        for q in range(12):
+            b = 2 * math.pi * q / 12
+            rivet(mb, (x + 1.9 * math.cos(b), y + 1.9 * math.sin(b), 0.1), (0, 0, 1), 0.13, 0.11, WORN)
+    return mb
+
+
 def beam():
     """The light: a hot sleeve round the needle's point, then a straight column down into the planet."""
     mb = Mesh()
@@ -603,7 +622,7 @@ def beam():
 
 
 PIECES = {**{f"SM_MA_{r['name']}": (lambda k=i: ring(k)) for i, r in enumerate(ml.RINGS)},
-          "SM_MA_Legs": legs, "SM_MA_Needle": needle, "SM_MA_Shaft": shaft, "SM_MA_Beam": beam}
+          "SM_MA_Legs": legs, "SM_MA_Needle": needle, "SM_MA_Shaft": shaft, "SM_MA_Lifts": lifts, "SM_MA_Beam": beam}
 
 
 def materials():

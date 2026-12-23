@@ -46,6 +46,7 @@ class Graph:
             MEL.delete_all_material_expressions(self.m)
         else:
             self.m = tools.create_asset(name, MATS, unreal.Material, unreal.MaterialFactoryNew())
+        self.m.set_editor_property("used_with_instanced_static_meshes", True)     # or thousands of copies turn black outside the editor
         self.x = -1800
 
     def node(self, cls, **props):
@@ -595,6 +596,7 @@ def build_machine(sm, spawn, many):
         put("SM_MA_" + g["name"], ml.Z0, rot)
     put("SM_MA_Legs")
     put("SM_MA_Shaft")
+    put("SM_MA_Lifts")
     put("SM_MA_Needle", ml.NEEDLE_DOWN).static_mesh_component.set_editor_property("cast_shadow", False)    # the strike's light sits inside its point
     b = put("SM_MA_Beam", label="Strike_Beam")
     b.static_mesh_component.set_editor_property("cast_shadow", False)
