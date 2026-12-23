@@ -230,15 +230,20 @@ float e = min(d.x, d.y);
 float2 tuv = (uv + float2(id, id2) * 4.0 * BLOCKS) / SCALE;
 float4 C0 = Texture2DSampleGrad(C, CSampler, tuv, dx / SCALE, dy / SCALE);
 float4 M0 = Texture2DSampleGrad(M, MSampler, tuv, dx / SCALE, dy / SCALE);
-float chip = saturate(g3.b * 1.6 - 0.62) * 0.085 + (1.0 - M0.a) * 0.020;           // corners knocked off here and there
-float joint = lerp(1.0, smoothstep(0.004, 0.022, e - chip), BLOCKS * (0.35 + 0.65 * near));
+float knock = saturate(g3.b * 1.5 - 0.62) * 0.065;                                  // corners knocked off here and there
+float gap = (1.0 - M0.a) * 0.012;
+float joint = lerp(1.0, smoothstep(0.003, 0.015, e - gap), BLOCKS * (0.25 + 0.75 * near));
+float broken = (1.0 - smoothstep(-0.012, 0.010, e - knock - gap)) * near * BLOCKS * step(0.004, knock);
 float3 col = C0.rgb;
-col *= lerp(1.0, lerp(0.76, 1.14, id3), (0.45 + 0.55 * near) * BLOCKS);
-col = lerp(col, col * float3(1.05, 0.98, 0.88), id2 * 0.6 * BLOCKS);
+col *= lerp(1.0, lerp(0.80, 1.13, id3), lerp(0.22, 1.0, near) * BLOCKS);                // from far off, blocks melt into one wall
+col = lerp(col, col * float3(0.86, 0.80, 0.74), broken);
+col = lerp(col, col * float3(1.04, 0.98, 0.90), id2 * 0.6 * BLOCKS * lerp(0.3, 1.0, near));
 col *= lerp(0.84, 1.10, g2.g);
 float runs = saturate(g1.r * 1.75 - 0.50) * (1.0 - up);
 col *= lerp(float3(1, 1, 1), float3(0.50, 0.46, 0.42), runs * RUNS);
-col = lerp(col, float3(0.150, 0.122, 0.098), (1.0 - joint) * 0.80);
+col = lerp(col, col * float3(0.34, 0.30, 0.27), 1.0 - joint);
+float4 g5 = Texture2DSampleGrad(G, GSampler, uv / float2(37.0, 21.0) + 0.61, dx / float2(37.0, 21.0), dy / float2(37.0, 21.0));
+col *= lerp(float3(1, 1, 1), float3(0.80, 0.66, 0.58), up * saturate(g5.b * 2.1 - 0.95) * 0.8);     // old rust and earth, trodden in
 float low = exp(-max(0.0, p.z + 1.2) / 1.3) * (1.0 - up);                            // splashed and rubbed near the ground
 col *= lerp(1.0, 0.60, low * saturate(g1.b * 0.7 + 0.45));
 float dust = up * saturate(g2.g * 1.5 - 0.42 + (g3.a - 0.5) * 0.5) * DUST;
@@ -246,7 +251,7 @@ col = lerp(col, float3(0.40, 0.352, 0.305), dust);
 col *= float3(TINT);
 float2 ts = (M0.rg * 2.0 - 1.0) * BUMP * (1.0 - 0.6 * dust);
 float2 jd = (d.x < d.y) ? float2(c.x < 0.5 ? -1.0 : 1.0, 0) : float2(0, c.y < 0.5 ? -1.0 : 1.0);
-ts += jd * (1.0 - smoothstep(0.0, 0.035 + chip, e)) * 0.85 * near * BLOCKS;
+ts += jd * (1.0 - smoothstep(0.0, 0.024 + knock * 1.3, e)) * 0.80 * near * BLOCKS;
 Bend = normalize(n + T * ts.x + B * ts.y);
 float worn = saturate(g2.b * 1.3 - 0.35) * up;
 Rough = saturate(1.0 - C0.a - POLISH * (0.35 + 0.65 * worn) * joint + dust * 0.25 - runs * 0.06);
@@ -488,11 +493,11 @@ def sky_dome():
 
 def materials():
     return {
-        "M_MO_Limestone": rock("M_MO_Limestone", TINT="1.10, 1.09, 1.07", BUMP="1.15"),
-        "M_MO_LimestoneEdge": rock("M_MO_LimestoneEdge", BLOCKS="0.0", RUNS="0.35", TINT="1.24, 1.21, 1.17", BUMP="1.7", SCALE="1.7"),
-        "M_MO_LimestoneRecess": rock("M_MO_LimestoneRecess", SX="1.2", RUNS="1.25", TINT="0.82, 0.80, 0.78"),
-        "M_MO_Plaster": rock("M_MO_Plaster", sheet="T_Plaster", BLOCKS="0.0", RUNS="1.2", TINT="0.98, 0.95, 0.90"),
-        "M_MO_Marble": rock("M_MO_Marble", SX="1.6", SZ="1.6", DUST="0.75", TINT="0.80, 0.77, 0.745", BUMP="0.75", POLISH="0.34"),
+        "M_MO_Limestone": rock("M_MO_Limestone", SX="2.2", SZ="0.95", TINT="1.28, 1.42, 1.52", BUMP="1.15", RUNS="0.8"),
+        "M_MO_LimestoneEdge": rock("M_MO_LimestoneEdge", BLOCKS="0.0", RUNS="0.35", TINT="1.38, 1.50, 1.58", BUMP="1.7", SCALE="1.7"),
+        "M_MO_LimestoneRecess": rock("M_MO_LimestoneRecess", SX="1.8", SZ="0.95", RUNS="1.1", TINT="0.96, 1.05, 1.12"),
+        "M_MO_Plaster": rock("M_MO_Plaster", sheet="T_Plaster", BLOCKS="0.0", RUNS="1.0", TINT="1.14, 1.24, 1.32"),
+        "M_MO_Marble": rock("M_MO_Marble", SX="2.1", SZ="2.1", DUST="0.55", TINT="0.63, 0.66, 0.735", BUMP="0.75", POLISH="0.34"),
         "M_MO_Cloth": cloth("M_MO_Cloth", (0.42, 0.35, 0.27), 0.45, 0.95),
         "M_MO_Wood": plain("M_MO_Wood", (0.115, 0.072, 0.044), 0.8),
         "M_MO_GoldLeaf": gold("M_MO_GoldLeaf"),
@@ -508,7 +513,7 @@ def materials():
         "M_PE_Trim": gold("M_PE_Trim"),
         "M_PE_Brass": plain("M_PE_Brass", (0.48, 0.32, 0.12), 0.34, 1.0),
         "M_PE_Boot": cloth("M_PE_Boot", (0.075, 0.064, 0.054), 0.3, 0.85),
-        "M_MA_Bronze": cast("M_MA_Bronze"),
+        "M_MA_Bronze": cast("M_MA_Bronze", GREEN="1.3", BRIGHT="1.35"),
         "M_MA_Worn": cast("M_MA_Worn", GREEN="0.25", BRIGHT="1.75", POLISH="0.14"),
         "M_MA_Glass": glass("M_MA_Glass"),
         "M_MA_Iron": cast("M_MA_Iron", GREEN="0.35", BRIGHT="0.42", POLISH="-0.12"),
@@ -637,7 +642,7 @@ def build_machine(sm, spawn, many):
     for m, items in by.items():
         if m in sm:
             many("Machine_Crew_", m, items)
-    for name, z, cd, radius, src in (("Strike_Light", 2.6, 190000.0, 42000.0, 45.0), ("Strike_Pit", -14.0, 70000.0, 9000.0, 80.0)):
+    for name, z, cd, radius, src in (("Strike_Light", 2.6, 130000.0, 42000.0, 170.0), ("Strike_Pit", -14.0, 60000.0, 9000.0, 150.0)):
         a = spawn(unreal.PointLight, 0, 0, z, label=name)
         c = a.get_component_by_class(unreal.PointLightComponent)
         c.set_mobility(unreal.ComponentMobility.MOVABLE)

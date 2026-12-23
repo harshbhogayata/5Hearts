@@ -85,13 +85,17 @@ def sky():
     img = np.where(z[..., None] < 0, under, img)         # the haze carries on below the skyline, so no dark strip shows past the last houses
     # thin smoke standing over the far districts and leaning east, as in A1
     e = np.degrees(lat)
-    for k, (az, tall, wide, lean) in enumerate(((-31, 5.2, 0.42, 5.5), (-14, 3.4, 0.30, 4.0), (24, 6.4, 0.46, 7.5), (61, 4.4, 0.36, 5.0), (-78, 5.6, 0.40, 5.0), (142, 5.0, 0.5, 5.0), (-150, 4.2, 0.4, 5.0))):
-        q = np.clip((e + 0.6) / (tall * 1.9), 0, 1)
-        n = sample(a, np.degrees(lon) * 0.045 + k * 0.31, e * 0.07 - q * 0.2) - 0.5
-        n2 = sample(b, np.degrees(lon) * 0.13 + k * 0.17, e * 0.16) - 0.5
-        off = np.degrees(lon) - az - lean * 2.0 * q ** 1.4 - (n * 7.0 + n2 * 2.4) * q
-        d = np.exp(-np.abs(off / (wide * (0.40 + 5.0 * q))) ** 1.7) * smooth(-0.8, 0.0, e) * (1 - q) ** 1.1 * np.clip(1.0 + 3.0 * n2, 0.25, 1.3)
-        img = mix(img, c(0.020, 0.011, 0.013), np.clip(d * 0.66, 0, 0.72))
+    lo = np.degrees(lon)
+    for k, (az, tall, wide, lean, thick) in enumerate(((-31, 6.5, 0.55, 9.0, 0.50), (-14, 4.0, 0.40, 6.0, 0.42), (24, 7.5, 0.60, 11.0, 0.46), (61, 5.0, 0.45, 8.0, 0.40),
+                                                       (-78, 6.0, 0.50, 8.0, 0.40), (142, 5.0, 0.6, 8.0, 0.4), (-150, 4.2, 0.5, 8.0, 0.4))):
+        q = np.clip((e + 0.6) / (tall * 1.5), 0, 1)
+        slow = sample(a, lo * 0.030 + k * 0.31, e * 0.05 - q * 0.2) - 0.5          # the wind bends the whole column
+        curl = sample(b, lo * 0.10 + k * 0.17, e * 0.13) - 0.5                       # and it rolls as it climbs
+        fine = sample(a, lo * 0.34 + k * 0.23, e * 0.40) - 0.5
+        off = lo - az - lean * q ** 1.7 - (slow * 9.0 + curl * 5.5 + fine * 1.6) * q
+        half = wide * (0.5 + 7.5 * q ** 0.85)
+        d = np.exp(-np.abs(off / half) ** 2.0) * smooth(-0.8, 0.0, e) * (1 - q) ** 1.5 * np.clip(0.9 + 2.6 * curl + 2.2 * fine, 0.0, 1.5)
+        img = mix(img, img * 0.22 + c(0.012, 0.008, 0.009), np.clip(d * thick * 1.5, 0, 0.8))
     dust = 1 - np.exp(-img[..., :1] / 0.02)              # measured against A1: smoke greys the red a little everywhere
     img = img + dust * c(0.0, 0.017, 0.022)
     return img.astype(np.float32), west, z
@@ -101,7 +105,7 @@ def light(west, z):
     """What falls on the stone: soft cool grey from above, a little rose from the west, dark below."""
     c = lambda *v: np.array(v, np.float32)  # noqa: E731
     up = np.clip(z, 0, 1)
-    img = mix(c(0.56, 0.455, 0.465), c(0.37, 0.320, 0.340), up ** 0.5)          # walls need as much as the paving
+    img = mix(c(0.73, 0.640, 0.680), c(0.37, 0.325, 0.348), up ** 0.5)          # walls need as much as the paving
     img = img + west[..., None] ** 6 * (1 - up[..., None]) * c(1.30, 0.44, 0.31)
     img = np.where(z[..., None] < 0, c(0.17, 0.140, 0.138), img)
     return cv2.GaussianBlur(cv2.resize(img.astype(np.float32), (512, 256), interpolation=cv2.INTER_AREA), (0, 0), 6)
