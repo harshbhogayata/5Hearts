@@ -12,6 +12,11 @@ os.makedirs(OUT, exist_ok=True)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).load_level(os.environ.get("FH_MAP", "/Game/Maps/Prologue_Plaza"))
 world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+DROP = [d for d in os.environ.get("FH_DROP", "").split(",") if d]     # for finding a fault: leave these out, unsaved
+if DROP:
+    gone = [a for a in eas.get_all_level_actors() if a.get_actor_label().startswith(tuple(DROP))]
+    unreal.log(f"FH: left out {len(gone)} actors matching {DROP}")
+    eas.destroy_actors(gone)
 cams = {a.get_actor_label(): a for a in eas.get_all_level_actors() if isinstance(a, unreal.CineCameraActor)}
 unreal.log(f"FH: {len(cams)} cameras, shooting {CAMS}")
 state = {"i": -1, "f": 0, "task": None}

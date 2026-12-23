@@ -35,7 +35,8 @@ bpy.ops.render.render(write_still=True)
 print("render finished")
 PY
 ( sleep $((SECS / 2 + 12)); echo "half way: $(nvidia-smi --query-gpu=utilization.gpu,memory.used,power.draw,temperature.gpu --format=csv,noheader)" ) &
-"${PY}" /tmp/fh_gpu_check.py "${SECS}" 2>&1 | grep -E 'card:|finished|rror' | head -5
+# Blender's own time limit only stops between batches, so end it from outside. Being stopped is the normal ending.
+timeout "$((SECS + 25))" "${PY}" /tmp/fh_gpu_check.py "${SECS}" 2>&1 | grep -E 'card:|finished|rror' | head -5
 wait
 N=$(( $(faults) - B ))
 if [ "${N}" -eq 0 ]; then echo "HEALTHY: ${SECS} seconds of full load, no faults"; else echo "FAULTY: ${N} faults logged"; sudo dmesg | grep 'NVRM: Xid' | tail -4 | cut -c1-170; fi
