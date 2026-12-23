@@ -41,6 +41,28 @@ Make it look photographed, not illustrated: one real frame from a large-format d
 
 **Save it as:** `1-machine.png`
 
+### 1b. Fixing the first try
+
+The first try is [A2-machine.jpg](references/round-2/A2-machine.jpg). Its look is right; five things about how the machine works are not. Start a new chat, **attach only that picture**, and paste:
+
+```
+Edit image 1. Keep the camera, the white city, the gates, the granaries, the balcony on the left, the dark red sky, the crowd and the bronze and green glass materials exactly as they are. Keep the machine the same size and in the same place. Change only these five things:
+
+1. The needle. Make it longer, so it passes down through the middle of the smallest ring and its point is buried in the stone floor underneath. There is no beam in the air. The white light starts only where the point enters the stone.
+
+2. The rings. There are four heavy bronze rings, one inside another, not three. Each one is tilted in a clearly different direction, like a gyroscope stopped mid-turn: the outer ring almost level, the second tipped down to the left, the third tipped down toward us, the smallest tipped steeply down to the right. Wide dark gaps show between them.
+
+3. The legs. The three bronze legs stand on top of the outer ring, with their big hinged feet bolted to it. No leg touches the white paving or the stone doors.
+
+4. The platform. On the side of the outer ring nearest to us, one slim bronze mast holds up a small round platform with a plain rail. One grey-haired woman in a pale fitted work suit stands on it, seen from behind, her open hand just lowered. She is as tiny as the other people on the machine.
+
+5. The light. The stone round the needle's point is burnt pure white, and the cracks in it glow white. This light shines up through the gaps between the rings and turns the ribs of the tall gate behind and the rib on the far left cold white on the sides that face it. Every person, ring and leg throws a long hard black shadow outward from the centre. The far city and the sky stay dark red.
+
+Make it look photographed, not illustrated: one real frame from a large-format digital cinema camera, natural restrained colour, true blacks with detail in them, fine grain. One single widescreen 16:9 frame: no text, no border, no watermark.
+```
+
+**If the rings are still flat:** "Keep everything exactly as it is. Only tilt the three inner rings much more, each in a different direction." If two tries don't get there, stop: the 3D model carries the fixes.
+
 ## 2. The bird tears out of the clouds
 
 **Attach:** REF-city.png, REF-bird.png
