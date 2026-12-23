@@ -441,28 +441,38 @@ def glass(name):
     return g.done()
 
 
-def dust(name):
-    """The blow's dust: thick in the middle of the ring, ragged at its edges, thinner the further it has gone."""
+def dust(name, air, blaze=0.0):
+    """Rolling dust that carries its own light, because Unreal lights see-through things only near the camera.
+    air: how bright it is by dusk. blaze: how brightly the needle's white light burns in it, strongest in the middle."""
     g = Graph(name)
     m = g.m
     m.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
-    m.set_editor_property("translucency_lighting_mode", unreal.TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL)
+    m.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
     m.set_editor_property("two_sided", True)
-    c = g.node("Custom", code="float f = saturate(abs(dot(normalize(N), normalize(V)))); float r = length(P.xy) / 100.0;"
-                              " return saturate((A * 1.7 - 0.42) * pow(f, 1.6) * 1.15) * saturate(1.15 - r / 165.0) * saturate((P.z + 150.0) / 260.0);",
-               output_type=unreal.CustomMaterialOutputType.CMOT_FLOAT1, description="Dust")
-    ins = []
-    for nm in ("P", "N", "V", "A"):
-        ci = unreal.CustomInput()
-        ci.set_editor_property("input_name", nm)
-        ins.append(ci)
-    c.set_editor_property("inputs", ins)
-    g.link(g.node("WorldPosition"), c, "P")
-    g.link(g.node("VertexNormalWS"), c, "N")
-    g.link(g.node("CameraVectorWS"), c, "V")
-    g.link(g.noise(0.0022, 6), c, "A")
-    g.out(g.color((0.46, 0.415, 0.37)), "MP_BASE_COLOR")
-    g.out(g.node("Constant", r=1.0), "MP_ROUGHNESS")
+
+    def custom(code, out, inputs):
+        c = g.node("Custom", code=code, output_type=out, description="Dust")
+        ins = []
+        for nm in inputs:
+            ci = unreal.CustomInput()
+            ci.set_editor_property("input_name", nm)
+            ins.append(ci)
+        c.set_editor_property("inputs", ins)
+        for nm, src in inputs.items():
+            g.link(src(), c, nm)
+        return c
+
+    pos = lambda: g.node("WorldPosition")  # noqa: E731
+    big, small = (lambda: g.noise(0.0011, 5)), (lambda: g.noise(0.0048, 5))
+    c = custom("float f = saturate(abs(dot(normalize(N), normalize(V)))); float r = length(P.xy) / 100.0;"
+               " float body = saturate((A * 0.65 + B * 0.35) * 3.0 - 1.02);"
+               " return saturate(body * pow(f, 1.3) * 1.25) * saturate(1.25 - r / 170.0) * saturate((P.z + 120.0) / 320.0) * 0.86;",
+               unreal.CustomMaterialOutputType.CMOT_FLOAT1,
+               {"P": pos, "N": lambda: g.node("VertexNormalWS"), "V": lambda: g.node("CameraVectorWS"), "A": big, "B": small})
+    e = custom(f"float r = length(P.xy) / 100.0; float3 dusk = float3({air[0]}, {air[1]}, {air[2]}) * lerp(0.62, 1.25, saturate(B * 1.6 - 0.3)) * lerp(0.8, 1.15, saturate(P.z / 900.0));"
+               f" return dusk + float3(0.84, 0.92, 1.0) * {blaze} * exp(-r / 34.0) * lerp(0.6, 1.3, B);",
+               unreal.CustomMaterialOutputType.CMOT_FLOAT3, {"P": pos, "B": small})
+    g.out(e, "MP_EMISSIVE_COLOR")
     g.out(c, "MP_OPACITY")
     return g.done()
 
@@ -526,7 +536,8 @@ def materials():
         "M_MA_Worn": cast("M_MA_Worn", GREEN="0.25", BRIGHT="1.75", POLISH="0.14"),
         "M_MA_Glass": glass("M_MA_Glass"),
         "M_MA_Iron": cast("M_MA_Iron", GREEN="0.35", BRIGHT="0.42", POLISH="-0.12"),
-        "M_MA_Dust": dust("M_MA_Dust"),
+        "M_MA_Dust": dust("M_MA_Dust", (0.24, 0.205, 0.205), 3.2),
+        "M_MA_DustDusk": dust("M_MA_DustDusk", (0.23, 0.165, 0.155)),
         "M_MA_Beam": glow("M_MA_Beam", (0.86, 0.94, 1.0), 60.0),
     }
 
@@ -563,7 +574,7 @@ def import_meshes(mats):
     for f in sorted(glob.glob(os.path.join(KIT, "SM_??_*.fbx"))):
         name = os.path.splitext(os.path.basename(f))[0]
         with open(f, "rb") as fh:                  # the FBX header holds its save time, so hash what comes after it
-            stamp = hashlib.md5(fh.read()[4096:]).hexdigest() + ("-nanite" if NANITE else "-full")
+            stamp = hashlib.md5(fh.read()[4096:]).hexdigest() + ("-nanite" if NANITE else "-full") + ("-3" if "SM_PE_" in name else "")
         if EAL.does_asset_exist(f"{MESHES}/{name}") and "--all" not in os.environ.get("FH_ARGS", ""):
             old = EAL.load_asset(f"{MESHES}/{name}")
             if not list(old.get_editor_property("static_materials")) or max(size_m(old)) < 0.1:     # came in empty
@@ -604,7 +615,7 @@ def import_meshes(mats):
                 o = unreal.StaticMeshReductionOptions() if hasattr(unreal, "StaticMeshReductionOptions") else unreal.EditorScriptingMeshReductionOptions()
                 kind = unreal.StaticMeshReductionSettings if hasattr(unreal, "StaticMeshReductionSettings") else unreal.EditorScriptingMeshReductionSettings
                 o.set_editor_property("auto_compute_lod_screen_size", False)
-                o.set_editor_property("reduction_settings", [kind(a, b) for a, b in ((1.0, 1.0), (0.38, 0.16), (0.12, 0.05)) ] if "_PE_" in name else [kind(a, b) for a, b in ((1.0, 1.0), (0.45, 0.22), (0.14, 0.09), (0.045, 0.035))])
+                o.set_editor_property("reduction_settings", [kind(a, b) for a, b in ((1.0, 1.0), (0.20, 0.50), (0.05, 0.28)) ] if "_PE_" in name else [kind(a, b) for a, b in ((1.0, 1.0), (0.45, 0.22), (0.14, 0.09), (0.045, 0.035))])
                 log(name, "levels of detail", unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem).set_lods(sm, o))
             except Exception as e:  # noqa: BLE001
                 log(name, "kept at full detail:", str(e)[:120])
@@ -638,14 +649,18 @@ def build_machine(sm, spawn, many):
     put("SM_MA_Legs")
     put("SM_MA_Shaft")
     put("SM_MA_Lifts")
+    if "SM_MA_Plug" in sm:                     # the old stone is whole until the blow, then these pieces of it lift
+        put("SM_MA_Plug", label="Stone_Plug")
+        put("SM_MA_Slabs", label="Strike_Slabs")
     put("SM_MA_Needle", ml.NEEDLE_DOWN).static_mesh_component.set_editor_property("cast_shadow", False)    # the strike's light sits inside its point
     b = put("SM_MA_Beam", label="Strike_Beam")
     b.static_mesh_component.set_editor_property("cast_shadow", False)
     if "SM_MA_Dust" in sm:
         d = put("SM_MA_Dust", label="Strike_Dust")
         d.static_mesh_component.set_editor_property("cast_shadow", False)
-        d.set_actor_scale3d(unreal.Vector(6.4, 6.4, 2.6))        # as it stands half a second after the blow; the sequence grows it
+        d.set_actor_scale3d(unreal.Vector(6.4, 6.4, 5.0))        # as it stands half a second after the blow; the sequence grows it
         d = put("SM_MA_Dust", z=-2500.0, label="Rise_Dust")       # waits far below; the sequence brings it up as the doors move
+        d.static_mesh_component.set_material(0, EAL.load_asset(f"{MATS}/M_MA_DustDusk"))
         d.static_mesh_component.set_editor_property("cast_shadow", False)
     by = {}
     for p in ml.crew():

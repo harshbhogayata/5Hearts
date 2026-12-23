@@ -155,8 +155,11 @@ def main():
 
     # a thousand years of dust lifts off the doors' rim as they go, hangs, and sinks back into the pit
     if "Rise_Dust" in actors:
-        k = [(0, AWAY, 5.0, 0.4), (r0 - 1, AWAY, 5.0, 0.4), (r0, -380, 5.0, 0.4), (r0 + 26, 0, 5.3, 1.5), (r0 + 80, 0, 6.0, 2.3), (r0 + 175, -420, 7.2, 1.4), (r0 + 176, AWAY, 7.2, 1.4)]
+        k = [(0, AWAY, 4.9, 0.6), (r0 - 1, AWAY, 4.9, 0.6), (r0, -380, 4.9, 0.6), (r0 + 22, 0, 5.1, 3.2), (r0 + 70, 0, 6.0, 6.0), (r0 + 120, -160, 7.0, 5.4), (r0 + 188, -1500, 8.4, 3.0), (r0 + 189, AWAY, 8.4, 3.0)]
         move(actors["Rise_Dust"], {fr: (0, 0, z) for fr, z, _, _ in k}, size={fr: (w, w, h) for fr, _, w, h in k})
+
+    if "Stone_Plug" in actors:                            # the old stone is whole until the needle goes through it
+        move(actors["Stone_Plug"], {0: (0, 0, 0), hit - 1: (0, 0, 0), hit: (0, 0, AWAY)})
 
     # white light, from the blow on
     for n, a in actors.items():
@@ -164,7 +167,7 @@ def main():
             z = a.get_actor_location().z
             size = None
             if n == "Strike_Dust":                        # the blow's dust rolls outward, fast and then slowly
-                size = {fr: (1.3 + 15.0 * (1 - math.exp(-(fr - hit) / FPS * 0.75)),) * 2 + (0.6 + 4.2 * (1 - math.exp(-(fr - hit) / FPS * 1.3)),) for fr in range(hit, end + 1, 2)}
+                size = {fr: (1.3 + 15.0 * (1 - math.exp(-(fr - hit) / FPS * 0.75)),) * 2 + (0.8 + 7.5 * (1 - math.exp(-(fr - hit) / FPS * 1.3)),) for fr in range(hit, end + 1, 2)}
             move(a, {0: (0, 0, AWAY), hit - 1: (0, 0, AWAY), hit: (0, 0, z)}, size=size)
     unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).save_current_level()
     EAL.save_loaded_asset(seq)

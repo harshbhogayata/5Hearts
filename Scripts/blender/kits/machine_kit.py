@@ -581,16 +581,31 @@ def shaft():
         mb.quad(cylp(rr[k], u, -5), cylp(rr[j], v, -5), cylp(rr[j], v, 0), cylp(rr[k], u, 0), STONE)
         mb.quad(cylp(hole[j], v, -5), cylp(hole[k], u, -5), cylp(hole[k], u, 0), cylp(hole[j], v, 0), STONE)
         mb.quad(cylp(rr[j], v, -5), cylp(rr[k], u, -5), cylp(hole[k], u, -5), cylp(hole[j], v, -5), STONE)
-    for k in range(9):                                                       # slabs the blow has lifted
-        a = rnd.uniform(0, 2 * math.pi)
-        r = rnd.uniform(2.2, 6.0)
-        s = rnd.uniform(0.7, 1.6)
-        c = Vector(cylp(r, a, 0.10))
-        t = Vector(cylp(1, a, rnd.uniform(-0.5, -0.15)))
-        bar(mb, c - t * s, c + t * s, s * 1.5, 0.35, s * 1.3, 0.35, STONE)
     for k in range(4):                                                       # iron arms that hold it from the wall
         a = D(45 + 90 * k)
         bar(mb, cylp(A - 2, a, -5.6), cylp(P - 0.4, a, -13), 1.5, 2.0, 1.5, 2.6, IRON)
+    return mb
+
+
+def slabs():
+    """Pieces of the old stone that the blow lifts. They appear only with the strike."""
+    mb = Built()
+    rnd = random.Random(31)
+    for k in range(17):
+        a, r, s = rnd.uniform(0, 2 * math.pi), rnd.uniform(1.9, 6.6), rnd.uniform(0.35, 1.5)
+        c = Vector(cylp(r, a, 0.10))
+        t = Vector(cylp(1, a + rnd.uniform(-0.4, 0.4), rnd.uniform(-0.5, -0.12)))
+        bar(mb, c - t * s, c + t * s, s * rnd.uniform(1.0, 1.7), 0.32, s * rnd.uniform(0.7, 1.4), 0.32, STONE)
+    return mb
+
+
+def plug():
+    """The middle of the old stone, whole until the needle goes through it."""
+    mb = Mesh()
+    n = 40
+    for k in range(n):
+        u, v = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
+        mb.quad(cylp(0.02, u, 0.02), cylp(1.85, u, 0.02), cylp(1.85, v, 0.02), cylp(0.02, v, 0.02), STONE)
     return mb
 
 
@@ -636,7 +651,7 @@ def dust():
 
 
 PIECES = {**{f"SM_MA_{r['name']}": (lambda k=i: ring(k)) for i, r in enumerate(ml.RINGS)},
-          "SM_MA_Legs": legs, "SM_MA_Needle": needle, "SM_MA_Shaft": shaft, "SM_MA_Lifts": lifts, "SM_MA_Beam": beam, "SM_MA_Dust": dust}
+          "SM_MA_Legs": legs, "SM_MA_Needle": needle, "SM_MA_Shaft": shaft, "SM_MA_Lifts": lifts, "SM_MA_Beam": beam, "SM_MA_Dust": dust, "SM_MA_Slabs": slabs, "SM_MA_Plug": plug}
 
 
 def materials():
@@ -674,6 +689,11 @@ def main():
         if isinstance(mb, Built) and mb.fine.f:
             f = mb.fine.build(n + "_fine", mats, 0)
             f.modifiers.clear()
+            fb = bmesh.new()                                      # join each pipe's strips, or they can't agree which side is out
+            fb.from_mesh(f.data)
+            bmesh.ops.remove_doubles(fb, verts=fb.verts, dist=0.0008)
+            fb.to_mesh(f.data)
+            fb.free()
             f.select_set(True)
             o.select_set(True)
             bpy.context.view_layer.objects.active = o

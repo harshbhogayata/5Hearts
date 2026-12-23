@@ -38,8 +38,9 @@ def dress(look):
     """Set the plaza for a shot: doors shut and no machine, the machine risen, or the needle's strike. Never saved."""
     for a in eas.get_all_level_actors():
         n = a.get_actor_label()
-        if n.startswith(("Machine_", "Strike_")):
-            on = look != "sealed" and (n.startswith("Machine_") or look == "strike")
+        if n.startswith(("Machine_", "Strike_", "Rise_", "Stone_")):
+            on = look != "sealed" and (n.startswith("Machine_") or look == "strike") and not n.startswith("Rise_")
+            on = {"Machine_Shaft": True, "Stone_Plug": look != "strike"}.get(n, on)       # the old stone shows through the shut doors
             for c in a.get_components_by_class(unreal.SceneComponent):
                 c.set_visibility(on)
             if n == "Machine_Needle" and look != "sealed":
