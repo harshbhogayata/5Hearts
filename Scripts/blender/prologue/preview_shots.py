@@ -108,7 +108,7 @@ def main():
     sc.render.use_persistent_data = True
     sc.view_settings.view_transform = "AgX"
     sc.view_settings.exposure = 0.9
-    sc.render.resolution_x, sc.render.resolution_y = 800, 450
+    sc.render.resolution_x, sc.render.resolution_y = int(os.environ.get("W", 800)), int(os.environ.get("H", 450))
     sc.render.image_settings.file_format = "JPEG"
     want = [x for x in sys.argv[1:] if x.startswith("Cam_")]
     for s in ps.shots():

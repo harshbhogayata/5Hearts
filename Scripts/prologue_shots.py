@@ -48,7 +48,9 @@ def shots():
     def add(name, state, t, p0, l0, p1, l1, mm, note):
         S.append(dict(name=name, state=state, time=t, p0=p0, l0=l0, p1=p1, l1=l1, mm=mm, note=note))
 
-    add("Cam_A1", "sealed", (5, 14), (-52, -196, 74), (-22, 120, 34), (-46, -176, 66), (-22, 120, 34), 24.0, "The white city, a thousand years ago")
+    # A1's own view: out on the south-west gate's balcony, one of its ribs close on the left
+    add("Cam_A1", "sealed", (5, 14), (-125.9, -179.5, 32.4), (22, 200, 30), (-122.6, -175.0, 31.8), (20, 200, 31), 29.0, "The white city, a thousand years ago")
+    add("Cam_High", "sealed", None, (-52, -196, 74), (-22, 120, 34), (-52, -196, 74), (-22, 120, 34), 24.0, "A test view of the whole plaza from the air")
     add("Cam_Crowd", "sealed", (14, 21), (c0[0], c0[1], pl.APRON_Z + 1.55), (c1[0], c1[1], pl.APRON_Z + 1.5),
         (c0[0] + 0.8, c0[1] + 0.8, pl.APRON_Z + 1.5), (c1[0], c1[1], pl.APRON_Z + 1.5), 35.0, "In the queue: thin people, empty bowls, a shutter that stays shut")
     add("Cam_Grains", "sealed", (21, 27), at(-3.0, -11.4, 0.8), at(-0.3, -21.0, 1.55), at(-2.3, -12.8, 0.65), at(-0.5, -21.0, 1.4), 28.0,
