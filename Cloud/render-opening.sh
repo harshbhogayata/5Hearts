@@ -2,6 +2,7 @@
 # Renders the prologue's opening cut and turns it into a small video in the home folder (opening.mp4).
 #   bash Cloud/render-opening.sh
 set -uo pipefail
+exec < /dev/null                                    # nothing here may wait for the keyboard
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 UE_ROOT="${UE_ROOT:-$HOME/workspace/UnrealEngine}"
 OUT="${HERE}/Renders/opening"

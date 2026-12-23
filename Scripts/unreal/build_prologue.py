@@ -13,6 +13,7 @@ import glob
 import hashlib
 import math
 import os
+import re
 import sys
 
 import unreal
@@ -175,6 +176,178 @@ def stone(name, light, dark, sx, sz, rough, tint=0.10, joint_dark=0.55, wet=0.0)
     return g.done()
 
 
+# Surfaces made from the pictures in Scripts/unreal/make_textures.py. They're laid on in metres, so nothing needs
+# unwrapping and a stone is the same size on every building.
+TEX = os.path.join(ROOT, "Renders", "textures")
+
+
+def texture(name, colour):
+    f = os.path.join(TEX, name + ".png")
+    with open(f, "rb") as fh:
+        stamp = hashlib.md5(fh.read()).hexdigest()
+    path = f"{MATS}/{name}"
+    if EAL.does_asset_exist(path):
+        old = EAL.load_asset(path)
+        if EAL.get_metadata_tag(old, "fh_source") == stamp:
+            return old
+    t = unreal.AssetImportTask()
+    for k, v in dict(filename=f, destination_path=MATS, destination_name=name, replace_existing=True, automated=True, save=False).items():
+        t.set_editor_property(k, v)
+    tools.import_asset_tasks([t])
+    tex = EAL.load_asset(path)
+    tex.set_editor_property("srgb", colour)
+    tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_BC7)
+    tex.set_editor_property("virtual_texture_streaming", False)
+    EAL.set_metadata_tag(tex, "fh_source", stamp)
+    EAL.save_loaded_asset(tex)
+    log("texture", name, tex.blueprint_get_size_x())
+    return tex
+
+
+STONE_CODE = """
+float3 p = P / 100.0; float3 n = normalize(N); float3 a = abs(n);
+float up = step(0.7, a.z);
+float2 uv; float3 T, B;
+if (up > 0.5) { uv = p.xy; T = float3(1, 0, 0); B = float3(0, 1, 0); }
+else if (a.x > a.y) { uv = float2(p.y, p.z); T = float3(0, 1, 0); B = float3(0, 0, 1); }
+else { uv = float2(p.x, p.z); T = float3(1, 0, 0); B = float3(0, 0, 1); }
+float2 dx = ddx(uv), dy = ddy(uv);
+float px = max(length(dx), length(dy));
+float near = saturate(1.15 - px * 7.0);
+float4 g1 = Texture2DSampleGrad(G, GSampler, uv / float2(13.0, 27.0), dx / float2(13.0, 27.0), dy / float2(13.0, 27.0));
+float4 g2 = Texture2DSampleGrad(G, GSampler, uv / 53.0 + 0.37, dx / 53.0, dy / 53.0);
+float4 g3 = Texture2DSampleGrad(G, GSampler, uv / 2.9, dx / 2.9, dy / 2.9);
+// courses of stone, each block cut from its own part of the sheet
+float2 size = up > 0.5 ? float2(SX, SX) : float2(SX, SZ);
+float2 q = uv + (g3.ga - 0.5) * 0.030 * near;
+float row = floor(q.y / size.y);
+q.x += frac(sin(row * 12.9898) * 43758.5453) * size.x;
+float2 cell = floor(q / size), c = frac(q / size);
+float id = frac(sin(dot(cell, float2(127.1, 311.7))) * 43758.5453), id2 = frac(id * 57.31 + 0.21), id3 = frac(id * 131.7 + 0.53);
+float2 d = min(c, 1.0 - c) * size;
+float e = min(d.x, d.y);
+float2 tuv = (uv + float2(id, id2) * 4.0 * BLOCKS) / SCALE;
+float4 C0 = Texture2DSampleGrad(C, CSampler, tuv, dx / SCALE, dy / SCALE);
+float4 M0 = Texture2DSampleGrad(M, MSampler, tuv, dx / SCALE, dy / SCALE);
+float chip = saturate(g3.b * 1.6 - 0.62) * 0.085 + (1.0 - M0.a) * 0.020;           // corners knocked off here and there
+float joint = lerp(1.0, smoothstep(0.004, 0.022, e - chip), BLOCKS * (0.35 + 0.65 * near));
+float3 col = C0.rgb;
+col *= lerp(1.0, lerp(0.76, 1.14, id3), (0.45 + 0.55 * near) * BLOCKS);
+col = lerp(col, col * float3(1.05, 0.98, 0.88), id2 * 0.6 * BLOCKS);
+col *= lerp(0.84, 1.10, g2.g);
+float runs = saturate(g1.r * 1.75 - 0.50) * (1.0 - up);
+col *= lerp(float3(1, 1, 1), float3(0.50, 0.46, 0.42), runs * RUNS);
+col = lerp(col, float3(0.150, 0.122, 0.098), (1.0 - joint) * 0.80);
+float low = exp(-max(0.0, p.z + 1.2) / 1.3) * (1.0 - up);                            // splashed and rubbed near the ground
+col *= lerp(1.0, 0.60, low * saturate(g1.b * 0.7 + 0.45));
+float dust = up * saturate(g2.g * 1.5 - 0.42 + (g3.a - 0.5) * 0.5) * DUST;
+col = lerp(col, float3(0.40, 0.352, 0.305), dust);
+col *= float3(TINT);
+float2 ts = (M0.rg * 2.0 - 1.0) * BUMP * (1.0 - 0.6 * dust);
+float2 jd = (d.x < d.y) ? float2(c.x < 0.5 ? -1.0 : 1.0, 0) : float2(0, c.y < 0.5 ? -1.0 : 1.0);
+ts += jd * (1.0 - smoothstep(0.0, 0.035 + chip, e)) * 0.85 * near * BLOCKS;
+Bend = normalize(n + T * ts.x + B * ts.y);
+float worn = saturate(g2.b * 1.3 - 0.35) * up;
+Rough = saturate(1.0 - C0.a - POLISH * (0.35 + 0.65 * worn) * joint + dust * 0.25 - runs * 0.06);
+Hollow = M0.b * lerp(0.55, 1.0, joint);
+return col;
+"""
+
+METAL_CODE = """
+float3 p = P / 100.0; float3 n = normalize(N); float3 a = abs(n);
+float r = max(length(p.xy), 0.001); float2 rad = p.xy / r;
+float ang = atan2(p.y, p.x), stepa = 0.2617994, k = round(ang / stepa);               // cast in lengths of fifteen degrees
+float across = (ang - k * stepa) * r;
+float2 uv; float3 T, B;
+if (a.z > 0.72) { uv = float2(across, r); T = float3(-rad.y, rad.x, 0); B = float3(rad, 0); }
+else if (abs(dot(n.xy, rad)) > 0.6) { uv = float2(across, p.z); T = float3(-rad.y, rad.x, 0); B = float3(0, 0, 1); }
+else { uv = float2(r, p.z); T = float3(rad, 0); B = float3(0, 0, 1); }
+float id = frac(sin(k * 12.9898 + floor(r / 6.0) * 4.137) * 43758.5453);
+uv += float2(id, frac(id * 37.7)) * 3.0;
+float2 dx = ddx(uv), dy = ddy(uv);
+float cut = step(length(dx) + length(dy), 0.6);                                     // where two lengths meet, don't blur
+dx *= cut; dy *= cut;
+float4 C0 = Texture2DSampleGrad(C, CSampler, uv / 3.0, dx / 3.0, dy / 3.0);
+float4 M0 = Texture2DSampleGrad(M, MSampler, uv / 3.0, dx / 3.0, dy / 3.0);
+float4 C1 = Texture2DSampleGrad(C, CSampler, uv / 0.83 + 0.31, dx / 0.83, dy / 0.83);
+float4 M1 = Texture2DSampleGrad(M, MSampler, uv / 0.83 + 0.31, dx / 0.83, dy / 0.83);
+float4 g1 = Texture2DSampleGrad(G, GSampler, uv / float2(7.0, 15.0), dx / float2(7.0, 15.0), dy / float2(7.0, 15.0));
+float3 col = C0.rgb * lerp(1.0, C1.rgb / 0.19, 0.35);
+float green = saturate((C0.g / max(C0.r, 0.01) - 0.68) * 2.2);
+green *= GREEN;
+col = lerp(C0.rgb * float3(1.35, 1.0, 0.75) * 0.9, col, saturate(GREEN + 0.25));
+float soot = saturate(g1.r * 1.7 - 0.45) * (1.0 - step(0.72, a.z));
+col *= lerp(1.0, 0.52, soot * 0.8);
+float dust = step(0.72, n.z) * saturate(g1.g * 1.4 - 0.45) * 0.55;
+col *= BRIGHT;
+col = lerp(col, float3(0.30, 0.255, 0.21), dust);
+float2 ts = (M0.rg * 2.0 - 1.0) * 1.1 + (M1.rg * 2.0 - 1.0) * 0.5;
+Bend = normalize(n + T * ts.x + B * ts.y);
+Rough = saturate(1.0 - C0.a - POLISH + soot * 0.12 + dust * 0.4);
+Metal = saturate(1.0 - green * 0.95) * (1.0 - dust) * 0.96;
+Hollow = M0.b;
+return col;
+"""
+
+
+def surface(name, code, sheet, outs, local=False, **put):
+    g = Graph(name)
+    for k, v in sorted(put.items(), key=lambda kv: -len(kv[0])):
+        code = re.sub(rf"\b{k}\b", str(v), code)
+    c = g.node("Custom", code=code, output_type=unreal.CustomMaterialOutputType.CMOT_FLOAT3, description=name)
+    ins, extra = [], []
+    for nm in ("P", "N", "C", "M", "G"):
+        ci = unreal.CustomInput()
+        ci.set_editor_property("input_name", nm)
+        ins.append(ci)
+    c.set_editor_property("inputs", ins)
+    for nm, three in outs:
+        co = unreal.CustomOutput()
+        co.set_editor_property("output_name", nm)
+        co.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT3 if three else unreal.CustomMaterialOutputType.CMOT_FLOAT1)
+        extra.append(co)
+    c.set_editor_property("additional_outputs", extra)
+    pos, nor = g.node("WorldPosition"), g.node("VertexNormalWS")
+    if local:                                              # things that move carry their marks with them
+        t = g.node("TransformPosition", transform_source_type=unreal.MaterialPositionTransformSource.TRANSFORMPOSSOURCE_WORLD,
+                   transform_type=unreal.MaterialPositionTransformSource.TRANSFORMPOSSOURCE_LOCAL)
+        pos = g.link(pos, t, "")
+        t = g.node("Transform", transform_source_type=unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_WORLD,
+                   transform_type=unreal.MaterialVectorCoordTransform.TRANSFORM_LOCAL)
+        nor = g.link(nor, t, "")
+    g.link(pos, c, "P")
+    g.link(nor, c, "N")
+    for pin, tex, colour in (("C", sheet + "_C", True), ("M", sheet + "_N", False), ("G", "T_Grime", False)):
+        o = g.node("TextureObject", texture=texture(tex, colour),
+                   sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_COLOR if colour else unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR)
+        g.link(o, c, pin)
+    g.m.set_editor_property("tangent_space_normal", False)
+    to = lambda out, prop: MEL.connect_material_property(c, out, getattr(unreal.MaterialProperty, prop))  # noqa: E731
+    to("return", "MP_BASE_COLOR") or to("", "MP_BASE_COLOR")
+    to("Rough", "MP_ROUGHNESS")
+    to("Hollow", "MP_AMBIENT_OCCLUSION")
+    if any(nm == "Metal" for nm, _ in outs):
+        to("Metal", "MP_METALLIC")
+    if local:
+        t = g.node("Transform", transform_source_type=unreal.MaterialVectorCoordTransformSource.TRANSFORMSOURCE_LOCAL,
+                   transform_type=unreal.MaterialVectorCoordTransform.TRANSFORM_WORLD)
+        MEL.connect_material_expressions(c, "Bend", t, "")
+        g.out(t, "MP_NORMAL")
+    else:
+        to("Bend", "MP_NORMAL")
+    return g.done()
+
+
+def rock(name, sheet="T_Limestone", SX="1.3", SZ="0.55", BLOCKS="1.0", SCALE="4.0", RUNS="1.0", DUST="0.6", TINT="1.0, 1.0, 1.0", BUMP="1.0", POLISH="0.0"):
+    return surface(name, STONE_CODE, sheet, (("Bend", True), ("Rough", False), ("Hollow", False)),
+                   SX=SX, SZ=SZ, BLOCKS=BLOCKS, SCALE=SCALE, RUNS=RUNS, DUST=DUST, TINT=TINT, BUMP=BUMP, POLISH=POLISH)
+
+
+def cast(name, GREEN="1.0", BRIGHT="1.0", POLISH="0.0"):
+    return surface(name, METAL_CODE, "T_Bronze", (("Bend", True), ("Rough", False), ("Metal", False), ("Hollow", False)), local=True,
+                   GREEN=GREEN, BRIGHT=BRIGHT, POLISH=POLISH)
+
+
 def gold(name):
     """Thin gold leaf, rubbed through to the stone in places."""
     g = Graph(name)
@@ -239,12 +412,18 @@ def bronze(name, bright, dark, green, rough):
 
 
 def glass(name):
-    """Thick old glass, faintly green. Kept opaque and glossy for now: it reads as glass at this size."""
+    """Thick old glass, faintly green and rippled: you see through it face on, and it mirrors the sky at a slant."""
     g = Graph(name)
-    n = g.noise(0.012, 4)
-    g.out(g.lerp(g.color((0.035, 0.060, 0.052)), g.color((0.10, 0.155, 0.135)), n), "MP_BASE_COLOR")
-    g.out(g.op("Add", g.op("Multiply", n, 0.16), 0.05), "MP_ROUGHNESS")
-    g.out(g.node("Constant", r=0.9), "MP_SPECULAR")
+    m = g.m
+    m.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
+    m.set_editor_property("translucency_lighting_mode", unreal.TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING)
+    m.set_editor_property("two_sided", False)
+    n = g.noise(0.010, 4)
+    fres = g.node("Fresnel", exponent=3.2, base_reflect_fraction=0.05)
+    g.out(g.lerp(g.color((0.030, 0.052, 0.043)), g.color((0.075, 0.120, 0.100)), n), "MP_BASE_COLOR")
+    g.out(g.op("Add", g.op("Multiply", n, 0.14), 0.04), "MP_ROUGHNESS")
+    g.out(g.node("Constant", r=1.0), "MP_SPECULAR")
+    g.out(g.link(g.op("Add", g.op("Add", g.op("Multiply", fres, 0.62), 0.24), g.op("Multiply", g.op("Subtract", n, 0.5), 0.35)), g.node("Saturate"), ""), "MP_OPACITY")
     return g.done()
 
 
@@ -282,12 +461,16 @@ def sky_dome():
 
 def materials():
     return {
-        "M_MO_Limestone": stone("M_MO_Limestone", (0.66, 0.635, 0.60), (0.47, 0.445, 0.415), 1.3, 0.55, 0.80),
-        "M_MO_LimestoneRecess": stone("M_MO_LimestoneRecess", (0.50, 0.475, 0.445), (0.33, 0.31, 0.29), 1.2, 0.55, 0.88),
-        "M_MO_Marble": stone("M_MO_Marble", (0.45, 0.42, 0.40), (0.33, 0.305, 0.29), 1.6, 1.6, 0.56, tint=0.11, joint_dark=0.55, wet=0.20),
+        "M_MO_Limestone": rock("M_MO_Limestone", TINT="1.10, 1.09, 1.07", BUMP="1.15"),
+        "M_MO_LimestoneEdge": rock("M_MO_LimestoneEdge", BLOCKS="0.0", RUNS="0.35", TINT="1.24, 1.21, 1.17", BUMP="1.7", SCALE="1.7"),
+        "M_MO_LimestoneRecess": rock("M_MO_LimestoneRecess", SX="1.2", RUNS="1.25", TINT="0.82, 0.80, 0.78"),
+        "M_MO_Plaster": rock("M_MO_Plaster", sheet="T_Plaster", BLOCKS="0.0", RUNS="1.2", TINT="0.98, 0.95, 0.90"),
+        "M_MO_Marble": rock("M_MO_Marble", SX="1.6", SZ="1.6", DUST="0.75", TINT="0.80, 0.77, 0.745", BUMP="0.75", POLISH="0.34"),
+        "M_MO_Cloth": cloth("M_MO_Cloth", (0.42, 0.35, 0.27), 0.45, 0.95),
+        "M_MO_Wood": plain("M_MO_Wood", (0.115, 0.072, 0.044), 0.8),
         "M_MO_GoldLeaf": gold("M_MO_GoldLeaf"),
         "M_MO_Interior": windows("M_MO_Interior"),
-        "M_MO_Bronze": plain("M_MO_Bronze", (0.22, 0.13, 0.06), 0.46, 1.0),
+        "M_MO_Bronze": cast("M_MO_Bronze", GREEN="0.8", BRIGHT="0.85"),
         "M_MO_Stain": plain("M_MO_Stain", (0.17, 0.105, 0.05), 0.85),
         "M_PE_Suit": cloth("M_PE_Suit", (0.60, 0.57, 0.51), 0.30, 0.9),
         "M_PE_Patch": cloth("M_PE_Patch", (0.40, 0.37, 0.32), 0.30, 0.92),
@@ -298,10 +481,10 @@ def materials():
         "M_PE_Trim": gold("M_PE_Trim"),
         "M_PE_Brass": plain("M_PE_Brass", (0.48, 0.32, 0.12), 0.34, 1.0),
         "M_PE_Boot": cloth("M_PE_Boot", (0.075, 0.064, 0.054), 0.3, 0.85),
-        "M_MA_Bronze": bronze("M_MA_Bronze", (0.34, 0.205, 0.105), (0.19, 0.115, 0.062), (0.15, 0.175, 0.13), 0.40),
-        "M_MA_Worn": bronze("M_MA_Worn", (0.62, 0.40, 0.19), (0.28, 0.165, 0.075), (0.12, 0.15, 0.11), 0.26),
+        "M_MA_Bronze": cast("M_MA_Bronze"),
+        "M_MA_Worn": cast("M_MA_Worn", GREEN="0.25", BRIGHT="1.75", POLISH="0.14"),
         "M_MA_Glass": glass("M_MA_Glass"),
-        "M_MA_Iron": plain("M_MA_Iron", (0.055, 0.050, 0.046), 0.62, 0.8),
+        "M_MA_Iron": cast("M_MA_Iron", GREEN="0.35", BRIGHT="0.42", POLISH="-0.12"),
         "M_MA_Beam": glow("M_MA_Beam", (0.86, 0.94, 1.0), 60.0),
     }
 

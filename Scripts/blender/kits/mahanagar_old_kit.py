@@ -27,8 +27,9 @@ from fh_common import OUT, reset_scene  # noqa: E402
 from prologue_layout import APRON_R, APRON_Z, DOOR_R, GOLD_RINGS, KING_PLATFORM_Z, PLAZA_R, layout  # noqa: E402
 
 DIR = os.path.join(OUT, "mahanagar_old_kit")
-STONE, SHADE, GOLD, DARK, BRONZE, FLOOR, STAIN = range(7)
-NAMES = ["M_MO_Limestone", "M_MO_LimestoneRecess", "M_MO_GoldLeaf", "M_MO_Interior", "M_MO_Bronze", "M_MO_Marble", "M_MO_Stain"]
+STONE, SHADE, GOLD, DARK, BRONZE, FLOOR, STAIN, EDGE, PLASTER, CLOTH, WOOD = range(11)
+NAMES = ["M_MO_Limestone", "M_MO_LimestoneRecess", "M_MO_GoldLeaf", "M_MO_Interior", "M_MO_Bronze", "M_MO_Marble", "M_MO_Stain", "M_MO_LimestoneEdge", "M_MO_Plaster",
+         "M_MO_Cloth", "M_MO_Wood"]
 
 
 class Mesh:
@@ -90,6 +91,7 @@ class Mesh:
         if bevel:
             b = o.modifiers.new("bevel", "BEVEL")
             b.width, b.segments, b.limit_method, b.angle_limit = bevel, 2, "ANGLE", math.radians(40)
+            b.material = EDGE                              # corners are chipped and paler
         return o
 
 
@@ -712,7 +714,8 @@ def preview_materials():
     out = []
     for n, col, rough, metal in ((0, (0.74, 0.69, 0.60), 0.82, 0), (1, (0.55, 0.50, 0.43), 0.9, 0),
                                  (2, (0.83, 0.58, 0.24), 0.36, 1), (3, (0.05, 0.045, 0.04), 0.9, 0),
-                                 (4, (0.32, 0.20, 0.10), 0.45, 1), (5, (0.62, 0.58, 0.52), 0.5, 0), (6, (0.42, 0.29, 0.15), 0.8, 0)):
+                                 (4, (0.32, 0.20, 0.10), 0.45, 1), (5, (0.62, 0.58, 0.52), 0.5, 0), (6, (0.42, 0.29, 0.15), 0.8, 0), (7, (0.80, 0.76, 0.69), 0.85, 0),
+                                 (8, (0.60, 0.56, 0.50), 0.9, 0), (9, (0.52, 0.45, 0.36), 0.95, 0), (10, (0.20, 0.13, 0.08), 0.8, 0)):
         m = bpy.data.materials.new(NAMES[n])
         m.use_nodes = True
         nt = m.node_tree

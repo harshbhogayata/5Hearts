@@ -3,12 +3,15 @@
 #   bash Cloud/prologue.sh                 # everything
 #   FH_CAMS=Cam_A1 bash Cloud/prologue.sh  # one camera
 set -uo pipefail
+exec < /dev/null                                    # nothing here may wait for the keyboard
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 GIT_LFS_SKIP_SMUDGE=1 git pull -q 2>/dev/null
 git log --oneline -1
 PY="${HOME}/workspace/blender-env/bin/python"
 "${PY}" -c 'import cv2' 2>/dev/null || (command -v uv >/dev/null && uv pip install -q --python "${PY}" opencv-python-headless || "${PY}" -m pip install -q opencv-python-headless)
 "${PY}" Scripts/unreal/make_dusk_sky.py | tail -1
+NOW="$(md5sum < Scripts/unreal/make_textures.py)"
+[ "$(cat Renders/textures.md5 2>/dev/null)" = "${NOW}" ] || { "${PY}" Scripts/unreal/make_textures.py | tr '\n' ' '; echo; echo "${NOW}" > Renders/textures.md5; }
 for K in mahanagar_old_kit people_kit machine_kit; do
   [ -f "Scripts/blender/kits/${K}.py" ] || continue
   MARK="Renders/blender/${K}.md5"                       # skip a kit whose scripts haven't changed since last time
