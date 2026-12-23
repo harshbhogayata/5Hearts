@@ -12,7 +12,7 @@ PY="${HOME}/workspace/blender-env/bin/python"
 "${PY}" Scripts/unreal/make_dusk_sky.py | tail -1
 NOW="$(md5sum < Scripts/unreal/make_textures.py)"
 [ "$(cat Renders/textures.md5 2>/dev/null)" = "${NOW}" ] || { "${PY}" Scripts/unreal/make_textures.py | tr '\n' ' '; echo; echo "${NOW}" > Renders/textures.md5; }
-for K in mahanagar_old_kit people_kit machine_kit; do
+for K in mahanagar_old_kit people_kit machine_kit city_kit; do
   [ -f "Scripts/blender/kits/${K}.py" ] || continue
   MARK="Renders/blender/${K}.md5"                       # skip a kit whose scripts haven't changed since last time
   NOW="$(cat "Scripts/blender/kits/${K}.py" Scripts/blender/kits/mahanagar_old_kit.py Scripts/blender/fh_common.py Scripts/machine_layout.py | md5sum)"

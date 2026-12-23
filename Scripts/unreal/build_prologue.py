@@ -557,12 +557,12 @@ def import_meshes(mats):
         if ns.get_editor_property("enabled") != NANITE:
             ns.set_editor_property("enabled", NANITE)
             sm.set_editor_property("nanite_settings", ns)
-        if "_PE_" in name:                         # two thousand of these stand about, so far ones drop to a few hundred triangles
+        if "_PE_" in name or "_CI_" in name:       # thousands of these, so far ones drop to a few hundred triangles
             try:
                 o = unreal.StaticMeshReductionOptions() if hasattr(unreal, "StaticMeshReductionOptions") else unreal.EditorScriptingMeshReductionOptions()
                 kind = unreal.StaticMeshReductionSettings if hasattr(unreal, "StaticMeshReductionSettings") else unreal.EditorScriptingMeshReductionSettings
                 o.set_editor_property("auto_compute_lod_screen_size", False)
-                o.set_editor_property("reduction_settings", [kind(a, b) for a, b in ((1.0, 1.0), (0.38, 0.16), (0.12, 0.05))])
+                o.set_editor_property("reduction_settings", [kind(a, b) for a, b in ((1.0, 1.0), (0.38, 0.16), (0.12, 0.05)) ] if "_PE_" in name else [kind(a, b) for a, b in ((1.0, 1.0), (0.45, 0.22), (0.14, 0.09), (0.045, 0.035))])
                 log(name, "levels of detail", unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem).set_lods(sm, o))
             except Exception as e:  # noqa: BLE001
                 log(name, "kept at full detail:", str(e)[:120])
@@ -630,11 +630,11 @@ def build_level(sm):
 
     houses = {}
     n = 0
-    for p in pl.layout() + pl.crowd():
+    for p in pl.layout() + pl.clutter() + pl.crowd():
         m = p["mesh"]
         if m not in sm:
             continue
-        if "House" in m or "_PE_" in m:
+        if "_CI_" in m or "_PE_" in m:
             houses.setdefault(m, []).append(p)
             continue
         a = spawn(unreal.StaticMeshActor, p["x"], p["y"], p["z"], yaw=p["yaw"], label=f"{m}_{n:03d}")

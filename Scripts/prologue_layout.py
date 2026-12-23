@@ -40,25 +40,87 @@ def layout(seed=11):
         x, y = GRANARY_R * math.cos(a), GRANARY_R * math.sin(a)
         out.append(dict(mesh="SM_MO_Granary_Scalloped" if i == 1 else "SM_MO_Granary", x=x, y=y, z=APRON_Z,
                         yaw=face_centre(x, y)))
-    # the city behind: flat roofs in loose blocks, thinning into haze
-    placed, grid = [], {}
-    tries = 0
-    while len(placed) < 4200 and tries < 60000:
-        tries += 1
-        r = math.sqrt(rnd.uniform(310 ** 2, 2000 ** 2))
-        a = rnd.uniform(0, 2 * math.pi)
+    out += streets(rnd)
+    return out
+
+
+def streets(rnd):
+    """The city behind: ring streets and lanes with houses shoulder to shoulder facing them, thinning into haze.
+    Wide avenues run out through every gate."""
+    out = []
+    r, ring = 306.0, 0
+    while r < 1980:
+        street = 7.5 if ring % 3 else 13.0
+        for face in (1, -1):                               # both sides of the street
+            q = r + street / 2 + 7.5 if face > 0 else r - street / 2 - 7.5
+            if q < 296:
+                continue
+            a = rnd.uniform(0, 0.05)
+            while a < 2 * math.pi:
+                kind = rnd.choice("AABBCCDEEFGGH")
+                k = rnd.uniform(0.86, 1.12) * (1 + 0.10 * (r > 900))
+                w = {"A": 21, "B": 21.5, "C": 21, "D": 22, "E": 24.5, "F": 22, "G": 13.5, "H": 22.5}[kind] * k * rnd.uniform(0.90, 0.99)
+                step = w / q
+                m = a + step / 2
+                a += step + (rnd.uniform(2.2, 4.5) / q if rnd.random() < 0.28 else rnd.uniform(-0.6, 0.4) / q)
+                if abs((math.degrees(m) + 22.5) % 45 - 22.5) < 0.9 + 1150 / q:              # the avenues
+                    continue
+                if rnd.random() < 0.035 + 0.10 * (r / 2000) ** 2:                           # yards and fallen houses
+                    continue
+                if r > 950:                                                                  # far off, roofs hide the streets: fewer will do
+                    a += rnd.uniform(0.2, 1.4) * step
+                    if r > 1400 and rnd.random() < 0.30:
+                        continue
+                x, y = q * math.cos(m), q * math.sin(m)
+                yaw = math.degrees(m) - 90 if face > 0 else math.degrees(m) + 90            # fronts look onto the street
+                out.append(dict(mesh=f"SM_CI_House_{kind}", x=x + rnd.gauss(0, 0.35), y=y + rnd.gauss(0, 0.35), z=APRON_Z,
+                                yaw=yaw + rnd.gauss(0, 1.6), scale=k))
+        r += street + 30.0 * (1.0 if r < 950 else 1.55 if r < 1400 else 2.1)
+        ring += 1
+    return out
+
+
+def clutter(seed=23):
+    """What a starving city leaves lying about: empty carts and baskets near the queues, families' shelters against the
+    granaries and gates, fallen stone under the ribs, dry troughs, and lamp posts round the kerb."""
+    rnd = random.Random(seed)
+    out = []
+
+    def put(m, x, y, yaw, scale=1.0, z=None):
+        out.append(dict(mesh="SM_CI_" + m, x=x, y=y, z=APRON_Z if z is None else z, yaw=yaw, scale=scale))
+
+    pieces = layout()
+    for g in pieces:
+        c, s = math.cos(math.radians(g["yaw"])), math.sin(math.radians(g["yaw"]))
+        at = lambda u, v: (g["x"] + u * c - v * s, g["y"] + u * s + v * c)  # noqa: E731, B023
+        if "Granary" in g["mesh"]:
+            for u, v, m, yaw in ((9.5, -31.5, "Cart", 25), (-13.5, -29.0, "Cart", 200), (19.5, -24.5, "Baskets", 40), (-8.2, -28.2, "Baskets", 130)):
+                if rnd.random() < 0.85:
+                    put(m, *at(u + rnd.uniform(-1.5, 1.5), v + rnd.uniform(-1, 1)), g["yaw"] + yaw + rnd.uniform(-30, 30))
+            for _ in range(5):
+                b = math.radians(rnd.choice((rnd.uniform(55, 160), rnd.uniform(-160, -40))))
+                put("Shelter", *at(27.6 * math.sin(b), -27.6 * math.cos(b)), g["yaw"] + math.degrees(b), rnd.uniform(0.9, 1.05))
+        k = GATE_SIZE.get(g["mesh"])
+        if k:
+            for _ in range(9):
+                u, v = rnd.choice((-1, 1)) * rnd.uniform(24, 88) * k, -rnd.uniform(24, 46) * k
+                put("Rubble_" + rnd.choice("AABCC"), *at(u, v), rnd.uniform(0, 360), rnd.uniform(0.7, 1.4))
+            for _ in range(5):
+                put("Shelter", *at(rnd.choice((-1, 1)) * rnd.uniform(20, 60) * k, -(48 + rnd.uniform(0, 5)) * k), g["yaw"] + rnd.uniform(-25, 25))
+            for u in (-1, 1):
+                put("Trough", *at(u * 21 * k, -50 * k), g["yaw"])
+    for i in range(48):                                    # lamp posts just outside the kerb
+        a = 2 * math.pi * (i + 0.5) / 48
+        put("LampPost", (PLAZA_R + 3.0) * math.cos(a), (PLAZA_R + 3.0) * math.sin(a), math.degrees(a) - 90)
+    for _ in range(26):                                    # odd things out on the paving
+        a, r = rnd.uniform(0, 2 * math.pi), rnd.uniform(PLAZA_R + 8, 214)
         x, y = r * math.cos(a), r * math.sin(a)
-        if abs((math.degrees(a) + 22.5) % 45 - 22.5) < 0.8 + 700 / r:  # avenues running out through the gates
+        if any(math.hypot(x - g["x"], y - g["y"]) < 30 for g in pieces if "Granary" in g["mesh"]):
             continue
-        cell = (int(x // 22), int(y // 22))
-        if any((x - px) ** 2 + (y - py) ** 2 < (18 + r * 0.004) ** 2
-               for i in (-1, 0, 1) for j in (-1, 0, 1) for px, py in grid.get((cell[0] + i, cell[1] + j), ())):
-            continue
-        grid.setdefault(cell, []).append((x, y))
-        placed.append((x, y))
-        out.append(dict(mesh=f"SM_MO_House_{rnd.choice('AABBCCDE')}", x=x, y=y, z=APRON_Z,
-                        yaw=math.degrees(a) + 90 + rnd.choice((0, 90, 180, 270)) + rnd.uniform(-4, 4),
-                        scale=rnd.uniform(0.8, 1.35)))
+        put(rnd.choice(("Cart", "Baskets", "Rubble_C", "Rubble_C", "Shelter")), x, y, rnd.uniform(0, 360))
+    for _ in range(14):                                    # and a few chips and cracks of stone inside the kerb
+        a, r = rnd.uniform(0, 2 * math.pi), rnd.uniform(108, 131)
+        put("Rubble_C", r * math.cos(a), r * math.sin(a), rnd.uniform(0, 360), rnd.uniform(0.35, 0.7), 0.0)
     return out
 
 
@@ -157,4 +219,4 @@ if __name__ == "__main__":
     data = layout()
     with open(os.path.join(here, "prologue_layout.json"), "w") as f:
         json.dump([{k: (round(v, 3) if isinstance(v, float) else v) for k, v in p.items()} for p in data], f, indent=0)
-    print(len(crowd()), "people;", len(data), "pieces; king stands at", tuple(round(v, 1) for v in king_position()))
+    print(len(crowd()), "people;", len(clutter()), "props;", len(data), "pieces; king stands at", tuple(round(v, 1) for v in king_position()))
