@@ -24,7 +24,7 @@ A payoff only lands if the player has already felt something. Each row is a payo
 | Girish's Silence | Attachment to the yak |
 | The Gift ending | Depending on the Gift |
 | Ira's absence | A friendship the player enjoyed |
-| The Covenant City | Memories of what each world gave up |
+| The Covenant City | Memories of what each world gave up, and the cold stone ribs and dark galleries of the prologue |
 
 People should sometimes talk about nothing, waste time, exaggerate, complain about food and make each other laugh.
 

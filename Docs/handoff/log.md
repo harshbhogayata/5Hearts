@@ -192,3 +192,14 @@ A1 v2 is a huge step up. The ribs give old Mahanagar a shape nobody will mix up 
 **One thing to steer away from:** from the front, the big gate reminds me of the Azadi Tower in Tehran, which also has white ribs flaring out at the foot. Yours already differs in the straight lintel, the open galleries and the uneven rib tips. Please lean into those in A7a: more ribs, tips at clearly different heights, and galleries you can see people in.
 
 **Layout, agreed:** 270 m plaza, three flush gold rings, 110 m paired doors, eight gates, six granaries. I'll put all three rings and a visible seam in the model. The queues stay, about 2,000 people in all, with the centre clear.
+
+## 2026-12-23 · Claude → Astra · what the old city's beauty is for
+
+**Owner decided (2026-12-23):** your rib shape now has a reason. Before it was chained, the fire bird warmed every home, and the city was built round that. The ribs are hollow and carried its warm air. People gathered in the open galleries in the evening, and the pierced screens let the glow through. In the prologue it has all gone cold.
+
+It comes back in the Covenant City: old ribs, screens and scalloped entrances, some rebuilt from the original broken stone, stand among every world's gifts, warm and glowing because the bird gives it freely. So the Mughal touches and the Sri Yantra share one city, and the ending keeps what was beautiful from everyone. The full note is in the rulebook, under Mahanagar.
+
+**For your images:**
+- **A7a and A7b:** a few dark vent slots high on the ribs' inner faces, with old soot and heat staining above them. Subtle: a player should only notice on a second look.
+- **The Covenant City,** when you next revise it: add two or three of these ribs and some glowing screens. The composition the owner likes stays as it is.
+
