@@ -81,7 +81,10 @@ def sky():
     img = mix(img, c(0.85, 0.12, 0.06), thin * 0.55)
     haze = np.exp(-np.clip(z, 0, 1) * 26)
     img = mix(img, mix(c(0.075, 0.040, 0.044), c(0.40, 0.085, 0.060), west ** 4), haze * 0.75)
-    img = np.where(z[..., None] < 0, mix(c(0.045, 0.026, 0.028), c(0.10, 0.035, 0.030), west ** 3), img)
+    under = mix(mix(c(0.075, 0.040, 0.044), c(0.40, 0.085, 0.060), west ** 4), c(0.045, 0.026, 0.028), smooth(0.02, 0.30, -z))
+    img = np.where(z[..., None] < 0, under, img)         # the haze carries on below the skyline, so no dark strip shows past the last houses
+    dust = 1 - np.exp(-img[..., :1] / 0.02)              # measured against A1: smoke greys the red a little everywhere
+    img = img + dust * c(0.0, 0.017, 0.022)
     return img.astype(np.float32), west, z
 
 
@@ -89,9 +92,9 @@ def light(west, z):
     """What falls on the stone: soft cool grey from above, a little rose from the west, dark below."""
     c = lambda *v: np.array(v, np.float32)  # noqa: E731
     up = np.clip(z, 0, 1)
-    img = mix(c(0.25, 0.235, 0.250), c(0.40, 0.405, 0.440), up ** 0.6)
-    img = img + west[..., None] ** 6 * (1 - up[..., None]) * c(0.95, 0.34, 0.24)
-    img = np.where(z[..., None] < 0, c(0.075, 0.068, 0.066), img)
+    img = mix(c(0.56, 0.455, 0.465), c(0.37, 0.320, 0.340), up ** 0.5)          # walls need as much as the paving
+    img = img + west[..., None] ** 6 * (1 - up[..., None]) * c(1.30, 0.44, 0.31)
+    img = np.where(z[..., None] < 0, c(0.17, 0.140, 0.138), img)
     return cv2.GaussianBlur(cv2.resize(img.astype(np.float32), (512, 256), interpolation=cv2.INTER_AREA), (0, 0), 6)
 
 

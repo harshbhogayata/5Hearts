@@ -18,7 +18,7 @@ for C in Renders/unreal/Cam_*.png; do ffmpeg -v error -y -i "${C}" -vf scale=900
 # contact sheets, four pictures each, for a quick look in Jupyter: sheet-1.jpg, sheet-2.jpg ...
 cd "${HOME}" && rm -f sheet-*.jpg && N=1 && set -- Cam_A1 Cam_Crowd Cam_Grains Cam_King Cam_Sky Cam_Rise Cam_Woman Cam_A2 Cam_Strike Cam_Ground Cam_Gate Cam_A1
 while [ $# -ge 4 ]; do
-  ffmpeg -v error -y -i "$1.jpg" -i "$2.jpg" -i "$3.jpg" -i "$4.jpg" -filter_complex "[0][1]hstack[a];[2][3]hstack[b];[a][b]vstack" -q:v 3 "sheet-${N}.jpg"
+  ffmpeg -v error -y -i "$1.jpg" -i "$2.jpg" -i "$3.jpg" -i "$4.jpg" -filter_complex "[0][1]hstack[a];[2][3]hstack[b];[a][b]vstack,scale=940:-1" -q:v 2 "sheet-${N}.jpg"
   N=$((N + 1)); shift 4
 done
 date

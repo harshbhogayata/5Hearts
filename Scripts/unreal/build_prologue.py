@@ -115,7 +115,9 @@ float2 c = frac(uv / size);
 float2 d = min(c, 1 - c) * size;
 float e = min(d.x, d.y);
 float id = frac(sin(dot(floor(uv / size), float2(127.1, 311.7))) * 43758.5453);
-return float3(smoothstep(0.004, 0.035, e), id, saturate(e / 0.25));
+float px = length(fwidth(p));                                   // metres that one pixel covers here
+float near = saturate(1.15 - px * 7.0);                         // small marks fade out before they'd turn into noise
+return float3(lerp(0.90, smoothstep(0.004, 0.035, e), near), id, near);
 """
 
 
@@ -137,15 +139,15 @@ def stone(name, light, dark, sx, sz, rough, tint=0.10, joint_dark=0.55, wet=0.0)
         g.link(j, m, "")
         return m
 
-    joint, ident = ch(0), ch(1)
+    joint, ident, near = ch(0), ch(1), ch(2)
     big = g.noise(0.0011, 6)                               # broad weathering, tens of metres
     streak = g.noise(0.004, 5, stretch=(1.0, 1.0, 0.10))   # rain and soot running down
-    fine = g.noise(0.06, 5)                                # pitting
+    fine = g.op("Multiply", g.noise(0.06, 5), near)        # pitting
     w = g.op("Add", g.op("Multiply", big, 0.8), g.op("Multiply", streak, 1.0))
     w = g.link(g.op("Subtract", w, 0.32), g.node("Saturate"), "")
     col = g.lerp(g.color(dark), g.color(light), w)
-    shade = g.op("Add", g.op("Multiply", ident, tint * 2), 1.0 - tint)
-    shade = g.op("Multiply", shade, g.op("Add", g.op("Multiply", fine, 0.22), 0.86))
+    shade = g.op("Add", g.op("Multiply", g.op("Multiply", ident, g.op("Add", g.op("Multiply", near, 0.7), 0.3)), tint * 2), 1.0 - tint)
+    shade = g.op("Multiply", shade, g.op("Add", g.op("Multiply", fine, 0.16), 0.92))
     shade = g.op("Multiply", shade, g.op("Add", g.op("Multiply", joint, 1.0 - joint_dark), joint_dark))
     g.out(g.op("Multiply", col, shade), "MP_BASE_COLOR")
     r = g.op("Add", g.op("Multiply", fine, 0.18), rough - 0.09)
@@ -153,7 +155,7 @@ def stone(name, light, dark, sx, sz, rough, tint=0.10, joint_dark=0.55, wet=0.0)
         r = g.op("Subtract", r, g.op("Multiply", big, wet))
     g.out(r, "MP_ROUGHNESS")
     # bump from the joints and the pitting
-    h = g.op("Add", g.op("Multiply", joint, 1.0), g.op("Multiply", fine, 0.5))
+    h = g.op("Add", g.op("Multiply", g.op("Multiply", joint, near), 0.8), g.op("Multiply", fine, 0.35))
     nrm = g.node("Custom", code="float hx = ddx(H), hy = ddy(H); float3 dx = ddx(P), dy = ddy(P); float3 n = normalize(N);"
                                 " float3 a = cross(dy, n), b = cross(n, dx); float det = dot(dx, a);"
                                 " float3 s = sign(det) * (hx * a + hy * b); return normalize(max(abs(det), 1e-4) * n - S * s);",
@@ -226,8 +228,8 @@ def cloth(name, rgb, spread, rough):
 def bronze(name, bright, dark, green, rough):
     """Old cast bronze: dark, green where water sits, bright only where hands and cables have rubbed."""
     g = Graph(name)
-    n = g.link(g.op("Multiply", g.op("Subtract", g.noise(0.006, 6), 0.33), 3.2), g.node("Saturate"), "")
-    m = g.link(g.op("Multiply", g.op("Subtract", g.noise(0.018, 6, stretch=(1.0, 1.0, 0.35)), 0.55), 7.0), g.node("Saturate"), "")
+    n = g.link(g.op("Multiply", g.op("Subtract", g.noise(0.0035, 5), 0.30), 1.7), g.node("Saturate"), "")
+    m = g.link(g.op("Multiply", g.op("Subtract", g.noise(0.008, 5, stretch=(1.0, 1.0, 0.35)), 0.56), 3.2), g.node("Saturate"), "")
     g.out(g.lerp(g.lerp(g.color(dark), g.color(bright), n), g.color(green), m), "MP_BASE_COLOR")
     inv = g.link(m, g.node("OneMinus"), "")
     g.out(g.op("Multiply", inv, 0.92), "MP_METALLIC")
@@ -279,22 +281,22 @@ def sky_dome():
 
 def materials():
     return {
-        "M_MO_Limestone": stone("M_MO_Limestone", (0.53, 0.505, 0.475), (0.325, 0.305, 0.285), 1.3, 0.55, 0.80),
-        "M_MO_LimestoneRecess": stone("M_MO_LimestoneRecess", (0.40, 0.38, 0.355), (0.235, 0.22, 0.205), 1.2, 0.55, 0.88),
-        "M_MO_Marble": stone("M_MO_Marble", (0.46, 0.44, 0.42), (0.315, 0.30, 0.29), 1.6, 1.6, 0.56, tint=0.11, joint_dark=0.55, wet=0.20),
+        "M_MO_Limestone": stone("M_MO_Limestone", (0.66, 0.635, 0.60), (0.47, 0.445, 0.415), 1.3, 0.55, 0.80),
+        "M_MO_LimestoneRecess": stone("M_MO_LimestoneRecess", (0.50, 0.475, 0.445), (0.33, 0.31, 0.29), 1.2, 0.55, 0.88),
+        "M_MO_Marble": stone("M_MO_Marble", (0.45, 0.42, 0.40), (0.33, 0.305, 0.29), 1.6, 1.6, 0.56, tint=0.11, joint_dark=0.55, wet=0.20),
         "M_MO_GoldLeaf": gold("M_MO_GoldLeaf"),
         "M_MO_Interior": windows("M_MO_Interior"),
         "M_MO_Bronze": plain("M_MO_Bronze", (0.22, 0.13, 0.06), 0.46, 1.0),
         "M_MO_Stain": plain("M_MO_Stain", (0.17, 0.105, 0.05), 0.85),
-        "M_PE_Suit": cloth("M_PE_Suit", (0.40, 0.375, 0.33), 0.34, 0.9),
-        "M_PE_Patch": cloth("M_PE_Patch", (0.255, 0.235, 0.20), 0.30, 0.92),
+        "M_PE_Suit": cloth("M_PE_Suit", (0.60, 0.57, 0.51), 0.30, 0.9),
+        "M_PE_Patch": cloth("M_PE_Patch", (0.40, 0.37, 0.32), 0.30, 0.92),
         "M_PE_White": plain("M_PE_White", (0.74, 0.72, 0.68), 0.5),
         "M_PE_Skin": cloth("M_PE_Skin", (0.20, 0.112, 0.070), 0.42, 0.55),
         "M_PE_Hair": cloth("M_PE_Hair", (0.030, 0.025, 0.023), 0.75, 0.6),
         "M_PE_Trim": gold("M_PE_Trim"),
         "M_PE_Brass": plain("M_PE_Brass", (0.48, 0.32, 0.12), 0.34, 1.0),
         "M_PE_Boot": cloth("M_PE_Boot", (0.075, 0.064, 0.054), 0.3, 0.85),
-        "M_MA_Bronze": bronze("M_MA_Bronze", (0.30, 0.175, 0.080), (0.095, 0.058, 0.032), (0.10, 0.155, 0.120), 0.36),
+        "M_MA_Bronze": bronze("M_MA_Bronze", (0.34, 0.205, 0.105), (0.19, 0.115, 0.062), (0.15, 0.175, 0.13), 0.40),
         "M_MA_Worn": bronze("M_MA_Worn", (0.62, 0.40, 0.19), (0.28, 0.165, 0.075), (0.12, 0.15, 0.11), 0.26),
         "M_MA_Glass": glass("M_MA_Glass"),
         "M_MA_Iron": plain("M_MA_Iron", (0.055, 0.050, 0.046), 0.62, 0.8),
@@ -417,7 +419,7 @@ def build_machine(sm, spawn, many):
     for m, items in by.items():
         if m in sm:
             many("Machine_Crew_", m, items)
-    for name, z, cd, radius, src in (("Strike_Light", 2.6, 420000.0, 42000.0, 45.0), ("Strike_Pit", -14.0, 160000.0, 9000.0, 80.0)):
+    for name, z, cd, radius, src in (("Strike_Light", 2.6, 190000.0, 42000.0, 45.0), ("Strike_Pit", -14.0, 70000.0, 9000.0, 80.0)):
         a = spawn(unreal.PointLight, 0, 0, z, label=name)
         c = a.get_component_by_class(unreal.PointLightComponent)
         c.set_mobility(unreal.ComponentMobility.MOVABLE)
@@ -457,7 +459,7 @@ def build_level(sm):
             hatch = spawn(unreal.SpotLight, p["x"], p["y"], p["z"] + 15.6, pitch=-90, label=f"Hatch_{n:03d}")
             hc = hatch.get_component_by_class(unreal.SpotLightComponent)
             hc.set_mobility(unreal.ComponentMobility.MOVABLE)
-            for k, v in dict(intensity_units=unreal.LightUnits.CANDELAS, intensity=700.0, light_color=unreal.Color(r=255, g=176, b=150),
+            for k, v in dict(intensity_units=unreal.LightUnits.CANDELAS, intensity=5200.0, light_color=unreal.Color(r=255, g=176, b=150),
                              attenuation_radius=2600.0, inner_cone_angle=4.0, outer_cone_angle=9.0, source_radius=60.0,
                              volumetric_scattering_intensity=2.5).items():
                 hc.set_editor_property(k, v)
