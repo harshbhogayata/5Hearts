@@ -230,9 +230,16 @@ float e = min(d.x, d.y);
 float2 tuv = (uv + float2(id, id2) * 4.0 * BLOCKS) / SCALE;
 float4 C0 = Texture2DSampleGrad(C, CSampler, tuv, dx / SCALE, dy / SCALE);
 float4 M0 = Texture2DSampleGrad(M, MSampler, tuv, dx / SCALE, dy / SCALE);
+float3 mean = Texture2DSampleGrad(C, CSampler, tuv, float2(1, 0), float2(0, 1)).rgb;       // the sheet's average colour
+float calm = lerp(0.28, 1.0, near);                                                       // from far off each block shows only its average
+float close = saturate(1.15 - px * 70.0);
+float2 fuv = tuv * 5.3 + 0.17;
+float4 C1 = Texture2DSampleGrad(C, CSampler, fuv, dx * 5.3 / SCALE, dy * 5.3 / SCALE);     // and close up there is grain inside the grain
+float4 M1 = Texture2DSampleGrad(M, MSampler, fuv, dx * 5.3 / SCALE, dy * 5.3 / SCALE);
+C0.rgb = lerp(mean, C0.rgb, calm) * lerp(1.0, C1.rgb / max(mean, 0.05), 0.55 * close);
 float knock = saturate(g3.b * 1.5 - 0.62) * 0.065;                                  // corners knocked off here and there
 float gap = (1.0 - M0.a) * 0.012;
-float joint = lerp(1.0, smoothstep(0.003, 0.015, e - gap), BLOCKS * (0.25 + 0.75 * near));
+float joint = 1.0 - (1.0 - smoothstep(0.003, max(0.015, px * 0.9), e - gap)) * BLOCKS * saturate(0.020 / max(px, 0.001)) * lerp(0.55, 1.0, near);
 float broken = (1.0 - smoothstep(-0.012, 0.010, e - knock - gap)) * near * BLOCKS * step(0.004, knock);
 float3 col = C0.rgb;
 col *= lerp(1.0, lerp(0.80, 1.13, id3), lerp(0.22, 1.0, near) * BLOCKS);                // from far off, blocks melt into one wall
@@ -249,7 +256,7 @@ col *= lerp(1.0, 0.60, low * saturate(g1.b * 0.7 + 0.45));
 float dust = up * saturate(g2.g * 1.5 - 0.42 + (g3.a - 0.5) * 0.5) * DUST;
 col = lerp(col, float3(0.40, 0.352, 0.305), dust);
 col *= float3(TINT);
-float2 ts = (M0.rg * 2.0 - 1.0) * BUMP * (1.0 - 0.6 * dust);
+float2 ts = ((M0.rg * 2.0 - 1.0) * calm + (M1.rg * 2.0 - 1.0) * 0.6 * close) * BUMP * (1.0 - 0.6 * dust);
 float2 jd = (d.x < d.y) ? float2(c.x < 0.5 ? -1.0 : 1.0, 0) : float2(0, c.y < 0.5 ? -1.0 : 1.0);
 ts += jd * (1.0 - smoothstep(0.0, 0.024 + knock * 1.3, e)) * 0.80 * near * BLOCKS;
 Bend = normalize(n + T * ts.x + B * ts.y);
@@ -426,7 +433,7 @@ def glass(name):
     m.set_editor_property("two_sided", False)
     n = g.noise(0.010, 4)
     fres = g.node("Fresnel", exponent=3.2, base_reflect_fraction=0.05)
-    g.out(g.lerp(g.color((0.030, 0.052, 0.043)), g.color((0.075, 0.120, 0.100)), n), "MP_BASE_COLOR")
+    g.out(g.lerp(g.color((0.012, 0.021, 0.018)), g.color((0.034, 0.056, 0.047)), n), "MP_BASE_COLOR")
     g.out(g.op("Add", g.op("Multiply", n, 0.14), 0.04), "MP_ROUGHNESS")
     g.out(g.node("Constant", r=1.0), "MP_SPECULAR")
     g.out(g.link(g.op("Add", g.op("Add", g.op("Multiply", fres, 0.62), 0.24), g.op("Multiply", g.op("Subtract", n, 0.5), 0.35)), g.node("Saturate"), ""), "MP_OPACITY")
@@ -493,8 +500,8 @@ def sky_dome():
 
 def materials():
     return {
-        "M_MO_Limestone": rock("M_MO_Limestone", SX="2.2", SZ="0.95", TINT="1.28, 1.42, 1.52", BUMP="1.15", RUNS="0.8"),
-        "M_MO_LimestonePlain": rock("M_MO_LimestonePlain", BLOCKS="0.0", SCALE="2.6", TINT="1.28, 1.42, 1.52", BUMP="1.3", RUNS="0.7", DUST="0.35"),
+        "M_MO_Limestone": rock("M_MO_Limestone", SX="2.2", SZ="0.95", TINT="1.30, 1.38, 1.43", BUMP="1.15", RUNS="0.8"),
+        "M_MO_LimestonePlain": rock("M_MO_LimestonePlain", BLOCKS="0.0", SCALE="2.6", TINT="1.30, 1.38, 1.43", BUMP="1.3", RUNS="0.7", DUST="0.35"),
         "M_MO_LimestoneEdge": rock("M_MO_LimestoneEdge", BLOCKS="0.0", RUNS="0.35", TINT="1.38, 1.50, 1.58", BUMP="1.7", SCALE="1.7"),
         "M_MO_LimestoneRecess": rock("M_MO_LimestoneRecess", SX="1.8", SZ="0.95", RUNS="1.1", TINT="0.96, 1.05, 1.12"),
         "M_MO_Plaster": rock("M_MO_Plaster", sheet="T_Plaster", BLOCKS="0.0", RUNS="1.0", TINT="1.14, 1.24, 1.32"),
@@ -765,9 +772,16 @@ def build_level(sm):
             f.set_editor_property(k, v)
         except Exception as e:  # noqa: BLE001
             log("fog setting skipped", k, str(e)[:80])
+    try:                                         # a second, even haze, so the far city fades into the sky instead of ending in a line
+        far = f.get_editor_property("second_fog_data")
+        for k, v in dict(fog_density=0.0075, fog_height_falloff=0.002, fog_height_offset=0.0).items():
+            far.set_editor_property(k, v)
+        f.set_editor_property("second_fog_data", far)
+    except Exception as e:  # noqa: BLE001
+        log("second haze skipped", str(e)[:120])
     for k in ("fog_inscattering_luminance", "fog_inscattering_color"):
         try:
-            f.set_editor_property(k, unreal.LinearColor(0.085, 0.040, 0.044, 1))
+            f.set_editor_property(k, unreal.LinearColor(0.080, 0.050, 0.056, 1))
             break
         except Exception:  # noqa: BLE001
             continue
