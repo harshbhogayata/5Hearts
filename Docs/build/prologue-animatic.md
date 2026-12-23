@@ -69,3 +69,7 @@ The city, the machine, the doors and the needle come across as the FBX set. The 
 ## The Unreal cut (started 23 December 2026)
 
 The opening now exists in the real level: nine cameras in `Scripts/prologue_shots.py`, joined into one moving cut by `Scripts/unreal/make_sequence.py`. It runs 57 seconds and covers the white city, the queue, the old man in the granary, the god-king, the red sky, the machine rising, the woman and the needle's strike. The bird's shots, the chains and everything after the strike aren't in it yet. `Scripts/blender/prologue/preview_shots.py` draws every camera quickly without a graphics machine.
+
+**How it looks now:** the stone, plaster and bronze come from our own 4K sheets (`Scripts/unreal/make_textures.py`), so nothing in the picture is borrowed. The first shot starts on the south-west gate's balcony and rises over a broken parapet. The machine has pipes, bolts, chains, cables and glass you can see through. The streets are filled with eight kinds of mended house, carts, shelters, washing and rubble. Dust lifts off the doors as they open, and a ring of it rolls out from the blow.
+
+**To render it:** `bash Cloud/render-opening.sh` for a quick 1280x720 look, or `bash Cloud/render-opening.sh Final` for 1920x1080.
