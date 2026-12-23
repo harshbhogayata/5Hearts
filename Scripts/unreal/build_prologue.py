@@ -711,7 +711,7 @@ def build_level(sm):
             soft = spawn(unreal.SpotLight, p["x"], p["y"], p["z"] + 15.4, pitch=-90, label=f"HatchSoft_{n:03d}")      # what it scatters round the walls
             sc = soft.get_component_by_class(unreal.SpotLightComponent)
             sc.set_mobility(unreal.ComponentMobility.MOVABLE)
-            for k, v in dict(intensity_units=unreal.LightUnits.CANDELAS, intensity=190.0, light_color=unreal.Color(r=255, g=172, b=146),
+            for k, v in dict(intensity_units=unreal.LightUnits.CANDELAS, intensity=520.0, light_color=unreal.Color(r=255, g=176, b=152),
                              attenuation_radius=4200.0, inner_cone_angle=20.0, outer_cone_angle=72.0, source_radius=120.0, cast_shadows=True).items():
                 sc.set_editor_property(k, v)
             for k, v in dict(intensity_units=unreal.LightUnits.CANDELAS, intensity=5200.0, light_color=unreal.Color(r=255, g=176, b=150),
