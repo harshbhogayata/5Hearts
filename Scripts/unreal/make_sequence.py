@@ -58,7 +58,7 @@ def main():
     seq.set_playback_end(end)
     span = {s["name"]: (a, b) for s, a, b in plan}
 
-    def move(actor, keys, rot=None, size=None):
+    def move(actor, keys, rot=None, size=None, hold=()):
         """keys: {frame: (x, y, z)} in Unreal's centimetres; rot: {frame: (roll, pitch, yaw)}."""
         for c in actor.get_components_by_class(unreal.SceneComponent):
             c.set_mobility(unreal.ComponentMobility.MOVABLE)
@@ -81,7 +81,7 @@ def main():
                 ch[3 + i].add_key(unreal.FrameNumber(int(fr)), float(v[i]), interpolation=LINEAR)
         for fr, v in (size or {0: (sc.x, sc.y, sc.z)}).items():
             for i in range(3):
-                ch[6 + i].add_key(unreal.FrameNumber(int(fr)), float(v[i]), interpolation=LINEAR)
+                ch[6 + i].add_key(unreal.FrameNumber(int(fr)), float(v[i]), interpolation=unreal.MovieSceneKeyInterpolation.CONSTANT if fr in hold else LINEAR)
         return b
 
     # cameras, and the cuts between them
@@ -165,10 +165,16 @@ def main():
     for n, a in actors.items():
         if n.startswith("Strike_"):
             z = a.get_actor_location().z
-            size = None
+            size, hold = None, ()
             if n == "Strike_Dust":                        # the blow's dust rolls outward, fast and then slowly
                 size = {fr: (1.3 + 15.0 * (1 - math.exp(-(fr - hit) / FPS * 0.75)),) * 2 + (0.8 + 7.5 * (1 - math.exp(-(fr - hit) / FPS * 1.3)),) for fr in range(hit, end + 1, 2)}
-            move(a, {0: (0, 0, AWAY), hit - 1: (0, 0, AWAY), hit: (0, 0, z)}, size=size)
+                c0, c1 = span["Cam_Strike"]                   # the same moment again from the crowd: a wall of it comes at the camera and swallows it
+                size = {fr: v for fr, v in size.items() if fr < c0}
+                hold = (max(size),)
+                for fr in range(c0, end + 1, 2):
+                    t = (fr - c0) / (c1 - c0)
+                    size[fr] = (3.4 + 7.4 * t ** 0.85,) * 2 + (3.6 + 5.0 * t,)
+            move(a, {0: (0, 0, AWAY), hit - 1: (0, 0, AWAY), hit: (0, 0, z)}, size=size, hold=hold)
     unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).save_current_level()
     EAL.save_loaded_asset(seq)
     log("sequence saved", path, end, "frames,", round(end / FPS, 1), "seconds; the needle hits at", round(hit / FPS, 1))
