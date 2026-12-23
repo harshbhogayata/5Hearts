@@ -27,7 +27,7 @@ If any one of these fails, start a new chat.
 
 ## Rules every image follows
 
-- **No Mughal architecture,** in any world: no onion or pointed domes, cusped or pointed arches, star-lattice screens, domed kiosks or stepped battlements. That includes the desert platform, whose balconies in the earlier crossing image need to go.
+- **No Mughal architecture,** with one exception. **Old Mahanagar may carry a subtle hint of it in a few places** (owner's decision, 23 December 2026): in A1 that's one scalloped entrance and one pierced screen, and that's about the right amount. **The rebuilt Covenant City may carry a subtle Hindu influence.** Everywhere else, including the desert platform: no onion or pointed domes, cusped or pointed arches, star-lattice screens, domed kiosks or stepped battlements.
 - **No robes, shawls, drapes, capes or crowns** on living people.
 - **Gold light only on Jaladhi. Giant statues only on Jaladhi. Planets in the sky only on Himavat and in space.**
 - **Dune's sand and Avatar's water are the quality bar, not the design.** We want sand that heavy and water that alive. No creature, plant, ship, costume or building should be recognisable from either film.
@@ -36,13 +36,14 @@ If any one of these fails, start a new chat.
 
 | Code | Image | What it's for |
 | --- | --- | --- |
-| A1 | Old Mahanagar, before the machine | The frame the whole prologue is built from. Nothing else in Round A should start until this one is right. |
+| A1 | Old Mahanagar, before the machine (approved: v2) | Done. `round-2/A1-old-mahanagar-v2.png` is the reference for everything in Round A. |
 | A2 | The machine is up and the needle strikes | Sets the machine's real build, and how the light changes when the beam fires. |
 | A3 | The bird comes out of the clouds | The one shot that has to be too big for the frame. |
 | A4 | The bird is chained | Shows how the chains of light grip it, for the effects work. |
 | A5 | The girl and the crack | The playable moment: the player's eye level, the stone, the light. |
 | A6 | The god-king | Costume and face for the MetaHuman. |
-| A7 | Model sheet: one gateway tower | Goes straight into 3D modelling, so it has to be one clean object. |
+| A7a | Model sheet: one gate, straight from the front | I trace the ribs' curves from this one, so it must be flat-on, with no perspective. |
+| A7b | Model sheet: the same gate from the corner | Shows how deep the ribs are and how the feet spread toward the back. |
 | A8 | Model sheet: one granary | Same use as A7. |
 | A9 | Model sheet: a section of the machine | For the ring joints, the glass and the rivets. |
 | B1 | Jaladhi from the air | The opening look of the ocean world, with the kings in armour. |
@@ -61,40 +62,38 @@ If any one of these fails, start a new chat.
 
 ## Round A: the prologue (needed now)
 
-The Unreal build is waiting on these. Do them in order: A1 first, and wait until it's right before A2, because every later one uses it as its reference.
+The Unreal build is waiting on these. A1 is approved (v2), so everything here can start. A7a comes next: the 3D gate is traced from it.
 
-### A1. Old Mahanagar, before the machine
+### A1. Old Mahanagar, before the machine (approved: v2)
 
 **Attach:** `50-Prologue-Plaza-Tower-And-Ground.jpg` (top half only, for the towers and the plaza).
 
 ```
-A white stone capital at dusk in a famine year, on another planet, a thousand years before the main story. We are 90 metres up in the air at the south edge of an enormous circular plaza, looking north across it, almost level with the rooftops, through a 28mm lens.
+A white stone capital at dusk in a famine year, on another planet, a thousand years before the main story. We are 90 metres up in the air at the south edge of an enormous circular plaza, looking north across it, through a 28mm lens.
 
 The plaza is 270 metres across, paved in pale worn marble with three thin rings of gold set flush into the stone, and a wider lower step running all the way round it. At its exact centre two huge half-circle stone doors, 110 metres across together, lie shut and flush with the paving; only a hairline seam gives them away.
 
-Eight gateway towers stand round the plaza, 80 to 105 metres tall. Each is a rectangular block that narrows as it climbs in six receding storeys, built of white limestone gone cream and grey at the edges, with deep horizontal mouldings, tall blank niches and one thin band of real gold leaf along the lip of each storey, rubbed through to the stone in places. At the foot of each is a single straight-lintelled doorway tall enough for a ship's mast, black inside. Directly ahead, one tower stands far higher than the rest, 143 metres, with a flat gold platform on top and one tiny upright figure on it.
+Eight colossal gates stand round the plaza. Each is made of tall continuous ribs of white stone that rise almost straight at the top and sweep outward at the foot in long concave curves, like the roots of a tree or the folds of a heavy curtain. Between the ribs sit recessed galleries with thin worn gold edges, and through the middle runs one high straight-lintelled opening with the city visible behind it. The god-king's gate, directly ahead, is the tallest at 143 metres, with a flat gold-edged platform between its rib tips and one tiny figure on it.
 
-Between the towers sit six low domed granaries, their doors standing open on bare, swept, empty floors. Behind them the white city runs back in flat roofs and smaller towers until haze takes it.
+Between the gates sit six low, wide granaries with shallow ribbed domes. One has a scalloped entrance and a band of pierced stone screen, the only place that detail appears. Their doors are open on bare floors. Long thin queues of people in mended pale suits wait outside them for grain that isn't there.
 
-The crowd is thin: perhaps two thousand people in a space made for a hundred thousand, gathered in loose clumps with wide empty marble between them. They are specks.
-
-Light: the sun has just gone. The sky is a heavy deep red from edge to edge, brightest low on the left, with long torn cloud. That red is the only strong colour, and it lies on the upper faces of the white stone while everything below the rooftops sits in cool blue-grey shadow. Three or four small lamps, no more. Thin brown smoke from burning streets behind the camera drifts into the top of the frame. Dust hangs at ground level, so each tower is paler than the one in front of it.
+Light: the sun has just gone. The sky is a heavy deep red, brightest low on the left, with long torn cloud. That red is the only strong colour. The stone is cool grey with a faint warm edge on the left side of each rib. A few small lamps and gallery lights, no more. Thin dark smoke rises from the hungry districts. Each gate is paler than the one in front of it.
 
 Photographed, not illustrated: one real frame from a large-format digital cinema camera, natural restrained colour, soft highlight roll-off, true blacks with detail in them, fine sensor grain, real lens falloff toward the corners. Surfaces are uneven, worn and asymmetrical, and no two windows, stones, boats or people repeat. Large quiet areas are left empty. One single uncropped widescreen 16:9 frame: no panels, no split screen, no border, no text, no watermark.
 ```
 
-**Reject it if you see:** gold everywhere instead of thin worn bands; round arches; carved gods or faces; grain in the granaries; a full plaza; the machine already showing; towers that are copies of each other.
+**Reject it if you see:** stacked tiers or step pyramids; gold everywhere instead of thin worn edges; carved gods or faces; grain in the granaries; a full plaza; the machine already showing.
 
 ### A2. The machine is up and the needle strikes
 
-**Attach:** the approved A1, plus `50` (top half) for the rings.
+**Attach:** `round-2/A1-old-mahanagar-v2.png`, plus `50` (top half) for the rings only.
 
 ```
 The same white stone plaza at dusk, seen from 50 metres up on its south side through a 28mm lens. The two giant half-circle stone doors have slid apart, and an ancient machine 110 metres across has risen out of the pit between them, taller than a twenty-storey building.
 
 The machine: four heavy concentric rings of dark bronze, tilted at slightly different angles like a gyroscope caught mid-turn, each as thick as a house. Between the rings are long curved panes of old thick glass, rippled and faintly green, some cracked, some patched with riveted bronze plate. Three straight bronze legs lean in from the outer ring and meet high above the centre, holding one long bronze needle, point down. Everything is built, bolted and hand-finished: cast seams, rivets in rows, green corrosion in the joints, bright worn metal where hands and cables have rubbed. A walkway with a plain rail runs round the outer ring, and small figures in work suits stand along it, gripping the rail.
 
-The moment: the needle has just driven through the stone. A column of white light no wider than a doorway runs straight down from its point into the planet, so bright that its core is pure white and the air round it glows for ten metres. It throws hard shadows outward from the centre, every figure and every ring casting a long black line across the marble, and it turns the nearest tower faces cold white while the far side of the city stays under the deep red sky. Dust jumps off the paving in a low circular wave. Marble slabs near the needle have lifted and split.
+The moment: the needle has just driven through the stone. A column of white light no wider than a doorway runs straight down from its point into the planet, so bright that its core is pure white and the air round it glows for ten metres. It throws hard shadows outward from the centre, every figure and every ring casting a long black line across the marble, and it turns the ribs of the nearest gates cold white while the far side of the city stays under the deep red sky. Dust jumps off the paving in a low circular wave. Marble slabs near the needle have lifted and split.
 
 The crowd nearest the machine has flinched back, arms over faces. No fire, no lightning, no floating symbols.
 
@@ -110,11 +109,11 @@ Photographed, not illustrated: one real frame from a large-format digital cinema
 ```
 Looking up from rooftop height over the white stone city at dusk, 24mm lens tilted steeply toward the sky. The deep red cloud layer has just torn open, and a bird made of living fire is coming down through the hole. It is wider than the city. We see only part of it: one entire wing, the breast and the long curved neck. The other wing is still inside the cloud, lighting it from within, and both wingtips run out of the frame.
 
-Its body behaves like molten glass, not like flames painted on a bird: translucent, deep red at the edges, orange further in, a white-gold heat at the breast that is almost too bright to look at. Long separate feathers hang from the wing like sheets of cooling glass, each hundreds of metres long, dark along the spine and glowing along the torn edges, shedding a slow rain of embers. Heat bends the air under it, so the towers directly below wobble. The head is narrow and long-beaked like a wading bird, with one small dark eye. It looks driven, not evil.
+Its body behaves like molten glass, not like flames painted on a bird: translucent, deep red at the edges, orange further in, a white-gold heat at the breast that is almost too bright to look at. Long separate feathers hang from the wing like sheets of cooling glass, each hundreds of metres long, dark along the spine and glowing along the torn edges, shedding a slow rain of embers. Heat bends the air under it, so the gates directly below wobble. The head is narrow and long-beaked like a wading bird, with one small dark eye. It looks driven, not evil.
 
-Scale: along the bottom of the frame, the gold-lipped tops of three white gateway towers, small and sharp, and on the nearest rooftop two people no taller than a grain of rice, one of them already running.
+Scale: along the bottom of the frame, the curved stone rib tips of three white gates, small and sharp, and on the nearest gallery two people no taller than a grain of rice, one of them already running.
 
-Light: the bird is the light. Orange pours down on the upper faces of the towers and leaves their undersides black. The cloud round the hole is lit copper; further away it falls back to dark wine red. Real smoke, real glow, with detail kept in the brightest feathers.
+Light: the bird is the light. Orange pours down the outer curves of the ribs and leaves the galleries between them black. The cloud round the hole is lit copper; further away it falls back to dark wine red. Real smoke, real glow, with detail kept in the brightest feathers.
 
 Photographed, not illustrated: one real frame from a large-format digital cinema camera, natural restrained colour, soft highlight roll-off, true blacks with detail in them, fine sensor grain, real lens falloff toward the corners. Surfaces are uneven, worn and asymmetrical, and no two windows, stones, boats or people repeat. Large quiet areas are left empty. One single uncropped widescreen 16:9 frame: no panels, no split screen, no border, no text, no watermark.
 ```
@@ -123,10 +122,10 @@ Photographed, not illustrated: one real frame from a large-format digital cinema
 
 ### A4. The bird is chained
 
-**Attach:** the approved A2 and A3.
+**Attach:** the approved A2 and A3, one line each on what to take.
 
 ```
-Ground level in the white plaza at dusk, 35mm lens at a standing person's eye height, looking across broken marble toward the machine of bronze rings 80 metres away. The gigantic bird of molten red glass has been pulled down on top of it. Its breast is pressed against the rings, one wing is crushed over the nearest gateway tower, whose top storeys have cracked and are leaning, and the other wing drags across the plaza toward us and out of the right side of the frame.
+Ground level in the white plaza at dusk, 35mm lens at a standing person's eye height, looking across broken marble toward the machine of bronze rings 80 metres away. The gigantic bird of molten red glass has been pulled down on top of it. Its breast is pressed against the rings, one wing is crushed over the nearest gate, whose tall stone ribs have cracked through near the top and are leaning, and the other wing drags across the plaza toward us and out of the right side of the frame.
 
 The chains: they climb out of the white beam at the needle and wrap round the wings. They are light, but they behave like heavy metal. Each link is as long as a bus, white at the core with a thin gold edge, taut, biting into the glassy feathers, and where they bite, the bird's fire goes dark and grey like cooling lava. The links blur slightly where they shake.
 
@@ -162,7 +161,7 @@ Photographed, not illustrated: one real frame from a large-format digital cinema
 **Attach:** `51` (left panel, for the face only; ignore the robe).
 
 ```
-Portrait from the waist up, 85mm lens, slightly below his eye line, on the open top of a white stone tower at dusk with nothing behind him but deep red sky and one blurred gold edge of the platform. A man of about fifty, lean, shaved head, deep lines beside the mouth, skin dry from wind, completely still. His irises are red, lit from inside like a coal seen through smoke, with normal whites, normal wet highlights and dark pupils. He is looking down at his city the way a man looks at an unpaid bill.
+Portrait from the waist up, 85mm lens, slightly below his eye line, on the open platform at the top of a white stone gate at dusk with nothing behind him but deep red sky and one blurred gold edge of the platform. A man of about fifty, lean, shaved head, deep lines beside the mouth, skin dry from wind, completely still. His irises are red, lit from inside like a coal seen through smoke, with normal whites, normal wet highlights and dark pupils. He is looking down at his city the way a man looks at an unpaid bill.
 
 He wears a fitted one-piece ceremonial suit, not a robe: heavy matte white technical cloth cut close to the body, high closed collar, narrow overlapping panels across the chest like the plates of a folding fan, each edged with a hair-thin line of real gold. The seams are perfect. It is the only spotless thing in the city. His right hand is raised to the bottom of the frame, closing into a fist, with tendons showing.
 
@@ -173,31 +172,45 @@ Photographed, not illustrated: one real frame from a large-format digital cinema
 
 **Reject it if you see:** a crown, cape, robe, shawl or jewels; glowing eye beams; a snarl; smooth plastic skin.
 
-### A7. Model sheet: one gateway tower
+### A7a. Model sheet: one gate, straight from the front
 
-**Attach:** the approved A1.
+**Attach:** `round-2/A1-old-mahanagar-v2.png` (the tallest gate only).
 
 ```
-A single white limestone gateway tower, 90 metres tall in reality, seen from the front at a three-quarter angle from slightly above, 70mm lens, so the front and one side are both clear.
+A single colossal white stone gate, 143 metres tall in reality, photographed exactly straight on from the front with a very long lens from far away, so there is no perspective and the left and right halves can be compared. The whole gate is in frame, from the tips of its ribs to the last metre of the curved feet.
 
-It has a tall rectangular base about a quarter of the total height, with one straight-lintelled doorway in the front, dark inside. Above it, six storeys narrow evenly as they climb. Every storey has deep horizontal mouldings, a row of tall shallow blank niches, plain corner pilasters, and a projecting lip carrying one thin band of gold leaf. The top is finished with a smooth, low, rounded gold crest, no spike. No figures, faces, animals or writing anywhere in the carving. The stone is cream-white with grey weathering under every ledge, a few chipped corners, and visible joints between large blocks. One tiny standing person beside the doorway for scale.
+It is made of continuous ribs of pale limestone, five on each side of the middle. They stand almost vertical in the top third, then sweep outward in long smooth concave curves to the ground, the outer ones reaching furthest, so the foot is about three times as wide as the top. Each rib is a deep blade of stone with a flat front edge about three metres wide. Between the ribs, set well back, are seven floors of open galleries with plain square pillars and one thin worn gold edge each.
+
+In the middle, a straight-sided opening with a flat lintel runs up a third of the height, clear all the way through. Between the rib tips at the top sits a flat stone platform with a thin gold edge. The ribs carry visible joints between large blocks, grey weathering in the hollows, and a few chipped edges near the ground. One tiny person stands beside the opening.
 
 Photographed as a museum-quality physical model under soft even daylight on a plain light grey background, no cast shadow behind it, no other objects, no people unless asked for. The whole object is in frame with clear space on every side. Neutral colour, sharp from front to back. One object, one view, one frame: no panels, no labels, no text, no watermark.
 ```
 
-**Reject it if you see:** cropped top or base; dramatic lighting; a coloured background; statues in the niches; a dome or spire.
+**Reject it if you see:** any angle or perspective; stacked tiers; round or pointed arches; curved ribs that cross or merge; a cropped foot.
+
+### A7b. Model sheet: the same gate from the corner
+
+**Attach:** the approved A7a.
+
+```
+The same single white stone gate as in the attached picture, unchanged, seen from its front corner at forty-five degrees and slightly above, 85mm lens, whole and uncropped. We can see that every rib is a deep blade, about eight metres from its front edge to its back, that the ribs sweep outward at the sides as well as at the front, and that the gate is about as deep at the foot as a city block. The galleries run round the side between the ribs. The opening passes right through. Broad shallow steps climb between the feet of the ribs. One tiny person stands on the steps.
+
+Photographed as a museum-quality physical model under soft even daylight on a plain light grey background, no cast shadow behind it, no other objects, no people unless asked for. The whole object is in frame with clear space on every side. Neutral colour, sharp from front to back. One object, one view, one frame: no panels, no labels, no text, no watermark.
+```
+
+**Reject it if you see:** any change to the number or shape of the ribs; a thin flat gate like a stage set; dramatic light.
 
 ### A8. Model sheet: one granary
 
 **Attach:** the approved A1.
 
 ```
-A single round stone granary, 34 metres across in reality, seen from slightly above at a three-quarter angle, 70mm lens. A plain drum wall ten metres high in white limestone carries a low shallow dome with a small flat stone cap. A thin gold band runs round the join between drum and dome. One wide square-headed doorway faces us with two tall bronze-faced doors standing fully open, and the inside is visibly bare: a swept stone floor and nothing else. Shallow vertical ribs run up the drum. The stone is worn smooth and darker on both sides of the doorway where a thousand years of shoulders have rubbed it.
+A single low round stone granary, 48 metres across in reality, seen from slightly above at a three-quarter angle, 70mm lens. A plain drum wall ten metres high in white limestone carries a very shallow dome, its shell divided by thin raised ribs that run from the edge to a small flat stone cap. A thin worn gold line runs round the join between drum and dome. A square stone porch stands forward of the wall. Its entrance has a gently scalloped top edge, and beside it a single band of pierced stone screen runs along the drum at head height, simple and geometric. The doors stand fully open, and the inside is visibly bare: a swept stone floor and nothing else. The stone is worn smooth and darker on both sides of the entrance where a thousand years of shoulders have rubbed it.
 
 Photographed as a museum-quality physical model under soft even daylight on a plain light grey background, no cast shadow behind it, no other objects, no people unless asked for. The whole object is in frame with clear space on every side. Neutral colour, sharp from front to back. One object, one view, one frame: no panels, no labels, no text, no watermark.
 ```
 
-**Reject it if you see:** columns round the outside; grain inside; a pointed or onion dome; round arches.
+**Reject it if you see:** columns round the outside; grain inside; a pointed or onion dome; screens or scallops anywhere else on the building.
 
 ### A9. Model sheet: a section of the machine
 
