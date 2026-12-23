@@ -168,12 +168,12 @@ def main():
             size, hold = None, ()
             if n == "Strike_Dust":                        # the blow's dust rolls outward, fast and then slowly
                 size = {fr: (1.3 + 15.0 * (1 - math.exp(-(fr - hit) / FPS * 0.75)),) * 2 + (0.8 + 7.5 * (1 - math.exp(-(fr - hit) / FPS * 1.3)),) for fr in range(hit, end + 1, 2)}
-                c0, c1 = span["Cam_Strike"]                   # the same moment again from the crowd: a wall of it comes at the camera and swallows it
+                c0, c1 = span["Cam_Strike"]                   # the same moment again from the crowd: a wall of it comes at the camera
                 size = {fr: v for fr, v in size.items() if fr < c0}
                 hold = (max(size),)
                 for fr in range(c0, end + 1, 2):
                     t = (fr - c0) / (c1 - c0)
-                    size[fr] = (3.4 + 7.4 * t ** 0.85,) * 2 + (3.6 + 5.0 * t,)
+                    size[fr] = (3.4 + 3.5 * t ** 0.8,) * 2 + (3.6 + 5.4 * t,)      # it stops short of the camera: from inside, it's only a thin sheet
             move(a, {0: (0, 0, AWAY), hit - 1: (0, 0, AWAY), hit: (0, 0, z)}, size=size, hold=hold)
     unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).save_current_level()
     EAL.save_loaded_asset(seq)
