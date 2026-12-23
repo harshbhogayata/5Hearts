@@ -65,3 +65,7 @@ The five-note theme (MUS-01) isn't written yet, so the title has no flute.
 ## In Unreal
 
 The city, the machine, the doors and the needle come across as the FBX set. The bird, the chains, the beam, the fire and the crowd become Niagara effects, MetaHumans and a Level Sequence. The camera list above becomes that Sequence's shot track. `timeline.json` keeps the timings and the heartbeat beats in one place.
+
+## The Unreal cut (started 23 December 2026)
+
+The opening now exists in the real level: nine cameras in `Scripts/prologue_shots.py`, joined into one moving cut by `Scripts/unreal/make_sequence.py`. It runs 57 seconds and covers the white city, the queue, the old man in the granary, the god-king, the red sky, the machine rising, the woman and the needle's strike. The bird's shots, the chains and everything after the strike aren't in it yet. `Scripts/blender/prologue/preview_shots.py` draws every camera quickly without a graphics machine.

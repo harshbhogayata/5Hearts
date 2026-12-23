@@ -16,7 +16,7 @@ Use a Brev GPU machine for the jobs a modest PC can't do: building MetaHumans, t
 3. Run `bash Cloud/setup-brev.sh` once. It installs a desktop, Git LFS and Sunshine, and gives the GPU a virtual screen.
 4. Run `bash Cloud/download-unreal.sh` and paste the Unreal 5.9.0 link copied from https://www.unrealengine.com/linux (sign in with Epic first, then right-click Download and copy the link address). It downloads about 41 GB straight to the machine and unpacks it.
 5. Each session: run `bash Cloud/start-desktop.sh`, then connect from your laptop with Moonlight.
-6. Renders: `bash Cloud/render-sequence.sh` (see the comments at the top of the script).
+6. The prologue: `bash Cloud/prologue.sh` rebuilds the level and takes a still from every camera; `bash Cloud/unreal-python.sh Scripts/unreal/make_sequence.py` then `bash Cloud/render-opening.sh` make the moving cut (`~/opening.mp4`). Other renders: `bash Cloud/render-sequence.sh` (see the comments at the top of the script).
 7. When you finish: download your outputs, then stop the machine in the Brev console.
 
 ## Streaming ports
@@ -46,5 +46,7 @@ In the instance's Access settings on Brev, open these ports to your own IP addre
   So Unreal 5.9's Nanite and this card's Linux driver don't work together. We don't know which of the two has the bug. `Config/Linux/LinuxEngine.ini` turns Nanite off for Linux only; Windows keeps it. After an Unreal or driver update, try again with `FH_NANITE=1` for the build and `r.Nanite=1` in the ini.
 - **Finding the next crash faster:** `gpu-check.sh` tests the card without Unreal, and `unreal-bisect.sh` renders the level with one part left out at a time.
 - `use-driver-580.sh` swaps the NVIDIA driver. Not needed for a normal session, but it saves a restart after each crash.
+- **Plan sessions in whole hours.** The first day's bill came to exactly two hours for 1 hour 54 minutes of running, so treat a started hour as paid. Prepare everything first (`Scripts/blender/prologue/preview_shots.py` checks every camera for free), start once, fill the hour, and stop a few minutes before the next one begins.
+- **Stopping gives the card back.** Brev can only restart the machine when Mumbai has a free L4. On 23 December 2026 it failed four times over 15 minutes ("Start failed", no reason given) and worked on the fifth. Failed starts weren't charged. NVIDIA's documentation says the only other way out is to delete the machine, which loses its disk, so push everything worth keeping before stopping.
 - Mumbai L4 machines sometimes fail to start with "internal server error". It costs nothing: create the machine again.
 - Brev's `port-forward` command doesn't carry UDP, so streaming needs the ports opened in the console.

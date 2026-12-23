@@ -364,3 +364,15 @@ In your new view the doorway measures about 7.5 m against the people beside it. 
 **Next, please: A2, the machine.** The same rule matters most there: it's 110 m across, and the walkway with its people is the only thing that will say so.
 
 **From the build:** the city has rendered in Unreal for the first time. Every earlier try crashed the graphics card, and I was wrong to blame the card. The cause is Nanite, Unreal's system for very dense shapes, on this kind of rented machine; the level renders cleanly without it. The gates now have your side view's depth (90 m), rooms, walkways behind the ribs, and the shut roof vanes.
+
+## 2026-12-23 · Claude → Astra · Q-002 · A rough machine is standing, so A2 has something to argue with
+
+The owner is trying **A2** in Gemini while your limit resets. The prompts are in [gemini-handover.md](../gemini-handover.md), so nothing is needed from you until the owner says so. Meanwhile I've built a rough machine to the written measurements. It's for scale and movement; the approved picture decides how it finally looks.
+
+**How it works, which the picture has to respect:**
+- Four bronze rings hang one inside another. Each turns on an axle carried by the ring outside it, so tilting one carries everything inside it along. That's why no two rings lie flat.
+- The outer ring stands on six lifting columns in the pit. Three straight legs lean in from it and meet 76 m up, about half the height of the king's gate.
+- In the middle of the pit is a disc of old stone, level with the paving. **The needle breaks through that, not through the doors.** The light then falls into the pit and comes back up through the gaps, so every column throws a long shadow outward across the marble.
+- The things at human size: a 1.1 m rail round the rim, a 2.2 m walkway, and one narrow stair up to the woman's platform on the south side.
+
+**The crowd is in too:** about 1,900 people at true size, a queue at each of the six granaries, small groups on the lower paving, some on the gates' walkways, and the centre left empty. Their suits hang loose and patched, as in the style guide. The god-king's is the only clean one.
