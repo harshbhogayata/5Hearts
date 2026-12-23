@@ -574,7 +574,7 @@ def import_meshes(mats):
     for f in sorted(glob.glob(os.path.join(KIT, "SM_??_*.fbx"))):
         name = os.path.splitext(os.path.basename(f))[0]
         with open(f, "rb") as fh:                  # the FBX header holds its save time, so hash what comes after it
-            stamp = hashlib.md5(fh.read()[4096:]).hexdigest() + ("-nanite" if NANITE else "-full") + ("-3" if "SM_PE_" in name else "")
+            stamp = hashlib.md5(fh.read()[4096:]).hexdigest() + ("-nanite" if NANITE else "-full") + ("-4" if "SM_PE_" in name else "")
         if EAL.does_asset_exist(f"{MESHES}/{name}") and "--all" not in os.environ.get("FH_ARGS", ""):
             old = EAL.load_asset(f"{MESHES}/{name}")
             if not list(old.get_editor_property("static_materials")) or max(size_m(old)) < 0.1:     # came in empty
@@ -615,7 +615,7 @@ def import_meshes(mats):
                 o = unreal.StaticMeshReductionOptions() if hasattr(unreal, "StaticMeshReductionOptions") else unreal.EditorScriptingMeshReductionOptions()
                 kind = unreal.StaticMeshReductionSettings if hasattr(unreal, "StaticMeshReductionSettings") else unreal.EditorScriptingMeshReductionSettings
                 o.set_editor_property("auto_compute_lod_screen_size", False)
-                o.set_editor_property("reduction_settings", [kind(a, b) for a, b in ((1.0, 1.0), (0.20, 0.50), (0.05, 0.28)) ] if "_PE_" in name else [kind(a, b) for a, b in ((1.0, 1.0), (0.45, 0.22), (0.14, 0.09), (0.045, 0.035))])
+                o.set_editor_property("reduction_settings", [kind(a, b) for a, b in ((1.0, 1.0), (0.30, 0.45), (0.12, 0.18), (0.04, 0.10)) ] if "_PE_" in name else [kind(a, b) for a, b in ((1.0, 1.0), (0.45, 0.22), (0.14, 0.09), (0.045, 0.035))])
                 log(name, "levels of detail", unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem).set_lods(sm, o))
             except Exception as e:  # noqa: BLE001
                 log(name, "kept at full detail:", str(e)[:120])

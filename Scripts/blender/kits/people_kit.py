@@ -13,6 +13,7 @@ import math
 import os
 import sys
 
+import numpy as np  # noqa: I001
 import bpy  # noqa: I001
 import bmesh  # noqa: I001
 from mathutils import Matrix, Vector, noise
@@ -123,8 +124,26 @@ def body(bm, p, s=1.0, at=(0, 0, 0), child=False):
     return J
 
 
-def creases(me, Js, seed):
-    """Folds in the cloth: slack rings where a sleeve or a trouser leg bunches, and drag lines across the back."""
+LIMBS = [("sh" + k, "el" + k, "ha" + k, 0.052) for k in "LR"] + [("hip" + k, "kn" + k, "an" + k, 0.072) for k in "LR"]
+
+
+def seam(J, c, sc):
+    """The jacket's own lines: a closing down the front, a seam down the back, a yoke across the shoulders and a turned hem."""
+    q = (c - J["pelvis"]) / sc
+    x = q.x - (J["neck"].x - J["pelvis"].x) / sc * max(0.0, min(1.0, q.z / 0.5))
+    line = lambda d, w: math.exp(-(d / w) ** 2)  # noqa: E731
+    front = c.y < J["chest"].y
+    cut = -0.0055 * line(x - (0.022 if front else 0.0), 0.0065)
+    if front:
+        cut += 0.0035 * line(x - 0.036, 0.008)                                            # the flap that overlaps
+    yoke = (c.z - J["chest"].z) / sc - 0.055 - abs(x) * 0.25
+    return cut - 0.0040 * line(yoke, 0.006)
+
+
+def creases(me, Js, seed, clean=False):
+    """Folds the way loose cloth makes them: sharp V folds packed inside a bent elbow or knee, slack stacking just above
+    the boots and wrists, long soft drapes down the back from the shoulders, and nearly flat cloth everywhere else."""
+    ridge = lambda q: 1 - 2 * abs(noise.noise(q))  # noqa: E731
     push = []
     for v in me.vertices:
         c = v.co
@@ -132,12 +151,42 @@ def creases(me, Js, seed):
         if (c - J["head"]).length < 0.15 * sc or min((c - J["ha" + k]).length for k in "LR") < 0.07 * sc or min((c - J["to" + k].lerp(J["an" + k], 0.4)).length for k in "LR") < 0.11 * sc:
             push.append(0.0)
             continue
-        joint = min((c - J[j]).length for j in ("elL", "elR", "knL", "knR", "anL", "anR", "pelvis")) / sc
-        q = Vector((c.x * 6 + seed, c.y * 6, c.z * 19 + c.x * 7)) / sc
-        a = 1 - 2 * abs(noise.noise(q))
-        push.append((a - 0.55) * (0.020 if joint < 0.14 else 0.011) * sc)
-    for v, d in zip(me.vertices, push):
-        v.co += v.normal * d
+        if clean:                                      # the god-king's suit is pressed: seams, and nothing slack
+            near = min((c - J["el" + k].lerp(J["ha" + k], t)).length for k in "LR" for t in (0, 0.5, 1))
+            push.append(seam(J, c, sc) * 1.2 * sc if c.z > J["pelvis"].z - 0.16 * sc and near > 0.09 * sc else 0.0)
+            continue
+        best = None
+        for m, (a_, b_, c_, r) in enumerate(LIMBS):                  # which sleeve or trouser leg this is on, and how far along
+            for h, (p0, p1) in enumerate(((J[a_], J[b_]), (J[b_], J[c_]))):
+                d = p1 - p0
+                t = max(0.0, min(1.0, (c - p0).dot(d) / max(d.length_squared, 1e-9)))
+                away = (c - p0 - d * t).length / (r * sc)
+                if best is None or away < best[0]:
+                    best = (away, t, h, m, d.normalized(), p0 + d * t, d.length / sc, 0.0 if h == 0 else 1.0)
+        away, t, h, m, d, mid, length, _ = best
+        soft = noise.noise(c * (7 / sc) + Vector((seed, 0, 0))) * 0.006
+        if away < 1.75:
+            out = (c - mid).normalized()
+            side = d.cross(Vector((0.2, 1, 0.1))).normalized()
+            ang = math.atan2(out.dot(d.cross(side)), out.dot(side))
+            along = t * length
+            joint = math.exp(-(((1 - t) if h == 0 else t) * length / 0.075) ** 2)       # the bend itself
+            stack = math.exp(-((1 - t) * length / 0.085) ** 2) if h else 0.0              # slack above the boot or the wrist
+            v_fold = ridge(Vector((math.cos(ang) * 0.9 + m * 5 + seed, math.sin(ang) * 0.9, along * 17 + abs(math.sin(ang * 0.5)) * 2.2)))
+            pull = ridge(Vector((math.cos(ang) * 1.7 + m * 3, math.sin(ang) * 1.7 + seed, along * 3.2 + ang * 0.55)))     # one or two long folds down its length
+            push.append((soft + (v_fold - 0.40) * 0.030 * max(joint, stack) + (pull - 0.62) * 0.022 * (1 - 0.8 * joint) * (1 - 0.7 * stack)) * sc)
+        else:
+            q = (c - J["pelvis"]) / sc
+            hang = max(0.0, min(1.0, (J["chest"].z + 0.10 * sc - c.z) / (0.42 * sc)))      # looser the further it hangs
+            drape = ridge(Vector((q.x * 9 + seed, q.y * 7, q.z * 1.7 + abs(q.x) * 4)))
+            waist = ridge(Vector((q.x * 2.5 + seed * 2, q.y * 2.5, q.z * 13 + abs(q.x) * 9))) * math.exp(-((q.z - 0.10) / 0.07) ** 2)
+            push.append((soft + (drape - 0.58) * (0.010 + 0.026 * hang) + waist * 0.014 + seam(J, c, sc)) * sc)
+    n = len(me.vertices)                                                    # all at once: moving one point makes Blender redo every normal
+    co, nor = np.empty(n * 3, np.float32), np.empty(n * 3, np.float32)
+    me.vertices.foreach_get("co", co)
+    me.vertices.foreach_get("normal", nor)
+    me.vertices.foreach_set("co", (co.reshape(-1, 3) + nor.reshape(-1, 3) * np.array(push, np.float32)[:, None]).ravel())
+    me.update()
 
 
 def face(me, Js, child=False):
@@ -177,17 +226,37 @@ def figure(name, p, s=1.0, child=False, carry=False, mats=None, clean=False):
     bpy.context.view_layer.objects.active = o
     o.select_set(True)
     r = o.modifiers.new("skin", "REMESH")
-    r.mode, r.voxel_size, r.use_smooth_shade = "VOXEL", 0.0125 * max(s, 0.75), True
+    r.mode, r.voxel_size, r.use_smooth_shade = "VOXEL", 0.0085 * max(s, 0.75), True
     m = o.modifiers.new("smooth", "SMOOTH")
     m.factor, m.iterations = 0.5, 3
     for md in list(o.modifiers):
         bpy.ops.object.modifier_apply(modifier=md.name)
-    if not clean:
-        creases(o.data, Js, sum(map(ord, name)))
+    creases(o.data, Js, sum(map(ord, name)), clean)
     d = o.modifiers.new("thin", "DECIMATE")
-    d.ratio = 0.17
+    d.ratio = min(1.0, 12000 / max(1, len(o.data.polygons) * 2))
     bpy.ops.object.modifier_apply(modifier="thin")
     me = o.data
+    b = bmesh.new()
+    b.from_mesh(me)
+
+    def cut(at, normal, reach, centre):
+        near = [f for f in b.faces if (f.calc_center_median() - centre).length < reach]
+        geom = list({g for f in near for g in (f, *f.edges, *f.verts)})
+        bmesh.ops.bisect_plane(b, geom=geom, plane_co=at, plane_no=normal, dist=0.0004)
+
+    for J, sc in Js:
+        h = J["head"]
+        for k in "LR":
+            arm = J["ha" + k] - J["el" + k]
+            cut(J["el" + k] + arm * 0.98, arm.normalized(), 0.10 * sc, J["ha" + k])
+            cut(J["an" + k] + Vector((0, 0, 0.045 * sc)), Vector((0, 0, 1)), 0.13 * sc, J["an" + k])
+        cut(h + Vector((0, 0, 0.055 * sc)), Vector((0, 0, 1)), 0.16 * sc, h)
+        cut(h + Vector((0, 0.012 * sc, 0)), Vector((0, 1, 0.35)).normalized(), 0.16 * sc, h)
+        cut(h + Vector((0, 0, -0.085 * sc)), Vector((0, 0, 1)), 0.14 * sc, h)
+        cut(h + Vector((0, 0, -0.105 * sc)), Vector((0, 0, 1)), 0.10 * sc, h + Vector((0, 0, -0.10 * sc)))
+    bmesh.ops.triangulate(b, faces=b.faces)
+    b.to_mesh(me)
+    b.free()
     for mt in mats:
         me.materials.append(mt)
     marks = []                                      # mended places, on everyone but the god-king: a knee, an elbow, the jacket's side
@@ -208,9 +277,13 @@ def figure(name, p, s=1.0, child=False, carry=False, mats=None, clean=False):
             elif (c - J["neck"].lerp(h, 0.18)).length < 0.062 * sc and v.z < -0.09:
                 f.material_index = TRIM
             for k in "LR":
-                if (c - J["ha" + k]).length < 0.088 * sc and (c - J["el" + k]).length > (J["ha" + k] - J["el" + k]).length * 0.98:
+                arm = J["ha" + k] - J["el" + k]
+                t = (c - J["el" + k]).dot(arm) / arm.length_squared
+                if (c - J["ha" + k]).length < 0.10 * sc and t > 0.98 and (c - J["el" + k] - arm * t).length < 0.046 * sc:
                     f.material_index = SKIN
-                if (c - J["to" + k].lerp(J["an" + k], 0.5)).length < 0.115 * sc and (c - J["an" + k]).z < 0.045 * sc:
+                foot = J["to" + k] - J["an" + k]
+                t = max(-0.3, min(1.3, (c - J["an" + k]).dot(foot) / foot.length_squared))
+                if (c - J["an" + k] - foot * t).length < 0.085 * sc and (c - J["an" + k]).z < 0.045 * sc:
                     f.material_index = BOOT
     if "bowl" in p:                                 # an empty brass bowl
         b = bmesh.new()
@@ -286,7 +359,7 @@ if __name__ == "__main__":
         lo.rotation_euler = (0.9, 0, -0.8)
         sc.collection.objects.link(lo)
         cam = bpy.data.objects.new("c", bpy.data.cameras.new("c"))
-        cam.location, cam.data.lens = (0, -10.2, 2.5), 48
+        cam.location, cam.data.lens = (0, -10.2, 2.5), float(os.environ.get("LENS", 48))
         cam.rotation_euler = (Vector((0, -0.9, 0.62)) - cam.location).to_track_quat("-Z", "Y").to_euler()
         sc.collection.objects.link(cam)
         sc.camera = cam
