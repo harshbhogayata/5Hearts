@@ -21,8 +21,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from fh_common import OUT, reset_scene  # noqa: E402
 
 DIR = os.path.join(OUT, "people_kit")
-SUIT, SKIN, HAIR, TRIM, BRASS, BOOT, PATCH = range(7)
-NAMES = ["M_PE_Suit", "M_PE_Skin", "M_PE_Hair", "M_PE_Trim", "M_PE_Brass", "M_PE_Boot", "M_PE_Patch"]
+SUIT, SKIN, HAIR, TRIM, BRASS, BOOT, PATCH, PERFECT = range(8)
+NAMES = ["M_PE_Suit", "M_PE_Skin", "M_PE_Hair", "M_PE_Trim", "M_PE_Brass", "M_PE_Boot", "M_PE_Patch", "M_PE_White"]
 
 STAND = dict(pelvis=(0, 0.01, 0.95), chest=(0, 0.0, 1.31), neck=(0, 0.012, 1.475), head=(0, -0.02, 1.605),
              shL=(0.175, 0.01, 1.41), shR=(-0.175, 0.01, 1.41), elL=(0.225, 0.035, 1.13), elR=(-0.225, 0.035, 1.13),
@@ -158,7 +158,7 @@ def face(me, Js, child=False):
     b.free()
 
 
-def figure(name, p, s=1.0, child=False, carry=False, mats=None):
+def figure(name, p, s=1.0, child=False, carry=False, mats=None, clean=False):
     bm = bmesh.new()
     Js = [(body(bm, p, s, child=child), s)]
     if child:                                      # a child's head is bigger for its body
@@ -182,21 +182,22 @@ def figure(name, p, s=1.0, child=False, carry=False, mats=None):
     m.factor, m.iterations = 0.5, 3
     for md in list(o.modifiers):
         bpy.ops.object.modifier_apply(modifier=md.name)
-    creases(o.data, Js, sum(map(ord, name)))
+    if not clean:
+        creases(o.data, Js, sum(map(ord, name)))
     d = o.modifiers.new("thin", "DECIMATE")
     d.ratio = 0.17
     bpy.ops.object.modifier_apply(modifier="thin")
     me = o.data
     for mt in mats:
         me.materials.append(mt)
-    marks = []                                      # mended places: a knee, an elbow, the jacket's side
-    for i, (J, sc) in enumerate(Js):
+    marks = []                                      # mended places, on everyone but the god-king: a knee, an elbow, the jacket's side
+    for i, (J, sc) in enumerate(Js if not clean else []):
         k = "LR"[(len(name) + i) % 2]
         marks += [(J["kn" + k] + Vector((0, -0.06, 0.01)) * sc, 0.062 * sc), (J["el" + k] + Vector((0, 0.045, -0.02)) * sc, 0.050 * sc),
                   (J["pelvis"].lerp(J["chest"], 0.45) + Vector((-0.12 if k == "L" else 0.12, 0.09, 0)) * sc, 0.075 * sc)]
     for f in me.polygons:
         c = f.center
-        f.material_index = PATCH if any(max(abs(c.x - q.x), abs(c.z - q.z)) < d and abs(c.y - q.y) < d * 1.3 for q, d in marks) else SUIT
+        f.material_index = PATCH if any(max(abs(c.x - q.x), abs(c.z - q.z)) < d and abs(c.y - q.y) < d * 1.3 for q, d in marks) else (PERFECT if clean else SUIT)
         f.use_smooth = True
         for J, sc in Js:
             h = J["head"]
@@ -238,6 +239,7 @@ def figure(name, p, s=1.0, child=False, carry=False, mats=None):
 def build_all(mats):
     out = [figure("SM_PE_" + k, p, mats=mats) for k, p in POSES.items()]
     out.append(figure("SM_PE_Mother", pose(elL=(0.27, -0.05, 1.12), haL=(0.13, -0.21, 1.02), pelvis=(-0.03, 0.01, 0.945)), carry=True, mats=mats))
+    out.append(figure("SM_PE_King", pose(head=(0, -0.045, 1.598), haL=(0.225, -0.02, 0.87), haR=(-0.225, -0.02, 0.87)), mats=mats, clean=True))
     out.append(figure("SM_PE_Child_A", pose(haL=(0.20, -0.08, 0.90)), s=0.70, child=True, mats=mats))
     out.append(figure("SM_PE_Child_B", pose(**BOWL_ARMS), s=0.62, child=True, mats=mats))
     return out
@@ -245,7 +247,7 @@ def build_all(mats):
 
 def materials():
     out = []
-    for n, c, r, m in zip(NAMES, ((0.56, 0.53, 0.48), (0.24, 0.13, 0.08), (0.02, 0.016, 0.014), (0.55, 0.36, 0.12), (0.55, 0.38, 0.14), (0.10, 0.085, 0.07), (0.36, 0.33, 0.28)), (0.85, 0.55, 0.6, 0.45, 0.35, 0.8, 0.9), (0, 0, 0, 1, 1, 0, 0)):
+    for n, c, r, m in zip(NAMES, ((0.56, 0.53, 0.48), (0.24, 0.13, 0.08), (0.02, 0.016, 0.014), (0.55, 0.36, 0.12), (0.55, 0.38, 0.14), (0.10, 0.085, 0.07), (0.36, 0.33, 0.28), (0.78, 0.76, 0.72)), (0.85, 0.55, 0.6, 0.45, 0.35, 0.8, 0.9, 0.55), (0, 0, 0, 1, 1, 0, 0, 0)):
         mt = bpy.data.materials.new(n)
         mt.use_nodes = True
         b = mt.node_tree.nodes["Principled BSDF"]

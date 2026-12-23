@@ -28,7 +28,7 @@ def cast():
     x, y, z = at(-0.9, -17.2, 0.05)
     kx, ky, kz = pl.king_position()
     out = [dict(mesh="SM_PE_Crouch", x=x, y=y, z=z, yaw=g["yaw"] + 150, scale=0.96, who="OldMan"),
-           dict(mesh="SM_PE_Stand_C", x=kx, y=ky - 21.3, z=kz, yaw=4.0, scale=1.08, who="GodKing")]
+           dict(mesh="SM_PE_King", x=kx, y=ky - 21.3, z=kz, yaw=4.0, scale=1.08, who="GodKing")]
     x, y, z = at(2.1, -21.0, 0.05)
     out.append(dict(mesh="SM_PE_Child_B", x=x, y=y, z=z, yaw=g["yaw"] + 170, scale=1.0, who="WaitingChild"))
     return out

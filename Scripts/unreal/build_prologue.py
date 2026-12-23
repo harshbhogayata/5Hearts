@@ -288,6 +288,7 @@ def materials():
         "M_MO_Stain": plain("M_MO_Stain", (0.17, 0.105, 0.05), 0.85),
         "M_PE_Suit": cloth("M_PE_Suit", (0.40, 0.375, 0.33), 0.34, 0.9),
         "M_PE_Patch": cloth("M_PE_Patch", (0.255, 0.235, 0.20), 0.30, 0.92),
+        "M_PE_White": plain("M_PE_White", (0.74, 0.72, 0.68), 0.5),
         "M_PE_Skin": cloth("M_PE_Skin", (0.20, 0.112, 0.070), 0.42, 0.55),
         "M_PE_Hair": cloth("M_PE_Hair", (0.030, 0.025, 0.023), 0.75, 0.6),
         "M_PE_Trim": gold("M_PE_Trim"),
