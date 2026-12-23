@@ -1,10 +1,12 @@
 # Image prompts
 
+> **Newer prompts:** [image-prompts-round-2.md](image-prompts-round-2.md) (23 December 2026) replaces the world prompts here wherever both cover the same place.
+
 Prompts for photorealistic concept art, for Gemini, ChatGPT or Midjourney. Each one already includes its style line. In Midjourney, add `--ar 16:9 --style raw` (characters: `--ar 3:2 --style raw`).
 
 Tips:
 
-- Make four versions of each and keep the best. To change one, edit it rather than starting over ("keep her face and pose, change the harness").
+- Make four versions of each and keep the best. Allow one edit per chat, then start a fresh one: quality drops at about the third image in a chat (see [image-prompts-round-2.md](image-prompts-round-2.md)).
 - For grandeur, keep the scale words: colossal, a kilometre high, and a tiny figure for scale.
 - If any image ends up in the game or on the store page, Steam asks you to disclose AI-made art.
 - Give the world's context and one layered shot, not a list of objects. Lists give busy, generic images.
