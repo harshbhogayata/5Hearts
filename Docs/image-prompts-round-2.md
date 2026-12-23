@@ -2,6 +2,8 @@
 
 Written 23 December 2026 by Claude. These replace the world prompts in [image-prompts.md](image-prompts.md) wherever both cover the same place. Each block is complete: paste it as it is. File names in "Attach" are in `Docs/references/`.
 
+**Using Gemini instead?** Use [gemini-handover.md](gemini-handover.md): the prologue images as copy-paste prompts, with cropped reference pictures.
+
 ## Why the images turn to slop around the third try, and how to avoid it
 
 The owner has seen quality drop at about the third image in a chat. Each new version is made from the last one, so small mistakes get copied and grow. Typical signs are waxy skin, repeating windows, rising contrast and a drift toward the same glossy orange-and-teal look. So:
