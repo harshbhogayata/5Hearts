@@ -58,7 +58,7 @@ def main():
     seq.set_playback_end(end)
     span = {s["name"]: (a, b) for s, a, b in plan}
 
-    def move(actor, keys, rot=None):
+    def move(actor, keys, rot=None, size=None):
         """keys: {frame: (x, y, z)} in Unreal's centimetres; rot: {frame: (roll, pitch, yaw)}."""
         for c in actor.get_components_by_class(unreal.SceneComponent):
             c.set_mobility(unreal.ComponentMobility.MOVABLE)
@@ -79,8 +79,9 @@ def main():
             prev = v
             for i in range(3):
                 ch[3 + i].add_key(unreal.FrameNumber(int(fr)), float(v[i]), interpolation=LINEAR)
-        for i, v in enumerate((sc.x, sc.y, sc.z)):
-            ch[6 + i].add_key(unreal.FrameNumber(0), float(v))
+        for fr, v in (size or {0: (sc.x, sc.y, sc.z)}).items():
+            for i in range(3):
+                ch[6 + i].add_key(unreal.FrameNumber(int(fr)), float(v[i]), interpolation=LINEAR)
         return b
 
     # cameras, and the cuts between them
@@ -151,7 +152,10 @@ def main():
     for n, a in actors.items():
         if n.startswith("Strike_"):
             z = a.get_actor_location().z
-            move(a, {0: (0, 0, AWAY), hit - 1: (0, 0, AWAY), hit: (0, 0, z)})
+            size = None
+            if n == "Strike_Dust":                        # the blow's dust rolls outward, fast and then slowly
+                size = {fr: (1.3 + 15.0 * (1 - math.exp(-(fr - hit) / FPS * 0.75)),) * 2 + (0.6 + 4.2 * (1 - math.exp(-(fr - hit) / FPS * 1.3)),) for fr in range(hit, end + 1, 2)}
+            move(a, {0: (0, 0, AWAY), hit - 1: (0, 0, AWAY), hit: (0, 0, z)}, size=size)
     unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).save_current_level()
     EAL.save_loaded_asset(seq)
     log("sequence saved", path, end, "frames,", round(end / FPS, 1), "seconds; the needle hits at", round(hit / FPS, 1))

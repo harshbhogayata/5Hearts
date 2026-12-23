@@ -428,6 +428,32 @@ def glass(name):
     return g.done()
 
 
+def dust(name):
+    """The blow's dust: thick in the middle of the ring, ragged at its edges, thinner the further it has gone."""
+    g = Graph(name)
+    m = g.m
+    m.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
+    m.set_editor_property("translucency_lighting_mode", unreal.TranslucencyLightingMode.TLM_VOLUMETRIC_NON_DIRECTIONAL)
+    m.set_editor_property("two_sided", True)
+    c = g.node("Custom", code="float f = saturate(abs(dot(normalize(N), normalize(V)))); float r = length(P.xy) / 100.0;"
+                              " return saturate((A * 1.7 - 0.42) * pow(f, 1.6) * 1.15) * saturate(1.15 - r / 165.0) * saturate((P.z + 150.0) / 260.0);",
+               output_type=unreal.CustomMaterialOutputType.CMOT_FLOAT1, description="Dust")
+    ins = []
+    for nm in ("P", "N", "V", "A"):
+        ci = unreal.CustomInput()
+        ci.set_editor_property("input_name", nm)
+        ins.append(ci)
+    c.set_editor_property("inputs", ins)
+    g.link(g.node("WorldPosition"), c, "P")
+    g.link(g.node("VertexNormalWS"), c, "N")
+    g.link(g.node("CameraVectorWS"), c, "V")
+    g.link(g.noise(0.0022, 6), c, "A")
+    g.out(g.color((0.46, 0.415, 0.37)), "MP_BASE_COLOR")
+    g.out(g.node("Constant", r=1.0), "MP_ROUGHNESS")
+    g.out(c, "MP_OPACITY")
+    return g.done()
+
+
 def glow(name, rgb, k):
     g = Graph(name)
     g.m.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
@@ -486,6 +512,7 @@ def materials():
         "M_MA_Worn": cast("M_MA_Worn", GREEN="0.25", BRIGHT="1.75", POLISH="0.14"),
         "M_MA_Glass": glass("M_MA_Glass"),
         "M_MA_Iron": cast("M_MA_Iron", GREEN="0.35", BRIGHT="0.42", POLISH="-0.12"),
+        "M_MA_Dust": dust("M_MA_Dust"),
         "M_MA_Beam": glow("M_MA_Beam", (0.86, 0.94, 1.0), 60.0),
     }
 
@@ -600,6 +627,10 @@ def build_machine(sm, spawn, many):
     put("SM_MA_Needle", ml.NEEDLE_DOWN).static_mesh_component.set_editor_property("cast_shadow", False)    # the strike's light sits inside its point
     b = put("SM_MA_Beam", label="Strike_Beam")
     b.static_mesh_component.set_editor_property("cast_shadow", False)
+    if "SM_MA_Dust" in sm:
+        d = put("SM_MA_Dust", label="Strike_Dust")
+        d.static_mesh_component.set_editor_property("cast_shadow", False)
+        d.set_actor_scale3d(unreal.Vector(6.4, 6.4, 2.6))        # as it stands half a second after the blow; the sequence grows it
     by = {}
     for p in ml.crew():
         by.setdefault(p["mesh"], []).append(p)
@@ -721,8 +752,13 @@ def build_level(sm):
     lc.set_editor_property("lower_hemisphere_is_black", False)
     fog = spawn(unreal.ExponentialHeightFog, z=-1, label="Haze")
     f = fog.get_component_by_class(unreal.ExponentialHeightFogComponent)
-    for k, v in dict(fog_density=0.0048, fog_height_falloff=0.035, start_distance=16000.0, fog_cutoff_distance=2000000.0, fog_max_opacity=0.86).items():
-        f.set_editor_property(k, v)
+    for k, v in dict(fog_density=0.0048, fog_height_falloff=0.035, start_distance=16000.0, fog_cutoff_distance=2000000.0, fog_max_opacity=0.86,
+                     enable_volumetric_fog=True, volumetric_fog_distance=42000.0, volumetric_fog_extinction_scale=1.0,
+                     volumetric_fog_scattering_distribution=0.35).items():
+        try:
+            f.set_editor_property(k, v)
+        except Exception as e:  # noqa: BLE001
+            log("fog setting skipped", k, str(e)[:80])
     for k in ("fog_inscattering_luminance", "fog_inscattering_color"):
         try:
             f.set_editor_property(k, unreal.LinearColor(0.085, 0.040, 0.044, 1))

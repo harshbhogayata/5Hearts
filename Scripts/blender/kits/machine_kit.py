@@ -25,8 +25,8 @@ from fh_common import OUT, reset_scene  # noqa: E402
 from mahanagar_old_kit import Mesh  # noqa: E402
 
 DIR = os.path.join(OUT, "machine_kit")
-BRONZE, WORN, GLASS, IRON, BEAM, STONE, DARK = range(7)
-NAMES = ["M_MA_Bronze", "M_MA_Worn", "M_MA_Glass", "M_MA_Iron", "M_MA_Beam", "M_MO_LimestoneRecess", "M_MO_Interior"]
+BRONZE, WORN, GLASS, IRON, BEAM, STONE, DARK, DUST = range(8)
+NAMES = ["M_MA_Bronze", "M_MA_Worn", "M_MA_Glass", "M_MA_Iron", "M_MA_Beam", "M_MO_LimestoneRecess", "M_MO_Interior", "M_MA_Dust"]
 D = math.radians
 
 
@@ -621,14 +621,28 @@ def beam():
     return mb
 
 
+def dust():
+    """A soft ring of dust that the blow throws out. Ten metres across the middle here; Unreal grows it."""
+    mb = Mesh()
+    U, V, R = 96, 14, 10.0
+    p = lambda u, v: ((R + 2.6 * math.cos(v) * (1 + 0.18 * math.sin(5 * u) + 0.10 * math.sin(13 * u))) * math.cos(u),  # noqa: E731
+                      (R + 2.6 * math.cos(v) * (1 + 0.18 * math.sin(5 * u) + 0.10 * math.sin(13 * u))) * math.sin(u),
+                      1.5 * max(-0.1, math.sin(v)) * (1 + 0.35 * math.sin(7 * u + 1) + 0.2 * math.sin(17 * u)))
+    for i in range(U):
+        for j in range(V):
+            a, b, c, d = 2 * math.pi * i / U, 2 * math.pi * (i + 1) / U, 2 * math.pi * j / V, 2 * math.pi * (j + 1) / V
+            mb.quad(p(a, c), p(b, c), p(b, d), p(a, d), DUST)
+    return mb
+
+
 PIECES = {**{f"SM_MA_{r['name']}": (lambda k=i: ring(k)) for i, r in enumerate(ml.RINGS)},
-          "SM_MA_Legs": legs, "SM_MA_Needle": needle, "SM_MA_Shaft": shaft, "SM_MA_Lifts": lifts, "SM_MA_Beam": beam}
+          "SM_MA_Legs": legs, "SM_MA_Needle": needle, "SM_MA_Shaft": shaft, "SM_MA_Lifts": lifts, "SM_MA_Beam": beam, "SM_MA_Dust": dust}
 
 
 def materials():
     out = []
     for n, col, rough, metal in ((0, (0.17, 0.10, 0.052), 0.42, 0.9), (1, (0.42, 0.27, 0.12), 0.30, 1), (2, (0.07, 0.11, 0.095), 0.08, 0),
-                                 (3, (0.05, 0.045, 0.042), 0.6, 0.8), (4, (0.9, 0.96, 1.0), 1, 0), (5, (0.36, 0.34, 0.32), 0.85, 0), (6, (0.03, 0.028, 0.026), 0.9, 0)):
+                                 (3, (0.05, 0.045, 0.042), 0.6, 0.8), (4, (0.9, 0.96, 1.0), 1, 0), (5, (0.36, 0.34, 0.32), 0.85, 0), (6, (0.03, 0.028, 0.026), 0.9, 0), (7, (0.5, 0.46, 0.42), 1, 0)):
         m = bpy.data.materials.new(NAMES[n])
         m.use_nodes = True
         b = m.node_tree.nodes["Principled BSDF"]
