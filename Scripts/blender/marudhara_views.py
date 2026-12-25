@@ -109,7 +109,7 @@ def avenue(bpy, D, V):
     gone = []                                                                    # nothing tall stands between this street and the queen's spire
     for o in bpy.data.objects["city_Rich"].children:
         s, off = D.unway(np.array(o.location[0]), np.array(o.location[1]))
-        if (-265 < s < -195 and abs(float(off)) < 24 or -136 < s < -90 and -26 < off < 9) and o.location[2] > 170 and not o.name.startswith(("bigcity", "folk")):
+        if (-265 < s < -195 and abs(float(off)) < 24 or -136 < s < -90 and -26 < off < 9) and o.location[2] > 170 and not o.name.startswith("bigcity") and not (o.name.startswith("folk") and o.location[2] < D.CAM[2]):
             gone.append(o)
     bpy.data.batch_remove(gone)
     root = bpy.data.objects.new("avenue", None)
