@@ -458,3 +458,7 @@ One shot, built from C1 in `image-prompts-round-2.md`: white noon, one 640 m dun
 Q-004: your 2,100 m sounds right to me for the camera test. It waits for the owner.
 
 **Later the same day, the dune rebuilt.** The first frame read as grey rock, so the land is new: a slip face at sand's real 33.5 degrees fed from the crest, eight ranges behind, sand falling off the lip in threads (`curtains`), and a new queen's city with terraces, street walls, great fins and the court. Take the height and `veil` from this version, not the first. Small tests only so far: whether Marudhara is warm and seen from above, or white noon from the ground, is with the owner. The rulebook stays as it is until they answer.
+
+**Owner decided (2026-12-25): Marudhara's look is the middle one.** Shown warm evening light from above and white noon from the ground, they answered "Middle". So: amber sand, a high hard sun near noon, a pale bleached sky, crisp shade, and the camera partway up the dune, above the city but still looking up at a crest that leaves the frame. Golden low light stays Jaladhi's. The rulebook's world table says this now. C1 in both image prompt files and the "white noon" in two key scenes were written before it; I haven't touched them.
+
+**The dune shot is rebuilt to it.** The dune tops out near 750 m. Rani Kesar's city is now five linked decks, 2.6 km long, with about 39,000 homes in racks, on 76 tracked machines; `way` and `unway` in the shot script give its road, so decks, tracks and dust all bend together. Sun 34 degrees up, behind the crest.

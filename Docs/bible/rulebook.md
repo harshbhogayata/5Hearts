@@ -29,7 +29,7 @@ Everything else in this file is backstage. A player only has to understand these
 | World | Its idea | Light | Camera | The god shows as |
 | --- | --- | --- | --- | --- |
 | Jaladhi | Drowned history and the colossal stone kings | Golden morning, turquoise water | High, looking down into the sea | Light moving under the water |
-| Marudhara | The ground moves: dunes as tall as mountains roll across the land, and cities move to escape them | Blinding white noon, heat haze | Low on the sand, looking up at an advancing dune | The dune itself |
+| Marudhara | The ground moves: dunes as tall as mountains roll across the land, and cities move to escape them | A high, hard sun near noon on amber sand, a pale bleached sky, crisp shade, heat haze (owner's choice, 25 December 2026) | Partway up a dune: above the city, still looking up at a crest that runs out of the frame | The dune itself |
 | Aranya | A city that's alive: grown, growing, rearranging itself | Misty green dawn | Inside the canopy, looking across | Trees slowly turning toward you |
 | Himavat | Life on a sleeping giant: the mountains breathe | Blue polar night, aurora, warm windows | From an approaching ship | The whole range rising on one breath |
 | Mahanagar | A practical empire with no night: perfect, bright, silent | Endless, almost shadowless afternoon | From above the clouds or from its orbital ring | Nothing. Its absence is the unease |
@@ -37,7 +37,7 @@ Everything else in this file is backstage. A player only has to understand these
 - **Rules that stop the worlds blurring together:**
   - Giant carved statues only on Jaladhi, where they're the drowned god-kings.
   - Other planets in the sky only on Himavat and in space.
-  - Golden light only on Jaladhi.
+  - Golden light only on Jaladhi. On Marudhara the sand is amber, but the light on it is high, hard and pale.
   - A tiny figure for scale only where it serves the world's idea.
   - The final image of the rebuilt Mahanagar breaks these rules on purpose, because it's where all five worlds come together.
 - **A silenced world is still, not grey.** Colour drains only at the moment a spire fires. Then it comes back, and the world is still: clear, flat water; golden dunes that don't move; snow that never shifts. The still world is beautiful in its own way, and only the Heart-touched feel what's missing. The only other grey is inside a charging spire's dead ring.
