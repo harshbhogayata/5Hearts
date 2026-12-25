@@ -104,7 +104,7 @@ def build(coll=None):
     f.sheet(np.array([[c0 + [0.34 - 0.62 * xx, 0.72 * rr * math.cos(b), rr * math.sin(b) * (1 + 0.16 * (i % 2))] for b in a] for i, (xx, rr) in enumerate(zip(x, r))]), (0.9, 0.5, 0.2))
     for s in (1, -1):
         f.sheet(np.array([[c0 + [-0.27, 0, 0], c0 + [-0.27, 0, 0.01 * s]], [c0 + [-0.47, 0.02, 0.17 * s], c0 + [-0.40, 0, 0.03 * s]]]), (0.9, 0.35, 0.12))
-    m = S.glow("JAL_PaperFish", (1.0, 0.36, 0.075), 1.5)
+    m = S.glow("JAL_PaperFish", (1.0, 0.38, 0.09), 1.0)
     f2 = f.ob("hero_lantern", m, coll)
     f2.data.polygons.foreach_set("use_smooth", np.zeros(len(f2.data.polygons), bool))
     li = bpy.data.lights.new("hero_lantern", "POINT")

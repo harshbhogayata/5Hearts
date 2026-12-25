@@ -765,7 +765,7 @@ REEF = {"staghorn": 3, "tubes": 3, "cauliflower": 2, "lettuce": 2, "fan": 2, "gr
 
 def make_reef(keep):
     c = {"rose": ((0.26, 0.035, 0.060), (0.86, 0.30, 0.34)), "coral": ((0.42, 0.060, 0.035), (0.95, 0.42, 0.26)), "violet": ((0.13, 0.055, 0.24), (0.56, 0.38, 0.74)),
-         "gold": ((0.28, 0.16, 0.030), (0.80, 0.62, 0.24)), "cream": ((0.28, 0.20, 0.12), (0.80, 0.70, 0.52)), "teal": ((0.03, 0.12, 0.13), (0.25, 0.55, 0.52))}
+         "gold": ((0.20, 0.10, 0.025), (0.55, 0.36, 0.15)), "cream": ((0.28, 0.20, 0.12), (0.80, 0.70, 0.52)), "teal": ((0.03, 0.12, 0.13), (0.25, 0.55, 0.52))}
     mats = {k: reef_mat("JAL_Reef_" + k, *v) for k, v in c.items()}
     mats["leaf"] = reef_mat("JAL_Reef_leaf", (0.028, 0.070, 0.008), (0.34, 0.42, 0.055), 0.42)
     pal = {"staghorn": ("rose", "coral", "violet"), "tubes": ("rose", "violet", "coral"), "cauliflower": ("violet", "rose"), "lettuce": ("gold", "teal"), "fan": ("violet", "coral"),

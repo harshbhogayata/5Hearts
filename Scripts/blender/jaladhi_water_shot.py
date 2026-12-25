@@ -8,7 +8,7 @@ the depth, the colour loss and the light shafts are volumes, not painted sheets 
 
     python3 Scripts/blender/jaladhi_water_shot.py above build     # make and save the harbour half
     python3 Scripts/blender/jaladhi_water_shot.py under build     # make and save the drowned half
-    python3 Scripts/blender/jaladhi_water_shot.py above render [--size 1939x811] [--samples 64]
+    python3 Scripts/blender/jaladhi_water_shot.py above render [--size 1939x811] [--samples 64] [--gpu]
     python3 Scripts/blender/jaladhi_water_shot.py under render
     python3 Scripts/blender/jaladhi_water_shot.py join            # air, water, light, waterline, film curve
 
@@ -34,16 +34,17 @@ TURN = 5.0                                  # degrees east of north
 HFOV = 86.0
 SUN = dict(elevation=9.5, azimuth=97.0)    # low in the east, off to the right
 EYE = dict(above=0.20, under=-0.16)
-HORIZON = dict(above=0.445, under=0.565)    # where the horizon sits, as a share of the height from the bottom
-PORT = 2.6                                  # how far ahead the wave touches the picture
+HORIZON = dict(above=0.478, under=0.395)    # where the horizon sits, as a share of the height from the bottom
+LINE = 0.422                                # where the wave touches the glass, on average
 
 
 def log(*a):
     print(f"[{time.time() - T0:5.1f}s]", *a, flush=True)
 
 
-def sun_dir():
-    a, e = math.radians(SUN["azimuth"]), math.radians(SUN["elevation"])
+def sun_dir(under=False):
+    """Toward the sun. Below, it is brought round behind the shoulder, so the net of light falls on what faces the lens."""
+    a, e = math.radians(SUN["azimuth"] + (72 if under else 0)), math.radians(SUN["elevation"])
     return np.array([math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e)])
 
 
@@ -52,7 +53,7 @@ def textures():
     p = os.path.join(OUT, "caustic.npy")
     if not os.path.exists(p):
         os.makedirs(OUT, exist_ok=True)
-        c = O.Sea().caustic(6.0, O.refracted(sun_dir()) * [1.333, 1.333, 1])
+        c = O.Sea().caustic(6.0, O.refracted(sun_dir(under=True)) * [1.333, 1.333, 1])
         np.save(p, c)
     return np.load(p), 11.0
 
@@ -81,6 +82,19 @@ def render(half):
     sc.render.engine = "CYCLES"
     c = sc.cycles
     c.device, c.samples, c.use_denoising = "CPU", int(arg("--samples", 64)), True
+    if "--gpu" in sys.argv:  # any card Blender can see (not tried yet: there is none on the machine this was made on)
+        q = bpy.context.preferences.addons["cycles"].preferences
+        for kind in ("OPTIX", "CUDA", "HIP", "ONEAPI"):
+            try:
+                q.compute_device_type = kind
+            except TypeError:
+                continue
+            q.get_devices()
+            if any(x.type == kind for x in q.devices):
+                c.device = "GPU"
+                for x in q.devices:
+                    x.use = x.type == kind
+                break
     c.use_adaptive_sampling, c.adaptive_threshold = True, float(arg("--noise", 0.02))
     c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces = 5, 3, 2, 3, 24
     c.sample_clamp_indirect = 3.0
@@ -212,9 +226,9 @@ def sea_top(sea):
     fr = n("ShaderNodeFresnel", {"IOR": 1.333, "Normal": bp}).outputs[0]
     gl = n("ShaderNodeBsdfGlossy", {"Roughness": n.ramp(n.math("DIVIDE", cd, 900.0), (0.0, 0.03), (1.0, 0.20)), "Normal": bp})
     crest = n("ShaderNodeAttribute", attribute_name="crest").outputs["Fac"]
-    body = n.mix(n.ramp(crest, (0.0, 0.0), (0.9, 1.0)), (0.004, 0.050, 0.060), (0.012, 0.170, 0.150))
+    body = n.mix(n.ramp(crest, (0.0, 0.0), (0.7, 1.0)), (0.006, 0.075, 0.085), (0.020, 0.260, 0.220))
     dif = n("ShaderNodeBsdfDiffuse", {"Color": body, "Normal": bp})
-    gw = n("ShaderNodeEmission", {"Color": body, "Strength": 0.35})
+    gw = n("ShaderNodeEmission", {"Color": body, "Strength": 0.60})
     bd = n("ShaderNodeAddShader", {0: dif.outputs[0], 1: gw.outputs[0]})
     w = n("ShaderNodeMixShader", {0: fr, 1: bd.outputs[0], 2: gl.outputs[0]})
     shore = n("ShaderNodeAttribute", attribute_name="shore").outputs["Fac"]
@@ -324,7 +338,7 @@ def hero(coll):
     coll.objects.link(e)
     e.location, e.rotation_euler = (HERO["x"], HERO["y"], 0.03), (0.05, -0.02, HERO["yaw"])
     obs = HB.build(coll)
-    boy = F.person("hero_boy", "varun", 1.32, dict(F.SIT_VARUN, trunk=((1, 0, 0), 26), head=((1, 0, 0), 22)), suit="varun", skin=1, curls=420, curl_len=0.085, detail=2, seed=2)
+    boy = F.person("hero_boy", "varun", 1.32, {**F.SIT_VARUN, "trunk": ((1, 0, 0), 16), "head": ((1, 0, 0), 14)}, suit="varun", skin=1, curls=420, curl_len=0.085, detail=2, seed=2)
     boy.location, boy.rotation_euler = (0.50, 0.30, -0.17), (0, 0, math.radians(180))
     for o in obs + [boy]:
         o.parent = e   # the boat close by, at the left of the frame
@@ -428,7 +442,7 @@ def under_top():
     t.links.new(nn, face.inputs[5])
     rf = n("ShaderNodeVectorMath", {0: into, 1: face.outputs[1]}, operation="REFRACT")
     rf.inputs[3].default_value = 1.333
-    s = sun_dir()
+    s = sun_dir(under=True)
     glint = n.math("POWER", n.math("MAXIMUM", n("ShaderNodeVectorMath", {0: rf.outputs[0], 1: tuple(s)}, operation="DOT_PRODUCT").outputs["Value"], 0.0), 26.0)
     sky_c = n.mix(glint, (0.42, 0.66, 0.66), (7.0, 4.6, 2.5))
     e = n("ShaderNodeEmission", {"Color": sky_c, "Strength": 1.0})
@@ -518,12 +532,12 @@ def pylon(S, seed=3, r=6.4, h=21.0):
     z = np.linspace(-3, h, 120)
     rr = r * (1.10 - 0.22 * (z + 3) / (h + 3) + 0.10 * np.exp(-((z - h) / 1.6) ** 2))
     flute = 0.16 * np.abs(np.sin(a * 13))
-    g = np.array([np.stack([(q + flute * r / 6) * np.cos(a), (q + flute * r / 6) * np.sin(a), zz - 1.7 * max(0, (zz - h + 2.0) / 2.0) * (0.5 + 0.5 * np.sin(3 * a + 1)) * (zz > h - 2.0)], -1) for q, zz in zip(rr, z)])
+    g = np.array([np.stack([(q + flute * r / 6) * np.cos(a), (q + flute * r / 6) * np.sin(a), zz - 0.5 * max(0, (zz - h + 2.0) / 2.0) * (0.5 + 0.5 * np.sin(3 * a + 1)) * (zz > h - 2.0)], -1) for q, zz in zip(rr, z)])
     b.grid(g, closed_u=False)
     top = g[-1]
     b.grid(np.array([top, top * [0.55, 0.55, 1] - [0, 0, 1.4], top * [0.02, 0.02, 1] - [0, 0, 1.9]]))
     d = np.stack([np.cos(a), np.sin(a), 0 * a], -1)
-    for zz, hh, nw in ((h - 5.8, 2.7, 15), (h - 9.1, 1.6, 22), (h * 0.36, 2.4, 15), (1.0, 2.0, 17)):
+    for zz, hh, nw in ((h - 5.4, 3.0, 13), (h - 7.6, 1.3, 26), (h * 0.36, 2.4, 15), (1.0, 2.0, 17)):
         q = np.interp(zz + hh / 2, z, rr) + 0.30
         K.band(b, d * q + [0, 0, zz], np.tile([0, 0, 1.0], (241, 1)), d, hh, nw, 0.30, nv=36, thick=0.8, per=40, prof=lambda t: 0.16 * np.sin(np.pi * t))
     return b
@@ -600,7 +614,7 @@ def build_under():
     b.build("floor_paving", pave, coll)
 
     # the lost city along it, nearest the eye most carefully
-    place("pylon", 26.0, 17.0, -22.5, 0.4, 0.95, (0.05, -0.06))
+    place("pylon", 22.0, 16.6, -21.1, 0.4, 1.0, (0.03, -0.05))
     place("rot0", 47.0, -23.0, -21.5, 0.3, 1.0, (0.03, 0.05))
     place("rot1", 74.0, 20.5, -21.0, 1.0, 1.0, (-0.04, 0.03))
     place("rot2", 92.0, -30.0, -21.0, 0.2, 1.0, (0.02, -0.04))
@@ -611,12 +625,11 @@ def build_under():
     for i, (w, u) in enumerate(((36, 15.5), (60, 15.5), (84, 15.5), (108, 15.5), (132, 15.5), (156, 15.5), (68, -15.5), (92, -15.5), (116, -15.5), (140, -15.5), (164, -15.5))):
         yaw = math.pi / 2 if u < 0 else -math.pi / 2
         place("st_arcade", w, u, -22.6, yaw, 1.0, (rng.normal(0, 0.02), rng.normal(0, 0.02)))
-        if i % 3 != 1:
+        if i % 3 != 1 and i:
             place("st_arcade", w + rng.uniform(-3, 3), u * 1.12, -12.8, yaw, 0.92, (rng.normal(0, 0.04), rng.normal(0, 0.05)))
     for w, u, z, i, s in ((33, -17, -19.0, 0, 1.0), (57, 31, -17, 1, 1.2), (70, -40, -17, 0, 1.5), (104, 36, -17, 1, 1.5), (120, -44, -17, 0, 1.7)):
         place(f"st_dome{i}", w, u, z, 0.3 * i, s, (rng.normal(0, 0.05), rng.normal(0, 0.05)))
     place("st_shop0", 24.0, -14.5, -17.6, math.radians(62), 1.0, (0.03, 0.02))
-    place("st_shop1", 30.0, 10.8, -19.6, math.radians(-80), 1.0, (0.0, -0.05))
     place("st_tram", 40.0, 4.2, -22.3, math.radians(-68), 1.0, (math.radians(17), 0.03))
     for w, u, yaw in ((31, -7.6, -8), (50, 7.6, 172), (70, -7.4, 4), (92, 7.6, 180), (112, -7.6, 0)):
         place("st_horn", w, u, -22.8, math.radians(yaw), 1.0, (rng.normal(0, 0.05), rng.normal(0, 0.05)))
@@ -629,7 +642,7 @@ def build_under():
     ridge = 1 - np.abs(K.fbm(q / 2.1, 5, 41))
     z = -4.9 + 3.6 * K.smoothstep(-0.5, -4.4, uv.ravel() + 0.05 * wv.ravel()) + 1.05 * (ridge - 0.72) * 2.0 + 0.42 * K.fbm(q / 0.55, 4, 9) + 0.16 * K.fbm(q / 0.17, 3, 19)
     z -= 9.0 * K.smoothstep(6.5, 12.5, wv.ravel()) + 5.0 * K.smoothstep(-1.2, 0.4, uv.ravel() + 0.25 * K.fbm(q / 1.1, 3, 4) * 3)
-    z = np.minimum(z, -0.62)
+    z = np.minimum(z + 0.78, -0.48)
     side = 0.5 * K.fbm(q / 0.8 + 30, 4, 12)
     R = np.stack([CAM[0] + (wv.ravel() + side) * math.sin(a) + (uv.ravel() + side) * math.cos(a), CAM[1] + (wv.ravel() + side) * math.cos(a) - (uv.ravel() + side) * math.sin(a), z], -1).reshape(*wv.shape, 3)
     b = K.Bag()
@@ -670,7 +683,7 @@ def build_under():
             kind, s = str(rng.choice(("staghorn", "cauliflower", "lettuce", "tubes", "fan", "grass"), p=(0.27, 0.27, 0.17, 0.17, 0.10, 0.02))), rng.uniform(0.14, 0.50)
             if m < -0.30:
                 continue
-        if -h[0].z < 0.62 * s + 0.35:
+        if -h[0].z < 0.62 * s + 0.22:
             continue
         plant(kind, h[0], h[1], s)
         n += 1
@@ -678,13 +691,13 @@ def build_under():
         h = root(out_there(w, u, -0.3), (0, 0, -1), 9)
         if h:
             plant("bigfan", h[0], Vector((0, 0, 1)), s, 1.0, yaw - a)
-    for _ in range(5200):  # the pylon and the nearer buildings, from the side and from above
+    for _ in range(9000):  # the pylon and the nearer buildings, from the side and from above
         if rng.random() < 0.45:
-            c = out_there(26, 17.0, rng.uniform(-22, -2.2))
+            c = out_there(22, 16.6, rng.uniform(-22, -1.6))
             th = rng.uniform(0, 6.28)
             o = c + np.array([math.cos(th), math.sin(th), 0]) * 14
             h = root(o, (-math.cos(th), -math.sin(th), rng.normal(0, 0.1)), 14)
-            if K.vnoise(np.array([[th * 2.2, c[2] / 3.2, 0.5]]), 6)[0] < -0.12:
+            if K.vnoise(np.array([[th * 2.2, c[2] / 3.2, 0.5]]), 6)[0] < 0.04:
                 continue  # the carving shows between the reefs
         else:
             w, u = rng.uniform(18, 95), rng.uniform(-42, 42)
@@ -699,7 +712,7 @@ def build_under():
         kind = str(rng.choice(("grass", "turf", "staghorn", "cauliflower"), p=(0.62, 0.14, 0.12, 0.12)) if onf else rng.choice(("turf", "staghorn", "cauliflower", "tubes", "lettuce", "fan", "kelp"), p=(0.30, 0.16, 0.17, 0.11, 0.10, 0.06, 0.10)))
         if kind == "kelp" and flat:
             kind = "turf"
-        plant(kind, h[0], h[1], rng.uniform(0.8, 2.0) * (1.0 if near else 1.5), 0.3 if not flat else 0.7)
+        plant(kind, h[0], h[1], rng.uniform(0.5, 1.25) * (1.0 if near else 1.8), 0.3 if not flat else 0.7)
         n += 1
     log("growth", n)
 
@@ -710,8 +723,8 @@ def build_under():
     for _ in range(900):
         w, u = rng.uniform(1.8, 8.0), rng.uniform(-9, 0.2)
         h = root(out_there(w, u, -0.3), (0, 0, -1), 9)
-        if h and h[2] == "reefrock" and h[0].z < -1.5 and K.vnoise(np.array([[w * 1.6, u * 1.6, 7]]), 5)[0] > 0.05:
-            b.grid(np.array(h[0]) + np.array(h[1]) * 0.012 + ball * rng.uniform(0.004, 0.011))
+        if h and h[2].startswith("reef") and h[0].z < -0.7 and K.vnoise(np.array([[w * 1.6, u * 1.6, 7]]), 5)[0] > 0.05:
+            b.grid(np.array(h[0]) + np.array(h[1]) * 0.012 + ball * rng.uniform(0.003, 0.009))
     if b.v:
         b.build("cold_lights", S.glow("JAL_Cold", (0.08, 0.42, 1.0), 9.0), coll)
 
@@ -733,8 +746,8 @@ def build_under():
     pose = dict(F.SWIM[1])
     F.person("diver", "neela", 1.70, pose, suit="neela", skin=0, curls=420, curl_len=0.14, flow=(0, 0.5, -0.9), fins=True, detail=2, seed=1)
     d = bpy.data.objects["diver"]
-    d.location = out_there(10.5, 0.9, -3.1)
-    d.rotation_euler = Euler((math.radians(148), math.radians(8), math.radians(62)))
+    d.location = out_there(10.5, 1.1, -2.05)
+    d.rotation_euler = Euler((math.radians(132), math.radians(10), math.radians(66)))
     f = fleet()
     hero(T.coll("boats"))
     top, bot = out_there(9.6, -2.6, 0.15), out_there(21, 5.0, -20.5)
@@ -761,9 +774,9 @@ def build_under():
     wo.use_nodes = True
     n_ = L.N(wo.node_tree)
     z = n_("ShaderNodeSeparateXYZ", {0: n_("ShaderNodeTexCoord").outputs["Generated"]}).outputs["Z"]
-    wo.node_tree.links.new(n_.ramp(n_.math("MULTIPLY_ADD", z, 0.5, 0.5), (0.0, (0.02, 0.10, 0.13)), (0.5, (0.10, 0.34, 0.38)), (1.0, (0.55, 0.92, 0.92))), wo.node_tree.nodes["Background"].inputs["Color"])
+    wo.node_tree.links.new(n_.ramp(n_.math("MULTIPLY_ADD", z, 0.5, 0.5), (0.0, (0.008, 0.045, 0.065)), (0.5, (0.04, 0.17, 0.21)), (1.0, (0.30, 0.55, 0.58))), wo.node_tree.nodes["Background"].inputs["Color"])
     ob.visible_diffuse = False
-    lamp(O.refracted(sun_dir()), 34.0, (1.0, 0.86, 0.62), 0.5)
+    lamp(O.refracted(sun_dir(under=True)), 52.0, (1.0, 0.82, 0.52), 0.4)
     # what stands between the sun and the water: the depth at which each beam ends
     bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get()
@@ -771,7 +784,7 @@ def build_under():
     bpy.data.objects["gobo"].hide_set(True)
     bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get()
-    s = O.refracted(sun_dir())
+    s = O.refracted(sun_dir(under=True))
     g = 90
     gx, gy = np.linspace(CAM[0] - 90, CAM[0] + 130, g), np.linspace(CAM[1] - 15, CAM[1] + 205, g)
     dep = np.full((g, g), -60.0, np.float32)
@@ -893,7 +906,7 @@ def finish_under(w, h):
     pos = np.where(empty[..., None], cam + d * 400, raw - 20000)
     z = np.load(os.path.join(OUT, "beams.npz"))
     dep, (x0, x1), (y0, y1) = z["dep"], z["x"], z["y"]
-    s = O.refracted(sun_dir())
+    s = O.refracted(sun_dir(under=True))
 
     def shadow(sx, sy, zz):
         i, j = (sx - x0) / (x1 - x0) * (dep.shape[0] - 1), (sy - y0) / (y1 - y0) * (dep.shape[1] - 1)
@@ -913,7 +926,20 @@ def finish_under(w, h):
     body = np.exp(-(O.SIGMA_A + 0.5 * O.SIGMA_S) * down[..., None] * 0.8)
     top = pos[..., 2] > -0.6
     body = np.where(top[..., None], 1.0, body)
-    out = O.water_light(3.2 * rgb * body, pos, cam, sun_dir(), (beams, 4 * size), shadow, steps=int(arg("--steps", 72)), far=170.0, sun_power=float(arg("--beam", 3.4)), sky=(0.020, 0.24, 0.42))
+    away = np.linalg.norm(pos - cam, axis=-1)[..., None]
+    lift = 1.15 + float(arg("--lift", 1.7)) * np.clip((away - 3.0) / 19.0, 0, 1) ** 0.8   # the near reef sits in the shade of the boat, so the eye goes past it into the light
+    # the net of light keeps its gold on the way to the eye, as the eye remembers it
+    lum = rgb.max(-1, keepdims=True)
+    hot = np.clip((lum - 0.25) / 0.9, 0, 1)
+    far_ = np.minimum(away, 45)
+    rgb = rgb * (0.45 + 0.55 * np.clip(lum / 0.5, 0, 1)) ** float(arg("--deep", 1.3))   # and what no beam finds sinks into the dark
+    rgb = rgb * np.exp(hot * far_ * np.array([0.088, 0.003, -0.010]) * float(arg("--gold", 1.25)))
+    out = O.water_light(lift * rgb * body, pos, cam, sun_dir(under=True), (beams, 4 * size), shadow, steps=int(arg("--steps", 72)), far=170.0, sun_power=float(arg("--beam", 2.7)), sky=(0.020, 0.24, 0.42))
+    # where the avenue opens to the sea the water itself is bright, and the old city stands against it
+    t = math.tan(math.radians(HFOV / 2))
+    gx, gy = (np.arange(w) + 0.5) / w * 2 - 1 - 0.05, (1 - (np.arange(h) + 0.5) / h - HORIZON["under"]) * 2 * h / w
+    well = np.exp(-(gx[None] / 0.30) ** 2 - ((gy[:, None] + 0.05) / 0.16) ** 2) * (1 - np.exp(-(np.minimum(away[..., 0], 170) / 70) ** 1.6))
+    out = out + well[..., None] * np.array([0.010, 0.170, 0.290]) * float(arg("--well", 1.0))
     return particles(out, pos, cam, d, w, h, beams, 4 * size, s)
 
 
@@ -936,10 +962,10 @@ def particles(img, pos, cam, d, w, h, beams, size, s):
         if x1 <= x0 or y1 <= y0 or dist[int(y), int(x)] < z[i]:
             continue
         yy, xx = np.mgrid[y0:y1, x0:x1]
-        k = np.clip(rad + 0.5 - np.hypot(xx + 0.5 - x, yy + 0.5 - y), 0, 1)
+        k = np.exp(-((xx + 0.5 - x) ** 2 + (yy + 0.5 - y) ** 2) / (0.62 * rad) ** 2)
         up = -P[i, 2] / s[2]
         b = float(O.look(beams, np.array(P[i, 0] + s[0] * up), np.array(P[i, 1] + s[1] * up), size))
-        img[y0:y1, x0:x1] += (k[..., None] * np.array([0.55, 0.95, 0.85]) * (0.02 + 0.09 * b) * rng.uniform(0.3, 1.2) / max(1.0, rad / 2.2)).astype(np.float32)
+        img[y0:y1, x0:x1] += (k[..., None] * np.array([0.55, 0.95, 0.85]) * (0.02 + 0.09 * b) * rng.uniform(0.3, 1.2) / max(1.0, rad / 1.5) ** 1.6).astype(np.float32)
     return img
 
 
@@ -950,31 +976,24 @@ def join():
     log("air")
     U = finish_under(w, h)
     log("water")
-    # the wave touching the glass, column by column
-    a = math.radians(TURN)
-    sea = O.Sea(swell=0.16, chop=0.075, ripple=0.010)
+    # the wave touching the glass, column by column: a long slope and a few soft bumps
+    U = U * np.array([1.0, 0.93, 1.03])
     x = (np.arange(w) + 0.5) / w * 2 - 1
-    t = math.tan(math.radians(HFOV / 2))
-    px, py = CAM[0] + PORT * (math.sin(a) + x * t * math.cos(a)), CAM[1] + PORT * (math.cos(a) - x * t * math.sin(a))
-    z, _, _ = sea.at(px, py)
-    z = (z - z.mean()) * 1.0 + 0.02 * np.sin(x * 5 + 1.0)
-    line = (1 - (HORIZON["above"] + (z - 0.115) / PORT / t * w / h / 2)) * h
-    yy = np.arange(h)[:, None] + 0.5
-    s_ = yy - line[None]                                   # pixels below the line
+    line = (1 - LINE) * h + h * (0.0175 * np.sin(2.3 * x + 2.2) + 0.0085 * np.sin(5.1 * x + 0.4) + 0.0042 * np.sin(11.7 * x + 1.7) + 0.0016 * np.sin(27 * x))
+    s_ = np.arange(h)[:, None] + 0.5 - line[None]           # pixels below the line
     k = np.clip(s_ + 0.5, 0, 1)[..., None]
     ga, gu = float(arg("--ga", 1.35)), float(arg("--gu", 1.0))
     img = A * ga * (1 - k) + U * gu * k
-    # the thin curved edge of water climbing the glass: it bends the picture upside down, dark inside, bright along its rims
-    e = 6.5 * w / 1939 * (1 + 0.5 * O.look(sea.p[2]["h"], px * 1.7, py * 1.7, 4.1) / sea.p[2]["h"].std() * 0.5)
+    # the thin curved edge of water climbing the glass: a lens a few pixels wide, dark in its body, with one bright rim that catches the sun
+    e = 4.6 * w / 1939 * (1 + 0.35 * np.sin(9 * x + 1) + 0.2 * np.sin(23 * x))
     q = s_ / e[None]
-    band = np.clip(1.15 - np.abs(q), 0, 1)[..., None]
-    src = np.clip((line[None] - 34 * w / 1939 - 60 * w / 1939 * q).astype(int), 0, h - 1)
-    bent = A[src, np.arange(w)[None].repeat(h, 0)]
-    rim = np.exp(-((q - 0.55) / 0.22) ** 2)[..., None]
-    sp = np.clip(O.look(sea.p[2]["h"], px * 5.0, py * 5.0, 4.1) / sea.p[2]["h"].std() - 0.4, 0, 2)[None, :, None]
-    edge = bent * 0.30 * ga + rim * (0.25 * bent * ga + sp * np.array([1.6, 1.0, 0.55]))
-    m = np.clip(band * 1.6, 0, 1)
-    img = img * (1 - m * 0.88) + edge * m
+    m = np.clip(1.3 - np.abs(q), 0, 1)[..., None]
+    src = np.clip((line[None] - (30 + 70 * np.clip(q + 1, 0, 2)) * w / 1939).astype(int), 0, h - 1)
+    bent = A[src, np.arange(w)[None].repeat(h, 0)] * ga
+    under = O.blur(np.repeat(U[np.clip((line + 7 * w / 1939).astype(int), 0, h - 1), np.arange(w)][None], 64, 0), max(2, 20 * w // 1939))[32][None]
+    glint = np.clip(0.55 + 0.5 * np.sin(31 * x + 3 * np.sin(7 * x)) + 0.4 * np.sin(73 * x + 1), 0, 1.4)[None, :, None] ** 2
+    edge = 0.42 * under + 0.10 * bent + np.exp(-((q + 0.35) / 0.30) ** 2)[..., None] * (0.35 * bent + glint * np.array([1.5, 0.95, 0.50]))
+    img = img * (1 - m) + edge * m
     img = O.bloom(img, 0.13, 0.9)
     r2 = ((x[None] * 0.62) ** 2 + ((np.arange(h) / h * 2 - 1)[:, None] * 0.45) ** 2)[..., None]
     img = img * (1 - 0.42 * r2)

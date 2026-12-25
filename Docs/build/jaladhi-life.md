@@ -42,7 +42,7 @@ Heights and distances in the build are in `Scripts/blender/jaladhi_big.py`. Noth
 | C1:1720 | the Gate is two hundred metres tall | small beside a king; consider 600 m |
 | C2:1407 | the spire's top is a hundred metres up | lower than a king's collar |
 | C2:208 | the race runs the old street between his hands on one breath | the street is 92 m, was 54 m |
-| C1:744, 861 | the plank bridge from the thumb to the wrist | about 110 m, was 75 m |
+| C1:744, 861 | the plank bridge from the thumb to the wrist | about 100 m, was 75 m |
 | C1:1641, C2:129 | he runs home across the bridges; they walk from the house to the market | about 600 m, was 220 m |
 | C2:541 | her house can be seen from the water steps | still in line of sight, but small |
 | C2:483 | the king's death is "small and far away" from the steps | about 240 m, was 130 m |
