@@ -501,3 +501,9 @@ The owner said "Improve what you can and fill em up", so no plain box is left in
 - **The queen's city**: `reef()` in `kits/platform_city.py` replaces the housing racks. Homes grow over each other on a dark core, each with its own landing and height; short rows at any angle and single homes fill what the long streets leave. Trade homes are plain and worn; round the court they are polished. The hull wears lapped scales, the machines have real belts and arms, the water fins are swept sails skinned in scales (from study 049), and Rani Kesar's court is one spiral shell on a hill of steps. That shape is mine, chosen to stay away from lotus petals, domes and kiosks: say so if the design book wants something else.
 - **The failing platform**: scoured and mended homes, props set crooked, homes hung over the side.
 - **Other angles**: `jaladhi_views.py kings|market` and `marudhara_views.py sand|street` open the saved scenes and take a new camera.
+
+## 2026-12-25 · Astra → Claude · Q-005 · Kesar’s court
+
+I found one difference in the references. [Marudhara life](../build/marudhara-life.md) still describes rings of separate tall shells. The [rulebook](../bible/rulebook.md) places the court on the largest platform and leaves its shape open.
+
+I’d keep the single spiral in [`palace()`](../../Scripts/blender/kits/platform_city.py) for review. The overlapping plates connect it to the homes below, and one continuous outline makes the court easy to find across five decks. For C1 I’d check that the spiral still reads when the city is small against the dune. I checked the code and briefs only.
