@@ -22,7 +22,7 @@ arg, log = D.arg, D.log
 SRC = os.path.join(D.OUT, "dune_shot.blend")
 OUT = os.path.join(D.OUT, "views")
 VIEWS = {
-    "sand": dict(cam=(-90, 590, 2.4), look=(-455, 0), horizon=0.115, fov=82.0, air=14000.0, gain=1.6, dust=2.2, thin=2),
+    "sand": dict(cam=(-90, 590, 2.4), look=(-455, 0), horizon=0.165, fov=86.0, air=14000.0, gain=1.6, dust=2.2, thin=2),
     "street": dict(cam=(66, 0.6, 1.65), look=(-547, 0), horizon=0.27, fov=70.0, air=5200.0, gain=1.9, on_deck=True, thin=4, sun=(353.0, 49.0), fill=1.9),
 }
 
@@ -56,7 +56,7 @@ def walkers(bpy, D, V):
     f, s = np.array([-math.sin(D.YAW), math.cos(D.YAW)]), np.array([math.cos(D.YAW), math.sin(D.YAW)])
     go = f * 0.80 + s * 0.60                                                    # they cross ahead of the lens, away and to the right
     for i, (w, u) in enumerate(((13.0, -7.6), (15.2, -6.7), (16.0, -4.9), (19.5, -3.0), (21.0, -1.2), (24.5, 0.8), (29.0, 4.6), (30.5, 6.6), (37.0, 10.0), (46.0, 15.5), (48.0, 18.0), (60.0, 24.0), (75.0, 34.0))):
-        p = D.CAM[:2] + f * w + s * u
+        p = D.CAM[:2] + f * (w + 10.0) + s * u * 1.25
         z = float(D.ground(np.array([p[0]]), np.array([p[1]]))[0])
         DR.put(cast, ("walk", "stride", "walk", "haul", "walk", "stride")[i % 6], (*p, z - 0.04), math.degrees(math.atan2(go[1], go[0])) + 90 + r.normal(0, 9), r)
 
@@ -106,6 +106,12 @@ def avenue(bpy, D, V):
     """The street's own things, made beforehand in an empty scene (cloth can't be simulated with a whole city standing by), and its people."""
     import dressed as DR
     x, y, a = D.way(*V["cam"][:2])
+    gone = []                                                                    # nothing tall stands between this street and the queen's spire
+    for o in bpy.data.objects["city_Rich"].children:
+        s, off = D.unway(np.array(o.location[0]), np.array(o.location[1]))
+        if (-265 < s < -195 and abs(float(off)) < 24 or -136 < s < -90 and -26 < off < 9) and o.location[2] > 170 and not o.name.startswith(("bigcity", "folk")):
+            gone.append(o)
+    bpy.data.batch_remove(gone)
     root = bpy.data.objects.new("avenue", None)
     bpy.context.scene.collection.objects.link(root)
     root.location, root.rotation_euler = (float(x), float(y), D.CAM[2] - V["cam"][2]), (0, 0, float(a) + math.pi / 2)

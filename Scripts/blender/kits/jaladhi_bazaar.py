@@ -153,27 +153,29 @@ def stall(mk, r, kind, w):
         JH.jar(mk, r, q, r.uniform(0.4, 0.8)) if r.random() < 0.5 else JH.basket(mk, r, q, r.uniform(0.25, 0.4))
 
 
+DYES = [(0.30, 0.105, 0.055), (0.34, 0.215, 0.075), (0.065, 0.20, 0.185), (0.42, 0.36, 0.27), (0.075, 0.115, 0.23), (0.27, 0.060, 0.070), (0.17, 0.17, 0.085), (0.13, 0.12, 0.11)]
+
+
 def many(cast, r):
-    """The same townspeople in other people's clothes: each comes back in four dye lots."""
+    """The same townspeople in other people's clothes: each comes back in four sets, jacket and trousers dyed apart and faded alike."""
     out = {}
     for k, me in cast.items():
-        cloth = [i for i, m in enumerate(me.materials) if m and "cloth" in m.name.lower()]
+        cloth = [i for i, m in enumerate(me.materials) if m and "Canvas" in m.name]
+        n = len(me.polygons)
+        mi, lt, vi = np.empty(n, np.int32), np.empty(n, np.int32), np.empty(len(me.loops), np.int32)
+        me.polygons.foreach_get("material_index", mi), me.polygons.foreach_get("loop_total", lt), me.loops.foreach_get("vertex_index", vi)
+        v = np.unique(vi[np.repeat(np.isin(mi, cloth), lt)])
+        c, co = np.empty(len(me.vertices) * 4, np.float32), np.empty(len(me.vertices) * 3, np.float32)
+        me.attributes["Col"].data.foreach_get("color", c), me.vertices.foreach_get("co", co)
+        c, z = c.reshape(-1, 4), co.reshape(-1, 3)[v, 2]
+        waist = z.min() + (0.50 if "crouch" in k or "sit" in k else 0.56) * np.ptp(z)
         for j in range(4):
-            m2 = me.copy()
-            if j and cloth:
-                n = len(m2.polygons)
-                mi, ls, lt = (np.empty(n, np.int32) for _ in range(3))
-                m2.polygons.foreach_get("material_index", mi), m2.polygons.foreach_get("loop_start", ls), m2.polygons.foreach_get("loop_total", lt)
-                vi = np.empty(len(m2.loops), np.int32)
-                m2.loops.foreach_get("vertex_index", vi)
-                v = np.unique(vi[np.repeat(np.isin(mi, cloth), lt)])
-                c = np.empty(len(m2.vertices) * 4, np.float32)
-                m2.attributes["Col"].data.foreach_get("color", c)
-                c = c.reshape(-1, 4)
-                t = np.array(JH.pick(r, [(1.7, 0.62, 0.40), (1.55, 1.10, 0.55), (0.65, 1.05, 0.95), (1.5, 1.35, 1.10), (0.6, 0.65, 0.9), (1.2, 0.5, 0.6)]))
-                lum = c[v, :3].mean(1, keepdims=True)
-                c[v, :3] = np.clip((0.35 * c[v, :3] + 0.65 * lum) * t * r.uniform(1.0, 1.7), 0, 0.8)
-                m2.attributes["Col"].data.foreach_set("color", c.ravel())
+            m2, d = me.copy(), c.copy()
+            for on in (z > waist, z <= waist):
+                q = d[v[on], :3]
+                f = q.mean(1, keepdims=True) / max(float(q.mean()), 1e-4)
+                d[v[on], :3] = np.clip(np.array(DYES[int(r.integers(len(DYES)))]) * r.uniform(0.75, 1.1) * np.clip(f, 0.45, 1.8), 0, 0.7)
+            m2.attributes["Col"].data.foreach_set("color", d.ravel())
             out[f"{k.split('.')[0]}_{j}"] = m2
     return out
 
@@ -224,7 +226,7 @@ def street(mats, cast, at, yaw, length=50.0, seed=7, put=None):
             k += 1
             y += w + (r.uniform(0.15, 0.6) if r.random() < 0.8 else 1.8)
     for _ in range(int(length * 1.1)):                                                         # the crowd in between
-        yc = 7.0 + (length - 9) * r.random() ** 1.15
+        yc = 9.5 + (length - 11.5) * r.random() ** 1.15
         _one(cast, root, str(r.choice(["walk", "stride", "walk", "haul", "talk", "stand"])), (bend(yc) + r.normal(0, 0.85), yc, rise(yc)), (0 if r.random() < 0.5 else math.pi) + r.normal(0, 0.3), r)
     # overhead: ropes from side to side, paper fish, patched shade, washing
     mk = Maker(seed + 1)
@@ -235,10 +237,10 @@ def street(mats, cast, at, yaw, length=50.0, seed=7, put=None):
         sag = r.uniform(0.5, 1.0)
         mk.rope(a, b, sag, 0.014, n=26)
         q = r.random()
-        if q < 0.66:
+        if q < 0.66 or (q < 0.86 and y <= 13):
             for t in np.linspace(0.1, 0.9, int(r.integers(5, 9))):
                 JH.fish(mk, r, a + (b - a) * t - UP * (4 * sag * t * (1 - t) + 0.34), r.uniform(0.18, 0.42), yaw=r.uniform(-60, 60))
-        elif q < 0.86:
+        elif q < 0.86 and y > 13:                                              # washing only where it doesn't hide the fingers
             JH.washing(mk, r, a + (b - a) * 0.15 - UP * sag * 0.5, b - (b - a) * 0.15 - UP * sag * 0.5, sag=0.2)
         else:
             c = JH.pick(r, JH.CLOTHS)

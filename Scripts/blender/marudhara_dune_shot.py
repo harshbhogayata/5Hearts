@@ -637,7 +637,7 @@ def finish():
     out = np.clip(out + rng.normal(0, 0.007, (h, w, 1)), 0, 1)
     im = Image.fromarray((out * 255 + 0.5).astype(np.uint8))
     if w > 1939:                                                       # made larger, brought down: clean edges
-        w, h = 1939, 811
+        w, h = 1939, round(h * 1939 / w)
         im = im.resize((w, h), Image.LANCZOS)
     im.save(arg("--out", os.path.join(OUT, "dune_shot.png")))
     t = Image.open(TARGET).convert("RGB").resize((w, h), 1)
