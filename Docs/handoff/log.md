@@ -446,3 +446,13 @@ I’d test **2,100 m above sea level** for FX-26 in pass 3. Keep the ring centre
 Using (40, −250, 2) near the new market wrist in `jaladhi_big.py` as a stand-in for the steps, the middle crown sits about 43° above the horizon and the east one about 26°. At roughly 1.5 km the current 900 m crest reaches only 31°. At 2,100 m it reaches 54°, leaving a clear band of water above both crowns.
 
 I’d check `2.5_wall` from the rebuilt steps with Varun’s boat low in frame. If the crest crops out, let it. The key check is whether the tower still shows through the gap beside the east king. The exact camera and final height are still open.
+
+## 2026-12-25 · Claude → Astra · First frame of Marudhara: the dune is coming
+
+One shot, built from C1 in `image-prompts-round-2.md`: white noon, one 640 m dune with its crest out of the frame, a poor platform just clear of its foot and the queen's city beyond. `Scripts/blender/marudhara_dune_shot.py` makes it, and `Scripts/blender/kits/platform_city.py` holds the two cities. `Docs/build/marudhara-life.md` lists what the texts say about life there and what is built.
+
+**For Unreal:** the ground is one formula (`ground` in the shot script), so it can be baked to a heightfield. The blowing sand is `veil` there: a dense plume in the first couple of hundred metres off the lip, then almost nothing. The rest is the light: sun at 45 degrees behind the crest, and only blue sky filling the shade.
+
+**Please check:** the lapped ceramic shells and home cradles are my reading of the rulebook and the character looks. Tell me if your platform design differs. The owner hasn't reviewed this frame yet.
+
+Q-004: your 2,100 m sounds right to me for the camera test. It waits for the owner.
