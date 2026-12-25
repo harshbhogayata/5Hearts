@@ -121,7 +121,7 @@ def build():
                     JH.floats(mk, mk.r, (mk.r.uniform(lo - y, hi - y), -front - 0.02, z + 0.05), 4, 0.085)
         if y < 60 and mk.r.random() < 0.75:
             yy = y + mk.r.uniform(-w * 0.7, w * 0.7)
-            folk((x - sd * (front - 0.7 if ground else front - 0.4), yy, z + 0.02), mk.r.uniform(0, 360), ("stand", "talk", "carry", "talk"))
+            folk((x - sd * (front - 0.40), yy, z + 0.02), mk.r.uniform(0, 360), ("stand", "talk", "carry", "talk"))
     # ladders from one home's landing to the next one's
     for sd, y, z0, z1 in ((-1, 16.9, 1.15, 4.6), (-1, 22.6, 1.2, 5.2), (-1, 25.0, 5.0, 7.9), (-1, 31.5, 1.0, 6.4), (1, 21.6, 0.9, 5.4), (1, 29.6, 1.3, 6.1), (-1, 39, 1.4, 8.3), (-1, 19.2, 4.9, 9.0)):
         x = edge(sd, y) + sd * (0.35 if z0 < 3 else 2.6)
@@ -181,7 +181,6 @@ def build():
     WS.boat(f, "skiff", AT[0] - 1.9, AT[1] + 12.5, math.radians(80), 0.02, 1.0)
     WS.boat(f, "rowboat", AT[0] + 2.7, AT[1] + 20.0, math.radians(97), 0.02, 1.0)
     WS.boat(f, "fishing", AT[0] + 0.4, AT[1] + 47, math.radians(84), 0.0, 1.0)
-    folk((-1.9, 12.4, 0.32), 175, ("row", "sit"))
     folk((2.7, 20.6, 0.32), 5, ("sit", "row"))
     folk((0.4, 47, 0.5), 180, ("sit",))
     WS.clean_materials()
