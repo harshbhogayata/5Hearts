@@ -10,9 +10,9 @@ import math
 
 import numpy as np
 
-SIGMA_A = np.array([0.105, 0.0190, 0.0085])   # absorbed per metre, red green blue: clear tropical water
+SIGMA_A = np.array([0.100, 0.0150, 0.0070])   # absorbed per metre, red green blue: clear tropical water
 SIGMA_S = np.array([0.0060, 0.0078, 0.0095])  # scattered per metre
-GLOW = 0.45                                     # how much of that light reaches the eye, set by eye against the reference
+GLOW = 0.27                                     # how much of that light reaches the eye, set by eye against the reference
 
 
 def patch(n, size, wind, direction, seed, lo=None, hi=None, height=None, chop=0.9):
@@ -97,7 +97,7 @@ def refracted(sun):
     return np.array([*h, math.sqrt(1 - h @ h)])
 
 
-def water_light(rgb, pos, cam, sun, beams, shadow=None, steps=48, far=150.0, sun_col=(1.0, 0.80, 0.55), sun_power=3.0, sky=(0.10, 0.30, 0.40), g=0.62, seed=1):
+def water_light(rgb, pos, cam, sun, beams, shadow=None, steps=48, far=150.0, sun_col=(1.0, 0.80, 0.55), sun_power=3.0, sky=(0.10, 0.30, 0.40), g=0.48, seed=1):
     """Put the water in: rgb is the lit scene with no water, pos where each pixel lands (nan or far for open water)."""
     H, W = rgb.shape[:2]
     d = pos - cam
@@ -127,7 +127,16 @@ def water_light(rgb, pos, cam, sun, beams, shadow=None, steps=48, far=150.0, sun
         direct = np.asarray(sun_col) * sun_power * b[..., None] * np.exp(-ext * up[..., None]) * phase[..., None]
         amb = np.asarray(sky) * np.exp(-(SIGMA_A * 0.9) * (-z)[..., None])
         acc += (np.exp(-ext * t[..., None]) * SIGMA_S * dt[..., None] * (direct + amb) * GLOW).astype(np.float32)
-    return rgb * T + acc
+    # the light in the water is soft by nature: smooth out the sampling grain, but not across the edges of near things
+    ld = np.log(np.maximum(dist, 0.05))
+    num, den = np.zeros_like(acc), np.zeros((H, W, 1), np.float32)
+    for dy in range(-3, 4):
+        for dx in range(-3, 4):
+            q, l_ = np.roll(acc, (dy, dx), (0, 1)), np.roll(ld, (dy, dx), (0, 1))
+            w_ = (np.exp(-((l_ - ld) / 0.25) ** 2) * math.exp(-(dx * dx + dy * dy) / 9.0)).astype(np.float32)[..., None]
+            num += q * w_
+            den += w_
+    return rgb * T + num / den
 
 
 # ---------------------------------------------------------------------------- pictures

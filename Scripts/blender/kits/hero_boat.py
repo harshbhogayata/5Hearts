@@ -9,7 +9,7 @@ import jaladhi_street as S
 import king_kit as K
 
 LEN, STRAKES = 5.4, 7
-RED, CREAM, WOOD = (0.36, 0.055, 0.026), (0.62, 0.52, 0.34), (0.23, 0.15, 0.085)
+RED, CREAM, WOOD = (0.235, 0.040, 0.022), (0.62, 0.52, 0.34), (0.23, 0.15, 0.085)
 
 
 def hull(t, q, out=0.0, side=1):
@@ -35,7 +35,7 @@ def paint():
     painted = vc.outputs["Alpha"]
     grain = n.noise(n("ShaderNodeVectorMath", {0: co, 1: (1.6, 14, 22)}, operation="MULTIPLY").outputs[0], 2.0, 7, 0.65)
     wood = n.mix(grain, (0.085, 0.052, 0.030), (0.31, 0.22, 0.135))
-    chip = n.ramp(n.math("ADD", n.math("MULTIPLY", n.noise(co, 5.5, 9, 0.72), 0.75), n.math("MULTIPLY", grain, 0.25)), (0.515, 0.0), (0.535, 1.0))
+    chip = n.ramp(n.math("ADD", n.math("MULTIPLY", n.noise(co, 5.5, 9, 0.72), 0.75), n.math("MULTIPLY", grain, 0.25)), (0.492, 0.0), (0.515, 1.0))
     old = n.mix(n.noise(co, 1.3, 5), (0.7, 0.7, 0.7), (1.25, 1.2, 1.15))
     c = n.mix(1.0, vc.outputs["Color"], old, "MULTIPLY")
     c = n.mix(n.math("SUBTRACT", 1.0, n.math("MULTIPLY", painted, n.math("SUBTRACT", 1.0, chip))), c, n.mix(0.55, wood, vc.outputs["Color"]))
@@ -66,7 +66,7 @@ def build(coll=None):
         k.pipe(hull(np.linspace(0.02, 0.97, 60), 1 - 1 / STRAKES, 0.036, side), 0.016, WOOD, 0.0, 6)
         for t in np.linspace(0.06, 0.92, 15):  # ribs
             k.pipe(hull(np.full(9, t), np.linspace(0.02, 0.98, 9), -0.045, side), 0.021, WOOD, 0.0, 6)
-        S.eye(k, lambda x, z, o, side=side: hull(np.clip(0.845 - 0.074 * x, 0.6, 0.985), np.clip(0.70 + 0.55 * z, 0.1, 0.98), 0.036 + o * 0.35, side), 0.92, 0.205)
+        S.eye(k, lambda x, z, o, side=side: hull(np.clip(0.845 - 0.074 * x, 0.6, 0.985), np.clip(0.70 + 0.55 * z, 0.1, 0.98), 0.052 + o * 0.35, side), 1.0, 0.24)
     c = hull(tt, 0.001)
     c[:, 1] = 0
     k.pipe(c - [0, 0, 0.03], 0.045, WOOD, 0.0, 8)
@@ -101,10 +101,10 @@ def build(coll=None):
     x = np.linspace(0, 1, 13)
     r = 0.155 * np.sin(np.pi * np.clip(x * 0.86 + 0.08, 0, 1)) ** 0.75
     a = np.linspace(0, 2 * math.pi, 13)
-    f.sheet(np.array([[c0 + [0.34 - 0.62 * xx, 0.72 * rr * math.cos(b), rr * math.sin(b) * (1 + 0.05 * (i % 2))] for b in a] for i, (xx, rr) in enumerate(zip(x, r))]), (0.9, 0.5, 0.2))
+    f.sheet(np.array([[c0 + [0.34 - 0.62 * xx, 0.72 * rr * math.cos(b), rr * math.sin(b) * (1 + 0.16 * (i % 2))] for b in a] for i, (xx, rr) in enumerate(zip(x, r))]), (0.9, 0.5, 0.2))
     for s in (1, -1):
         f.sheet(np.array([[c0 + [-0.27, 0, 0], c0 + [-0.27, 0, 0.01 * s]], [c0 + [-0.47, 0.02, 0.17 * s], c0 + [-0.40, 0, 0.03 * s]]]), (0.9, 0.35, 0.12))
-    m = S.glow("JAL_PaperFish", (1.0, 0.46, 0.13), 3.2)
+    m = S.glow("JAL_PaperFish", (1.0, 0.36, 0.075), 1.5)
     f2 = f.ob("hero_lantern", m, coll)
     f2.data.polygons.foreach_set("use_smooth", np.zeros(len(f2.data.polygons), bool))
     li = bpy.data.lights.new("hero_lantern", "POINT")

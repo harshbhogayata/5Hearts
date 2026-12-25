@@ -1,5 +1,7 @@
 # Jaladhi layout: scale model
 
+> **Reopened 25 December 2026.** The owner asked for bigger kings and a bigger world. The new numbers are in `Scripts/blender/jaladhi_big.py`, and what they touch is in `jaladhi-life.md`. This page still describes pass 2, which the scale model and scene layouts use until the new size is approved in pictures.
+
 **Status: approved, pass 2 (20 December 2026).** The owner asked Claude to approve the layout once it reached 9 out of 10 and to keep iterating until then. Pass 2 reached it:
 - every scripted beat has a place that works;
 - the scale model and the eight scene layouts now draw from one set of numbers in `Scripts/blender/jaladhi_constants.py`;

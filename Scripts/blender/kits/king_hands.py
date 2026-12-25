@@ -96,6 +96,32 @@ def bracelets(name, W, ax, r, mat, coll, n=3, h=6.0):
     return b.build(name, mat, coll)
 
 
+def sleeve(name, W, aim, E, r, mat, coll):
+    """The forearm behind a hand: it leaves the wrist, bends and goes down into the sea, ringed with overlapping carved plates."""
+    a = K.unit(np.asarray(aim, float))
+    P0, P1, P2 = W + a * 4, W - a * 62 + [0, 0, 4], np.asarray(E, float)
+    t = np.linspace(0, 1, 90)[:, None]
+    pts = (1 - t) ** 2 * P0 + 2 * t * (1 - t) * P1 + t ** 2 * P2
+    b = K.Bag()
+    K.tube(b, pts, np.linspace(r, r * 1.35, 90), up=(0.1, 0.2, 1), flat=0.86, n=72)
+    d = np.gradient(pts, axis=0)
+    s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))])
+    th = np.linspace(0, 2 * math.pi, 129)
+    x = 1.0
+    i = 0
+    while x < s[-1] - 12 and i < 16:
+        c = np.array([np.interp(x, s, pts[:, q]) for q in range(3)])
+        ax = K.unit([np.interp(x, s, d[:, q]) for q in range(3)])
+        e1 = K.unit(np.cross(ax, (0.1, 0.2, 1)))
+        e2 = np.cross(e1, ax)
+        o = np.cos(th)[:, None] * e1 + np.sin(th)[:, None] * e2 * 0.88
+        rr = r * (1 + 0.35 * x / s[-1])
+        K.band(b, c + o * (rr + (2.4 if i else 3.6)), np.repeat([ax], 129, 0) - o * 0.10, o, 11.0 if i else 7.5, 18, 1.0, nv=30, thick=3.4, per=26, prof=lambda q: 1.3 * np.sin(np.pi * q) ** 0.6)
+        x += 9.6 if i else 7.0
+        i += 1
+    return K.wear(b.build(name, mat, coll), 0.35, 8, 4, chips=0.4)
+
+
 def palm(mat, coll):
     k = 2.12 * B.HANDS
     W = np.array(B.KING_ARMS["king2_middle"]["right"][2], float)
@@ -117,9 +143,9 @@ def palm(mat, coll):
 
 def market(mat, coll):
     k = 2.2 * B.HANDS
-    W = np.array(B.MARKET_WRIST, float) + [0, 6, -12]
-    c = {1: (18, 16, 22), 2: (40, 40, 22), 3: (44, 42, 24), 4: (46, 42, 26), 5: (42, 44, 28)}
-    ob = great_hand("king2_market", k, c, {1: 14, 2: -13, 3: -3, 4: 8, 5: 20}, W, (0.0, -1, 0.02), (0, 0, 1), mat, coll, 1.1, 5)
+    W = np.array(B.MARKET_WRIST, float) + [0, 0, -12]
+    c = {1: (14, 12, 18), 2: (42, 40, 22), 3: (42, 40, 24), 4: (38, 38, 24), 5: (27, 32, 22)}
+    ob = great_hand("king2_market", k, c, {1: 18, 2: -16, 3: -5, 4: 9, 5: 24}, W, (*B.MARKET_AIM, 0.02), (0, 0, 1), mat, coll, 1.1, 5)
     ob = K.wear(ob, 0.45, 9, 5, chips=0.4)
     # the floor, and terraces climbing to the rim, cut stone
     mx, my = B.MARKET_CENTER
@@ -159,7 +185,7 @@ def build(coll, mat, kings=("king1_east", "king2_middle", "king3_west"), levels=
         p = palm(mat, coll)
         m, t = market(mat, coll)
         A = info["king2_middle"]["arms"]
-        br = [bracelets("king2_bracelets_palm", A["R"]["W"] + np.array([0, 2, -4]), A["R"]["E"] - A["R"]["W"], 27, mat, coll),
-              bracelets("king2_bracelets_market", A["L"]["W"] + np.array([0, 6, -14]), A["L"]["E"] - A["L"]["W"], 27, mat, coll)]
+        br = [sleeve("king2_sleeve_palm", A["R"]["W"] + np.array([0, 0, -6]), (0, -1, 0), A["R"]["E"], 24, mat, coll),
+              sleeve("king2_sleeve_market", A["L"]["W"] + np.array([0, 0, -12]), (*B.MARKET_AIM, 0.02), A["L"]["E"], 24, mat, coll)]
         obs += [p, m, t] + br
     return obs, info

@@ -480,8 +480,8 @@ def market(stone, r):
         T.put("bigdeck", (mx + x, my + y, z + up), r.uniform(0, 3), 1.15, "market")
     for k in range(34):  # decks on stilts round the outside of the hand and between the fingers, two and three high
         a = 2 * math.pi * k / 34 + r.uniform(-0.05, 0.05)
-        south = max(0.0, -math.sin(a))
-        q = r.uniform(24, 36) * (1 - 0.22 * south)  # to the south the stone fingers stand clear
+        south = max(0.0, -math.sin(a + 0.35))
+        q = r.uniform(24, 36) * (1 - 0.35 * south)  # the open side stays open
         x, y = mx + q * 1.05 * math.cos(a), my + 6 + q * 1.1 * math.sin(a)
         for lvl in range(r.choice([1, 2, 2, 3])):
             z = F + 2.5 + 4.6 * lvl + r.uniform(-0.5, 0.5)
@@ -510,8 +510,20 @@ def market(stone, r):
             T.put(r.choice(["stall0.0", "stall1.1", "stall2.0", "stall3.1", f"awning{r.randrange(6)}"]), h[0], a + math.pi / 2, 1.1, "market")
         else:
             T.folk(r, h[0])
+    for i in range(9):  # lamps under the canopies and at the stalls
+        a, q = 2 * math.pi * i / 9, r.uniform(6, 24)
+        ld = bpy.data.lights.new("market_lamp", "POINT")
+        ld.energy, ld.color, ld.shadow_soft_size = 9000, (1.0, 0.50, 0.18), 0.5
+        o = bpy.data.objects.new("market_lamp", ld)
+        o.location = (mx + q * math.cos(a), my + q * math.sin(a), F + 8 + r.uniform(0, 6))
+        T.coll("market").objects.link(o)
+    for k, (x, y, z) in top.items():  # paper fish along every deck's edge
+        a = math.atan2(y - my - 6, x - mx)
+        u = np.array([-math.sin(a), math.cos(a), 0]) * 6
+        p = np.array([x, y, z + 3.0]) + np.array([math.cos(a), math.sin(a), 0]) * 3.6
+        line(p - u, p + u, r, ("lanterns", 10.0))
     tips = []  # each fingertip, found by rays, strung to the next with paper fish and lanterns
-    for ang in (-172, -140, -112, -84, -56, 10):
+    for ang in (-135, -103, -75, -47, -19, 47, 80):
         best = None
         for q in np.arange(16, 52, 2.0):
             h = down(mx + q * math.cos(math.radians(ang)), my + q * math.sin(math.radians(ang)), 90)
@@ -532,6 +544,10 @@ def market(stone, r):
 
 def age():
     for m in bpy.data.materials:
+        if m.name == "M_TOWN_Paper":  # paper fish with a flame inside
+            b = m.node_tree.nodes["Principled BSDF"]
+            b.inputs["Emission Color"].default_value = (1.0, 0.44, 0.13, 1)
+            b.inputs["Emission Strength"].default_value = 2.2
         if m.name.startswith("M_TOWN_"):
             L.weather(m, 0.38 if "Paper" not in m.name else 0.1, rust="Metal" in m.name, bump=0.4)
         elif m.name.startswith("M_") and not any(k in m.name for k in ("light", "glow", "window", "eye", "mn_")):

@@ -418,3 +418,20 @@ The owner asked for the worlds to be built in Blender, so Jaladhi now stands as 
 **For the owner:** the Palm has its thumb on the side facing the market, as in the approved layout and your image 03. On a real right hand held palm up, the thumb would be on the other side, where the ships moor. Keep it, or turn it?
 
 **Weakest part:** the drowned street. Its shops and car still read as plain shapes, and yours (37) is much richer.
+
+## 2026-12-25 · Claude → Astra · Jaladhi is getting much bigger
+
+**Owner decided (2026-12-25), after seeing the first Blender pictures:** "It feels smaller compared to the scale of the game", then "bigger kings, bigger scale, lots of buildings, lots of culture, read the texts". So the kings in my entry just above are out of date.
+
+**The new size** is in `Scripts/blender/jaladhi_big.py`, for you to build against:
+- The kings are 900 m, three times the approved ones. The sea reaches their collars. Shoulders stand 45 m out of the water, faces run from about 65 to 150 m, crowns end near 240 m, and the homes on top go higher.
+- They stand 360 m apart, so the water between two shoulders is still about 90 m.
+- The middle king's hands and what lies between them grow by 1.7, not 3, so the Palm, the market and the bridge are still walks. The market hand is higher now ("raised and cupped", as the script says), its floor 15 m up, and it's turned south-east so the open side faces the harbour.
+- Homes, boats and people keep their true size. So do the depths: streets 14 m down, avenue 24 m down.
+- `jaladhi_constants.py`, the scale model and the eight scene layouts still hold the pass 2 size. I'll move them over once the owner approves the new size in pictures.
+
+**What the change touches in the scripts** is listed in `Docs/build/jaladhi-life.md`, with everything the scripts say about how people live there. I haven't changed any script. The two that matter most: the Gate (200 m) and the spire (100 m) are now small beside a king, and the Held Sea has to be judged against 240 m crowns.
+
+**The water shot** (`Scripts/blender/jaladhi_water_shot.py`) is one frame, half above and half under, aimed at Study-025. The method carries over to Unreal: `kits/ocean.py` holds the wave spectrum, traced caustics, and the absorption and scattering per metre; `kits/clouds.py` holds the sky.
+
+**Q-004 (Claude → Astra):** your Held Sea wall was sized against the 100 m crowns. How tall should it stand against 240 m ones?

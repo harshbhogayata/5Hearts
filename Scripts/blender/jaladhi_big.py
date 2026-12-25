@@ -33,7 +33,9 @@ PALM_TOP_Z = 2.4
 MARKET_CENTER = hand(*_P2.MARKET_CENTER)      # (80, -300)
 MARKET_RADIUS = HANDS * _P2.MARKET_RADIUS     # 51 m
 MARKET_FLOOR_Z = 15.0         # 'one hand raised and cupped': the water steps climb the wrist
-MARKET_WRIST = hand(*_P2.MARKET_WRIST[:2], 6.5)
+MARKET_AIM = (0.60, -0.80)                    # its fingers point south-east, so the open side of the hand, and the market, face the harbour
+MARKET_WRIST = (MARKET_CENTER[0] - 51 * MARKET_AIM[0], MARKET_CENTER[1] - 51 * MARKET_AIM[1], 11.0)
+MARKET_FINGERS = {k: v + 37 for k, v in _P2.MARKET_FINGERS.items()}
 PALM_THUMB = hand(*_P2.PALM_THUMB)
 RACE_STREET = (-5.0, -288.0)
 RACE_STREET_X = tuple(-5.0 + HANDS * (x + 5.0) for x in _P2.RACE_STREET_X)
@@ -43,7 +45,7 @@ WHITE_SHIP = (-164, -300)
 
 KING_ARMS = {  # shoulder, elbow, wrist
     "king1_east": {"left": [(480, 110, SHOULDER_Z), (612, -30, 50), (560, -178, 62)], "right": [(240, 110, SHOULDER_Z), (200, 62, -180), (182, -16, -345)]},
-    "king2_middle": {"left": [(120, 0, SHOULDER_Z), (130, -165, -130), MARKET_WRIST], "right": [(-120, 0, SHOULDER_Z), (-150, -150, -95), hand(-55, -84, -1)]},
+    "king2_middle": {"left": [(120, 0, SHOULDER_Z), (98, -188, -125), MARKET_WRIST], "right": [(-120, 0, SHOULDER_Z), (-150, -150, -95), hand(-55, -84, -1)]},
     "king3_west": {"left": [(-240, 110, SHOULDER_Z), (-207, 71, -180), (-189, 5, -345)], "right": [(-480, 110, SHOULDER_Z), (-531, 89, 126), (-513, 59, 276)]},
 }
 NEELA_HOUSE = (618, -66)      # under the first king's elbow, which is now a stone roof about 12 m over the water

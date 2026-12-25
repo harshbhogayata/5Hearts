@@ -85,7 +85,7 @@ class Sky:
         """The clear air behind the clouds: deep above, peach at the rim, brightest toward the sun."""
         up = np.clip(d[..., 2], 0, 1)[..., None]
         t = np.clip((d @ self.sun) * 0.5 + 0.5, 0, 1)[..., None]
-        zen, mid, rim = np.array([0.10, 0.19, 0.40]), np.array([0.50, 0.44, 0.56]), np.array([1.15, 0.60, 0.40])
+        zen, mid, rim = np.array([0.13, 0.22, 0.46]), np.array([0.78, 0.50, 0.50]), np.array([1.75, 0.80, 0.40])
         c = mid + (zen - mid) * (1 - np.exp(-up * 3.2))
         c = c + (rim - c) * np.exp(-up * 5.0) * (0.55 + 0.45 * t)
         c = c + np.array([1.5, 0.78, 0.34]) * (t ** 14) * np.exp(-up * 3.0) * 0.9
@@ -117,7 +117,7 @@ class Sky:
                 h = (q[:, 2] - self.BASE) / (self.TOP - self.BASE)
                 lit = (0.80 * np.exp(-tau) + 0.20 * np.exp(-tau * 0.22)) * (1 - 0.65 * np.exp(-den[hit] * 260))
                 a = 1 - np.exp(-den[hit] * dt[hit])
-                c = lit[:, None] * ph[hit, None] * np.array([4.2, 2.25, 1.25]) + (0.30 + 0.45 * h)[:, None] * np.array([0.46, 0.38, 0.52])
+                c = lit[:, None] * ph[hit, None] * np.array([7.0, 3.3, 1.55]) + (0.30 + 0.45 * h)[:, None] * np.array([0.62, 0.42, 0.52])
                 L[hit] += (T[hit] * a)[:, None] * c
                 T[hit] *= 1 - a
             bg = self.colour(v)

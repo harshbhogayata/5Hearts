@@ -32,7 +32,7 @@ T0 = time.time()
 CAM = np.array([5.0, -452.0, 0.0])
 TURN = 5.0                                  # degrees east of north
 HFOV = 86.0
-SUN = dict(elevation=9.5, azimuth=72.0)    # low in the east, just outside the frame to the right
+SUN = dict(elevation=9.5, azimuth=97.0)    # low in the east, off to the right
 EYE = dict(above=0.20, under=-0.16)
 HORIZON = dict(above=0.445, under=0.565)    # where the horizon sits, as a share of the height from the bottom
 PORT = 2.6                                  # how far ahead the wave touches the picture
@@ -207,7 +207,7 @@ def sea_top(sea):
         mp = n("ShaderNodeMapping", {"Vector": pos, "Rotation": (0, 0, rot), "Scale": (1 / size,) * 3})
         tx = n("ShaderNodeTexImage", {"Vector": mp.outputs[0]}, image=im, interpolation="Cubic")
         fade = n.math("MINIMUM", 1.0, n.math("DIVIDE", size * 9, cd))
-        hs = n.math("ADD", hs, n.math("MULTIPLY", n.math("MULTIPLY", tx.outputs["Color"], 0.052 * k), fade))
+        hs = n.math("ADD", hs, n.math("MULTIPLY", n.math("MULTIPLY", tx.outputs["Color"], 0.036 * k), fade))
     bp = n("ShaderNodeBump", {"Height": hs, "Strength": 1.0, "Distance": 1.0}).outputs[0]
     fr = n("ShaderNodeFresnel", {"IOR": 1.333, "Normal": bp}).outputs[0]
     gl = n("ShaderNodeBsdfGlossy", {"Roughness": n.ramp(n.math("DIVIDE", cd, 900.0), (0.0, 0.03), (1.0, 0.20)), "Normal": bp})
@@ -312,7 +312,7 @@ def boat(f, nm, x, y, yaw, z=0.0, s=1.0, roll=0.0):
     return o
 
 
-HERO = dict(x=0.1, y=-441.4, yaw=math.radians(196))
+HERO = dict(x=0.95, y=-441.4, yaw=math.radians(196))
 
 
 def hero(coll):
@@ -325,7 +325,7 @@ def hero(coll):
     e.location, e.rotation_euler = (HERO["x"], HERO["y"], 0.03), (0.05, -0.02, HERO["yaw"])
     obs = HB.build(coll)
     boy = F.person("hero_boy", "varun", 1.32, dict(F.SIT_VARUN, trunk=((1, 0, 0), 26), head=((1, 0, 0), 22)), suit="varun", skin=1, curls=420, curl_len=0.085, detail=2, seed=2)
-    boy.location, boy.rotation_euler = (0.42, 0.22, -0.40), (0, 0, math.radians(180))
+    boy.location, boy.rotation_euler = (0.50, 0.30, -0.17), (0, 0, math.radians(180))
     for o in obs + [boy]:
         o.parent = e   # the boat close by, at the left of the frame
 
@@ -379,7 +379,7 @@ def sky():
     e.image = im
     t.links.new(e.outputs[0], t.nodes["Background"].inputs["Color"])
     t.nodes["Background"].inputs["Strength"].default_value = 0.85
-    lamp(sun_dir(), 6.5, (1.0, 0.66, 0.36), 1.0)
+    lamp(sun_dir(), 9.0, (1.0, 0.60, 0.30), 1.0)
 
 
 def lamp(d, power, col, size):
@@ -657,7 +657,7 @@ def build_under():
         o = T.put(kind if kind == "bigfan" else rng.choice(reef[kind]), p - nn * 0.03, 0, s, "reef")
         o.rotation_euler = (v.to_track_quat("Z", "Y").to_matrix() @ Matrix.Rotation(rng.uniform(0, 6.28) if yaw is None else yaw, 3, "Z")).to_euler()
     n = 0
-    for _ in range(5200):  # the near reef: dense, small, every kind
+    for _ in range(9500):  # the near reef: dense, small, every kind
         w, u = rng.uniform(1.8, 10.5), rng.uniform(-11, 0.4)
         h = root(out_there(w, u, -0.3), (0, 0, -1), 9)
         if not h or h[2] != "reefrock":
@@ -667,14 +667,14 @@ def build_under():
         if k < 0.30:
             kind, s = "turf", rng.uniform(0.15, 0.36)
         else:
-            kind, s = str(rng.choice(("staghorn", "cauliflower", "lettuce", "tubes", "fan", "grass"), p=(0.27, 0.27, 0.17, 0.17, 0.10, 0.02))), rng.uniform(0.20, 0.55)
-            if m < -0.06:
+            kind, s = str(rng.choice(("staghorn", "cauliflower", "lettuce", "tubes", "fan", "grass"), p=(0.27, 0.27, 0.17, 0.17, 0.10, 0.02))), rng.uniform(0.14, 0.50)
+            if m < -0.30:
                 continue
         if -h[0].z < 0.62 * s + 0.35:
             continue
         plant(kind, h[0], h[1], s)
         n += 1
-    for w, u, s, yaw in ((4.6, -2.55, 0.95, 0.30), (5.4, -3.9, 0.75, -0.25), (3.7, -1.75, 0.5, 0.55)):  # the red fan in front, turned to the lens
+    for w, u, s, yaw in ((3.9, -2.05, 1.15, 0.30), (4.8, -3.5, 1.0, -0.25), (3.2, -2.45, 0.55, 0.55), (5.6, -1.7, 0.9, 0.1)):  # the red fan in front, turned to the lens
         h = root(out_there(w, u, -0.3), (0, 0, -1), 9)
         if h:
             plant("bigfan", h[0], Vector((0, 0, 1)), s, 1.0, yaw - a)
@@ -684,7 +684,7 @@ def build_under():
             th = rng.uniform(0, 6.28)
             o = c + np.array([math.cos(th), math.sin(th), 0]) * 14
             h = root(o, (-math.cos(th), -math.sin(th), rng.normal(0, 0.1)), 14)
-            if K.vnoise(np.array([[th * 2.2, c[2] / 3.2, 0.5]]), 6)[0] < 0.05:
+            if K.vnoise(np.array([[th * 2.2, c[2] / 3.2, 0.5]]), 6)[0] < -0.12:
                 continue  # the carving shows between the reefs
         else:
             w, u = rng.uniform(18, 95), rng.uniform(-42, 42)
@@ -813,10 +813,12 @@ def reef_stone(L):
     c = n.mix(n.noise(pos, 3.0, 8, 0.7), (0.010, 0.011, 0.010), (0.070, 0.058, 0.042))
     c = n.mix(n.math("MULTIPLY", n.ramp(n.noise(pos, 4.2, 9, 0.7), (0.46, 0.0), (0.56, 0.9)), n.ramp(nz, (0.1, 0.2), (0.7, 1.0))), c, n.mix(n.noise(pos, 11, 4), (0.018, 0.034, 0.010), (0.085, 0.085, 0.025)))
     c = n.mix(n.ramp(n.noise(pos, 2.1, 9, 0.75), (0.585, 0.0), (0.62, 0.9)), c, n.mix(n.noise(pos, 0.7, 2), (0.16, 0.035, 0.06), (0.19, 0.09, 0.13)))
+    ao = n("ShaderNodeAmbientOcclusion", {"Distance": 0.35}, samples=3).outputs["AO"]
+    c = n.mix(n.ramp(ao, (0.25, 0.9), (0.85, 0.0)), c, (0.004, 0.006, 0.006))
     t.links.new(c, b.inputs["Base Color"])
     b.inputs["Roughness"].default_value = 0.75
     h = n.math("ADD", n.noise(pos, 5.0, 10, 0.72), n.math("MULTIPLY", n("ShaderNodeTexVoronoi", {"Vector": pos, "Scale": 13.0}).outputs["Distance"], 0.5))
-    t.links.new(n("ShaderNodeBump", {"Height": h, "Strength": 0.9, "Distance": 0.06}).outputs[0], b.inputs["Normal"])
+    t.links.new(n("ShaderNodeBump", {"Height": h, "Strength": 1.0, "Distance": 0.13}).outputs[0], b.inputs["Normal"])
     return m
 
 
@@ -865,8 +867,8 @@ def finish_above(w, h):
     ys = np.nonzero((d[:, w // 2, 2] > -0.02))[0]
     hh = ys.max() + 1
     dd = d[:hh:k, ::k]
-    sky = S.march(dd.reshape(-1, 3), int(arg("--clouds", 90))).reshape(dd.shape)
-    sky = O.blur(sky, 1) if k > 1 else sky
+    sky = S.march(dd.reshape(-1, 3), int(arg("--clouds", 130))).reshape(dd.shape)
+    sky = O.blur(sky, 1)
     sky = np.concatenate([up2(sky, w, hh), np.repeat(up2(sky, w, hh)[-1:], h - hh, 0)])
     empty = raw.sum(-1) < 100
     pos = raw - 20000
@@ -874,12 +876,12 @@ def finish_above(w, h):
     z1 = np.where(empty, 60000 * np.maximum(d[..., 2], 0), np.maximum(pos[..., 2], 0.0))
     H = 120.0
     q = np.maximum(z1 - cam[2], 0.01) / H
-    tau = dist / 1500.0 * (1 - np.exp(-q)) / q
+    tau = dist / 2900.0 * (1 - np.exp(-q)) / q
     tau = np.minimum(tau, 3.2)
     f = (1 - np.exp(-tau))[..., None]
     t = np.clip((d @ s) * 0.5 + 0.5, 0, 1)[..., None]
-    air = np.array([0.40, 0.38, 0.50]) + np.array([1.05, 0.50, 0.20]) * t ** 4 + np.array([1.6, 0.85, 0.32]) * t ** 18
-    base = np.where(empty[..., None], sky, rgb)
+    air = np.array([0.62, 0.43, 0.42]) + np.array([1.35, 0.60, 0.20]) * t ** 3 + np.array([1.6, 0.85, 0.32]) * t ** 18
+    base = np.where(empty[..., None], sky, 1.25 * rgb)
     return base * (1 - f) + air * 0.80 * f
 
 
@@ -911,7 +913,7 @@ def finish_under(w, h):
     body = np.exp(-(O.SIGMA_A + 0.5 * O.SIGMA_S) * down[..., None] * 0.8)
     top = pos[..., 2] > -0.6
     body = np.where(top[..., None], 1.0, body)
-    out = O.water_light(3.2 * rgb * body, pos, cam, sun_dir(), (beams, 4 * size), shadow, steps=int(arg("--steps", 56)), far=170.0, sun_power=float(arg("--beam", 3.4)), sky=(0.020, 0.20, 0.46))
+    out = O.water_light(3.2 * rgb * body, pos, cam, sun_dir(), (beams, 4 * size), shadow, steps=int(arg("--steps", 72)), far=170.0, sun_power=float(arg("--beam", 3.4)), sky=(0.020, 0.24, 0.42))
     return particles(out, pos, cam, d, w, h, beams, 4 * size, s)
 
 
@@ -960,7 +962,7 @@ def join():
     yy = np.arange(h)[:, None] + 0.5
     s_ = yy - line[None]                                   # pixels below the line
     k = np.clip(s_ + 0.5, 0, 1)[..., None]
-    ga, gu = float(arg("--ga", 1.25)), float(arg("--gu", 1.0))
+    ga, gu = float(arg("--ga", 1.35)), float(arg("--gu", 1.0))
     img = A * ga * (1 - k) + U * gu * k
     # the thin curved edge of water climbing the glass: it bends the picture upside down, dark inside, bright along its rims
     e = 6.5 * w / 1939 * (1 + 0.5 * O.look(sea.p[2]["h"], px * 1.7, py * 1.7, 4.1) / sea.p[2]["h"].std() * 0.5)
@@ -976,7 +978,7 @@ def join():
     img = O.bloom(img, 0.13, 0.9)
     r2 = ((x[None] * 0.62) ** 2 + ((np.arange(h) / h * 2 - 1)[:, None] * 0.45) ** 2)[..., None]
     img = img * (1 - 0.42 * r2)
-    out = O.agx(img, float(arg("--contrast", 1.0)), 1.16, float(arg("--gain", 1.0)))
+    out = O.agx(img, float(arg("--contrast", 1.0)), 1.24, float(arg("--gain", 1.0)))
     out = out + (np.random.default_rng(1).normal(0, 0.006, (h, w, 1)))
     p = os.path.join(OUT, arg("--out", "water_shot.png"))
     Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8)).save(p)
