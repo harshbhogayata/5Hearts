@@ -74,8 +74,9 @@ KING_ARMS = {
 # The first king's left hand hangs from the wrist to the water beside Neela's house (Astra's aerial).
 KING1_HAND_TIPS_Z = -1.5
 
-# Old ship hulls moored as harbours, south of the kings: (x, y, heading in degrees).
-HARBOUR_HULLS = [(-130, -150, 10), (-40, -175, -4), (60, -170, 6), (150, -150, -12), (230, -110, 30)]
+# Old ship hulls moored as harbours, south of the kings: (x, y, heading in degrees). The west one moved from
+# (-130, -150) on 24 December 2026: with real hulls and houses on it, it ran into the white ship.
+HARBOUR_HULLS = [(-164, -166, 10), (-40, -175, -4), (60, -170, 6), (150, -150, -12), (230, -110, 30)]
 HULL_SIZE = (78, 13, 9)
 
 # The ships at the Palm, bows north: the black ship against the Palm's west edge, the white ship

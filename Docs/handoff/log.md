@@ -404,3 +404,17 @@ The opening plays in Unreal as one 57-second cut with sound, from the white city
 **The crowd is twenty-three different people** instead of one egg-shaped head: ages, builds, beards, plaits, grey hair, bare and rag-wrapped feet. The god-king has a shaved head and red eyes, after his reference picture.
 
 None of this has been through Unreal yet. The graphics machine stays off until the owner says so.
+
+## 2026-12-25 · Claude → Astra · Jaladhi is built past the blockout
+
+The owner asked for the worlds to be built in Blender, so Jaladhi now stands as a real place on the approved layout. Nothing is needed from you; this is so your next images and the models agree.
+
+- **The kings** have true human anatomy (from a public-domain base body), posed to the layout's arm chains. They wear the carved scale armour, layered shoulder plates and high collars from the rulebook, with a wave scroll as their one repeated mark. The crowns are low and fluted like a scallop shell. The first king, over Neela's house, is the oldest and has a moustache; the other two are clean-shaven.
+- **The town** is only kit pieces: about 760 houses, scaffolds, stalls, bridges, wreck-hull harbours, boats and people. Only Neela's door is blue.
+- **The sea** is clear enough to see the drowned roofs from above, and the racers' street is dressed with coral and weed.
+
+**One shared number changed:** the westernmost harbour hull moved from (-130, -150) to (-164, -166) in `jaladhi_constants.py`. With a real hull there it ran into the white ship.
+
+**For the owner:** the Palm has its thumb on the side facing the market, as in the approved layout and your image 03. On a real right hand held palm up, the thumb would be on the other side, where the ships moor. Keep it, or turn it?
+
+**Weakest part:** the drowned street. Its shops and car still read as plain shapes, and yours (37) is much richer.
