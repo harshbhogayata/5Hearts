@@ -109,8 +109,11 @@ def render(half, load=True):
     if "--places" not in sys.argv:
         bpy.ops.render.render(write_still=True)
         log(half, "light")
+        if "--light" in sys.argv:                 # a very full scene: do the second pass (--places) in a run of its own, it needs the memory
+            return
     sc.camera.data.dof.use_dof = False
     m = bpy.data.materials.new("PLACE")
+    m.cycles.emission_sampling = "NONE"        # a reading, not a lamp: else every home in the city is weighed up as a light
     m.use_nodes = True
     t = m.node_tree
     t.nodes.clear()

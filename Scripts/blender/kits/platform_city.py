@@ -30,6 +30,10 @@ def ceramic(name, col, polish, dirt=0.5):
     c = n.mix(n.ramp(rnd, (0.0, 0.0), (1.0, 1.0)), col, tuple(x * k for x, k in zip(col, (0.80, 0.76, 0.70))))
     s = n.noise(pos, 0.35, 7, 0.65)
     c = n.mix(n.math("MULTIPLY", n.ramp(s, (0.42, 0.0), (0.66, 1.0)), dirt), c, (0.36, 0.27, 0.18))
+    run = n.noise(n("ShaderNodeMapping", {"Vector": pos, "Scale": (0.9, 0.9, 0.05)}).outputs[0], 1.0, 6, 0.6)       # what rust and night water leave, always downward
+    c = n.mix(n.math("MULTIPLY", n.ramp(run, (0.50, 0.0), (0.74, 1.0)), 0.25 + 0.55 * dirt), c, (0.17, 0.095, 0.050))
+    chip = n.noise(pos, 1.6, 8, 0.7)
+    c = n.mix(n.math("MULTIPLY", n.ramp(chip, (0.56, 0.0), (0.62, 1.0)), 0.55 * dirt), c, (0.30, 0.20, 0.125))      # scoured to the clay under the glaze
     ao = n("ShaderNodeAmbientOcclusion", {"Distance": 5.0}, samples=3).outputs["AO"]
     c = n.mix(n.ramp(ao, (0.2, 0.75), (0.8, 0.0)), c, (0.075, 0.060, 0.050))
     t.links.new(c, b.inputs["Base Color"])
@@ -139,27 +143,56 @@ class Parts:
 
 
 def crawler():
-    """One tracked machine: a belt of plates round wheels, a leg up to the deck. The city stands on rows of them."""
-    p = Parts()
+    """One tracked machine: two belts of plates round sprung wheels, a back of lapped old shell, and the leg that holds the deck up."""
+    p, r = Parts(), np.random.default_rng(3)
     L_, W, H = 58.0, 15.0, 17.0
-    a = np.linspace(0, 2 * math.pi, 97)
-    c, s = np.cos(a), np.sin(a)
-    x = np.sign(c) * np.abs(c) ** 0.55 * L_ / 2
-    z = H / 2 + np.sign(s) * np.abs(s) ** 0.75 * H / 2 * np.where(s > 0, 0.92, 1.0)
+    a = np.linspace(0, 2 * math.pi, 401)
+    x, z = np.sign(np.cos(a)) * np.abs(np.cos(a)) ** 0.55 * L_ / 2, H / 2 + np.sign(np.sin(a)) * np.abs(np.sin(a)) ** 0.75 * H / 2 * np.where(np.sin(a) > 0, 0.92, 1.0)
+    ln = np.concatenate([[0], np.cumsum(np.hypot(np.diff(x), np.diff(z)))])
+
+    def slab(k, c, u, v, w):
+        q = [np.array(c) + su * np.asarray(u, float) + sw * np.asarray(w, float) for su, sw in ((-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1))]
+        v = np.asarray(v, float)
+        mid = np.repeat(np.array(c, float)[None], 5, 0)
+        p[k].grid(np.array([mid - v, [e - v for e in q], [e - v for e in q], [e + v for e in q], [e + v for e in q], mid + v]))
     for o in (-1, 1):
         y0 = o * W * 0.62
-        bump = np.where(np.arange(97) % 2, 1.0, 1.035)
-        p["tread"].grid(np.array([np.column_stack([x * bump * k, np.full(97, y0 + e), H / 2 + (z - H / 2) * bump * k]) for e, k in ((-W * 0.24, 0.9), (-W * 0.26, 1), (W * 0.26, 1), (W * 0.24, 0.9))]))
-        for i in range(6):
-            q = np.array([-L_ * 0.38 + i * L_ * 0.152, y0, 5.2])
-            p.rod("metal", q - [0, W * 0.27, 0], q + [0, W * 0.27, 0], 4.3, 16)
+        n = 64
+        for t in np.arange(n) * ln[-1] / n:                                    # the belt: a heavy shoe with a cleat, sixty-four times
+            e = 0.5 * ln[-1] / n
+            q0, q1 = (np.array([np.interp((t + d) % ln[-1], ln, x), 0, np.interp((t + d) % ln[-1], ln, z)]) for d in (-e, e))
+            u, c = (q1 - q0) / 2 * 0.90, (q0 + q1) / 2 + [0, y0, 0]
+            w = np.array([u[2], 0, -u[0]]) / max(np.hypot(u[0], u[2]), 1e-6)
+            w = w if np.dot(w, c - [0, y0, H / 2]) > 0 else -w
+            slab("tread", c, u, (0, W * 0.27 * r.uniform(0.97, 1.02), 0), w * 0.35)
+            slab("metal" if r.random() < 0.3 else "tread", c + w * 0.55, u * 0.30, (0, W * 0.25, 0), w * 0.45)
+        for i in range(7):
+            q = np.array([-L_ * 0.39 + i * L_ * 0.13, y0, 4.9])
             for s in (-1, 1):
-                p.disc("metal", q + [0, s * W * 0.275, 0], 4.35, s)
-        p.box("dark", (0, y0, H * 0.5), (L_ * 0.80, W * 0.40, H * 0.62))
-    p.box("metal", (0, 0, H * 0.95), (L_ * 0.72, W * 0.8, 6.5), taper=0.8)
-    p.box("dark", (0, 0, H * 1.35), (L_ * 0.34, W * 0.6, 12))
+                p.disc("metal", q + [0, s * W * 0.255, 0], 3.75, s)
+                p.ring("tread", q + [0, s * W * 0.27, 0], 3.3, 0.22, "y")
+                for h in range(6):
+                    b_ = h * math.pi / 3 + i
+                    p.rod("dark", q + [1.5 * math.cos(b_), s * W * 0.262, 1.5 * math.sin(b_)], q + [1.5 * math.cos(b_), s * W * 0.30, 1.5 * math.sin(b_)], 0.24, 6)
+            p.rod("metal", q - [0, W * 0.25, 0], q + [0, W * 0.25, 0], 3.7, 18)
+            p.rod("metal", q + [0, -o * W * 0.30, 0], q + [4.5, -o * W * 0.30, 6.0], 0.75, 7)                 # the arm it swings on
+            p.rod("patch", q + [2.6, -o * W * 0.33, 3.4], q + [1.2, -o * W * 0.33, 9.0], 0.55, 7)
+        for i in range(4):
+            q = np.array([-L_ * 0.27 + i * L_ * 0.18, y0, H * 0.86])
+            p.rod("metal", q - [0, W * 0.24, 0], q + [0, W * 0.24, 0], 1.3, 12)
+        for i in range(7):                                                       # guards over the belt, no two from the same city
+            p.shell(r.choice(["patch", "wall", "metal", "clay", "shell"]), (-L_ * 0.40 + i * L_ * 0.133, y0, H * 1.00 + r.uniform(-0.2, 0.4)), (11.5, W * 0.72, r.uniform(3.2, 4.4)), 0, n=9, m=6)
+    K.tube(p["dark"], np.array([[-L_ * 0.42, 0, H * 0.62], [0, 0, H * 0.66], [L_ * 0.42, 0, H * 0.62]]), np.array([4.0, 5.6, 4.0]), up=(0, 0, 1), n=12)
+    for i in range(6):                                                           # its back, armoured like a beetle's
+        q = abs(i - 2.5) / 2.5
+        p.shell(["shell", "patch", "wall"][i % 3], (L_ * 0.34 - i * L_ * 0.135, 0, H * 0.80), (15, W * 1.05, 9.5 - 3.0 * q), math.pi, n=13, m=8)
     for sx in (-1, 1):
-        p.rod("metal", (sx * L_ * 0.30, 0, H), (sx * L_ * 0.12, 0, H * 2.2), 1.6, 8)
+        for sy in (-1, 1):
+            p.rod("metal", (sx * L_ * 0.30, sy * 3.5, H), (sx * L_ * 0.07, sy * 2.0, H * 2.3), 1.15, 9)
+        p.rod("patch", (sx * L_ * 0.20, 0, H * 1.1), (sx * L_ * 0.10, 0, H * 1.75), 1.7, 10)
+    K.tube(p["metal"], np.array([[0, 0, z_] for z_ in np.linspace(H * 0.9, H * 2.3, 40)]), 3.3 + 0.55 * (np.arange(40) % 8 < 2), n=16)
+    for t in np.linspace(0, 1, 14):                                              # rungs up to the deck
+        p.rod("metal", (L_ * 0.12, -3.6, H + t * H), (L_ * 0.12, -5.0, H + t * H), 0.10, 4)
     return p
 
 
@@ -322,6 +355,17 @@ def reef(r, bays, floors, ragged=1.0, rank="trade"):
                     c = r.choice(["cloth", "robe", "patch"] if poor else ["cloth", "stripe", "robe"])
                     e = hx + r.choice([-1, 1]) * r.uniform(1.0, 2.6)
                     awning(p, c, (e - 1.6, y + s_ * 1.9, z + r.uniform(2.7, 3.3)), (e + 1.6, y + s_ * 1.9, z + r.uniform(2.7, 3.3)), (0, s_ * 2.3, 0), 0.8, 0.3)
+            for e in ((-1,) if i == 0 else (1,) if i == bays - 1 else ()):          # the ends of the row are lived on too
+                for k in range(1 if s_ > 0 else 0, f, 1):
+                    if (k + (s_ > 0)) % 2 and bays > 2 and r.random() < 0.5 or r.random() < 0.12:
+                        continue
+                    z, big = k * FC + (rise if k else 0) + r.normal(0, 0.4) + (FC * 0.45 if s_ > 0 else 0), r.random() < 0.10
+                    q = (x + e * (BW * 0.62 + r.uniform(-0.4, 0.5)), oy + s_ * r.uniform(0.6, 2.6), z)
+                    if k:
+                        tray(p, r.choice(lip), (q[0] + e * 0.9, q[1], z), r.uniform(2.3, 3.0), r.uniform(2.6, 3.6), r, 0.16)
+                        p.rod("metal", (q[0] + e * 2.0, q[1] + r.normal(0, 0.8), z - 0.2), (x + e * 1.8, q[1], z - r.uniform(2.2, 3.6)), 0.13, 5)
+                    kids.append((home_kind(r, rank, r.random() < 0.5), q, e * math.pi / 2 + r.normal(0, 0.3), r.normal(0, 0.03), r.normal(0, 0.03), r.uniform(1.3, 1.5) if big else r.uniform(0.84, 1.15)))
+                    n += 1
             if i and r.random() < 0.6:                                             # lines strung between neighbours
                 z = r.uniform(0.4, max(0.5, min(tops[i], tops[i - 1]) - 0.3)) * FH + 2.6
                 q0, q1 = np.array([x - BW * 1.1, s_ * (D / 2 + 0.7), z]), np.array([x + BW * 0.3, s_ * (D / 2 + 0.7), z + r.normal(0, 0.8)])
@@ -359,8 +403,22 @@ def hull(p, X, W, z0, z1, k0, k1, wall="metal", top="floor"):
     p[top].grid(np.array([hi, hi * [1, 0, 1]]))
     if k0 < 1:
         p["dark"].grid(np.array([ring(k0, z0), ring(k0, z0) * [1, 0, 1]]))
-    for a, b, k, o in ((z1 - 0.6, z1 + 1.5, "shell", 1.4), (z1 - 2.2, z1 - 1.0, "metal", 1.1)):
-        p[k].grid(np.array([ring(k1, z) + np.sign(ring(1, z)) * [0, o_, 0] for z, o_ in ((a, 0), (a, o), (b, o), (b, 0))]))
+    p["metal"].grid(np.array([ring(k1, z) + np.sign(ring(1, z)) * [0, o_, 0] for z, o_ in ((z1 - 2.2, 0), (z1 - 2.2, 1.1), (z1 - 1.0, 1.1), (z1 - 1.0, 0))]))
+    r = np.random.default_rng(int(abs(X[0]) + 7 * z1))                       # the rail: a lip of shell at a time, some bent, some gone
+    L_ = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(hi, axis=0), axis=1))])
+    t = 0.0
+    while t < L_[-1] - 2:
+        ln = r.uniform(4.5, 9.0)
+        q = np.array([[np.interp(np.clip(t + e * ln, 0, L_[-1]), L_, hi[:, i]) for i in range(3)] for e in np.linspace(-0.03, 1.03, 6)])
+        n_ = np.cross(q[-1] - q[0], (0, 0, 1.0))
+        n_ = n_ / max(np.linalg.norm(n_), 1e-6)
+        n_ = n_ if n_ @ (q[2] * [0.02, 1, 0]) > 0 else -n_
+        if r.random() > 0.07:
+            top_, out_ = r.uniform(0.9, 1.7), r.uniform(0.6, 1.5)
+            arc = np.sin(np.pi * np.linspace(0.06, 0.94, 6))[:, None]
+            P = [q + n_ * o_ + np.array([0, 0, 1.0]) * (z_ if j < 3 else z_ * (0.62 + 0.38 * arc)) for j, (o_, z_) in enumerate(((0, -1.1), (out_, -0.7), (out_ * 1.25, 0.1), (out_ * 1.1, top_), (out_ * 0.8, top_ * 0.96), (out_ * 0.7, 0.0)))]
+            p[r.choice(["shell", "wall", "shell", "patch", "clay"], p=[0.4, 0.25, 0.15, 0.15, 0.05])].grid(np.array(P))
+        t += ln
 
 
 def along(X, W, step):
@@ -378,11 +436,19 @@ def galleries(p, r, X, W, z, h, storeys, step, lean=0.0, c=None, rank="trade"):
             z0 = z + f * h
             P, Q = np.column_stack([X, s * (W - 3.2 + lean * f), 0 * X + z0]), np.column_stack([X, s * (W + lean * f), 0 * X + z0])
             p["deep"].grid(np.array([P, P + [0, 0, h]]))
-            p["wall"].grid(np.array([P + [0, 0, h - 0.9], Q + [0, 0, h - 0.9], Q + [0, 0, h], P + [0, 0, h]]))
+            Q = Q - [0, s * 1.3, 0]
+            p["deep"].grid(np.array([P + [0, 0, h - 0.5], Q + [0, 0, h - 0.5], Q + [0, 0, h], P + [0, 0, h]]))
         for i, (x, w) in enumerate(along(X, W, step)):
             for f in range(storeys):
-                z0, y = z + f * h, s * (w + lean * f)
-                p.box("wall", (x, y - s * 1.3, z0 + h / 2), (1.6 if i % 5 == 0 else 0.8, 2.6 if i % 5 == 0 else 1.8, h))
+                z0, y = z + f * h + (r.uniform(-1.4, 1.4) if f else r.uniform(0, 0.5)), s * (w + lean * f)
+                j0, j1, out = r.normal(0, 0.7), r.normal(0, 0.7), r.uniform(-0.2, 1.3)                    # ribs, not posts: bowed out over the street, each its own
+                if r.random() < 0.88:
+                    K.tube(p[r.choice(["wall", "metal", "patch"], p=[0.6, 0.25, 0.15])], np.array([(x + j0, y - s * 1.6, z0), (x + j0 * 0.7, y + s * (out - 0.6), z0 + h * 0.28), (x + j1 * 0.5, y + s * out, z0 + h * 0.6), (x + j1, y - s * 1.2, z0 + h)]), np.array([0.7, 0.5, 0.42, 0.6]) * (1.6 if i % 6 == 0 else 1.0) * r.uniform(0.7, 1.2), n=6)
+                tray(p, r.choice(["wall", "clay", "patch", "metal"]), (x + step / 2, y - s * 0.6, z0 + r.uniform(-0.25, 0.05)), step * r.uniform(0.40, 0.56), r.uniform(1.8, 3.6), r, 0.3)
+                if r.random() < 0.05:                                               # a family's long cloth, let down over the storeys below
+                    awning(p, r.choice(["cloth", "robe", "stripe"]), (x + 1.2, y + s * 1.4, z0 + h * 0.9), (x + 1.2 + r.uniform(2, 4.4), y + s * 1.4, z0 + h * 0.9), (0, s * 0.8, 0), r.uniform(6, 15), 0.3)
+                if r.random() < 0.10:
+                    p.shell(r.choice(["shell", "patch"]), (x + step / 2, y + s * 0.2, z0 + h * 0.62), (r.uniform(4, 6.5), step * r.uniform(1.0, 1.5), h * 0.45), s * math.pi / 2 + math.pi, n=9, m=6)
                 for g in range(2 if h > 7 else 1):                                  # tall bays were floored in and let twice
                     if r.random() < (0.12 if g == 0 else 0.40):
                         if r.random() < 0.6:
@@ -409,25 +475,47 @@ def galleries(p, r, X, W, z, h, storeys, step, lean=0.0, c=None, rank="trade"):
             p["wall"].grid(np.array([q + [0, 0, h - 0.9], o, o + [0, 0, 0.9], q + [0, 0, h]]))
             for i, y in enumerate(ys[:-1]):
                 yc = (y + ys[i + 1]) / 2
-                p.box("wall", (xs(y) - d * 1.2, y, z0 + h / 2), (2.4, 1.6 if i % 5 == 0 else 0.8, h))
-                if r.random() < 0.8:
-                    A = Matrix.LocRotScale(Vector((float(xs(yc)) - d * 0.9, yc, z0 + 0.1)), Euler((0, 0, d * math.pi / 2 + r.normal(0, 0.15))), Vector((min(1.0, step / 8.0),) * 3))
-                    c.stand(home_kind(r, rank, True), A)
-                    c.homes += 1
+                xe_, j = float(xs(y)), r.normal(0, 0.6)
+                K.tube(p["wall"], np.array([(xe_ - d * 1.6, y + j, z0), (xe_ + d * 0.6, y, z0 + h * 0.5), (xe_ - d * 1.2, y - j, z0 + h)]), np.array([0.7, 0.45, 0.6]) * (1.5 if i % 5 == 0 else 1), n=6)
+                for g in range(2 if h > 7 else 1):
+                    if r.random() < (0.9 if g == 0 else 0.7):
+                        q = (float(xs(yc)) - d * 0.9, yc + r.normal(0, 0.3), z0 + 0.1 + g * 4.5 + r.uniform(-0.3, 0.3))
+                        tray(p, r.choice(["wall", "clay", "metal"]), (q[0] + d * 0.6, q[1], q[2]), 3.0, step * r.uniform(0.42, 0.56), r)
+                        c.stand(home_kind(r, rank, True), Matrix.LocRotScale(Vector(q), Euler((0, 0, d * math.pi / 2 + r.normal(0, 0.2))), Vector((min(1.1, step / 7.4) * r.uniform(0.92, 1.12),) * 3)))
+                        c.homes += 1
 
 
 def blades(p, r, x, y, z, n, h, w):
-    """Night-water plates: a stand of tall thin ribbed blades, raked aft, over a trough."""
+    """Night-water sails: a flight of tall fins swept aft, skinned in polished scales that go cold after dark and run with dew into the
+    trough below. Old cloth hangs on their shaded side."""
     for i in range(n):
-        a, hh = np.array([x + (i - (n - 1) / 2) * w * 0.62, y, z]), h * (1 - 0.055 * abs(i - n * 0.35)) * r.uniform(0.96, 1.03)
-        t, v = np.meshgrid(np.linspace(0, 1, 6), np.linspace(-0.5, 0.5, 5), indexing="ij")
-        c = w * 0.9 * (1 - 0.55 * t ** 2)
-        for s in (-1, 1):
-            p["blade"].grid(np.stack([a[0] - 0.13 * hh * t + s * 0.5, y + v * c * 1.5, z + hh * t], -1))
-        for q in np.linspace(0.12, 0.96, 9):
-            c = w * 0.9 * (1 - 0.55 * q ** 2) * 0.76
-            p.rod("metal", (a[0] - 0.13 * hh * q, y - c, z + hh * q), (a[0] - 0.13 * hh * q, y + c, z + hh * q), 0.42, 4)
-    p.box("metal", (x, y, z + 2), (n * w * 0.66, w * 1.7, 4))
+        hh = h * (1 - 0.07 * abs(i - n * 0.35)) * r.uniform(0.94, 1.04)
+        x0, y0, C = x + (i - (n - 1) / 2) * w * 0.62, y + (i % 2 - 0.5) * w * 0.35 + r.normal(0, 0.4), w * r.uniform(1.25, 1.5)
+
+        def at(t, v, out=0.0, C=C, hh=hh, x0=x0, y0=y0):
+            """t up the fin, v from its leading edge back."""
+            c = C * (1 - np.clip(t, 0, 1)) ** 0.62 + 0.25
+            return np.stack([x0 + C * 0.45 - 0.34 * hh * t ** 1.7 - c * v, y0 + 0.16 * C * np.sin(np.pi * np.clip(v, 0, 1)) * (1 - t) + 0.05 * hh * t ** 2 + out, z + 3 + hh * t], -1)
+        t, v = np.meshgrid(np.linspace(0, 1, 14), np.linspace(0, 1, 7), indexing="ij")
+        p["cloth" if i % 3 else "robe"].grid(at(t, v, -0.25))
+        rows = max(7, int(hh / 5.5))
+        u, q = np.meshgrid(np.linspace(-1, 1, 5), np.linspace(0, 1, 5), indexing="ij")
+        for a in range(rows):
+            cols = max(1, int(round(C * (1 - a / rows) ** 0.62 / 3.2)))
+            for b_ in range(-(a % 2), cols):
+                if r.random() < 0.03:
+                    continue
+                hw = np.sqrt(np.clip(1 - np.clip((q - 0.4) / 0.6, 0, 1) ** 2.3 * 0.95, 0, 1)) * 0.56 / cols
+                vv = np.clip((b_ + 0.5 + 0.5 * (a % 2)) / cols + hw * u, 0, 1)
+                p["mirror" if r.random() < 0.55 else "blade" if r.random() < 0.7 else "shell"].grid(at(np.clip((a + 1.1 - 1.5 * q) / rows, 0, 1), vv, 0.15 + 0.45 * q + 0.12 * (1 - u * u)))
+        t = np.linspace(0, 1, 16)
+        K.tube(p["metal"], at(t, 0 * t), 0.55 * (1 - 0.75 * t) + 0.1, up=(0, 1, 0), n=7)
+        for a in np.linspace(0.08, 0.86, 7):
+            v = np.linspace(0, 1, 6)
+            K.tube(p["metal"], at(a + 0 * v, v, -0.45), 0.20 + 0 * v, up=(0, 0, 1), n=5)
+        for a in (0.45, 0.8):
+            p.rod("metal", at(np.array(a), np.array(0.5), -0.4), (x0 + C * 0.3, y0 - w * 0.9, z + 1), 0.09, 4)
+    p.shell("metal", (x, y, z), (n * w * 0.70 + w, w * 1.9, 4.5), 0, n=13, m=9)
 
 
 def palace(p, r, x, z, c, R=86.0, H=205.0):
@@ -471,14 +559,14 @@ def palace(p, r, x, z, c, R=86.0, H=205.0):
         t += dt
     q = at(np.array(T1), 0.2, 0)
     p.rod("mirror", q - [0, 0, 6], q + [-9, 2, 34], 5.0, 14, 0.5)
-    a = np.linspace(0, 2 * math.pi, 73)                                                # the foot it stands on: three broad steps, worn round
-    for k, (o, h) in enumerate(((26, 9), (17, 18), (8, 28))):
+    a = np.linspace(0, 2 * math.pi, 73)                                                # the foot it stands on: a hill of broad steps, worn round
+    for k, (o, h) in enumerate(((78, -52), (66, -40), (55, -28), (45, -16), (35, -4), (26, 8), (17, 18), (8, 28))):
         g = lambda w, zz: np.column_stack([x + lean[0] * zz + (R * 1.08 + w) * np.cos(a), 0.86 * (R * 1.08 + w) * np.sin(a), 0 * a + z + zz])  # noqa: E731
-        p["wall"].grid(np.array([g(o + 2, h - (60 if k == 0 else 10)), g(o + 1.2, h - 1.2), g(o, h), g(-R * 1.079, h)]))
-        for w, deep in (((o - 4.5, 0.9),) if k < 2 else ((o - 4.5, 0.9), (o - 16, 0.75), (o - 29, 0.6), (o - 43, 0.5))):       # the households that serve the court, packed on every step
+        p["wall"].grid(np.array([g(o + 2, h - (30 if k == 0 else 13)), g(o + 1.2, h - 1.2), g(o, h), g(-R * 1.079, h)]))
+        for w, deep in (((o - 4.5, 0.9),) if k < 7 else ((o - 4.5, 0.9), (o - 16, 0.75), (o - 29, 0.6), (o - 43, 0.5))):       # the households that serve the court, packed on every step
             for b in np.arange(0, 2 * math.pi, 6.6 / (R * 1.08 + w)):
                 if r.random() < deep:
-                    big = r.uniform(1.5, 2.3) if r.random() < 0.13 else r.uniform(0.9, 1.25)
+                    big = r.uniform(1.5, 2.3) if r.random() < 0.16 else r.uniform(0.9, 1.3)
                     e = b + r.normal(0, 0.012)
                     q_ = (x + lean[0] * h + (R * 1.08 + w + r.normal(0, 0.8)) * math.cos(e), 0.86 * (R * 1.08 + w + r.normal(0, 0.8)) * math.sin(e), z + h)
                     c.stand("court_tower" if r.random() < 0.12 else home_kind(r, "court"), Matrix.LocRotScale(Vector(q_), Euler((0, 0, e + math.pi / 2 + r.normal(0, 0.25))), Vector((big,) * 3)))
@@ -531,9 +619,29 @@ class Fleet(City):
         self.homes += self.kinds[k][2]
         return self.kinds[k][0]
 
-    def terrace(self, p, Xo, Wo, z, inner, want, squares=0.07, tilt=0.0, edge=14.0):
-        """Rows of homes with streets between, from the rail inward to the next street wall."""
-        r = self.r
+    def terrace(self, p, Xo, Wo, z, inner, want, squares=0.05, tilt=0.0, edge=14.0, avenue=0.0):
+        """Rows of homes with streets between, from the rail inward to the next street wall; then every space left over is lived in too,
+        first by short rows set at any angle, then by single homes, until only lanes are left. An avenue down the middle can be kept open."""
+        r, c = self.r, 1.5
+        gx, gy = np.arange(Xo[0], Xo[-1], c), np.arange(-Wo.max(), Wo.max(), c)
+        wo_, wi_ = np.interp(gx, Xo, Wo), np.array([inner(q) for q in gx])
+        A = np.abs(gy)[None]
+        full = (A > wo_[:, None] - 6) | (A < np.where(wi_ > 0, wi_ + 4.0, avenue)[:, None]) | (gx < Xo[0] + 6)[:, None] | (gx > Xo[-1] - 6)[:, None]
+
+        def spots(x, y, hl, hd, yaw):
+            u, v = np.meshgrid(np.arange(-hl, hl + c * 0.9, c * 0.9), np.arange(-hd, hd + c * 0.9, c * 0.9))
+            i = np.round((x + u * math.cos(yaw) - v * math.sin(yaw) - gx[0]) / c).astype(int)
+            j = np.round((y + u * math.sin(yaw) + v * math.cos(yaw) - gy[0]) / c).astype(int)
+            return i.ravel(), j.ravel()
+
+        def take(x, y, hl, hd, yaw):
+            i, j = spots(x, y, hl, hd, yaw)
+            ok = (i >= 0) & (i < len(gx)) & (j >= 0) & (j < len(gy))
+            full[i[ok], j[ok]] = True
+
+        def free(x, y, hl, hd, yaw):
+            i, j = spots(x, y, hl, hd, yaw)
+            return i.min() >= 0 and i.max() < len(gx) and j.min() >= 0 and j.max() < len(gy) and not full[i, j].any()
         for s in (-1, 1):
             y0 = edge
             for row in range(20):
@@ -543,16 +651,40 @@ class Fleet(City):
                     xm = x + ln / 2
                     wo = min(np.interp([x, xm, x + ln], Xo, Wo))
                     y = wo - y0
-                    if y - DP / 2 > max(inner(x), inner(xm), inner(x + ln)) + 2 and y > (0 if row else -1) + DP * 0.55 * (row > 0):
+                    if y - DP / 2 > max(inner(x), inner(xm), inner(x + ln)) + 2 and y > DP / 2 + max(avenue, 0.8):
                         q = r.random()
                         if q < squares:
                             self.put(f"crowd{r.integers(4)}", (xm, s * y, z), r.uniform(-0.2, 0.2))
+                            take(xm, s * y, 24, 5, 0)
                         elif q < squares + 0.022 and row:
                             blades(p, r, xm, s * y, z, int(r.integers(4, 7)), r.uniform(45, 80), 9)
+                            take(xm, s * y, 20, 9, 0)
                         else:
                             ln = self.rackat(xm, s * y, z, ln, want(xm, row), 0.0, tilt * r.uniform(0, 1.5) if tilt and r.random() < 0.3 else 0.0)
+                            take(xm, s * y, ln / 2 + 2.5, DP / 2 + 2.6, 0)
                     x += ln + (2.5 if r.random() > 0.14 else 11)
                 y0 += DP + r.uniform(6.5, 9.5)
+        area = float((~full).sum()) * c * c
+        for bays, tries in ((4, 0.030), (3, 0.040), (2, 0.050)):
+            ks = [j for j, k in enumerate(self.kinds) if abs(k[0] - bays * BW) < 1]
+            for _ in range(int(area * tries)):
+                x, y = r.uniform(gx[0], gx[-1]), r.uniform(gy[0], gy[-1])
+                yaw = r.choice([0, math.pi / 2, math.pi / 2]) + r.normal(0, 0.22)
+                if free(x, y, bays * BW / 2, DP / 2 - 0.5, yaw):
+                    k = ks[int(r.integers(len(ks)))]
+                    self.put(f"reef{k}{self.rank}", (x, y, z), yaw + (math.pi if r.random() < 0.5 else 0))
+                    self.homes += self.kinds[k][2]
+                    take(x, y, bays * BW / 2 + 2.2, DP / 2 + 2.2, yaw)
+        for _ in range(int(area * 0.10)):
+            x, y, q = r.uniform(gx[0], gx[-1]), r.uniform(gy[0], gy[-1]), r.uniform(0.9, 1.35)
+            if free(x, y, 3.3 * q, 2.8 * q, 0):
+                self.stand(home_kind(r, self.rank), Matrix.LocRotScale(Vector((x, y, z)), Euler((r.normal(0, 0.02), r.normal(0, 0.02), r.uniform(0, 6.28))), Vector((q,) * 3)))
+                self.homes += 1
+                take(x, y, 4.3 * q, 3.8 * q, 0)
+        i, j = np.nonzero(~full)
+        for k in r.choice(len(i), min(len(i), int(len(i) * 0.035)), replace=False) if len(i) else ():      # and people in the lanes
+            self.stand("folk_walk" if r.random() < 0.6 else "folk_still", Matrix.LocRotScale(Vector((gx[i[k]], gy[j[k]], z + 0.02)), Euler((0, 0, r.uniform(0, 6.28))), Vector((1, 1, 1))))
+        for s in (-1, 1):
             for x, w in along(Xo, Wo, 52):                              # people along the rail
                 if r.random() < 0.6:
                     self.put(f"crowd{r.integers(4)}", (x, s * (w - 3.0), z), 0, 1.0)
@@ -561,17 +693,28 @@ class Fleet(City):
 
 
 def armour(p, r, X, W, z0, z1, k0, step=13.0, gone=0.05):
-    """The skirt of the hull: rows of lapped ceramic plates, replaced over centuries, a few missing."""
-    rows = int((z1 - z0) / 11)
+    """The skirt of the hull: rows of great lapped scales, hung like tiles from the top down, replaced over centuries, a few missing."""
+    rows = max(2, int(round((z1 - z0) / (step * 0.62))))
+    rh = (z1 - z0) / rows
+    Y = lambda w, z: w * (k0 + (1 - k0) * (z - z0) / (z1 - z0))                # noqa: E731
+    u, v = np.meshgrid(np.linspace(-1, 1, 9), np.linspace(0, 1, 8), indexing="ij")
     for s in (-1, 1):
         for f in range(rows):
-            for x, w in along(X, W, step * r.uniform(0.94, 1.06)):
+            top = z0 + (f + 1) * rh + 0.12 * rh
+            for x in np.arange(X[0] + step * (0.5 if f % 2 else 1.0), X[-1] - step * 0.4, step * 0.94):
                 if r.random() < gone:
                     continue
-                za, zb = z0 + f * 11 - 2, z0 + (f + 1) * 11 + r.uniform(-1, 1.5)
-                ya, yb = (w * (k0 + (1 - k0) * (q - z0) / (z1 - z0)) for q in (za, zb))
-                l_ = step * r.uniform(0.46, 0.54)
-                p[r.choice(["shell", "wall", "patch", "wall", "clay"])].grid(np.array([[[x - l_, s * (ya + 1.6), za], [x + l_, s * (ya + 2.2), za]], [[x - l_, s * (yb + 0.4), zb], [x + l_, s * (yb + 0.9), zb]]]))
+                big = 1.45 if r.random() < 0.07 else 1.0                          # a plate from some larger city
+                l_, tall = step * big * r.uniform(0.48, 0.62), rh * big * r.uniform(1.30, 1.70)
+                hw = l_ * np.sqrt(np.clip(1 - np.clip((v - 0.40) / 0.60, 0, 1) ** 2.3 * 0.94, 0, 1))
+                px, pz = x + r.normal(0, 0.05 * step) + hw * u + r.normal(0, 0.03) * tall * v, top - tall * v
+                w = np.interp(px, X, W)
+                py = Y(w, pz) + 0.25 + 0.045 * step * r.uniform(0.7, 2.0) * v ** 1.4 + 0.075 * step * (1 - u * u) * (0.3 + 0.7 * v)
+                k = r.choice(["shell", "wall", "patch", "clay", "metal"], p=[0.44, 0.26, 0.19, 0.05, 0.06])
+                P = np.stack([px, s * py, pz], -1)
+                p[k].grid(P)
+                rim = np.stack([px[:, -1], s * (py[:, -1] - 0.05 * step), pz[:, -1] + 0.02 * step], -1)
+                p["dark"].grid(np.array([P[:, -1], rim]))
 
 
 def big_city(L_=2600.0):
@@ -579,7 +722,7 @@ def big_city(L_=2600.0):
     terrace of shell homes climbing to Rani Kesar's court. Nothing in it is bigger than it has to be; there is only a lot of it."""
     c = Fleet(4, True)
     r, p = c.r, Parts()
-    c.stock([(int(b), int(f), g) for b, f, g in ((5, 2, 1), (8, 2, 1), (11, 3, 1), (5, 4, 1), (8, 4, 1), (11, 4, 1), (5, 6, 1), (8, 6, 1), (11, 6, 1), (5, 8, 1), (8, 8, 1), (11, 7, 1), (4, 13, 1), (5, 17, 1), (6, 11, 1), (4, 22, 1), (8, 5, 1), (11, 5, 1), (8, 3, 1))], ("trade", "court"))
+    c.stock([(int(b), int(f), g) for b, f, g in ((5, 2, 1), (8, 2, 1), (11, 3, 1), (5, 4, 1), (8, 4, 1), (11, 4, 1), (5, 6, 1), (8, 6, 1), (11, 6, 1), (5, 8, 1), (8, 8, 1), (11, 7, 1), (4, 13, 1), (5, 17, 1), (6, 11, 1), (4, 22, 1), (8, 5, 1), (11, 5, 1), (8, 3, 1), (2, 2, 1), (2, 4, 1), (3, 1, 1), (3, 3, 1), (3, 5, 1), (4, 2, 1), (4, 4, 1), (4, 6, 1))], ("trade", "court"))
     c.keep("crawler", crawler())
     H = L_ / 2
     decks = [(-H, -H + 470, 215, 2, 0.0, 0.25), (-H + 496, -H + 1010, 268, 4, 0.0, 0.0), (-H + 1036, -H + 1550, 258, 3, 0.0, 0.0), (-H + 1576, -H + 2080, 238, 2, 0.0, 0.0), (-H + 2106, H, 212, 1, 0.45, 0.0)]
@@ -595,7 +738,7 @@ def big_city(L_=2600.0):
             for s in (-1, 1):
                 p.rod("metal", (x, s * w * 0.99, 112), (x, s * w * 0.74, 60), 1.6, 5)
                 if r.random() < 0.5:
-                    p.box(r.choice(["metal", "patch", "dark"]), (x + 12, s * w * 0.87, 72), (r.uniform(8, 20), 9, r.uniform(8, 18)))
+                    p.rod(r.choice(["metal", "tread", "dark", "clay"]), (x + 5, s * w * 0.87, r.uniform(66, 74)), (x + r.uniform(13, 25), s * w * 0.87, r.uniform(66, 74)), r.uniform(2.5, 5.5), 14)
         for s in (-1, 1):
             for q in (0.80, 0.84):
                 K.tube(p["metal"], np.column_stack([X[1:-1], s * W[1:-1] * q, 0 * X[1:-1] + 60 - 40 * (q - 0.8)]), np.full(len(X) - 2, 1.5), up=(0, 0.1, 1), n=5)
@@ -615,13 +758,11 @@ def big_city(L_=2600.0):
             xc = (Xo[0] + Xo[-1]) / 2 - 10
             c.terrace(p, Xo, Wo, z, lambda x, xc=xc: 100.0 if abs(x - xc) < 140 else 0.0, lambda x, row: 3 + r.normal(0, 1))
             palace(p, r, xc, z, c)
-            for o in (-1, 1):
-                blades(p, r, xc + o * 172, 0, z, 7, 128 if o < 0 else 92, 15)
         else:                                                                # the top of each deck: towers, the oldest and most crowded part
-            c.terrace(p, Xo, Wo, z, lambda x: 0.0, lambda x, row, a=Xo[0], b=Xo[-1]: 4 + 14 * r.random() ** 2.2 * K.smoothstep(0, 0.3, (x - a) / (b - a)) * K.smoothstep(1, 0.7, (x - a) / (b - a)) + r.normal(0, 1))
+            c.terrace(p, Xo, Wo, z, lambda x: 0.0, lambda x, row, a=Xo[0], b=Xo[-1]: 4 + 14 * r.random() ** 2.2 * K.smoothstep(0, 0.3, (x - a) / (b - a)) * K.smoothstep(1, 0.7, (x - a) / (b - a)) + r.normal(0, 1), avenue=4.6)
             for _ in range(3 if i < 4 else 1):
                 x = r.uniform(Xo[0] + 60, Xo[-1] - 60)
-                blades(p, r, x, r.uniform(-0.3, 0.3) * np.interp(x, Xo, Wo), z, int(r.integers(5, 9)), r.uniform(70, 118), 13)
+                blades(p, r, x, r.choice([-1, 1]) * r.uniform(0.25, 0.6) * np.interp(x, Xo, Wo), z, int(r.integers(5, 9)), r.uniform(70, 118), 13)
         if i + 1 < len(decks):                                               # the joint: bridges at every level, cables slung between
             for y in (-150, -60, 40, 130):
                 p.box("metal", (x1 + 13, y, 146), (34, 14, 5))
@@ -630,7 +771,9 @@ def big_city(L_=2600.0):
             for s in (-1, 1):
                 k = r.random()
                 if k < 0.5:
-                    p.box(r.choice(["metal", "patch", "tread"]), (x, s * w * r.uniform(0.55, 0.80), r.uniform(40, 56)), (r.uniform(8, 22), r.uniform(10, 24), r.uniform(8, 20)), 0, r.uniform(0.7, 1))
+                    q = np.array([x, s * w * r.uniform(0.55, 0.80), r.uniform(42, 56)])
+                    p.rod(r.choice(["metal", "tread", "dark"]), q - [r.uniform(4, 11), 0, r.normal(0, 1)], q + [r.uniform(4, 11), 0, r.normal(0, 1)], r.uniform(3, 8), 16)
+                    p.rod("metal", q, q + [r.uniform(-6, 6), 0, 14], 1.2, 7)
                 elif k < 0.75:
                     p.rod("metal", (x, s * w * 0.76, 58), (x + r.uniform(-14, 14), s * w * 0.72, 24), r.uniform(1.0, 2.6), 7)
         for x in np.arange(x0 + 62, x1 - 40, 128):
@@ -646,7 +789,7 @@ def small_city(L_=300.0):
     """A poor one, dying: homes piled past what the deck was made for, plates gone, cradles failing, the whole thing listing."""
     c = Fleet(9, False)
     r, p = c.r, Parts()
-    c.stock([(int(b), int(f), 1.6) for b, f in ((3, 3), (4, 4), (6, 3), (6, 5), (4, 6), (3, 8), (7, 4), (5, 2), (5, 7), (3, 11), (8, 5))], ("poor",))
+    c.stock([(int(b), int(f), 1.6) for b, f in ((3, 3), (4, 4), (6, 3), (6, 5), (4, 6), (3, 8), (7, 4), (5, 2), (5, 7), (3, 11), (8, 5), (2, 2), (2, 3), (3, 2), (4, 3))], ("poor",))
     c.keep("crawler", crawler())
     H = L_ / 2
     X, W = jag(r, -H, H, 64, 4, 0.12, 0.05)

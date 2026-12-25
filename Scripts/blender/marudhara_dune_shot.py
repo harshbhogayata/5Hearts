@@ -545,7 +545,7 @@ def dust(p, N):
         top = (34 + 40 * K.smoothstep(0.2 * L, 0.95 * L, b)) * k + (0.030 if k == 1 else 0.012) * wake
         body = np.exp(-np.maximum(np.abs(o + 20 * k * n) / wide - 0.72, 0) ** 2 / 0.06)
         h = np.exp(-np.maximum(z, 0) / np.maximum(top * np.clip(0.9 + 0.55 * n, 0.12, 3), 1.0))
-        out[on] += dens * body * h * np.clip(0.62 + 0.55 * n, 0.04, 2.4) * K.smoothstep(0, 0.12 * L, b) * (0.30 + 0.70 * K.smoothstep(0.35 * L, 1.0 * L, b) if k == 1 else 1) * np.exp(-wake / ((1.6 if k == 1 else 8.0) * L))
+        out[on] += dens * LOOK.get("dust", 1.0) * body * h * np.clip(0.62 + 0.55 * n, 0.04, 2.4) * K.smoothstep(0, 0.12 * L, b) * (0.30 + 0.70 * K.smoothstep(0.35 * L, 1.0 * L, b) if k == 1 else 1) * np.exp(-wake / ((1.6 if k == 1 else 8.0) * L))
     return out
 
 

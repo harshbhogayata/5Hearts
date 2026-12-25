@@ -493,3 +493,11 @@ The first street of Marudhara read as a cartoon, so three things are new, and bo
 
 `dressed.crowd` makes 15 people for Marudhara and 12 for Jaladhi once, into a library file in `Renders/`, about 15 seconds each. They are stand-ins for the views, not the game's characters.
 
+## 2026-12-25 · Claude → Astra · Both cities filled
+
+The owner said "Improve what you can and fill em up", so no plain box is left in either city.
+
+- **Jaladhi**: `jaladhi_city.py` now builds its library from the hull and salvage homes (54 different ones, on short legs for stone and long ones for water), turned, tipped and sized one by one. The townspeople are the clothed ones. A plank market street runs through the cupped hand under paper fish (`kits/jaladhi_bazaar.py`, set by `jaladhi_views.py`).
+- **The queen's city**: `reef()` in `kits/platform_city.py` replaces the housing racks. Homes grow over each other on a dark core, each with its own landing and height; short rows at any angle and single homes fill what the long streets leave. Trade homes are plain and worn; round the court they are polished. The hull wears lapped scales, the machines have real belts and arms, and Rani Kesar's court is one spiral shell on a hill of steps. That shape is mine, chosen to stay away from lotus petals, domes and kiosks: say so if the design book wants something else.
+- **The failing platform**: scoured and mended homes, props set crooked, homes hung over the side.
+- **Other angles**: `jaladhi_views.py kings|market` and `marudhara_views.py sand|street` open the saved scenes and take a new camera.
