@@ -182,8 +182,8 @@ WEAR = [((0.045, 0.060, 0.105), (0.030, 0.036, 0.055)), ((0.10, 0.12, 0.17), (0.
         ((0.36, 0.30, 0.20), (0.09, 0.075, 0.06)), ((0.22, 0.055, 0.045), (0.05, 0.045, 0.05)), ((0.09, 0.17, 0.17), (0.04, 0.05, 0.06))]
 
 
-def person(name, pose, wear, skin, long_hair=False, skirt=False):
-    """A towns-person about 1.7 m tall. pose: {bone prefix: (axis, degrees)} applied down the chain."""
+def person(name, pose, wear, skin, long_hair=False, suit=False):
+    """A towns-person about 1.7 m tall, or a diver in a full dark dive suit. pose: {bone prefix: (axis, degrees)} applied down the chain."""
     key = "king3_west"
     v = K.DATA[key + "_v"].astype(float) * 1.72
     hd = K.DATA[key + "_head"].astype(float) * 1.72
@@ -234,6 +234,10 @@ def person(name, pose, wear, skin, long_hair=False, skirt=False):
     col[trousers] = trouser
     belt = tunic & (np.abs(zrel - 0.58) < 0.012) & (fore < 0.1) & (part("upperarm") < 0.1)
     col[belt] = (0.20, 0.13, 0.06)
+    if suit:  # neck to ankle and wrist, with pale seams at the waist and shins
+        body = (head < 0.4) & (hands < 0.5) & (neck < 0.8)
+        col[body] = (0.018, 0.028, 0.055)
+        col[belt | (np.abs(zrel - 0.27) < 0.008) & (legs > 0.5)] = (0.32, 0.26, 0.15)
     hair = (head > 0.5) & ((v[:, 1] > hd[K.BI["head"]][1] - 0.012 + 0.45 * np.maximum(0, hd[K.BI["head"]][2] + 0.115 - v[:, 2])) & (v[:, 2] > hd[K.BI["head"]][2] - 0.01) | (v[:, 2] > hd[K.BI["head"]][2] + 0.125))
     col[hair] = (0.012, 0.010, 0.010)
     fold = 0.010 * K.vnoise(v * [16, 16, 5], 3)  # loose, hanging cloth
@@ -294,7 +298,7 @@ def make_people():
     for p in POSES:
         for i in range(5):
             nm = f"folk_{p}_{i}"
-            person(nm, POSES[p], rng.randrange(len(WEAR)), rng.randrange(3), long_hair=i % 2 == 0)
+            person(nm, POSES[p], rng.randrange(len(WEAR)), rng.randrange(3), long_hair=i % 2 == 0, suit=p == "swim")
             FOLK.append(nm)
 
 
@@ -547,7 +551,7 @@ def build(kings, info, log):
     # ---- the middle king's hands
     mx, my = J.MARKET_CENTER
     F = J.MARKET_FLOOR_Z
-    pt, mw = Vector(J.PALM_THUMB), Vector((mx + 29.5 * math.cos(math.radians(118)), my + 29.5 * math.sin(math.radians(118)), F))
+    pt, mw = Vector((J.PALM_THUMB[0] - 9, J.PALM_THUMB[1] + 1, J.PALM_THUMB[2])), Vector((mx + 29.5 * math.cos(math.radians(118)), my + 29.5 * math.sin(math.radians(118)), F))
     d = mw - pt
     mb = MB()
     P.plank_bridge(mb, random.Random(5), math.hypot(d.x, d.y), w=2.4, bay=3.0, water=2.0, bottom=14.0)
@@ -733,7 +737,7 @@ def build(kings, info, log):
     for _ in range(46):
         sx, sy = rng.choice([(-3, -2.7), (0.6, -2.7), (4.2, -2.7), (-3, 1.9), (4.2, 1.9), (-3, -5.7), (0, -5.7), (3, -5.7), (3.3, -5.2), (4.9, -5.2)])
         a = rng.uniform(0, 6.28)
-        o = put(rng.choice(REEF), (nx + sx + 0.13 * math.cos(a), ny + sy + 0.13 * math.sin(a), rng.uniform(-2.0, -0.5)), 0, rng.uniform(0.35, 0.7), "reef")
+        o = put(rng.choice(REEF), (nx + sx + 0.13 * math.cos(a), ny + sy + 0.13 * math.sin(a), rng.uniform(-2.2, -0.9)), 0, rng.uniform(0.35, 0.7), "reef")
         o.rotation_euler = (rng.uniform(0.6, 1.2) * -math.sin(a), rng.uniform(0.6, 1.2) * math.cos(a), 0)
     for dx, dy, dz, k, yaw in ((-1.2, -5.75, J.NEELA_DECK_Z, 1.0, 0.15), (-0.35, -5.75, J.NEELA_DECK_Z, 0.68, -0.2)):  # breakfast, feet in the sea
         put("folk_sit_0" if k == 1.0 else "folk_sit_3", (nx + dx, ny + dy, dz + 0.02), yaw, k, "people")
@@ -787,9 +791,9 @@ def reef(seed, kind):
                 e = np.array([math.sin(a), rng.gauss(0, 0.55) if kind != "fan" else rng.gauss(0, 0.05), math.cos(a) * 0.9])
                 grow(pts[rng.choice([3, 4, 5])], K.unit(d * 0.6 + e * 0.8), r * 0.66, L_ * rng.uniform(0.62, 0.88), depth - 1)
     if kind == "tube":
-        for _ in range(13):
+        for _ in range(24):
             a, r0 = rng.uniform(0, 6.28), rng.uniform(0, 0.3)
-            K.tube(b, [np.array([r0 * math.cos(a), r0 * math.sin(a), 0]) + np.array([0.25 * math.cos(a), 0.25 * math.sin(a), 1]) * t * rng.uniform(0.35, 0.8) for t in (0, 0.5, 1)], [0.06, 0.075, 0.09], up=(0.2, 1, 0), flat=1.0, n=8)
+            K.tube(b, [np.array([r0 * math.cos(a), r0 * math.sin(a), 0]) + np.array([0.25 * math.cos(a), 0.25 * math.sin(a), 1]) * t * rng.uniform(0.35, 0.8) for t in (0, 0.5, 1)], [0.035, 0.045, 0.052], up=(0.2, 1, 0), flat=1.0, n=12)
     else:
         for _ in range(4):
             grow(np.array([rng.gauss(0, 0.12), rng.gauss(0, 0.12), -0.05]), K.unit([rng.gauss(0, 0.35), rng.gauss(0, 0.35) if kind != "fan" else 0, 1]), 0.055, 0.42, 3)
@@ -837,8 +841,8 @@ def race_street(rng, dg, log):
             put(f"shop{(i + (side > 0)) % 3}", (xx, y + side * (w / 2 + 0.2), z), 0 if side > 0 else math.pi, 1.0, s, (tl, tl))
     for i, xx in enumerate(np.arange(x0 - 10, x1 + 8, 12.0)):
         put("lamp" if i % 2 else "lampbent", (xx, y + (4.8 if i % 2 else -4.8), z), 0 if i % 2 else math.pi, 1.0, s, (rng.uniform(-0.1, 0.1), 0.05))
-    put("bus", (x0 + 17, y - 2.8, z), math.radians(12), 1.0, s, (0.06, 0))
-    put("car", (x0 + 40, y + 2.2, z), math.radians(-24), 1.0, s)
+    put("bus", (x0 + 37, y + 2.6, z), math.radians(-9), 1.0, s, (0.07, 0.02))
+    put("car", (x0 + 19, y - 2.6, z), math.radians(20), 1.0, s)
     for i in range(620):
         xx, yy = rng.uniform(x0 - 22, x1 + 2), y + rng.choice([-1, 1]) * abs(rng.gauss(w / 2 - 0.5, 0.9))
         k = rng.random()
@@ -858,7 +862,7 @@ def race_street(rng, dg, log):
     keep("fish", K.mesh_object("fish", v, [[0, 1, 2, 2], [0, 3, 1, 1], [0, 2, 3, 3], [1, 4, 2, 2], [1, 3, 4, 4], [2, 4, 3, 3], [4, 5, 6, 6]], fm, smooth=False))
     for _ in range(420):
         t = rng.gauss(0, 1)
-        put("fish", (x0 + 24 + 6 * t, y + 1.5 + 1.3 * math.sin(t * 1.4) + rng.gauss(0, 0.5), z + 6.8 + 0.9 * math.sin(t) + rng.gauss(0, 0.35)), math.radians(14) + rng.gauss(0, 0.12), rng.uniform(1.0, 1.7), s, (0, rng.gauss(0, 0.1)))
+        put("fish", (x0 + 24 + 6 * t, y + 1.5 + 1.3 * math.sin(t * 1.4) + rng.gauss(0, 0.5), z + 6.8 + 0.9 * math.sin(t) + rng.gauss(0, 0.35)), math.radians(14) + rng.gauss(0, 0.12), rng.uniform(1.3, 2.4), s, (0, rng.gauss(0, 0.1)))
     # shafts of light, leaning with the refracted sun
     b, at = K.Bag(), []
     for _ in range(46):

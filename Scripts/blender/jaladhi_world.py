@@ -77,7 +77,7 @@ def render(name, w, h, samples, path):
     c = sc.cycles
     c.device, c.samples, c.use_denoising = "CPU", samples, True
     c.use_adaptive_sampling, c.adaptive_threshold = True, 0.03
-    c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces = 6, 2, 2, 4, 8
+    c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces = 6, 2, 2, 4, 64
     c.sample_clamp_indirect = 4.0
     c.caustics_reflective = c.caustics_refractive = False
     sc.render.use_persistent_data = False
@@ -267,7 +267,7 @@ def build():
     sea(solids)
     log("sea")
     for m in bpy.data.materials:
-        if m.node_tree and not m.name.startswith("JAL_Sea"):
+        if m.node_tree and not m.name.startswith(("JAL_Sea", "JAL_SunShafts", "JAL_Smoke")):
             L.submerge(m)
 
 

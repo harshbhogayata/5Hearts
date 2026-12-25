@@ -314,7 +314,7 @@ def smoke(name="JAL_Smoke"):
     d = n("ShaderNodeBsdfDiffuse", {"Color": (0.62, 0.60, 0.58, 1)})
     e = n("ShaderNodeEmission", {"Color": (0.60, 0.52, 0.44, 1), "Strength": 0.45})
     a = n("ShaderNodeAddShader", {0: d.outputs[0], 1: e.outputs[0]})
-    x = n("ShaderNodeMixShader", {0: n.math("MULTIPLY", f, 0.62), 1: n("ShaderNodeBsdfTransparent").outputs[0], 2: a.outputs[0]})
+    x = n("ShaderNodeMixShader", {0: n.math("MULTIPLY", f, 0.45), 1: n("ShaderNodeBsdfTransparent").outputs[0], 2: a.outputs[0]})
     out = n("ShaderNodeOutputMaterial")
     t.links.new(x.outputs[0], out.inputs[0])
     return m
