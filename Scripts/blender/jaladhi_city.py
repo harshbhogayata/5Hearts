@@ -2,10 +2,10 @@
 
 What people live in and do comes from the chapter scripts, listed in Docs/build/jaladhi-life.md: tin roofs, smoke from breakfast fires,
 washing on the bridges, ladders bolted into stone, a crown "like a hat made of homes", paper fish for the Tide Festival.
-Homes stay the size people need. Bigger buildings follow the rulebook's own Jaladhi forms: low scallop-ribbed domes with an open eye,
-round arches, ribbed columns, wave parapets.
+Homes stay the size people need, and every one is made of hulls and salvage (kits/jaladhi_homes.py): no plain boxes, no grid.
 """
 import math
+import os
 import random
 
 import bpy
@@ -15,6 +15,7 @@ from mathutils.bvhtree import BVHTree
 
 import fh_common as fh
 import jaladhi_big as B
+import jaladhi_homes as JH
 import jaladhi_look as L
 import jaladhi_street as S
 import jaladhi_town as T
@@ -157,25 +158,9 @@ def lamps_in(name, ob, n, seed, r=3.2, z=(0.6, 2.2)):
 def library(log):
     """Every kind of building and dressing, made once and used thousands of times."""
     T.library()
-    for i in range(10):  # windows for the timber houses
-        lamps_in(f"lit{i}", type("o", (), {"data": T.LIB[f"house{i}s"]}), 2 + i % 3, 50 + i)
-    m = S.drowned("JAL_Plaster")
-    aged = bpy.data.materials.new("JAL_CityPlaster")
-    aged.use_nodes = True
-    n = L.N(aged.node_tree)
-    b = aged.node_tree.nodes["Principled BSDF"]
-    aged.node_tree.links.new(n("ShaderNodeVertexColor", layer_name="Col").outputs["Color"], b.inputs["Base Color"])
-    b.inputs["Roughness"].default_value = 0.8
-    L.weather(aged, 0.75, rust=True, scale=0.8, bump=0.4)
-    bpy.data.materials.remove(m)
-    for i, (w, d, st, dm) in enumerate(((9, 8, 2, True), (12, 9, 3, False), (7, 7, 3, True), (14, 11, 2, True), (8, 10, 4, False), (10, 10, 3, True), (6, 6, 5, False), (16, 9, 2, False))):
-        k, lit = hall(600 + i, w, d, st, dm)
-        T.keep(f"hall{i}", k.ob("h", aged))
-        if lit.v:
-            T.keep(f"hall{i}_b", lit.ob("h", bpy.data.materials["JAL_HomeLight"]))
-    for i in range(5):
-        mb = tower(700 + i, 3 + i)
-        T.keep(f"tower{i}", finish(mb, "t"))
+    import homes_make as M
+    mats = M.surfaces("JAL")
+    JH.city_library(T.keep, mats)      # homes from hulls and salvage; the timber boxes above are only used for their stalls and dressing
     b = K.Bag()
     at = []
     for i in range(4):  # smoke
@@ -191,28 +176,22 @@ def library(log):
         o.data.attributes.new("shaft", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", np.array(at, np.float32).ravel())
         T.keep(f"smoke{i}", o)
         del rng
-    folk()
+    folk(mats)
     log("city library", len(T.LIB))
 
 
-def folk():
-    """Townspeople on ordinary bodies, in deck coats, dive suits and working clothes, no two alike."""
-    import jaladhi_folk as F
-    rng = random.Random(4)
-    poses = dict(T.POSES)
-    for p, ps in poses.items():
+def folk(mats):
+    """Townspeople in real clothes (kits/dressed.py), under the names the placing below asks for."""
+    import dressed as DR
+    here = os.path.dirname(os.path.abspath(__file__))
+    cast = DR.crowd("jaladhi", os.path.join(here, "..", "..", "Renders", "blender", "world", "jaladhi", "folk.blend"), mats)
+    by = {}
+    for k, me in cast.items():
+        by.setdefault(DR.CAST["jaladhi"][int(k.split("_")[1])][0], []).append(me)
+    any_ = [m for v in by.values() for m in v]
+    for pose, src in dict(stand=by["stand"] + by["shade"] + by["crouch"], talk=by["talk"] + by["stand"], walk=by["walk"] + by["stride"], carry=by["haul"] + by["walk"], sit=by["sit"], row=by["sit"], swim=any_).items():
         for i in range(5):
-            nm = f"folk_{p}_{i}"
-            body = "woman" if i % 2 else "man"
-            suit = rng.choice([None, None, "neela", "navy", "teal"]) if p != "swim" else "navy"
-            F.person(nm, body, 1.6 + 0.12 * rng.random(), {k: v for k, v in ps.items() if k != "drop"}, suit=suit, wear=rng.randrange(6), skin=rng.randrange(3), curls=60, curl_len=0.05 + 0.09 * (i % 2), seed=i)
-            o = bpy.data.objects[nm]
-            if ps.get("drop"):
-                v, _ = K.arrays(o)
-                o.data.vertices.foreach_set("co", (v - np.array([0, 0, ps["drop"]], np.float32)).ravel())
-            T.keep(nm, o)
-            if nm not in T.FOLK:
-                T.FOLK.append(nm)
+            T.LIB[f"folk_{pose}_{i}"] = src[i % len(src)]
 
 
 # ---------------------------------------------------------------------------- climbing the kings
@@ -266,17 +245,15 @@ class Town:
         r = self.rng
         kind = kind or "house"
         if kind == "house":
-            i = r.randrange(10)
-            T.put(f"house{i}s", p, yaw, s * r.uniform(0.92, 1.08), "homes")
-            if r.random() < 0.55:
-                T.put(f"lit{i}", p, yaw, s, "homes")
+            i = r.randrange(JH.HOUSES)
+            T.put(f"house{i}s", p, yaw, s * r.uniform(0.85, 1.18), "homes", (r.gauss(0, 0.03), r.gauss(0, 0.045)))
         elif kind == "hall":
-            i = r.randrange(8)
+            i = r.randrange(JH.HALLS)
             T.put(f"hall{i}", p, yaw, s, "homes")
             if f"hall{i}_b" in T.LIB:
                 T.put(f"hall{i}_b", p, yaw, s, "homes")
         elif kind == "tower":
-            T.put(f"tower{r.randrange(5)}", p, yaw, s, "homes")
+            T.put(f"tower{r.randrange(JH.TOWERS)}", p, yaw, s, "homes")
         else:
             T.put(f"scaffold{r.randrange(5)}", p, yaw, s, "homes")
         self.homes.append((np.array(p, float), yaw, kind))
@@ -307,9 +284,9 @@ def climb(town, king, inf, count=(900, 900), crown=True, face=(0, -1)):
                 a = 2 * math.pi * (i + r.uniform(-0.3, 0.3)) / n
                 p = cc + np.array([math.cos(a) * ax * 0.98 * q, math.sin(a) * ay * 0.95 * q, h * r.uniform(0.86, 1.10) + r.uniform(-1.5, 1.5)])
                 k = r.random()
-                kind = "tower" if k < 0.20 else "hall" if k < 0.42 else "stage" if k < 0.50 else "house"
+                kind = "tower" if k < 0.20 else "hall" if k < 0.42 else "stage" if k < 0.45 else "house"
                 if town.free(p, 2.7):
-                    town.home(p, a + math.pi / 2 + r.uniform(-0.3, 0.3), kind, 1.0)
+                    town.home(p, a + math.pi / 2 + r.gauss(0, 0.7), kind, r.uniform(0.85, 1.2))
         for i in range(260):  # and hanging off the crown's rim, outside
             a = r.uniform(0, 2 * math.pi)
             d = np.array([-math.cos(a), -math.sin(a), 0])
@@ -319,7 +296,7 @@ def climb(town, king, inf, count=(900, 900), crown=True, face=(0, -1)):
                 continue
             p = h[0] - d * 2.4
             if town.free(p, 3.0):
-                town.home(p, a + math.pi / 2, r.choice(["house", "house", "stage"]))
+                town.home(p, a + math.pi / 2, r.choice(["house", "house", "house", "house", "stage"]))
     # ledges: anything that faces up enough, clustered into districts by a slow noise
     dist = lambda p: K.fbm(np.array([[p[0] / 38, p[1] / 38, p[2] / 26]]), 3, 5)[0]  # noqa: E731
     made = 0
@@ -362,7 +339,7 @@ def climb(town, king, inf, count=(900, 900), crown=True, face=(0, -1)):
         q = p + h[1] * 2.0
         if town.free(q, 3.2):
             yaw = math.atan2(h[1][1], h[1][0]) + math.pi / 2
-            town.home(q, yaw + r.uniform(-0.15, 0.15), "stage" if r.random() < 0.38 else "house")
+            town.home(q, yaw + r.uniform(-0.15, 0.15), "stage" if r.random() < 0.14 else "house")
             side += 1
         if side >= count[1]:
             break
@@ -380,17 +357,15 @@ def shore(town, spots, n, z=(2.6, 4.6)):
         h = town.s.ray([p[0], p[1], 60], (0, 0, -1), 60.5)
         if h is not None or not town.free(p, 3.4):
             continue
-        yaw = round(r.uniform(0, 4)) * math.pi / 2 + r.uniform(-0.15, 0.15)
+        yaw = math.atan2(y0 - p[1], x0 - p[0]) + math.pi / 2 + r.choice([0, 0, math.pi]) + 0.6 * math.sin(p[0] / 17) + r.uniform(-0.4, 0.4)      # facing in and out along bent lanes
         if r.random() < 0.16:
-            i = r.randrange(8)
+            i = r.randrange(JH.HALLS)
             T.put(f"hall{i}", (p[0], p[1], 2.4), yaw, 0.9, "homes")
             if f"hall{i}_b" in T.LIB:
                 T.put(f"hall{i}_b", (p[0], p[1], 2.4), yaw, 0.9, "homes")
         else:
-            i = r.randrange(10)
+            i = r.randrange(JH.HOUSES)
             T.put(f"house{i}w", p, yaw, 1.0, "homes")
-            if r.random() < 0.6:
-                T.put(f"lit{i}", p, yaw, 1.0, "homes")
         town.homes.append((np.array(p), yaw, "house"))
         town.n += 1
 
@@ -504,7 +479,7 @@ def market(stone, r):
                 u = r.uniform(-3.4, 3.4)
                 T.put(nm, (x - u * math.sin(a), y + u * math.cos(a), z), a + math.pi / 2 + r.choice([0, math.pi]), 1.15, "market")
             if r.random() < 0.45:
-                T.put(f"house{r.randrange(10)}s", (x + 1.6 * math.cos(a), y + 1.6 * math.sin(a), z), a + math.pi / 2, 0.8, "market")
+                T.put(f"house{r.randrange(JH.HOUSES)}s", (x + 1.6 * math.cos(a), y + 1.6 * math.sin(a), z), a + math.pi / 2, 0.8, "market")
             for _ in range(r.randint(3, 8)):
                 u, v = r.uniform(-5.4, 5.4), r.uniform(-3.4, 3.4)
                 T.folk(r, (x - u * math.sin(a) + v * math.cos(a), y + u * math.cos(a) + v * math.sin(a), z + 0.02))

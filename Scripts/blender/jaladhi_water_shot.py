@@ -74,11 +74,12 @@ def camera(half, w, h):
     return c
 
 
-def render(half):
+def render(half, load=True):
     """The lit picture and each pixel's place in the world, both as raw light."""
     import bpy
     w, h = (int(x) for x in arg("--size", "1939x811").split("x"))
-    bpy.ops.wm.open_mainfile(filepath=os.path.join(OUT, f"water_shot_{half}.blend"))
+    if load:
+        bpy.ops.wm.open_mainfile(filepath=os.path.join(OUT, f"water_shot_{half}.blend"))
     sc = bpy.context.scene
     camera(half, w, h)
     sc.render.engine = "CYCLES"
@@ -108,6 +109,7 @@ def render(half):
     if "--places" not in sys.argv:
         bpy.ops.render.render(write_still=True)
         log(half, "light")
+    sc.camera.data.dof.use_dof = False
     m = bpy.data.materials.new("PLACE")
     m.use_nodes = True
     t = m.node_tree

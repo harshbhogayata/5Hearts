@@ -247,7 +247,7 @@ def hull_fn(L, B, D, sheer, z0, full=2.4, bow=1.0):
         w = np.clip(1 - np.abs(t) ** np.where(t > 0, full * 0.85, full * 1.7), 1e-4, 1) ** np.where(t > 0, 0.85, 0.5)
         a = s * math.pi / 2
         y = B * w * np.sign(s) * np.abs(np.sin(a)) ** 0.85
-        z = z0 + D * (0.35 + 0.65 * w ** 0.5) * np.cos(a) ** 0.62 - sheer * np.abs(t) ** 2.4 * np.where(t > 0, 1.0, 0.45)
+        z = z0 + D * (0.35 + 0.65 * w ** 0.5) * np.maximum(np.cos(a), 0) ** 0.62 - sheer * np.abs(t) ** 2.4 * np.where(t > 0, 1.0, 0.45)
         return np.stack([L * (u - 0.5) + bow * 0.4 * np.clip(t, 0, 1) ** 4 * (1 - np.cos(a)), y, z], -1)
     return H
 
@@ -304,7 +304,7 @@ def bowtower(seed, L=None):
         u, s = np.asarray(u, float), np.asarray(s, float)
         w = half(u)
         a = s * math.pi / 2
-        return np.stack([w * np.sign(s) * np.abs(np.sin(a)) ** 0.9 + lean * L * u ** 1.5, D * (0.45 + 0.55 * w / W) * np.cos(a) ** 0.75 - 0.5 * u ** 3, L * u + 0.10 * np.cos(a) * u], -1)
+        return np.stack([w * np.sign(s) * np.abs(np.sin(a)) ** 0.9 + lean * L * u ** 1.5, D * (0.45 + 0.55 * w / W) * np.maximum(np.cos(a), 0) ** 0.75 - 0.5 * u ** 3, L * u + 0.10 * np.cos(a) * u], -1)
     main = pick(r, PAINTS)
     strakes(mk, r, H, 0.0, 0.985, [main, main, tuple(0.75 * np.array(main)), pick(r, PAINTS)], 6, gone=0.02)
     u = np.linspace(0, 1, 30)
@@ -520,7 +520,7 @@ def ribs(seed, L=None):
     r = mk.r
     L, B, H = L or r.uniform(6.0, 8.5), r.uniform(1.9, 2.4), r.uniform(3.4, 4.3)
     w = lambda u: 0.72 + 0.28 * np.sin(np.pi * np.clip(u, 0, 1)) ** 0.8  # noqa: E731
-    S = lambda u, v: np.stack([L * (u - 0.5), -B * w(u) * np.sign(np.cos(v)) * np.abs(np.cos(v)) ** 0.62, H * w(u) * np.sin(v) ** 0.9], -1)  # noqa: E731
+    S = lambda u, v: np.stack([L * (u - 0.5), -B * w(u) * np.sign(np.cos(v)) * np.abs(np.cos(v)) ** 0.62, H * w(u) * np.maximum(np.sin(v), 0) ** 0.9], -1)  # noqa: E731
     n = r.integers(6, 9)
     for u in np.linspace(0, 1, n):
         over = r.uniform(0.05, 0.5) if r.random() < 0.5 else 0
@@ -748,3 +748,54 @@ def jar(mk, r, p, h=0.6, col=None):
     with mk.at(move(*p), rot((1, 0, 0), r.normal(0, 3))):
         w = h * r.uniform(0.28, 0.38)
         mk.lathe("rough", [(w * 0.55, 0), (w * 0.95, h * 0.3), (w, h * 0.5), (w * 0.72, h * 0.80), (w * 0.42, h * 0.9), (w * 0.55, h), (w * 0.45, h), (w * 0.3, h * 0.8)], mk.vary(col or (0.42, 0.19, 0.10)), 18, 0.02)
+
+
+# ---------------------------------------------------------------------------- for a whole city
+def lot(kind, seed, legs, busy=1.0):
+    """One home with its own landing, legs, ladder and clutter, ready to be set down anywhere: on stone (short legs) or in the sea (long)."""
+    mk, inf = KINDS[kind](seed)
+    r = mk.r
+    w, d = min(inf["r"][0], 4.0), inf["r"][1]
+    front = d + r.uniform(1.0, 1.7)
+    a, b = -w * r.uniform(0.7, 1.05), w * r.uniform(0.7, 1.05)
+    deck(mk, r, a, b, -front, d * 0.8, 0.0, r.normal(0, 0.012))
+    for u in np.linspace(a + 0.3, b - 0.3, 3):
+        for v in (-front + 0.25, d * 0.6):
+            mk.pole((u + r.normal(0, 0.3), v + r.normal(0, 0.3), -legs * r.uniform(0.85, 1.1)), (u, v, -0.03), 0.12, pick(r, WOODS), 0.014, n=6, lash=r.random() < 0.5)
+    if r.random() < 0.7:     # a rail with something hung over it
+        q = [np.array([u, -front + 0.12, 0]) for u in np.linspace(a + 0.2, b - 0.2, 4)]
+        for p in q:
+            mk.pole(p - [0, 0, 0.1], p + [0, 0, 0.98], 0.035, pick(r, WOODS), 0.02, lash=False, n=5)
+        for p, p2 in zip(q[:-1], q[1:]):
+            mk.rope(p + [0, 0, 0.9], p2 + [0, 0, 0.9], 0.06, 0.016, n=8)
+        k = r.integers(3)
+        mk.hang(q[k] + [0.1, -0.03, 0.92], q[k + 1] + [-0.1, -0.03, 0.92], r.uniform(0.5, 1.0), pick(r, CLOTHS), folds=3)
+    if r.random() < 0.6 * busy:
+        washing(mk, r, (a, -front + 0.3, r.uniform(2.2, 2.8)), (b, -front + 0.3, r.uniform(2.2, 2.8)), sag=0.2)
+    if r.random() < 0.6 * busy:
+        u = r.uniform(a + 0.5, b - 0.5)
+        mk.ladder((u, -front - 0.5, -min(legs, 4.5)), (u, -front + 0.02, 0.6), 0.5)
+    for _ in range(int(r.integers(1, 5) * busy)):
+        p = (r.uniform(a + 0.3, b - 0.3), r.uniform(-front + 0.4, -front + 0.9), 0.03)
+        basket(mk, r, p, r.uniform(0.18, 0.27)) if r.random() < 0.4 else jar(mk, r, p, r.uniform(0.4, 0.7))
+    if r.random() < 0.5 * busy:
+        net(mk, r, (a, -front, 2.3), (a + 2.6, -front, 2.4), 1.7)
+    return mk, inf
+
+
+STREET = ["barrel", "upturned", "boiler", "bigring", "ribs", "wheelhouse", "bowtower", "crooked", "bell", "barrel", "upturned", "ribs", "bowtower", "barrel", "boiler", "wheelhouse"]
+TALL = ["bowtower", "boiler", "bell", "bowtower", "crooked"]
+WIDE = ["upturned", "ribs", "bigring", "wheelhouse", "upturned", "barrel"]
+HOUSES, HALLS, TOWERS = 32, 12, 10
+
+
+def city_library(keep, mats):
+    """Every home of the city, made once. Names are the ones jaladhi_city already places."""
+    for i in range(HOUSES):
+        k = STREET[i % len(STREET)]
+        for legs, tag in ((3.0, "s"), (7.0, "w")):
+            keep(f"house{i}{tag}", lot(k, 500 + i, legs)[0].build("h", mats))
+    for i in range(HALLS):
+        keep(f"hall{i}", lot(WIDE[i % len(WIDE)], 700 + i, 3.5)[0].build("h", mats))
+    for i in range(TOWERS):
+        keep(f"tower{i}", lot(TALL[i % len(TALL)], 800 + i, 3.5, 0.5)[0].build("h", mats))

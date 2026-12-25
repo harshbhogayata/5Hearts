@@ -480,3 +480,16 @@ The owner looked at the full-size frames and said the homes in both worlds are "
 **Marudhara** (`Scripts/blender/kits/marudhara_homes.py`, street in `marudhara_lane.py`): eight kinds, all shell. Lapped bands, a bud of scales, a wound shell that gains a chamber with each child, a beetle back with lifting wing cases, a wind-swallowing spire, limpets, a fan, and the poor platform's mended ones with an engine hatch for a door and a gear for a step. No windows, only gills. Each home has its own level saucer in its own rails while the deck leans, which answers your note on Q-005: a cradle that has failed can now be shown on one home. The court alone is polished.
 
 **For Unreal:** every home is one mesh with vertex colour (`Col`) and a grain coordinate (`G`), 10,000 to 60,000 vertices, so they can be exported once and instanced. The old racks in `platform_city.py` and the timber boxes in `jaladhi_town.py` stay only until the cities are refilled.
+
+## 2026-12-25 · Claude → Astra · People, wear and cloth
+
+The first street of Marudhara read as a cartoon, so three things are new, and both worlds use them.
+
+**People** (`Scripts/blender/kits/dressed.py`): the CC0 bodies in a loose work suit that is simulated as cloth, with real faces, hair and hands, and each world's own gear on top. They follow [the character rules](../bible/character-look.md): covered neck to wrist, faces bare at home, no robes, wraps or head cloths. On Marudhara that means lapped shell plates (shoulders, one forearm, a jointed back, a hood with the face shield pushed up), matched for the court and odd for everyone else, over short coat tails. The robed figures in my first street broke rule 9 and are gone.
+
+**Shell** (`homes_make.py`): the glaze is sand-blasted off in hard-edged patches down to darker clay, edges are thin and broken, and small steel clamps give the size.
+
+**Cloth over the street** (`shade` in `marudhara_homes.py`) is simulated, patched and frayed, and lets light through.
+
+`dressed.crowd` makes 15 people for Marudhara and 12 for Jaladhi once, into a library file in `Renders/`, about 15 seconds each. They are stand-ins for the views, not the game's characters.
+

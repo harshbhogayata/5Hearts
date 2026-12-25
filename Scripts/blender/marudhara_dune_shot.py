@@ -315,8 +315,8 @@ def road(where, length, lanes, k, half, ahead):
     return x, y, ground(x, y) + k ** 0.7 * (edge * fill * (lane * (-4.2 + bars) + 2.0 * berm) + 1.9 * edge) - 1.2
 
 
-def land(res=1.0):
-    back, face = sand(False), sand(True)
+def flat_sand(res, mat):
+    """The open ground, finest where the lens stands."""
     t = math.tan(math.radians(HFOV / 2)) * 1.15
     down = (HORIZON * 2 * 811 / 1939) * t / 1.15
     a = np.linspace(-t, t, int(1500 * res))
@@ -331,7 +331,12 @@ def land(res=1.0):
     D = dunes()[0]
     d = u - np.interp(e, D.t, D.u)
     z = plain(x, y) + ripples(x, y, foot) - 60 * K.smoothstep(1500, 1350, d)
-    sheet("plain", np.stack([x, y, z], -1), back)
+    sheet("plain", np.stack([x, y, z], -1), mat)
+
+
+def land(res=1.0):
+    back, face = sand(False), sand(True)
+    flat_sand(res, back)
     for D in dunes():
         if D.i == 0:
             def steps(a, b, first, grow):                                     # finest at our feet, growing with distance

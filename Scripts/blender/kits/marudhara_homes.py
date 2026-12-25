@@ -16,7 +16,7 @@ from homes_make import UP, Maker, bez, move, rot, size, unit
 from jaladhi_homes import facing, jar, pick, plate, ring
 
 COURT = [(0.86, 0.83, 0.77), (0.84, 0.76, 0.70), (0.76, 0.82, 0.78), (0.88, 0.85, 0.80)]
-TRADE = [(0.62, 0.55, 0.45), (0.60, 0.45, 0.35), (0.46, 0.50, 0.45), (0.62, 0.48, 0.32), (0.62, 0.59, 0.53), (0.50, 0.46, 0.46)]
+TRADE = [(0.64, 0.60, 0.53), (0.62, 0.53, 0.44), (0.54, 0.57, 0.52), (0.62, 0.54, 0.41), (0.66, 0.63, 0.58), (0.56, 0.54, 0.54)]
 POOR = [(0.46, 0.38, 0.29), (0.50, 0.44, 0.36), (0.38, 0.29, 0.21), (0.55, 0.51, 0.45), (0.36, 0.35, 0.31), (0.47, 0.34, 0.24)]
 CLOTHS = [(0.36, 0.075, 0.040), (0.46, 0.235, 0.060), (0.060, 0.080, 0.170), (0.46, 0.385, 0.270), (0.200, 0.045, 0.065), (0.055, 0.150, 0.145), (0.40, 0.145, 0.060), (0.28, 0.21, 0.15)]
 TINTS = [(0.50, 0.24, 0.17), (0.30, 0.40, 0.36), (0.17, 0.20, 0.31), (0.56, 0.36, 0.15), (0.30, 0.19, 0.14), (0.52, 0.31, 0.28), (0.24, 0.32, 0.38)]
@@ -32,12 +32,12 @@ def tones(r, rich):
     return [pick(r, a) for _ in range(4)]
 
 
-def bands(mk, S, n, v0, v1, cols, rich, flare=0.09, lap=0.35, u0=0.0, u1=1.0, thick=0.05, m=40, lift=None, chip=None, skip=()):
+def bands(mk, S, n, v0, v1, cols, rich, flare=0.09, lap=0.35, u0=0.0, u1=1.0, thick=0.024, m=130, lift=None, chip=None, skip=()):
     """Lapped shell bands. S(u, v, k): u along the body, v across it, k how far out from the axis (1 = the body). Each band's lip rides over
     the next one's root. Poor shells are in more pieces, from more than one house, with the edges broken."""
     r = mk.r
     chip = (0.0 if rich > 0.8 else 0.06 if rich > 0.3 else 0.34) if chip is None else chip
-    tint, per, much = np.array(pick(r, TINTS)), r.uniform(5, 14), r.uniform(0.45, 0.85)
+    tint, per, much = np.array(pick(r, TINTS)), r.uniform(5, 14), r.uniform(0.25, 0.60)
     if rich > 0.8:
         tint, much = tint * 0.45 + 0.50, 0.8
     e = np.linspace(u0, u1, n + 1)
@@ -58,9 +58,13 @@ def bands(mk, S, n, v0, v1, cols, rich, flare=0.09, lap=0.35, u0=0.0, u1=1.0, th
             v = np.linspace(a - (0.02 if a > v0 else 0), b + (0.02 if b < v1 else 0), k)
             T, V = np.meshgrid(t, v, indexing="ij")
             end = w * (1 + lap * 0.45) + w * 0.03 * np.sin(V * 5 + i)
-            if chip:
-                q = np.interp(v, np.linspace(v0, v1, 60), np.clip(r.normal(0, 1, 60), 0, None) ** 2)
-                end = end - np.minimum(q[None] * chip * w * 0.5, w * 0.5)
+            if chip:                                    # the lip: nibbled all along, and here and there a real piece gone
+                x = np.linspace(v0, v1, 400)
+                nib = np.convolve(np.clip(r.normal(0, 1, 400), 0, None) ** 1.5, np.ones(3) / 3, "same") * 0.05
+                for _ in range(r.poisson(2.5 if rich > 0.3 else 5)):
+                    c_, h_ = r.uniform(v0, v1), r.uniform(0.03, 0.10) * (v1 - v0)
+                    nib = np.maximum(nib, np.clip(1 - np.abs(x - c_) / h_, 0, 1) ** 0.6 * r.uniform(0.15, 0.7) * (1 + 0.3 * np.sin(x * 40 + c_)))
+                end = end - np.minimum(np.interp(v, x, nib)[None] * min(chip * 6, 1.3) * w * 0.55, w * 0.7)
             U = e[i] - w * lap * 0.35 + T * (end + w * lap * 0.35)
             out = 1 + flare * T ** 1.6 + up + (r.normal(0, 0.012) if rich < 0.8 else 0)
             P = S(U, V, out)
@@ -70,8 +74,20 @@ def bands(mk, S, n, v0, v1, cols, rich, flare=0.09, lap=0.35, u0=0.0, u1=1.0, th
             g = np.clip(1.15 - 1.25 * T, 0, 1) * 0.9 + 0.12 + 0.50 * np.clip(np.sin(T * per + V * 0.5 + 2 * np.sin(V * 2.3)) * 1.6 - 0.5, 0, 1)      # deep colour at the root, growth lines, a pale lip
             g = np.clip(g * much, 0, 0.92)[..., None]
             mk.grid("shell", P, (c * (1 - g) + tint * g).reshape(-1, 3), thick)
-            lipc = np.asarray(cols[0]) * (0.90 if rich > 0.8 else 0.8)
-            mk.tube("shell" if rich < 0.8 or r.random() < 0.5 else "steel", P[-1], thick * 0.62, lipc if rich < 0.8 else BRASS, 7)
+            if rich > 0.8:
+                mk.tube("shell" if r.random() < 0.5 else "steel", P[-1], thick * 0.62, np.asarray(cols[0]) * 0.90 if r.random() < 0.5 else BRASS, 7)
+            else:                                       # clamps the size of a hand hold each lip down
+                ln = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P[-3], axis=0), axis=1))])
+                for x in np.arange(r.uniform(0.2, 0.6), ln[-1] - 0.1, r.uniform(0.7, 1.1)):
+                    j = int(np.searchsorted(ln, x))
+                    if 0 < j < P.shape[1] - 1 and P[-1, j, 2] > 0.2:
+                        d_ = unit(P[-1, j] - P[-5, j])
+                        e_ = unit(P[-3, j + 1] - P[-3, j - 1])
+                        nn = unit(np.cross(d_, e_))
+                        nn = nn * np.sign(np.dot(nn, P[-3, j] - S(np.array([[U[-3, j]]]), np.array([[V[-3, j]]]), 0.5)[0, 0]) or 1)
+                        q = P[-1, j]
+                        mk.plank("steel", q - d_ * 0.16 + nn * 0.022, q + d_ * 0.05 + nn * 0.012, 0.055, 0.016, mk.vary(IRON, 0.2), up=nn, n=3)
+                        mk.plank("steel", q + d_ * 0.045 + nn * 0.012, q + d_ * 0.045 - nn * 0.07, 0.055, 0.016, IRON, up=d_, n=2)
 
 
 def entrance(mk, r, rich, w=1.0, h=1.95, shade=True, curtain=True, step=True):
@@ -197,7 +213,7 @@ def tank(mk, r, p, h=1.3, R=0.42, lie=False):
             rows.append(np.stack([q * np.cos(a), q * np.sin(a), 0 * a + z], -1))
             w = (z - s0) / 0.09
             C.append(np.tile(c[int(w) % 2] if 0 <= w < 5 else base, (33, 1)))
-        mk.grid("paint", np.array(rows), np.array(C).reshape(-1, 3))
+        mk.grid("plate", np.array(rows), np.array(C).reshape(-1, 3))
 
 
 # ---------------------------------------------------------------------------- the homes
@@ -262,16 +278,17 @@ def bud(seed, rich=0.5):
             if rich < 0.3 and r.random() < 0.10:
                 continue
             c = (i + 0.5 * (j % 2)) * 2 * np.pi / n + r.normal(0, 0.02)
-            u, v = np.meshgrid(np.linspace(0, 1, 10), np.linspace(-1, 1, 9), indexing="ij")
+            u, v = np.meshgrid(np.linspace(0, 1, 20), np.linspace(-1, 1, 21), indexing="ij")
+            br = 1 - (0.0 if rich > 0.8 else 1.0) * u ** 5 * np.interp(v, np.linspace(-1, 1, 25), np.clip(r.normal(-0.2, 0.9, 25), 0, None) * r.choice([0.06, 0.12, 0.45], p=[0.6, 0.3, 0.1]))
             wd = np.clip(1 - np.clip((u - 0.42) / 0.58, 0, 1) ** 1.7, 0.0, 1) * np.pi / n * 1.22
-            zz = np.clip(zt + dz * 0.35 - u * dz * 2.0 * r.uniform(0.94, 1.06), 0.0, 0.995)
+            zz = np.clip(zt + dz * 0.35 - u * br * dz * 2.0 * r.uniform(0.94, 1.06), 0.0, 0.995)
             lift = 0.05 + (0.16 + (0.55 if j == op else 0.0) + (r.uniform(0, 0.25) if rich < 0.3 else 0)) * u ** 2 + 0.05 * (1 - v ** 2)
             k = pr(zz) + lift
             aa = c + wd * v
             P = np.stack([k * np.cos(aa) + lean * zz ** 2, k * np.sin(aa), H * zz], -1)
             g = np.clip(np.clip(1.1 - 1.3 * u, 0, 1) + 0.5 * (np.abs(v) < 0.10), 0, 0.85)[..., None]
             cc = mk.vary(cols[0 if r.random() < 0.7 else r.integers(len(cols))], 0.06)
-            mk.grid("shell", P, (cc * (1 - g) + tint * g).reshape(-1, 3), 0.035)
+            mk.grid("shell", P, (cc * (1 - g) + tint * g).reshape(-1, 3), 0.018)
     with mk.at(facing((0, -float(pr(np.array(0.12))) - 0.22, 0.05), (0, -1, 0))):
         (hatch if rich < 0.3 and r.random() < 0.4 else lambda m_, k_: entrance(m_, k_, rich))(mk, r)
     top = np.array([lean, 0, H])
@@ -309,12 +326,12 @@ def beetle(seed, rich=0.5):
         h = P[:, 0].mean(0) * [0.4, 1, 1.0]
         m = move(*h) @ rot((1, 0, 0), -op * 0.62) @ rot((0, 1, 0), s * op * 0.75) @ move(*(-h))
         P = P @ m[:3, :3].T + m[:3, 3]
-        mk.grid("shell", P if s < 0 else P[::-1], mk.vary(cols[1 if len(cols) > 1 else 0], 0.04), 0.06)
-        mk.tube("shell" if rich < 0.8 else "steel", np.concatenate([P[0], P[1:, -1], P[-1, ::-1][1:]]), 0.045, np.array(cols[0]) * 0.85 if rich < 0.8 else BRASS, 7)
+        mk.grid("shell", P if s < 0 else P[::-1], mk.vary(cols[1 if len(cols) > 1 else 0], 0.04), 0.026)
+        mk.tube("shell" if rich < 0.8 else "steel", np.concatenate([P[0], P[1:, -1], P[-1, ::-1][1:]]), 0.045 if rich > 0.8 else 0.016, np.array(cols[0]) * 0.7 if rich < 0.8 else BRASS, 7)
         mk.tube("steel", [P[8, 12], S(np.array([0.8]), np.array([math.pi / 2 - s * 0.55]), 1.02)[0]], 0.05, IRON if rich < 0.8 else BRASS, 7)
         tips.append((P[8, -1], P[14, 14]))
     (a, b), (c_, d) = tips
-    mk.cloth([a, c_, c_ * 0.35 + d * 0.65 + [0.3, -0.4, -0.5], a * 0.35 + b * 0.65 + [-0.3, -0.4, -0.5]], pick(r, CLOTHS), 0.25, 18, stripes=(np.array(pick(r, CLOTHS)), 7) if r.random() < 0.6 else None)
+    shade(mk, r, [a, c_, c_ * 0.35 + d * 0.65 + [0.3, -0.4, -0.5], a * 0.35 + b * 0.65 + [-0.3, -0.4, -0.5]], pick(r, CLOTHS), (np.array(pick(r, CLOTHS)), 7) if r.random() < 0.6 else None, 0.10)
     for s in (-1, 1):
         p = S(np.array([0.62]), np.array([math.pi / 2 - s * 1.25]), 1.10)[0]
         with mk.at(facing(p, (s, -0.2, 0.2))):
@@ -349,8 +366,8 @@ def wound(seed, rich=0.5):
     P = S(np.full(60, 1.0), v, 1.12)
     c = P.mean(0)
     f = np.array([P * [1.10, 1, 1.04] + [0, -0.40, 0], P + [0, -0.16, 0], P * [0.92, 1, 0.96] + [0, 0.05, 0]])
-    mk.grid("shell", f, mk.vary(cols[0], 0.03), 0.05)
-    mk.tube("shell" if rich < 0.8 else "steel", f[0], 0.06, np.array(cols[0]) * 0.85 if rich < 0.8 else BRASS, 8, caps=False)
+    mk.grid("shell", f, mk.vary(cols[0], 0.03), 0.026)
+    mk.tube("shell" if rich < 0.8 else "steel", f[0], 0.06 if rich > 0.8 else 0.018, np.array(cols[0]) * 0.7 if rich < 0.8 else BRASS, 8, caps=False)
     w = c + (f[2] - c) * 1.0 + [0, 0.10, 0]
     mk.grid("shell", np.array([w, c + (w - c) * 0.5 + [0, 0.25, 0], c + (w - c) * 0.001 + [0, 0.3, 0]]), mk.vary(np.array(cols[0]) * 0.8))
     with mk.at(facing((0, c[1] + 0.02, 0.05), (0, -1, 0))):
@@ -393,8 +410,8 @@ def tower(seed, rich=0.5, H=None):
     a, s = np.meshgrid(np.linspace(-0.35, math.pi + 0.35, 26), np.linspace(0, 1, 12), indexing="ij")     # the wind scoop
     bend = s * 1.75
     P = np.stack([t[0] + q * np.cos(a) * (1 + 0.45 * s), t[1] + q * np.sin(a) * np.cos(bend * 0.8) - q * 1.5 * (1 - np.cos(bend)) + q * 0.2, t[2] - 0.3 + q * 2.3 * np.sin(bend * 0.86) + q * 0.5 * np.sin(a) * np.sin(bend)], -1)
-    mk.grid("shell", P, mk.vary(cols[0], 0.03), 0.05)
-    mk.tube("shell" if rich < 0.8 else "steel", P[:, -1], 0.06, np.array(cols[0]) * 0.85 if rich < 0.8 else BRASS, 7)
+    mk.grid("shell", P, mk.vary(cols[0], 0.03), 0.026)
+    mk.tube("shell" if rich < 0.8 else "steel", P[:, -1], 0.06 if rich > 0.8 else 0.02, np.array(cols[0]) * 0.7 if rich < 0.8 else BRASS, 7)
     with mk.at(facing((0.0, -R * 1.10 - 0.02, 0.05), (0, -1, 0))):
         (hatch if rich < 0.3 and r.random() < 0.4 else lambda m_, k_: entrance(m_, k_, rich))(mk, r)
     if rich < 0.3:
@@ -417,7 +434,7 @@ def tower(seed, rich=0.5, H=None):
         for e in (e1, e2):
             mk.tube("steel", [e, e + [0, 0, 1.75]], 0.022, IRON, 6)
         f1, f2 = o(k, 2.3)[3], o(k, 2.3)[-4]
-        mk.cloth([f1, f2, e2 + [0, -0.1, 1.75], e1 + [0, -0.1, 1.75]], pick(r, CLOTHS), 0.12, 12)
+        shade(mk, r, [f1, f2, e2 + [0, -0.1, 1.75], e1 + [0, -0.1, 1.75]], pick(r, CLOTHS), None, 0.08)
         mk.hang(e1 + [0, 0, 0.7], e2 + [0, 0, 0.7], 0.75, pick(r, CLOTHS), folds=5, wind=0.05)
     return mk, dict(r=(R, R), h=H + q * 1.6)
 
@@ -444,7 +461,7 @@ def limpets(seed, rich=0.5):
         P = np.stack([p[0] + k * np.cos(a) + off[0] * (1 - u), p[1] + k * np.sin(a) + off[1] * (1 - u), H * (1 - u ** 1.35) + step * u - 0.02], -1)
         c0, c1 = np.array(cols[0]), np.array(cols[0]) * (0.93 if rich > 0.8 else 0.62)
         t = (np.sin(u * 19 + r.uniform(0, 6)) > 0.35)[..., None] * 0.8
-        mk.grid("shell", P, (c0 * (1 - t) + c1 * t).reshape(-1, 3), 0.05)
+        mk.grid("shell", P, (c0 * (1 - t) + c1 * t).reshape(-1, 3), 0.026)
         if i < 4 and p[1] < 0.8:
             with mk.at(facing((p[0], p[1] - R * 0.92, 0.05), (0, -1, 0))):
                 if i == 0:
@@ -472,7 +489,7 @@ def fan(seed, rich=0.8):
     P = np.stack([np.sin(a) * L_ * u * 0.80, R * 0.78 + 0.9 * u - curl - 0.16 * rib * u, 0.2 + np.cos(a) * L_ * u * 0.98], -1)
     c0, c1 = np.array(cols[0]), np.array(cols[1]) * (0.97 if rich > 0.8 else 0.72)
     t = (np.sin(u * 24) > 0.5)[..., None] * 0.8
-    mk.grid("shell", P, (c0 * (1 - t) + c1 * t).reshape(-1, 3), 0.07)
+    mk.grid("shell", P, (c0 * (1 - t) + c1 * t).reshape(-1, 3), 0.030)
     mk.tube("steel" if rich > 0.8 else "shell", P[:, -1], 0.05, BRASS if rich > 0.8 else np.array(cols[0]) * 0.85, 7)
     with mk.at(facing((0, -R * 1.03 - 0.05, 0.05), (0, -1, 0))):
         entrance(mk, r, rich, 1.15, 2.05)
@@ -515,7 +532,7 @@ def mended(seed, rich=0.0):
     x0 = -L * 0.5 + 0.2
     a, b = np.array([x0, -B * 0.80, H * 0.72]), np.array([dx - 0.9, -B * 0.80, H * 0.76])
     c, d = np.array([dx - 0.7, -B - 1.7, 2.05]), np.array([x0 - 0.2, -B - 1.6, 1.95])
-    mk.cloth([a, b, c, d], pick(r, CLOTHS), 0.28, 16, stripes=(np.array(pick(r, POOR)), 6))
+    shade(mk, r, [a, b, c, d], pick(r, CLOTHS), (np.array(pick(r, POOR)), 6), 0.10)
     for e in (c, d):
         mk.pole((e[0] + r.normal(0, 0.08), e[1], 0), e + [0, 0, 0.1], 0.04, (0.25, 0.19, 0.13), 0.02)
     return mk, dict(r=(L / 2, B), h=H)
@@ -537,8 +554,22 @@ def cradle(mk, r, rich, w, d, drop, tilt):
     a = np.linspace(0, 2 * np.pi, 65)
     e = lambda k, z: np.stack([w * k * np.sign(np.cos(a)) * np.abs(np.cos(a)) ** 0.75, d * k * np.sign(np.sin(a)) * np.abs(np.sin(a)) ** 0.75, 0 * a + z], -1)  # noqa: E731
     base = np.array(c[0]) * (0.95 if rich > 0.3 else 0.8)
-    mk.grid("shell", np.array([e(0.001, 0), e(0.9, 0), e(1.0, 0.0), e(1.02, 0.14), e(1.07, 0.15), e(1.09, 0.02), e(1.05, -0.14), e(0.86, -0.34), e(0.55, -0.55), e(0.001, -0.62)]), mk.vary(base, 0.04))
-    mk.tube("steel", e(1.095, 0.03), 0.045, BRASS if rich > 0.8 else IRON, 7, caps=False)
+    prof = np.array([(0.80, 0.0), (1.0, 0.0), (1.02, 0.12), (1.05, 0.12), (1.07, 0.0), (1.04, -0.14), (0.86, -0.34), (0.55, -0.55), (0.02, -0.62)])
+    ln = np.concatenate([[0], np.cumsum(np.hypot(np.diff(prof[:, 0]) * w, np.diff(prof[:, 1])))])
+    ln /= ln[-1]
+
+    def Sa(u, v):
+        k_, z_ = np.interp(v, ln, prof[:, 0]), np.interp(v, ln, prof[:, 1])
+        return np.stack([w * k_ * np.sign(np.cos(u)) * np.abs(np.cos(u)) ** 0.75, d * k_ * np.sign(np.sin(u)) * np.abs(np.sin(u)) ** 0.75, z_], -1)
+    mk.grid("steel", np.array([e(1.02, 0.10), e(1.06, 0.10), e(1.06, -0.10), e(1.0, -0.16)]), mk.vary((0.20, 0.155, 0.115)))
+    mk.patches("shell" if rich > 0.3 else "plate", lambda u, v: Sa(-u, v), (0, 2 * math.pi, 0.0, 0.93), [tuple(base * 0.9), tuple(base * 0.75), (0.34, 0.27, 0.20)], 1.0, lift=0.010, thick=0.015, seam="rivet", res=0.14)
+    y = -d
+    while y < d:                                       # the floor: old deck boards and plate
+        k_ = r.uniform(0.16, 0.30)
+        x_ = w * max(1 - (abs(y + k_ / 2) / d) ** (1 / 0.375), 0.02) ** 0.375 * 0.99
+        mk.plank("plate" if r.random() < 0.35 else "wood", (-x_, y + k_ / 2, 0.01 + r.normal(0, 0.006)), (x_, y + k_ / 2, 0.01 + r.normal(0, 0.006)), k_ * 0.97, 0.03, mk.vary(pick(r, [(0.27, 0.205, 0.145), (0.22, 0.17, 0.125), (0.32, 0.26, 0.19)]), 0.15), n=3)
+        y += k_
+    mk.tube("steel", e(1.095, 0.03), 0.030, BRASS if rich > 0.8 else IRON, 7, caps=False)
     t = math.radians(tilt)
     for x in (-0.55 * w, 0.55 * w):
         q = np.linspace(-1.05, 1.05, 24)
@@ -629,7 +660,7 @@ def cart(mk, r, p, yaw, tilt=(0, 0)):
         for s in (-1, 1):
             mk.pole((0.7, s * 0.36, 0.72), (2.1, s * 0.30, 0.55), 0.03, (0.24, 0.17, 0.11), 0.01, lash=False)
         for x, y in ((-0.55, -0.15), (-0.5, 0.2), (-0.1, 0.0), (0.25, -0.18), (0.3, 0.2), (0.62, 0.0)):
-            jar(mk, r, (x, y, 0.70), r.uniform(0.45, 0.68), pick(r, [(0.40, 0.18, 0.10), (0.48, 0.30, 0.18), (0.10, 0.17, 0.20), (0.34, 0.12, 0.08)]))
+            jar(mk, r, (x, y, 0.70), r.uniform(0.45, 0.68), pick(r, [(0.27, 0.135, 0.080), (0.34, 0.225, 0.140), (0.10, 0.125, 0.130), (0.20, 0.095, 0.060)]))
 
 
 def props(mk, r, w, d, drop):
@@ -674,3 +705,47 @@ def scrap(mk, r, p, n=9, k=1.0):
                 mk.tube("plate", bez([(-s, 0, 0), (0, 0.1 * s, 0.05), (s * 0.7, 0, 0.4 * s)], 9), 0.12 * k, mk.vary((0.30, 0.21, 0.14)), 12, caps=False)
             else:
                 mk.grid("plate", np.array([[(-s, -s * 0.5, 0), (0, -s * 0.5, 0.08), (s, -s * 0.4, 0)], [(-s, s * 0.5, 0.05), (0, s * 0.6, 0.02), (s * 0.8, s * 0.5, 0.1)]]), mk.vary(pick(r, [(0.32, 0.15, 0.08), (0.24, 0.23, 0.20), (0.14, 0.20, 0.20)])), 0.025)
+
+
+def shade(mk, r, c, col, stripes=None, sag=0.05, wind=(0.0, 0.0, 0.0), ties=2):
+    """A cloth tied up by its corners and a few points along the edges, and left to hang: simulated, then hemmed, frayed and patched."""
+    import dressed as DR
+    c = np.asarray(c, float)
+    a, b = np.linalg.norm(c[1] - c[0]), np.linalg.norm(c[3] - c[0])
+    n, m = int(np.clip(a / 0.11, 14, 60)), int(np.clip(b / 0.11, 14, 60))
+    u, v = np.meshgrid(np.linspace(0, 1, n), np.linspace(0, 1, m), indexing="ij")
+    P = c[0] * ((1 - u) * (1 - v))[..., None] + c[1] * (u * (1 - v))[..., None] + c[2] * (u * v)[..., None] + c[3] * ((1 - u) * v)[..., None]
+    pin = np.zeros((n, m))
+    for i in (0, -1):
+        for j in (0, -1):
+            pin[i, j] = 1
+    for q in range(1, ties):
+        pin[(n - 1) * q // ties, 0] = pin[(n - 1) * q // ties, -1] = 1
+    i = np.arange(n * m).reshape(n, m)
+    f = np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4)
+    q, _ = DR.drape(P.reshape(-1, 3), f, pin.ravel(), c - [0, 0, 60], np.array([[0, 1, 2, 3]]), grow=sag, frames=45, wind=wind, stiff=0.7, more=0)
+    q = q.reshape(n, m, 3)
+    C = np.tile(mk.vary(col, 0.05), (n, m, 1))
+    if stripes is not None:
+        C[(np.floor(v * stripes[1] + 0.02 * np.sin(u * 30)) % 2) > 0] = stripes[0]
+    fade = 1 + 0.5 * np.clip(q[..., 2] - np.median(q[..., 2]), -0.2, 0.4)[..., None]
+    mk.grid("cloth", q, (C * fade).reshape(-1, 3))
+    for _ in range(r.integers(1, 4)):                 # patches
+        x, y, k = r.integers(2, n - 7), r.integers(2, m - 7), r.integers(3, 6)
+        g = q[x:x + k + 1, y:y + k + 1]
+        mk.grid("cloth", g + [0, 0, 0.012], mk.vary(pick(r, CLOTHS), 0.1))
+    for e, inn, cc in ((q[0], q[1], C[0]), (q[-1], q[-2], C[-1]), (q[:, 0], q[:, 1], C[:, 0]), (q[:, -1], q[:, -2], C[:, -1])):
+        out = unit(e - inn)
+        for j in range(len(e) - 1):                   # threads and tatters along the hem
+            for _ in range(5):
+                t = r.random()
+                p = e[j] * (1 - t) + e[j + 1] * t
+                ln = r.exponential(0.05) + 0.02
+                mk.tube("rope", [p, p + out[j] * ln * 0.6 - UP * ln * 0.4, p + out[j] * ln * 0.8 - UP * ln * 1.2 + r.normal(0, 0.012, 3)], [0.0028, 0.0022, 0.0010], cc[j] * 0.9, 3, caps=False)
+        for j in range(0, len(e) - 2):
+            if r.random() < 0.16:
+                w = r.uniform(0.08, 0.30)
+                mk.grid("cloth", np.array([e[j:j + 3], e[j:j + 3] + out[j:j + 3] * w * 0.5 - UP * w * 0.4, (e[j:j + 3] * [[0.7], [1], [1]] + e[j + 1] * [[0.3], [0], [0]]) + out[j:j + 3] * w * 0.6 - UP * w]), cc[j])
+    for i_, j_ in np.argwhere(pin > 0):               # a gathered eye of rope at every tie
+        mk.lash(np.array([q[i_, j_] + [0, 0, 0.06], q[i_, j_], q[i_, j_] - [0, 0, 0.06]]), np.array([0.02, 0.025, 0.02]), 0.5, turns=3)
+    return q

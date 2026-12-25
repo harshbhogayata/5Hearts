@@ -11,7 +11,6 @@ Output: Renders/blender/world/jaladhi/street/ (not in Git).
 """
 import math
 import os
-import random
 import sys
 
 import numpy as np
@@ -32,6 +31,7 @@ AT = WS.CAM.copy()
 
 def build():
     import bpy
+    import dressed as DR
     import fh_common as fh
     import homes_make as M
     import jaladhi_city as C
@@ -41,11 +41,11 @@ def build():
     import king_hands as KH
     from mathutils import Matrix
     fh.reset_scene()
-    _, kinfo = KH.build(fh.collection("kings"), L.sea_stone(tone=1.2), kings=("king1_east",), levels=int(arg("--levels", 2)))
+    kobs, kinfo = KH.build(fh.collection("kings"), L.sea_stone(tone=1.2), kings=("king1_east",), levels=int(arg("--levels", 2)))
     log("king")
-    C.folk()
-    log("people")
     mats = M.surfaces("JAL")
+    cast = DR.crowd("jaladhi", os.path.join(WS.OUT, "..", "folk.blend"), mats)
+    log("people", len(cast))
     town = fh.collection("street")
     r = np.random.default_rng(int(arg("--seed", 5)))
     world = Matrix.Translation(AT.tolist())
@@ -65,11 +65,9 @@ def build():
 
     mk = M.Maker(3)                               # everything that ties the homes together, in the lane's own space
     face = {-1: 90, 1: -90}
-    pr = random.Random(4)
 
     def folk(p, yaw, poses):
-        o = T.folk(pr, (AT + np.asarray(p, float)).tolist(), math.radians(yaw), poses)
-        return o
+        return DR.put(cast, r.choice(poses), AT + np.asarray(p, float), yaw, r, town)
     # what stands where: side, distance up the lane, height, how far back from the water's edge, kind, seed, turn, lean
     rows = [
         (-1, 13.2, 1.00, 3.1, "barrel", 7, -36, (0, 1)), (-1, 20.6, 1.1, 3.0, "upturned", 4, -30, (0, -2)), (-1, 27.4, 1.5, 2.6, "boiler", 21, -20, (2, 2)),
@@ -121,7 +119,7 @@ def build():
                     JH.floats(mk, mk.r, (mk.r.uniform(lo - y, hi - y), -front - 0.02, z + 0.05), 4, 0.085)
         if y < 60 and mk.r.random() < 0.75:
             yy = y + mk.r.uniform(-w * 0.7, w * 0.7)
-            folk((x - sd * (front - 0.40), yy, z + 0.02), mk.r.uniform(0, 360), ("stand", "talk", "carry", "talk"))
+            folk((x - sd * (front - 0.40), yy, z + 0.02), (90 if sd < 0 else -90) + mk.r.uniform(-60, 60), ("stand", "talk", "sit", "crouch", "shade", "talk") if ground else ("stand", "shade", "sit"))
     # ladders from one home's landing to the next one's
     for sd, y, z0, z1 in ((-1, 16.9, 1.15, 4.6), (-1, 22.6, 1.2, 5.2), (-1, 25.0, 5.0, 7.9), (-1, 31.5, 1.0, 6.4), (1, 21.6, 0.9, 5.4), (1, 29.6, 1.3, 6.1), (-1, 39, 1.4, 8.3), (-1, 19.2, 4.9, 9.0)):
         x = edge(sd, y) + sd * (0.35 if z0 < 3 else 2.6)
@@ -139,7 +137,7 @@ def build():
             for q in P[::4]:
                 mk.tube("rope", [q + [0, o, 0], q + [0, o * 1.15, 0.95]], 0.01, (0.38, 0.27, 0.15), 4)
         folk(P[24] + [0, 0, 0.02], 95, ("walk",))
-        folk(P[36] + [0, 0, 0.02], -85, ("carry",))
+        folk(P[36] + [0, 0, 0.02], -85, ("haul",))
     for sd, y0, x0, z0, y1, x1, z1 in ((-1, 16.5, 1.2, 4.6, 23.0, 0.6, 5.9), (1, 17.0, 1.4, 5.0, 25.0, 0.9, 5.6), (-1, 31, 1.0, 5.4, 38, 0.8, 6.3)):   # along the row, never across his face
         JH.washing(mk, mk.r, (edge(sd, y0) + sd * x0, y0, z0), (edge(sd, y1) + sd * x1, y1, z1), sag=0.35)
     JH.washing(mk, mk.r, (edge(-1, 36) - 1, 36, 6.0), (edge(1, 37) + 1, 37, 5.4), sag=0.6)
@@ -170,19 +168,46 @@ def build():
         home(*k, (edge(sd, min(y, 60)) + sd * off, y, z), face[sd] + r.uniform(-40, 40) + (90 if r.random() < 0.3 else 0), (r.normal(0, 2), r.normal(0, 3)), r.uniform(0.95, 1.15))
         n += 1
     log("beyond", n)
-    # the king's own crown town, far off
-    c, (rx, ry) = kinfo["king1_east"]["crown_c"], kinfo["king1_east"]["crown_r"][:2]
-    for _ in range(230):
-        a, k, lay = r.uniform(0, 6.283), r.uniform(0.45, 1.02), r.integers(0, 4)
-        p = np.asarray(c) + [rx * k * math.cos(a), ry * k * math.sin(a), 2 + 5.0 * lay * (1.15 - k)]
-        home(*keys[r.integers(len(keys))], p - AT, math.degrees(a) + 90 + r.uniform(-30, 30), (r.normal(0, 2), r.normal(0, 3)), r.uniform(1.0, 1.35))
+    # the king's own town, far off: a hat made of homes, and more of them wherever his shoulders are flat enough to stand on
+    c, (rx, ry) = np.asarray(kinfo["king1_east"]["crown_c"]), kinfo["king1_east"]["crown_r"][:2]
+    st = C.Stone(kobs)
+    n = 0
+    for _ in range(620):
+        a, k, lay = r.uniform(0, 6.283), r.uniform(0.30, 1.02) ** 0.6, r.integers(0, 5)
+        p = c + [rx * k * math.cos(a), ry * k * math.sin(a), 1 + 4.6 * lay * (1.25 - k) * 1.6]
+        home(*keys[r.integers(len(keys))], p - AT, math.degrees(a) + 90 + r.uniform(-30, 30), (r.normal(0, 2), r.normal(0, 3)), r.uniform(1.0, 1.4))
+        n += 1
+    for _ in range(2600):       # hung on the crown's sides and stepped down his shoulders
+        a = r.uniform(math.pi * 0.95, math.pi * 2.05)
+        d = np.array([math.cos(a), math.sin(a), 0])
+        side = r.random() < 0.35
+        if side:
+            z = c[2] - abs(r.normal(0, 13))
+            h = st.ray([*(c[:2] + d[:2] * rx * 2.2), z], -d, rx * 2)
+            if h is None:
+                continue
+            p = h[0] + d * 1.6
+        else:
+            x, y = c[0] + r.uniform(-115, 115), c[1] + r.uniform(-75, 25)
+            h = st.ray([x, y, c[2] - 28], (0, 0, -1), 260)
+            if h is None or h[1][2] < 0.62 or h[0][2] < 1.5:
+                continue
+            p = h[0] + [0, 0, 0.6 + 4 * r.integers(0, 3) * r.random()]
+        home(*keys[r.integers(len(keys))], p - AT, math.degrees(a) + 90 + r.uniform(-25, 25), (0, r.normal(0, 3)), r.uniform(0.9, 1.25))
+        n += 1
+    log("on the king", n)
     smokes(bpy, [(np.array([edge(sd, y) + sd * b, y, z]) + AT, s) for sd, y, b, z, s in ((-1, 20.5, 6.4, 11.6, 0.16), (1, 41, 9, 12.5, 0.24), (1, 110, 22, 14, 0.6))])
     f = WS.fleet()
-    WS.boat(f, "skiff", AT[0] - 1.9, AT[1] + 12.5, math.radians(80), 0.02, 1.0)
+    import hero_boat as HB
+    e = bpy.data.objects.new("near_boat", None)
+    town.objects.link(e)
+    e.location, e.rotation_euler = (AT + [-0.9, 13.6, 0.17]).tolist(), (0.03, -0.02, math.radians(284))
+    for o in HB.build(town):
+        o.parent = e
     WS.boat(f, "rowboat", AT[0] + 2.7, AT[1] + 20.0, math.radians(97), 0.02, 1.0)
     WS.boat(f, "fishing", AT[0] + 0.4, AT[1] + 47, math.radians(84), 0.0, 1.0)
-    folk((2.7, 20.6, 0.32), 5, ("sit", "row"))
-    folk((0.4, 47, 0.5), 180, ("sit",))
+    folk((2.7, 20.6, 0.30), 5, ("sit",))
+    folk((0.4, 47, 0.45), 180, ("sit",))
     WS.clean_materials()
     sea = O.Sea()
     ob = WS.sea_mesh(sea, "above", np.zeros((0, 2)))
@@ -231,7 +256,7 @@ def smokes(bpy, at):
 def finish():
     from PIL import Image
     w, h = (int(x) for x in arg("--size", "1358x568").split("x"))
-    img = WS.finish_above(w, h) * float(arg("--ga", 1.25))
+    img = WS.finish_above(w, h) * float(arg("--ga", 1.55))
     top = WS.read(os.path.join(OUT, "ws_above_place.exr")).sum(-1) < 100
     img = np.where(top[..., None], img * [0.68, 1.16, 1.06], img * [0.96, 1.0, 1.0])          # early gold under a clean blue, not violet
     img = O.bloom(img, 0.12, 1.0)

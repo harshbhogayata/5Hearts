@@ -53,7 +53,7 @@ def bez(pts, n=24):
 class Maker:
     def __init__(self, seed=0):
         self.r = np.random.default_rng(seed)
-        self.p, self.M, self.stack, self.k = {}, np.eye(4), [], seed * 97 % 1000
+        self.p, self.M, self.stack, self.k, self.fine = {}, np.eye(4), [], seed * 97 % 1000, 1.0      # fine: how much smaller than a house the thing is, for its grain
 
     # ---- where we are
     def push(self, *ms):
@@ -114,7 +114,7 @@ class Maker:
     def _add(self, kind, v, f, col, g, smooth):
         c = np.asarray(col, float)
         c = np.broadcast_to(c, (len(v), 3)) if c.ndim == 1 or len(c) != len(v) else c
-        self.p.setdefault(kind, []).append((self.world(v), f, c, g, smooth))
+        self.p.setdefault(kind, []).append((self.world(v), f, c, g if self.fine == 1 else g * [self.fine, self.fine, 1], smooth))
 
     def tube(self, kind, pts, r, col, n=8, smooth=True, caps=True, flat=1.0):
         pts = np.asarray(pts, float)
@@ -366,10 +366,16 @@ def surfaces(tag, sea=True):
         c = n.mix(n.ramp(n.noise(P(0.5, 0.5), 1.0, 6, 0.6), (0.30, 0.6), (0.44, 0.0)), c, pearl)
     run = n.noise(n("ShaderNodeVectorMath", {0: pos, 1: (5.0, 5.0, 0.35)}, operation="MULTIPLY").outputs[0], 1.0, 5, 0.6)
     c = n.mix(n.math("MULTIPLY", n.ramp(run, (0.5, 0.0), (0.68, 1.0)), 0.5), c, (0.075, 0.045, 0.028))
+    grit = n.noise(P(42, 42), 1.0, 7, 0.72)                                           # what you see when you stand on it: grit, scratches, trodden dust
+    scr = n.noise(P(3.0, 160), 1.0, 4, 0.6, 1.2)
+    c = n.mix(n.math("MULTIPLY", n.ramp(grit, (0.44, 0.0), (0.62, 1.0)), 0.55), c, n("ShaderNodeVectorMath", {0: c, 3: 0.42}, operation="SCALE").outputs[0])
+    c = n.mix(n.math("MULTIPLY", n.ramp(scr, (0.60, 0.0), (0.66, 1.0)), 0.30), c, (0.36, 0.33, 0.29))
+    if not sea:
+        c = n.mix(n.math("MULTIPLY", n.ramp(n.math("ADD", n.math("MULTIPLY", big, 0.6), n.math("MULTIPLY", grit, 0.4)), (0.46, 0.0), (0.56, 1.0)), 0.72), c, n.mix(grit, (0.34, 0.215, 0.125), (0.56, 0.385, 0.240)))
     t.links.new(_worn(n, c, pos, sea=sea), b.inputs["Base Color"])
-    b.inputs["Metallic"].default_value = 0.35
+    b.inputs["Metallic"].default_value = 0.35 if sea else 0.10
     t.links.new(n.math("ADD", n.math("MULTIPLY", rust, 0.35), n.math("MULTIPLY_ADD", fine, 0.35, 0.22)), b.inputs["Roughness"])
-    t.links.new(n("ShaderNodeBump", {"Height": n.math("ADD", n.math("MULTIPLY", big, 1.4), n.math("ADD", n.math("MULTIPLY", fine, 0.35), n.math("MULTIPLY", rust, -0.25))), "Strength": 0.7, "Distance": 0.03}).outputs[0], b.inputs["Normal"])
+    t.links.new(n("ShaderNodeBump", {"Height": n.math("ADD", n.math("MULTIPLY", grit, 0.10), n.math("ADD", n.math("MULTIPLY", big, 1.4), n.math("ADD", n.math("MULTIPLY", fine, 0.35), n.math("MULTIPLY", rust, -0.25)))), "Strength": 0.7, "Distance": 0.03}).outputs[0], b.inputs["Normal"])
     out["plate"] = m
     # tin roofing: thin, painted once or twice, streaked by rain and salt
     m, t, n, b, col, P, pos = _mat(f"{tag}_Tin")
@@ -386,6 +392,9 @@ def surfaces(tag, sea=True):
     gr, big = n.noise(P(0.7, 26), 1.0, 6, 0.6, 0.6), n.noise(P(0.8, 2.0), 1.0, 5, 0.6)
     c = n.mix(n.ramp(gr, (0.35, 0.75), (0.62, 0.0)), col, n("ShaderNodeVectorMath", {0: col, 3: 0.34}, operation="SCALE").outputs[0])
     c = n.mix(n.math("MULTIPLY", n.ramp(big, (0.45, 0.0), (0.65, 1.0)), 0.55), c, (0.30, 0.265, 0.215))
+    hair = n.noise(P(2.2, 130), 1.0, 5, 0.65, 0.3)                                   # the fine checks that open in old boards, and nail stains
+    c = n.mix(n.math("MULTIPLY", n.ramp(hair, (0.40, 1.0), (0.52, 0.0)), 0.55), c, n("ShaderNodeVectorMath", {0: c, 3: 0.35}, operation="SCALE").outputs[0])
+    gr = n.math("ADD", gr, n.math("MULTIPLY", hair, 0.8))
     t.links.new(_worn(n, c, pos, amount=0.85, sea=sea), b.inputs["Base Color"])
     b.inputs["Roughness"].default_value = 0.78
     t.links.new(n("ShaderNodeBump", {"Height": n.math("ADD", gr, n.math("MULTIPLY", big, 0.4)), "Strength": 0.8, "Distance": 0.012}).outputs[0], b.inputs["Normal"])
@@ -406,7 +415,7 @@ def surfaces(tag, sea=True):
     weave = n.math("ADD", n("ShaderNodeTexWave", {"Vector": P(1, 0), "Scale": 34.0}).outputs["Fac"], n("ShaderNodeTexWave", {"Vector": P(0, 1), "Scale": 34.0}, bands_direction="Y").outputs["Fac"])
     d = n("ShaderNodeBsdfDiffuse", {"Color": c, "Roughness": 0.8, "Normal": n("ShaderNodeBump", {"Height": n.math("ADD", n.math("MULTIPLY", weave, 0.10), big), "Strength": 0.5, "Distance": 0.02}).outputs[0]})
     tr = n("ShaderNodeBsdfTranslucent", {"Color": c})
-    t.links.new(n("ShaderNodeMixShader", {0: 0.42, 1: d.outputs[0], 2: tr.outputs[0]}).outputs[0], t.nodes["Material Output"].inputs[0])
+    t.links.new(n("ShaderNodeMixShader", {0: n.ramp(n.noise(P(3.0, 3.0), 1.0, 9, 0.75, 0.4), (0.695, 0.0), (0.705, 1.0)), 1: n("ShaderNodeMixShader", {0: 0.52, 1: d.outputs[0], 2: tr.outputs[0]}).outputs[0], 2: n("ShaderNodeBsdfTransparent").outputs[0]}).outputs[0], t.nodes["Material Output"].inputs[0])
     out["cloth"] = m
     m, t, n, b, col, P, pos = _mat(f"{tag}_Rope")
     tw = n("ShaderNodeTexWave", {"Vector": P(9, 14), "Scale": 1.0, "Distortion": 0.6}, bands_direction="DIAGONAL").outputs["Fac"]
@@ -423,29 +432,46 @@ def surfaces(tag, sea=True):
     t.links.new(n.math("MULTIPLY_ADD", big, 0.5, 0.18), b.inputs["Roughness"])
     t.links.new(n("ShaderNodeBump", {"Height": n.math("ADD", big, n.math("MULTIPLY", fine, 0.4)), "Strength": 0.5, "Distance": 0.015}).outputs[0], b.inputs["Normal"])
     out["steel"] = m
-    # Marudhara's ceramic: glaze over a pale body, crazed, chipped at the lips, scoured by sand. Colour above 0.72 means kept polished
+    # Marudhara's ceramic: glaze over a darker clay body, crazed, sand-blasted off in hard-edged patches, pitted, stained under every lap.
+    # Colour above 0.72 means kept polished: only the court does that
     m, t, n, b, col, P, pos = _mat(f"{tag}_Shell")
-    big, fine = n.noise(P(0.8, 0.8), 1.0, 8, 0.66), n.noise(P(10, 10), 1.0, 5, 0.6)
-    scour = n.noise(n("ShaderNodeVectorMath", {0: pos, 1: (0.5, 5.0, 3.0)}, operation="MULTIPLY").outputs[0], 1.0, 6, 0.6)
+    big, fine, pit = n.noise(P(0.8, 0.8), 1.0, 9, 0.68), n.noise(P(9, 9), 1.0, 8, 0.70), n.noise(P(55, 55), 1.0, 4, 0.7)
     lum = n("ShaderNodeRGBToBW", {0: col}).outputs[0]
-    rich = n.ramp(lum, (0.56, 0.0), (0.66, 1.0))
+    rich = n.ramp(lum, (0.62, 0.0), (0.70, 1.0))
     poor = n.math("SUBTRACT", 1.0, rich)
-    c = n.mix(n.math("MULTIPLY", n.math("MULTIPLY", n.ramp(big, (0.44, 0.0), (0.64, 1.0)), 0.6), poor), col, (0.44, 0.35, 0.26))
-    c = n.mix(n.math("MULTIPLY", n.math("MULTIPLY", n.ramp(scour, (0.46, 0.0), (0.66, 1.0)), 0.5), poor), c, (0.56, 0.50, 0.41))
+    much = n.ramp(lum, (0.34, 1.0), (0.66, 0.45))                                     # the poorer the shell, the more is gone
+    scale = lambda q, k: n("ShaderNodeVectorMath", {0: q, 1: k}, operation="MULTIPLY").outputs[0]  # noqa: E731
     vor = n("ShaderNodeTexVoronoi", {"Vector": P(5, 5), "Scale": 1.0}, feature="DISTANCE_TO_EDGE").outputs["Distance"]
-    craze = n.ramp(vor, (0.0, 1.0), (0.022, 0.0))
-    grow = n.noise(P(4.0, 0.10), 1.0, 3, 0.45, 0.25)                                  # growth lines, fine and coarse, across the way it grew
-    c = n.mix(n.math("MULTIPLY", n.ramp(grow, (0.42, 1.0), (0.56, 0.0)), n.math("MULTIPLY_ADD", poor, 0.16, 0.06)), c, n("ShaderNodeVectorMath", {0: col, 1: (0.62, 0.58, 0.58)}, operation="MULTIPLY").outputs[0])
-    c = n.mix(n.math("MULTIPLY", craze, 0.30), c, (0.16, 0.105, 0.065))
+    craze = n.ramp(vor, (0.0, 1.0), (0.016, 0.0))
+    vb = n("ShaderNodeTexVoronoi", {"Vector": n("ShaderNodeVectorMath", {0: P(0.9, 0.9), 1: n("ShaderNodeVectorMath", {0: n("ShaderNodeTexNoise", {"Vector": P(2, 2), "Scale": 1.0, "Detail": 5.0}).outputs["Color"], 3: 0.5}, operation="SCALE").outputs[0]}, operation="ADD").outputs[0], "Scale": 1.0}, feature="DISTANCE_TO_EDGE").outputs["Distance"]
+    crack = n.math("MULTIPLY", n.ramp(vb, (0.0, 1.0), (0.009, 0.0)), n.math("MULTIPLY", poor, n.ramp(n.noise(P(0.35, 0.35), 1.0, 3), (0.48, 0.0), (0.54, 1.0))))
+    # tone: no two hands' breadths alike
+    c = n.mix(n.ramp(big, (0.34, 0.55), (0.62, 0.0)), col, scale(col, (0.66, 0.58, 0.50)))
+    c = n.mix(n.math("MULTIPLY", n.ramp(fine, (0.42, 0.45), (0.60, 0.0)), poor), c, scale(col, (0.60, 0.52, 0.45)))
+    # sand-blasted: the glaze ends in a hard, eaten edge and the clay shows
+    eat = n.math("ADD", n.math("MULTIPLY", n.noise(P(1.3, 0.8), 1.0, 10, 0.72, 0.6), 0.72), n.math("MULTIPLY", fine, 0.28))
+    lost = n.math("MULTIPLY", n.math("MULTIPLY", n.ramp(n.math("ADD", eat, n.math("MULTIPLY", n.math("SUBTRACT", much, 0.7), 0.10)), (0.535, 0.0), (0.555, 1.0)), poor), 0.92)
+    clay = n.mix(fine, (0.19, 0.120, 0.075), (0.44, 0.300, 0.190))
+    c = n.mix(lost, c, clay)
+    c = n.mix(n.math("MULTIPLY", n.ramp(pit, (0.56, 0.0), (0.66, 1.0)), n.math("MULTIPLY", poor, 0.55)), c, (0.17, 0.115, 0.075))
+    c = n.mix(n.math("MULTIPLY", craze, n.math("MULTIPLY_ADD", poor, 0.32, 0.08)), c, (0.12, 0.080, 0.052))
+    c = n.mix(crack, c, (0.030, 0.021, 0.015))
+    # dew and dust run down it in long stains
+    run = n.noise(scale(pos, (5.0, 5.0, 0.28)), 1.0, 8, 0.68)
+    c = n.mix(n.math("MULTIPLY", n.ramp(run, (0.50, 0.0), (0.64, 1.0)), n.math("MULTIPLY_ADD", poor, 0.42, 0.18)), c, (0.135, 0.085, 0.052))
     nz = n("ShaderNodeSeparateXYZ", {0: n("ShaderNodeNewGeometry").outputs["Normal"]}).outputs["Z"]
-    lie = n.math("MULTIPLY", n.ramp(nz, (0.35, 0.0), (0.92, 1.0)), n.ramp(n.noise(pos, 1.7, 8, 0.7), (0.40, 0.0), (0.58, 1.0)))
-    c = n.mix(n.math("MULTIPLY", lie, n.math("MULTIPLY_ADD", poor, 0.50, 0.12)), c, (0.55, 0.37, 0.22))                        # sand lies on every ledge
-    c = n.mix(n.math("MULTIPLY", n.ramp(n.noise(pos, 13.0, 9, 0.75), (0.50, 0.0), (0.64, 1.0)), n.math("MULTIPLY", poor, 0.42)), c, (0.25, 0.165, 0.10))      # and pits what it hits
-    c = n.mix(n.math("MULTIPLY", n.ramp(n.noise(n("ShaderNodeVectorMath", {0: pos, 1: (3.0, 3.0, 0.25)}, operation="MULTIPLY").outputs[0], 1.0, 7, 0.66), (0.50, 0.0), (0.68, 1.0)), n.math("MULTIPLY", poor, 0.45)), c, (0.27, 0.18, 0.115))
-    t.links.new(_worn(n, c, pos, dirt=(0.20, 0.125, 0.070), amount=0.75, reach=0.6), b.inputs["Base Color"])
-    t.links.new(n.math("ADD", n.math("MULTIPLY", rich, -0.32), n.math("ADD", n.ramp(lum, (0.36, 0.42), (0.54, 0.0)), n.math("MULTIPLY_ADD", big, 0.45, 0.20))), b.inputs["Roughness"])
-    b.inputs["Coat Weight"].default_value = 0.0
-    t.links.new(n("ShaderNodeBump", {"Height": n.math("ADD", n.math("ADD", n.math("MULTIPLY", big, 0.7), n.math("MULTIPLY", grow, 0.35)), n.math("SUBTRACT", n.math("MULTIPLY", fine, 0.12), n.math("MULTIPLY", craze, 0.12))), "Strength": 0.45, "Distance": 0.03}).outputs[0], b.inputs["Normal"])
+    lie = n.math("MULTIPLY", n.ramp(nz, (0.30, 0.0), (0.85, 1.0)), n.ramp(n.noise(pos, 1.9, 9, 0.72), (0.40, 0.0), (0.54, 1.0)))
+    lie = n.math("MULTIPLY", lie, n.math("MULTIPLY_ADD", poor, 0.52, 0.20))
+    c = n.mix(lie, c, n.mix(fine, (0.40, 0.255, 0.150), (0.60, 0.415, 0.260)))         # sand lies on every ledge
+    ao = n("ShaderNodeAmbientOcclusion", {"Distance": 0.9}, samples=4).outputs["AO"]
+    c = n.mix(n.math("MULTIPLY", n.ramp(n.math("ADD", ao, n.math("MULTIPLY", n.math("SUBTRACT", fine, 0.5), 0.5)), (0.25, 1.0), (0.80, 0.0)), n.math("MULTIPLY_ADD", poor, 0.45, 0.42)), c, (0.105, 0.066, 0.040))
+    t.links.new(c, b.inputs["Base Color"])
+    rough = n.math("ADD", n.math("MULTIPLY_ADD", poor, 0.36, 0.13), n.math("MULTIPLY", n.math("SUBTRACT", big, 0.5), 0.5))
+    rough = n.math("MAXIMUM", rough, n.math("MULTIPLY", n.math("MAXIMUM", lost, lie), 0.93))
+    t.links.new(rough, b.inputs["Roughness"])
+    ht = n.math("ADD", n.math("MULTIPLY", big, 0.45), n.math("ADD", n.math("MULTIPLY", fine, 0.16), n.math("MULTIPLY", n.math("MULTIPLY", pit, poor), 0.10)))
+    ht = n.math("SUBTRACT", ht, n.math("ADD", n.math("MULTIPLY", lost, 0.16), n.math("ADD", n.math("MULTIPLY", crack, 0.5), n.math("MULTIPLY", craze, 0.06))))
+    t.links.new(n("ShaderNodeBump", {"Height": ht, "Strength": 0.75, "Distance": 0.035}).outputs[0], b.inputs["Normal"])
     out["shell"] = m
     # clay jars, coral, sand
     m, t, n, b, col, P, pos = _mat(f"{tag}_Rough")
