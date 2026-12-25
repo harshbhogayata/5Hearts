@@ -94,12 +94,20 @@ def depth_group():
     f = n.math("SUBTRACT", 1.0, n.math("EXPONENT", n.math("DIVIDE", path, -CLEAR)))
     f = n.math("MULTIPLY", f, n.math("GREATER_THAN", d, 0.001))
     deep = n.math("SUBTRACT", 1.0, n.math("EXPONENT", n.math("DIVIDE", d, -38.0)))
-    col = n.mix(deep, SEA_NEAR, SEA_DEEP)
+    col = n.mix(under.outputs[0], n.mix(deep, SEA_NEAR, SEA_DEEP), under_colour(n, geo.outputs["Incoming"]))
     em = n("ShaderNodeEmission", {"Color": col, "Strength": 1.0})
     em.name = "sea_glow"
     mx = n("ShaderNodeMixShader", {0: f, 1: gi.outputs[0], 2: em.outputs[0]})
     g.links.new(haze(n, mx.outputs[0]), go.inputs[0])
     return g
+
+
+def under_colour(n, incoming):
+    """From below the surface: green gold toward the light, falling away to a dark teal beneath and behind."""
+    d = n("ShaderNodeVectorMath", {0: incoming, 3: -1.0}, operation="SCALE").outputs[0]
+    up = n("ShaderNodeSeparateXYZ", {0: d}).outputs["Z"]
+    k = n.ramp(n.math("MULTIPLY_ADD", up, 0.62, 0.42), (0.0, 0.0), (0.45, 0.36), (0.85, 1.0))
+    return n.ramp(k, (0.0, (0.002, 0.040, 0.050)), (0.4, (0.006, 0.135, 0.115)), (1.0, (0.060, 0.46, 0.27)))
 
 
 def haze(n, shader):
@@ -272,7 +280,7 @@ def sea(name="JAL_Sea", wave=1.0):
     under.name = under.label = "camera_under"
     under.outputs[0].default_value = 0.0
     uf = n.math("MULTIPLY", under.outputs[0], n.math("SUBTRACT", 1.0, n.math("EXPONENT", n.math("DIVIDE", cd, -CLEAR / 0.42))))
-    em = n("ShaderNodeEmission", {"Color": (SEA_NEAR[0] * 2.2, SEA_NEAR[1] * 2.2, SEA_NEAR[2] * 2.2, 1), "Strength": 1.0})
+    em = n("ShaderNodeEmission", {"Color": under_colour(n, n("ShaderNodeNewGeometry").outputs["Incoming"]), "Strength": 1.0})
     deep = n("ShaderNodeMixShader", {0: uf, 1: fin.outputs[0], 2: em.outputs[0]})
     t.links.new(haze(n, deep.outputs[0]), out.inputs[0])
     return m

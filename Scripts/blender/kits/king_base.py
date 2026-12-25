@@ -1,4 +1,5 @@
-"""Makes kits/data/king_base.npz: the three stone kings' bodies before posing and carving.
+"""Makes kits/data/king_base.npz, the three stone kings' bodies before posing and carving, and kits/data/folk_base.npz, the
+bodies of Neela, Varun, and a woman and a man of the town.
 
 The anatomy starts from MakeHuman's base body and its shape targets, which their makers released under CC0
 (public domain: free to use, change and sell, no credit needed). Only this script needs the source files:
@@ -6,7 +7,7 @@ The anatomy starts from MakeHuman's base body and its shape targets, which their
     git clone --depth 1 https://github.com/makehumancommunity/mpfb2 <folder>
     python3 Scripts/blender/kits/king_base.py <folder>/src/mpfb/data
 
-king_kit.py reads the saved file, so nobody has to run this again unless a king's face changes.
+king_kit.py and jaladhi_folk.py read the saved files, so nobody has to run this again unless a face or a build changes.
 Saved space: metres for a 1.0-tall body, facing -Y, Z up, feet at 0.
 """
 import gzip
@@ -18,6 +19,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "data", "king_base.npz")
+FOLK_OUT = os.path.join(HERE, "data", "folk_base.npz")
 
 # who they are: three god-kings of one line. Ages, builds and faces differ; the calm is the same.
 RACE = {"caucasian": 0.55, "african": 0.25, "asian": 0.20}
@@ -40,6 +42,14 @@ KINGS = {
     "king3_west": dict(old=0.35, muscle=1.0, weight=0.58, extra={
         "head/head-invertedtriangular": 0.3, "cheek/l-cheek-bones-incr": 0.8, "cheek/r-cheek-bones-incr": 0.8,
         "cheek/l-cheek-volume-decr": 0.4, "cheek/r-cheek-volume-decr": 0.4, "nose/nose-scale-depth-incr": 0.4}),
+}
+FOLK = {  # sex, and how much of each age, muscle and weight
+    "neela": dict(sex="female", ages={"young": 0.86, "old": 0.14}, muscle=0.66, weight=0.34, extra={
+        "nose/nose-hump-incr": 0.2, "eyebrows/eyebrows-trans-down": 0.25, "head/head-oval": 0.4, "mouth/mouth-scale-horiz-incr": 0.3,
+        "eyes/l-eye-scale-incr": 0.35, "eyes/r-eye-scale-incr": 0.35, "torso/measure-shoulder-dist-incr": 0.35}),
+    "varun": dict(sex="male", ages={"child": 1.0}, muscle=0.5, weight=0.22, extra={"eyes/l-eye-scale-incr": 0.3, "eyes/r-eye-scale-incr": 0.3}),
+    "woman": dict(sex="female", ages={"young": 0.7, "old": 0.3}, muscle=0.55, weight=0.52, extra={"nose/nose-width1-incr": 0.3}),
+    "man": dict(sex="male", ages={"young": 0.7, "old": 0.3}, muscle=0.62, weight=0.42, extra={"nose/nose-width1-incr": 0.3, "chin/chin-width-incr": 0.3}),
 }
 
 
@@ -105,20 +115,18 @@ def main(data):
         idx = spec.get("vertex_indices") or ([spec["vertex_index"]] if "vertex_index" in spec else None)
         return v[idx].mean(0) if idx else np.array(spec["default_position"])[[0, 2, 1]] * (1, 1, -1) * 10
 
-    for k, p in KINGS.items():
+    def build(out, k, sex, ages, muscle, weight, shapes):
         v = base.copy()
-        ages = {"young": 1 - p["old"], "old": p["old"]}
         for r, rw in RACE.items():
             for a, aw in ages.items():
-                v += target(f"macrodetails/{r}-male-{a}") * rw * aw
+                v += target(f"macrodetails/{r}-{sex}-{a}") * rw * aw
         for a, aw in ages.items():
-            for m, mw in (("maxmuscle", p["muscle"]), ("averagemuscle", 1 - p["muscle"])):
-                for w, ww in (("averageweight", 1 - abs(p["weight"] - 0.5) * 2), ("maxweight", max(0, p["weight"] - 0.5) * 2),
-                              ("minweight", max(0, 0.5 - p["weight"]) * 2)):
+            for m, mw in (("maxmuscle", max(0, muscle - 0.5) * 2 if sex_scale else muscle), ("averagemuscle", 1 - abs(muscle - 0.5) * 2 if sex_scale else 1 - muscle)):
+                for w, ww in (("averageweight", 1 - abs(weight - 0.5) * 2), ("maxweight", max(0, weight - 0.5) * 2), ("minweight", max(0, 0.5 - weight) * 2)):
                     if aw * mw * ww > 0:
-                        v += target(f"macrodetails/universal-male-{a}-{m}-{w}") * aw * mw * ww
-                        v += target(f"macrodetails/proportions/male-{a}-{m}-{w}-idealproportions") * aw * mw * ww * 0.8
-        for n, w in {**COMMON, **p["extra"]}.items():
+                        v += target(f"macrodetails/universal-{sex}-{a}-{m}-{w}") * aw * mw * ww
+                        v += target(f"macrodetails/proportions/{sex}-{a}-{m}-{w}-idealproportions") * aw * mw * ww * 0.8
+        for n, w in shapes.items():
             v += target(n) * w
         body = v[used]
         lo, hi = body[:, 1].min(), body[:, 1].max()
@@ -127,9 +135,18 @@ def main(data):
         out[k + "_v"] = to(body).astype(np.float32)
         out[k + "_head"] = to(np.array([joint(v, bones[n]["head"]) for n in names])).astype(np.float32)
         out[k + "_tail"] = to(np.array([joint(v, bones[n]["tail"]) for n in names])).astype(np.float32)
+
+    folk = dict(out)
+    sex_scale = False
+    for k, p in KINGS.items():
+        build(out, k, "male", {"young": 1 - p["old"], "old": p["old"]}, p["muscle"], p["weight"], {**COMMON, **p["extra"]})
+    sex_scale = True  # ordinary people: 0.5 is an average build
+    for k, p in FOLK.items():
+        build(folk, k, p["sex"], p["ages"], p["muscle"], p["weight"], p["extra"])
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    np.savez_compressed(OUT, **out)
-    print(OUT, os.path.getsize(OUT) // 1024, "KB", quads.shape, len(used))
+    for path, d in ((OUT, out), (FOLK_OUT, folk)):
+        np.savez_compressed(path, **d)
+        print(path, os.path.getsize(path) // 1024, "KB", quads.shape, len(used))
 
 
 if __name__ == "__main__":

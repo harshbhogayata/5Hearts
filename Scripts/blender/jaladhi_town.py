@@ -377,10 +377,8 @@ def wreck(seed, length=J.HULL_SIZE[0], beam=J.HULL_SIZE[1] + 4, height=J.HULL_SI
     keep(f"wreck{seed}", ob)
 
 
-# ---------------------------------------------------------------------------- placing it all
-def build(kings, info, log):
-    rng = random.Random(21)
-    solids = []
+def library():
+    """Every repeated piece of the town, made once."""
     # the library
     spec = [(2, 2, 1, "gable"), (2, 2, 1, "shed"), (2, 2, 2, "gable"), (2, 1, 1, "shed"), (3, 2, 1, "vault"), (2, 2, 1, "vault"), (3, 2, 2, "shed"),
             (2, 2, 2, "vault"), (1, 2, 2, "shed"), (3, 2, 1, "gable")]
@@ -405,6 +403,13 @@ def build(kings, info, log):
         mb = MB()
         fn(mb, random.Random(zl(nm)))
         keep(nm, mb.build(nm))
+
+
+# ---------------------------------------------------------------------------- placing it all
+def build(kings, info, log):
+    rng = random.Random(21)
+    solids = []
+    library()
     make_people()
     make_reef()
     log("library", len(LIB))
@@ -708,7 +713,8 @@ def build(kings, info, log):
         coll("towers").objects.link(o)
     sc.collection.children.unlink(tc)
 
-    race_street(rng, dg, log)
+    import jaladhi_street as S
+    S.build(keep, put, log)
     b, at = K.Bag(), []  # breakfast smoke over the roofs, leaning on the breeze
     for p in rng.sample(hs, 26) + [Vector((mx + rng.uniform(-18, 18), my + rng.uniform(-18, 18), F + 3)) for _ in range(5)]:
         ht, ph = rng.uniform(14, 30), rng.uniform(0, 6)
@@ -812,70 +818,6 @@ def make_reef():
         REEF.append(f"coral{i}")
     for i in range(3):
         keep(f"weed{i}", reef(60 + i, "weed").build("w", weed))
-
-
-def race_street(rng, dg, log):
-    """The drowned street the young divers race, 14 m down between the middle king's hands, dressed with the underwater kit."""
-    import uw_modern as UM
-    lib = fh.collection("street_library")
-    x1, x0 = J.RACE_STREET_X
-    y, z, w = J.RACE_STREET[1], J.CITY_Z, J.RACE_STREET_W
-
-    def piece(nm, fn, *a, **kw):
-        keep(nm, fn("JAL_" + nm, lib, *a, **kw))
-    piece("road", UM.road)
-    piece("roadhole", UM.road, broken="hole", seed=41)
-    for i in range(3):
-        piece(f"shop{i}", UM.shopfront, broken=i != 1, seed=70 + i)
-    piece("lamp", UM.lamp_post)
-    piece("lampbent", UM.lamp_post, bent=True)
-    piece("bus", UM.bus_shell, on_side=False)
-    piece("car", UM.car_shell)
-    bpy.context.scene.collection.children.unlink(lib)
-    s = "street"
-    for i, xx in enumerate(np.arange(x0 - 22, x1 + 16, 15.0)):
-        put("roadhole" if i == 2 else "road", (xx, y, z - 1.0), math.pi / 2, 1.0, s)
-    for i, xx in enumerate(np.arange(x0 - 18, x1 + 14, 7.6)):
-        for side in (-1, 1):
-            tl = rng.uniform(-0.04, 0.04)
-            put(f"shop{(i + (side > 0)) % 3}", (xx, y + side * (w / 2 + 0.2), z), 0 if side > 0 else math.pi, 1.0, s, (tl, tl))
-    for i, xx in enumerate(np.arange(x0 - 10, x1 + 8, 12.0)):
-        put("lamp" if i % 2 else "lampbent", (xx, y + (4.8 if i % 2 else -4.8), z), 0 if i % 2 else math.pi, 1.0, s, (rng.uniform(-0.1, 0.1), 0.05))
-    put("bus", (x0 + 37, y + 2.6, z), math.radians(-9), 1.0, s, (0.07, 0.02))
-    put("car", (x0 + 19, y - 2.6, z), math.radians(20), 1.0, s)
-    for i in range(620):
-        xx, yy = rng.uniform(x0 - 22, x1 + 2), y + rng.choice([-1, 1]) * abs(rng.gauss(w / 2 - 0.5, 0.9))
-        k = rng.random()
-        if k < 0.30:
-            put(f"weed{rng.randrange(3)}", (xx, yy, z), rng.uniform(0, 6.28), rng.uniform(0.35, 1.0), s)
-        elif k < 0.80:
-            put(rng.choice(REEF), (xx, yy, z), rng.uniform(0, 6.28), rng.uniform(0.7, 2.3), s)
-        else:  # growing on the shop signs and ledges
-            sd = rng.choice([-1, 1])
-            put(rng.choice(REEF + ["weed0"]), (xx, y + sd * (w / 2 + 0.15), z + rng.uniform(3.4, 6.8)), rng.uniform(0, 6.28), rng.uniform(0.6, 1.3), s, (sd * rng.uniform(0.5, 1.1), 0))
-    # three racers and a shoal
-    for i, (dx, dy, dz) in enumerate(((0, 0, 0), (-3.0, 2.6, 0.9), (-5.0, 0.6, -0.4))):
-        o = put(f"folk_swim_{i}", (x1 - 8.5 + dx, y - 0.6 + dy, z + 4.7 + dz), 0, 1.0, s)
-        o.rotation_euler = (math.radians(80), 0, math.radians((-150, -158, -146)[i]))
-    v = np.array([[0.13, 0, 0], [0.02, 0.018, 0.035], [0.02, -0.018, 0.035], [0.02, 0, -0.04], [-0.10, 0, 0], [-0.17, 0, 0.045], [-0.17, 0, -0.045]])
-    fm = fh.mat("JAL_Fish", (0.55, 0.60, 0.58), 0.25, metal=0.6)
-    keep("fish", K.mesh_object("fish", v, [[0, 1, 2, 2], [0, 3, 1, 1], [0, 2, 3, 3], [1, 4, 2, 2], [1, 3, 4, 4], [2, 4, 3, 3], [4, 5, 6, 6]], fm, smooth=False))
-    for _ in range(420):
-        t = rng.gauss(0, 1)
-        put("fish", (x0 + 24 + 6 * t, y + 1.5 + 1.3 * math.sin(t * 1.4) + rng.gauss(0, 0.5), z + 6.8 + 0.9 * math.sin(t) + rng.gauss(0, 0.35)), math.radians(14) + rng.gauss(0, 0.12), rng.uniform(1.3, 2.4), s, (0, rng.gauss(0, 0.1)))
-    # shafts of light, leaning with the refracted sun
-    b, at = K.Bag(), []
-    for _ in range(46):
-        xx, yy = rng.uniform(x0 - 20, x1 - 6), y + rng.uniform(-7, 7)
-        wd, k = rng.uniform(0.8, 4.0), rng.uniform(0.25, 1.0)
-        nu, nv = 9, 6
-        g = np.array([[[xx, yy + wd * (i / (nu - 1) - 0.5) * (1 + 0.6 * (1 - j / (nv - 1))) + 5.5 * (1 - j / (nv - 1)), -0.15 + (z + 0.8) * (1 - j / (nv - 1))] for i in range(nu)] for j in range(nv)])
-        b.grid(g)
-        at += [[i / (nu - 1), j / (nv - 1), k] for j in range(nv) for i in range(nu)]
-    o = b.build("sun_shafts", L.rays(), coll("shafts"))
-    o.data.attributes.new("shaft", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", np.array(at, np.float32).ravel())
-    o.visible_shadow = False
-    log("race street")
 
 
 def neela_house(log):

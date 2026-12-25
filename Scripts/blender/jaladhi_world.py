@@ -46,7 +46,7 @@ VIEWS = {  # name: camera, look at, lens, air length, exposure
     "hands": dict(cam=(-3, -258, 84), look=(-5, -112, 2), lens=33, air=6000, exp=0.35),
     "launch": dict(cam=(-150, -122, 3), look=(-192, 15, 63), lens=20, clouds=0.75, seed=9.0, air=1500, exp=0.35),
     "neela": dict(cam=(249.5, -21.5, 1.9), look=(238.5, -7.0, 4.6), lens=23, air=1500, exp=0.35),
-    "street": dict(cam=(11.5, -107.2, -11.4), look=(-24, -104.2, -9.4), lens=20, air=1e7, exp=0.7, under=True, sun=dict(elevation=56, azimuth=196), sunlight=11.0),
+    "street": dict(cam=(-38.6, -105.4, -11.9), look=(-14, -106.6, -14.4), lens=19, air=1e7, exp=0.75, under=True, sun=dict(elevation=58, azimuth=104), sunlight=13.0),
     "face": dict(cam=(62, -92, 58), look=(4, -8, 62), lens=42, air=1500, exp=0.35),
 }
 
@@ -190,6 +190,8 @@ def drowned_city():
     z -= 46 * K.smoothstep(66, 40, d)
     st = K.smoothstep(24, 17, np.abs(P[:, 1] - J.RACE_STREET[1])) * K.smoothstep(75, 60, np.abs(P[:, 0] + 14))
     z = z * (1 - st) + st * (J.CITY_Z - 0.3)
+    av = (np.abs(P[:, 1] - J.RACE_STREET[1]) < 21) & (P[:, 0] > -88) & (P[:, 0] < 50)  # the avenue's cutting, dressed by jaladhi_street
+    z[av] = J.AVENUE_Z - 1.0
     n = np.arange(X.size).reshape(X.shape)
     g = K.mesh_object("city_ground", np.column_stack([P, z]), np.stack([n[:-1, :-1], n[:-1, 1:], n[1:, 1:], n[1:, :-1]], -1).reshape(-1, 4), m, coll)
     a = g.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
@@ -207,7 +209,7 @@ def drowned_city():
                 c = R @ np.array([i * (block + street) + ox + rng.uniform(-2, 2), j * (block + street) + oy + rng.uniform(-2, 2)])
                 if np.min([np.hypot(c[0] - x, c[1] - y + 6) for x, y in J.KINGS.values()]) < 70 or rng.random() < 0.08:
                     continue
-                if abs(c[1] - J.RACE_STREET[1]) < 23 and -86 < c[0] < 44:
+                if abs(c[1] - J.RACE_STREET[1]) < 42 and -96 < c[0] < 60:
                     continue
                 w, dp = rng.uniform(13, 21), rng.uniform(13, 21)
                 far = np.hypot(c[0], c[1] + 60)
@@ -261,7 +263,11 @@ def build():
     drowned_city()
     log("drowned city")
     solids = [o for o in kings if o.name.endswith(("body", "palm", "market"))]
-    if "--bare" not in sys.argv:
+    if "--street" in sys.argv:  # only the drowned street, for quick looks
+        import jaladhi_street as S
+        import jaladhi_town as T
+        S.build(T.keep, T.put, log)
+    elif "--bare" not in sys.argv:
         import jaladhi_town as T
         solids += T.build(kings, info, log)
     sea(solids)
