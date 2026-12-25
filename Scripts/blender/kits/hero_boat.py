@@ -98,14 +98,31 @@ def build(coll=None):
     o = k.ob("hero_boat", paint(), coll)
     f = S.Kit()  # a folded paper fish with a light in it
     c0 = top + [0.70, 0, -0.44]
-    x = np.linspace(0, 1, 13)
+    x = np.linspace(0, 1, 27)
     r = 0.155 * np.sin(np.pi * np.clip(x * 0.86 + 0.08, 0, 1)) ** 0.75
-    a = np.linspace(0, 2 * math.pi, 13)
-    f.sheet(np.array([[c0 + [0.34 - 0.62 * xx, 0.72 * rr * math.cos(b), rr * math.sin(b) * (1 + 0.16 * (i % 2))] for b in a] for i, (xx, rr) in enumerate(zip(x, r))]), (0.9, 0.5, 0.2))
+    a = np.linspace(0, 2 * math.pi, 33)
+    f.sheet(np.array([[c0 + [0.34 - 0.62 * xx, 0.72 * rr * math.cos(b), rr * math.sin(b) * (1 + 0.05 * (i % 2)) * 1.12] for b in a] for i, (xx, rr) in enumerate(zip(x, r))]), (0.9, 0.5, 0.2))
     for s in (1, -1):
         f.sheet(np.array([[c0 + [-0.27, 0, 0], c0 + [-0.27, 0, 0.01 * s]], [c0 + [-0.47, 0.02, 0.17 * s], c0 + [-0.40, 0, 0.03 * s]]]), (0.9, 0.35, 0.12))
     m = S.glow("JAL_PaperFish", (1.0, 0.38, 0.09), 1.0)
     f2 = f.ob("hero_lantern", m, coll)
+    # lit from inside: brightest where the flame sits, cane ribs dark against it, the paper's edge deep orange
+    import jaladhi_look as L
+    t = m.node_tree
+    n = L.N(t)
+    ob = n("ShaderNodeTexCoord").outputs["Object"]
+    q = n("ShaderNodeSeparateXYZ", {0: ob}).outputs
+    ux = n.math("SUBTRACT", c0[0] + 0.34, q["X"])
+    rib = n.ramp(n.math("ABSOLUTE", n.math("SINE", n.math("MULTIPLY", ux, math.pi / 0.0775))), (0.0, 0.18), (0.22, 1.0))
+    flame = n("ShaderNodeVectorMath", {0: ob, 1: tuple(c0 + [0.02, 0, -0.05])}, operation="DISTANCE").outputs["Value"]
+    hot = n.ramp(n.math("DIVIDE", flame, 0.36), (0.25, 1.0), (1.0, 0.0))
+    paper = n.math("ADD", 0.80, n.math("MULTIPLY", n.noise(ob, 24.0, 5), 0.4))
+    col = n.mix(hot, (0.62, 0.085, 0.012), (1.0, 0.50, 0.15))
+    for e in [x for x in t.nodes if x.type in ("BSDF_PRINCIPLED", "EMISSION")]:
+        k = "Emission Color" if e.type == "BSDF_PRINCIPLED" else "Color"
+        s_ = "Emission Strength" if e.type == "BSDF_PRINCIPLED" else "Strength"
+        t.links.new(col, e.inputs[k])
+        t.links.new(n.math("MULTIPLY", n.math("MULTIPLY", rib, paper), n.math("ADD", 0.45, n.math("MULTIPLY", hot, 1.6))), e.inputs[s_])
     f2.data.polygons.foreach_set("use_smooth", np.zeros(len(f2.data.polygons), bool))
     li = bpy.data.lights.new("hero_lantern", "POINT")
     li.energy, li.color, li.shadow_soft_size = 22, (1.0, 0.55, 0.22), 0.12

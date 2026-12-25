@@ -34,8 +34,8 @@ def crease(v, hw, world, k, side_n, amp):
                 w = 0.16 * k
                 out -= near * inside * amp * np.exp(-((s - o) / w) ** 2)
             if j:
-                for o in (-0.7, -0.3, 0.1, 0.5):
-                    out -= near * ~inside * 0.45 * amp * np.exp(-((s - o * k) / (0.10 * k)) ** 2)
+                for o in (-0.35, 0.15):
+                    out -= near * ~inside * 0.16 * amp * np.exp(-((s - o * k) / (0.10 * k)) ** 2)
     del world
     return out
 
@@ -43,7 +43,9 @@ def crease(v, hw, world, k, side_n, amp):
 def great_hand(name, k, curls, spreads, W, aim, up, mat, coll, amp, seed):
     v, f, hd = K.pose_hand(1.0, curls, spreads)
     _, hd0, tl0 = K.hand_rest()
-    v, f = K.subdiv(*K.compact(v, f), 3)
+    v, f = K.compact(v, f)
+    v = even(v, f, 10)
+    v, f = K.subdiv(v, f, 3)
     # posed joint ends, for the creases
     hd_w = K.to_world(posed_joints(curls, spreads)[0] * k, W, aim, up)
     tl_w = K.to_world(posed_joints(curls, spreads)[1] * k, W, aim, up)
@@ -58,6 +60,19 @@ def great_hand(name, k, curls, spreads, W, aim, up, mat, coll, amp, seed):
     ob.data.update()
     del hd, hd0, tl0
     return ob
+
+
+def even(v, f, n):
+    """Ease the kinks a bent joint leaves: shrink a little, swell back, so the hand keeps its size (after Taubin)."""
+    e = np.unique(np.sort(np.concatenate([np.stack([f[:, i], f[:, (i + 1) % f.shape[1]]], 1) for i in range(f.shape[1])]), 1), axis=0)
+    cnt = np.bincount(e.ravel(), minlength=len(v))[:, None]
+    for _ in range(n):
+        for lam in (0.55, -0.57):
+            s = np.zeros_like(v)
+            np.add.at(s, e[:, 0], v[e[:, 1]])
+            np.add.at(s, e[:, 1], v[e[:, 0]])
+            v = v + lam * (s / np.maximum(cnt, 1) - v)
+    return v
 
 
 def posed_joints(curls, spreads):
@@ -126,7 +141,7 @@ def palm(mat, coll):
     k = 2.12 * B.HANDS
     W = np.array(B.KING_ARMS["king2_middle"]["right"][2], float)
     c = {1: (4, 10, 10), 2: (5, 9, 8), 3: (7, 9, 8), 4: (8, 10, 9), 5: (6, 12, 10)}
-    ob = great_hand("king2_palm", k, c, {1: 4, 2: -5, 3: -1, 4: 4, 5: 10}, W, (0, -1, 0.0), (0, 0, 1), mat, coll, 1.0, 3)
+    ob = great_hand("king2_palm", k, c, {1: 4, 2: -5, 3: -1, 4: 4, 5: 10}, W, (0, -1, 0.0), (0, 0, 1), mat, coll, 0.55, 3)
     v, n = K.arrays(ob)
     v = v.astype(float)
     cx, cy = B.PALM_CENTER
@@ -144,8 +159,8 @@ def palm(mat, coll):
 def market(mat, coll):
     k = 2.2 * B.HANDS
     W = np.array(B.MARKET_WRIST, float) + [0, 0, -12]
-    c = {1: (14, 12, 18), 2: (42, 40, 22), 3: (42, 40, 24), 4: (38, 38, 24), 5: (27, 32, 22)}
-    ob = great_hand("king2_market", k, c, {1: 18, 2: -16, 3: -5, 4: 9, 5: 24}, W, (*B.MARKET_AIM, 0.02), (0, 0, 1), mat, coll, 1.1, 5)
+    c = {1: (16, 14, 14), 2: (26, 34, 26), 3: (28, 34, 26), 4: (30, 34, 26), 5: (32, 32, 24)}
+    ob = great_hand("king2_market", k, c, {1: 20, 2: -9, 3: -3, 4: 4, 5: 12}, W, (*B.MARKET_AIM, 0.02), (0, 0, 1), mat, coll, 0.45, 5)
     ob = K.wear(ob, 0.45, 9, 5, chips=0.4)
     # the floor, and terraces climbing to the rim, cut stone
     mx, my = B.MARKET_CENTER
@@ -161,6 +176,9 @@ def market(mat, coll):
 def build(coll, mat, kings=("king1_east", "king2_middle", "king3_west"), levels=3):
     """The three kings at their new size, in world space. Returns their stone, and where the crown towns stand."""
     keep = J.KINGS, J.KING_ARMS
+    # the middle king looks toward the market and the sunrise; hair swept behind the ears, so jaw, ear and neck show
+    K.HEADS = dict(K.HEADS, king2_middle=(8, 24, 2), king1_east=(15, 10, 4))
+    K.HAIR, K.MOUSTACHE, K.EARRINGS = (24.0, 156.0), ("king1_east", "king2_middle"), ("king1_east", "king2_middle", "king3_west")
     J.KINGS = {k: (x / B.BODY, y / B.BODY) for k, (x, y) in B.KINGS.items()}
     J.KING_ARMS = {k: {s: [B.model(p) for p in ch] for s, ch in a.items()} for k, a in B.KING_ARMS.items()}
     hands = K.palm_hand, K.market_hand

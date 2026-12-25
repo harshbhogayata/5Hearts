@@ -290,6 +290,14 @@ def climb(town, king, inf, count=(900, 900), crown=True, face=(0, -1)):
     cc, (ax, ay) = inf["crown_c"], inf["crown_r"]
     cx, cy = inf["c"][:2]
     hill = 74.0
+    f = math.radians(K.HEADS[king][1])   # which way he looks
+    fx, fy = math.sin(f), -math.cos(f)
+
+    def bare(p, wide=-0.45):
+        """His face, ears and throat stay stone."""
+        dx, dy = p[0] - cc[0], p[1] - cc[1]
+        c_ = (dx * fx + dy * fy) / max(1e-6, math.hypot(dx, dy))
+        return p[2] > 54 and math.hypot(dx, dy) < 74 and c_ > wide
     if crown:  # the crown town, stacked like a hill: halls and towers near the top, houses on every edge
         for ring in range(12):
             q = 1 - ring / 12
@@ -307,7 +315,7 @@ def climb(town, king, inf, count=(900, 900), crown=True, face=(0, -1)):
             d = np.array([-math.cos(a), -math.sin(a), 0])
             z = cc[2] + r.uniform(-16, 6)
             h = st.ray([cc[0] - d[0] * 110, cc[1] - d[1] * 110, z], d, 120)
-            if h is None or math.sin(a) < -0.55 and z < cc[2] - 4:
+            if h is None or (z < cc[2] - 4 and bare(h[0], 0.2)):
                 continue
             p = h[0] - d * 2.4
             if town.free(p, 3.0):
@@ -321,7 +329,7 @@ def climb(town, king, inf, count=(900, 900), crown=True, face=(0, -1)):
         if h is None or h[0][2] < 4 or h[1][2] < 0.30:
             continue
         p = h[0]
-        if p[2] > cc[2] - 14 or (abs(x - cx) < 40 and y < cy - 34 and p[2] > 52):
+        if p[2] > cc[2] - 14 or bare(p):
             continue
         if dist(p) < -0.06 + 0.25 * (r.random() - 0.5):
             continue
@@ -349,7 +357,7 @@ def climb(town, king, inf, count=(900, 900), crown=True, face=(0, -1)):
         if h is None:
             continue
         p = h[0]
-        if (p[1] < cy - 28 and abs(p[0] - cx) < 46 and p[2] > 46) or dist(p) < 0.0:
+        if bare(p) or dist(p) < 0.0:
             continue
         q = p + h[1] * 2.0
         if town.free(q, 3.2):

@@ -30,6 +30,11 @@ HEADS = {  # degrees: nod (down is positive), turn (toward his left is positive)
     "king1_east": (17, 16, 5), "king2_middle": (7, 0, 0), "king3_west": (-3, -7, -2)}
 
 
+HAIR = (-13.0, 193.0)           # degrees round the head the hair hangs from; 90 is the back
+MOUSTACHE = ("king1_east",)
+EARRINGS = ()
+
+
 def unit(v):
     v = np.asarray(v, float)
     return v / np.linalg.norm(v)
@@ -600,19 +605,34 @@ def carve(king, P, seed=1):
     t = np.linspace(0, 1, 40)
     sheet_ = []  # the mass of hair under the locks, so no daylight shows through
     for f in np.linspace(0, 1, 60):
-        sheet_.append(fall(math.radians(-13 + 206 * f), t, 0.2, 45, 3.0 * f)[0])
+        sheet_.append(fall(math.radians(HAIR[0] + (HAIR[1] - HAIR[0]) * f), t, 0.2, 45, 3.0 * f)[0])
     sheet_ = np.array(sheet_)
     hair.grid(sheet_)
     for layer, (nl, rad, r0) in enumerate(((30, 3.0, 1.0), (24, 2.7, 2.7), (17, 2.3, 4.2))):
         for i in range(nl):
             f = (i + 0.5) / nl
-            phi = math.radians(-12 + 204 * f + rng.normal(0, 1.5))
+            phi = math.radians(HAIR[0] + 1 + (HAIR[1] - HAIR[0] - 2) * f + rng.normal(0, 1.5))
             L = 47 * rng.uniform(0.86, 1.04) - 5 * layer
             q, up_ = fall(phi, t, r0, L, 3.0 * f + 0.9 * layer + rng.normal(0, 0.25))
             r = rad * (0.75 + 0.25 * smoothstep(0, 0.2, t)) * (1.0 - 0.8 * smoothstep(0.55, 1.0, t) ** 1.5) * rng.uniform(0.85, 1.2)
             tube(hair, q, r, up=up_, flat=0.66, n=22, groove=0.2, grooves=5)
 
-    if king == "king1_east":  # the oldest wears a moustache
+    if king in EARRINGS:  # a carved wheel hangs from each ear: hub, petals, rim
+        for sx in (-1, 1):
+            ear = hv[(hv[:, 2] < topz - 14) & (hv[:, 2] > topz - 24) & (np.abs(hv[:, 1] - cb[1]) < 6)]
+            e = ear[np.argmax(sx * ear[:, 0])]
+            low = ear[np.abs(ear[:, 0] - e[0]) < 1.2][:, 2].min()
+            q, th = np.linspace(0, 1, 40), np.linspace(0, 2 * np.pi, 145)
+            Q, TH = np.meshgrid(q, th, indexing="ij")
+            rel = 0.55 * np.exp(-((Q - 0.93) / 0.07) ** 2) + 0.7 * np.exp(-(Q / 0.2) ** 2) + 0.45 * np.abs(np.cos(TH * 6)) ** 0.6 * smoothstep(0.24, 0.40, Q) * smoothstep(0.84, 0.70, Q)
+            rel *= np.sqrt(np.clip(1 - Q ** 14, 0, 1))
+            R_ = 3.6 * Q
+            o = np.array([e[0] + sx * 0.2, e[1] - 0.6, low - 2.6])
+            nrm, u_ = unit([sx * 0.80, -0.60, 0]), unit([sx * 0.60, 0.80, 0])
+            for s_ in (1, -1):
+                g = o + (R_ * np.cos(TH))[..., None] * u_ + (R_ * np.sin(TH))[..., None] * np.array([0, 0, 1.0]) + (s_ * (0.35 + rel))[..., None] * nrm
+                trim.grid(toW(g))
+    if king in MOUSTACHE:
         lipn = [i for i in range(len(rest)) if mask["head"][i] > 0.6 and abs(rest[i, 0] - c[0]) < 1.2]
         front = rest[lipn]
         nose = front[np.argmin(front[:, 1])]

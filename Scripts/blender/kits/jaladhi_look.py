@@ -245,6 +245,81 @@ def stone(name="JAL_KingStone", tone=1.0, grain=1.0):
     return submerge(m)
 
 
+def sea_stone(name="JAL_SeaStone", tone=1.0):
+    """The big kings' rock: dark, wet, eaten by a thousand years of salt. Pits of every size, broken cracks, pale salt bloom, algae
+    where water lingers, a black tide band. No long streaks: rain marks are short, broken and only under ledges."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    t = m.node_tree
+    n = N(t)
+    b = t.nodes["Principled BSDF"]
+    geo = n("ShaderNodeNewGeometry")
+    pos = geo.outputs["Position"]
+    z = n("ShaderNodeSeparateXYZ", {0: pos}).outputs["Z"]
+    nz = n("ShaderNodeSeparateXYZ", {0: geo.outputs["Normal"]}).outputs["Z"]
+    off = lambda v: n("ShaderNodeVectorMath", {0: pos, 1: v}, operation="ADD").outputs[0]  # noqa: E731
+    warp = n("ShaderNodeVectorMath", {0: pos, 1: n("ShaderNodeVectorMath", {0: n("ShaderNodeTexNoise", {"Vector": pos, "Scale": 0.35, "Detail": 5.0}).outputs["Color"], 3: 3.0}, operation="SCALE").outputs[0]}, operation="ADD").outputs[0]
+    big, mid, fine = n.noise(pos, 0.022, 4), n.noise(off((9, 4, 2)), 0.11, 7, 0.62), n.noise(pos, 0.9, 9, 0.68)
+    k = tone
+    c3 = lambda a, q, d: (a * k, q * k, d * k)  # noqa: E731
+    col = n.mix(n.ramp(big, (0.38, 0.0), (0.62, 1.0)), c3(0.105, 0.098, 0.092), c3(0.205, 0.178, 0.148))
+    col = n.mix(n.ramp(mid, (0.42, 0.0), (0.66, 0.8)), col, c3(0.275, 0.240, 0.198))
+    col = n.mix(n.ramp(fine, (0.34, 0.65), (0.55, 0.0)), col, c3(0.050, 0.048, 0.046))
+    # pits: three sizes, in patches, so some faces are smooth and others are eaten away
+    pits = 0.0
+    for i, (sc, lo, hi, deep) in enumerate(((0.16, 0.20, 0.36, 1.0), (0.42, 0.18, 0.34, 0.55), (1.15, 0.16, 0.34, 0.25))):
+        v = n("ShaderNodeTexVoronoi", {"Vector": warp, "Scale": sc, "Randomness": 1.0}).outputs["Distance"]
+        patch = n.ramp(n.noise(off((31 * i + 7, 5, 11)), 0.05 * (1.7 ** i), 4), (0.47, 0.0), (0.60, 1.0))
+        p = n.math("MULTIPLY", n.ramp(v, (lo, 1.0), (hi, 0.0)), patch)
+        pits = n.math("ADD", pits, n.math("MULTIPLY", p, deep))
+        col = n.mix(n.math("MULTIPLY", p, 0.62), col, c3(0.026, 0.024, 0.024))
+    # cracks: broken, not a net
+    cr = 0.0
+    for sc, w, seed in ((0.045, 0.010, 3), (0.13, 0.014, 17)):
+        v = n("ShaderNodeTexVoronoi", {"Vector": n("ShaderNodeVectorMath", {0: warp, 1: (seed, seed * 3, 0)}, operation="ADD").outputs[0], "Scale": sc}, feature="DISTANCE_TO_EDGE").outputs["Distance"]
+        c = n.math("MULTIPLY", n.ramp(v, (0.0, 1.0), (w, 0.0)), n.ramp(n.noise(off((seed, 60, 5)), 0.045, 4), (0.50, 0.0), (0.58, 1.0)))
+        cr = n.math("MAXIMUM", cr, c)
+    col = n.mix(n.math("MULTIPLY", cr, 0.8), col, c3(0.020, 0.019, 0.018))
+    ao = n("ShaderNodeAmbientOcclusion", {"Distance": 5.0}, samples=4).outputs["AO"]
+    col = n.mix(n.ramp(ao, (0.25, 0.80), (0.85, 0.0)), col, c3(0.030, 0.031, 0.028))
+    # salt bloom in soft clouds, on what the spray reaches
+    reach = n.ramp(n.math("DIVIDE", z, 130.0), (0.0, 1.0), (0.35, 0.8), (1.0, 0.35))
+    sa = n.math("MULTIPLY", n.ramp(n.noise(off((80, 1, 40)), 0.075, 8, 0.70), (0.53, 0.0), (0.68, 0.62)), reach)
+    col = n.mix(sa, col, c3(0.46, 0.43, 0.39))
+    # short rain marks under ledges
+    st = n("ShaderNodeVectorMath", {0: warp, 1: (0.30, 0.30, 0.075)}, operation="MULTIPLY").outputs[0]
+    dr = n.math("MULTIPLY", n.ramp(n.noise(st, 1.0, 5, 0.6), (0.56, 0.0), (0.68, 0.55)), n.ramp(n.noise(off((3, 90, 20)), 0.03, 3), (0.50, 0.0), (0.62, 1.0)))
+    col = n.mix(dr, col, c3(0.034, 0.036, 0.034))
+    # green where water sits, and rust-gold lichen high in the sun
+    al = n.math("MULTIPLY", n.ramp(n.noise(off((12, 44, 8)), 0.16, 8, 0.68), (0.50, 0.0), (0.62, 0.75)), n.math("MAXIMUM", n.ramp(nz, (0.2, 0.10), (0.75, 1.0)), n.ramp(n.math("DIVIDE", z, 26.0), (0.05, 1.0), (1.0, 0.0))))
+    col = n.mix(al, col, (0.040, 0.062, 0.026))
+    li = n.math("MULTIPLY", n.ramp(n.noise(pos, 0.6, 9, 0.72), (0.59, 0.0), (0.64, 0.6)), n.ramp(n.noise(off((50, 20, 9)), 0.05, 3), (0.54, 0.0), (0.64, 1.0)))
+    col = n.mix(li, col, (0.26, 0.135, 0.040))
+    # the tide band: black and shining, then barnacles, then weed
+    zt = n.math("ADD", z, n.math("MULTIPLY", n.math("SUBTRACT", n.noise(pos, 0.22, 6), 0.5), 7.0))
+    f01 = lambda lo, hi: n.math("DIVIDE", n.math("SUBTRACT", zt, lo), hi - lo, clamp=True)  # noqa: E731
+    wet = n.math("SUBTRACT", 1.0, n.ramp(f01(2.0, 11.0), (0.0, 0.0), (1.0, 1.0)))
+    col = n.mix(n.math("MULTIPLY", wet, n.ramp(nz, (0.45, 0.8), (0.85, 0.15))), col, (0.022, 0.024, 0.022))
+    salt = n.math("MULTIPLY", n.ramp(f01(0.2, 3.4), (0.0, 0.0), (0.4, 1.0), (1.0, 0.0)), n.ramp(n.noise(pos, 1.6, 7, 0.7), (0.49, 0.0), (0.58, 0.8)))
+    col = n.mix(n.math("MULTIPLY", salt, n.ramp(nz, (0.45, 1.0), (0.85, 0.1))), col, (0.42, 0.40, 0.35))
+    weed = n.math("MULTIPLY", n.math("SUBTRACT", 1.0, f01(-1.5, 0.9)), n.ramp(n.noise(pos, 0.5, 6), (0.40, 0.1), (0.62, 0.85)))
+    weed = n.math("MULTIPLY", weed, n.ramp(n.math("DIVIDE", z, -9.0), (0.0, 1.0), (1.0, 0.35)))
+    col = n.mix(weed, col, (0.060, 0.070, 0.026))
+    below = n.math("SUBTRACT", 1.0, f01(-2.5, -0.5))   # crusts under water: rose, ochre, bone
+    crust = n.mix(n.ramp(n.noise(off((7, 70, 30)), 0.45, 4), (0.42, 0.0), (0.58, 1.0)), (0.20, 0.075, 0.075), n.mix(n.noise(pos, 0.9, 3), (0.24, 0.15, 0.055), (0.34, 0.30, 0.22)))
+    col = n.mix(n.math("MULTIPLY", below, n.ramp(n.noise(off((70, 7, 3)), 0.8, 9, 0.74), (0.52, 0.0), (0.58, 0.85))), col, crust)
+    t.links.new(col, b.inputs["Base Color"])
+    damp = n.math("MAXIMUM", wet, n.math("MULTIPLY", n.ramp(mid, (0.40, 1.0), (0.55, 0.0)), n.ramp(n.math("DIVIDE", z, 70.0), (0.2, 0.75), (1.0, 0.0))))
+    r = n.math("SUBTRACT", n.math("ADD", n.math("MULTIPLY", fine, 0.35), 0.55), n.math("MULTIPLY", damp, 0.45))
+    t.links.new(n.math("MAXIMUM", r, 0.18), b.inputs["Roughness"])
+    h = n.math("ADD", n.math("MULTIPLY", mid, 2.6), n.math("MULTIPLY", fine, 0.75))
+    h = n.math("SUBTRACT", h, n.math("ADD", n.math("MULTIPLY", pits, 1.15), n.math("MULTIPLY", cr, 0.8)))
+    h = n.math("ADD", h, n.math("MULTIPLY", n.noise(pos, 4.0, 6, 0.7), 0.14))
+    bp = n("ShaderNodeBump", {"Height": h, "Strength": 1.0, "Distance": 1.0})
+    t.links.new(bp.outputs[0], b.inputs["Normal"])
+    return submerge(m)
+
+
 def sea(name="JAL_Sea", wave=1.0):
     """The surface: reflects by angle, bends what is below, lets sunlight through to the drowned city, and foams where the
     'shore' attribute says stone or hulls are near."""
