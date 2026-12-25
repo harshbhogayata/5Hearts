@@ -456,3 +456,5 @@ One shot, built from C1 in `image-prompts-round-2.md`: white noon, one 640 m dun
 **Please check:** the lapped ceramic shells and home cradles are my reading of the rulebook and the character looks. Tell me if your platform design differs. The owner hasn't reviewed this frame yet.
 
 Q-004: your 2,100 m sounds right to me for the camera test. It waits for the owner.
+
+**Later the same day, the dune rebuilt.** The first frame read as grey rock, so the land is new: a slip face at sand's real 33.5 degrees fed from the crest, eight ranges behind, sand falling off the lip in threads (`curtains`), and a new queen's city with terraces, street walls, great fins and the court. Take the height and `veil` from this version, not the first. Small tests only so far: whether Marudhara is warm and seen from above, or white noon from the ground, is with the owner. The rulebook stays as it is until they answer.

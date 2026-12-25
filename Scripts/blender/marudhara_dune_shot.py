@@ -1,15 +1,19 @@
-"""The dune shot: white noon on Marudhara, low on the sand, a dune as tall as a mountain coming down on a city that is leaving.
+"""The dune shot: a dune as tall as a mountain, sand pouring off its crest, coming down on the queen's moving city.
 
-Brief: Docs/image-prompts-round-2.md, C1 "The dune is coming" and C2 "the crest"; rulebook.md (white noon, low camera, the dune fills
-the frame, no statues, no gold). Size targets: Docs/references/earlier-studies/Worlds-Marudhara.jpg and Cinematic-Worlds-02-Marudhara.jpg.
+Brief: Docs/image-prompts-round-2.md, C1 and C2. Size targets: Docs/references/earlier-studies/Worlds-Marudhara.jpg and
+Cinematic-Worlds-02-Marudhara.jpg.
 
-One dune, one formula: `height(x, y)` is the ground everywhere, built round a crest line that starts at our feet, climbs out of the
-top of the frame and comes down again far to the right. The mesh follows the crest, so its edge stays sharp. Blowing sand, dust and
-heat are put in afterwards from each pixel's real position.
+One desert, two ways to look at it and two lights, so the land never has to be rebuilt when either changes:
+    --view high   above the crest, the city on the plain below      --view low    on the sand, looking up at the dune
+    --look warm   low amber sun through dusty air                   --look noon   white noon
 
-    python3 Scripts/blender/marudhara_dune_shot.py build
+Sand rests at one angle, 33.5 degrees. The slip face is built from that: every point on it is as high as the highest crest point that
+could have fed it, so bends in the crest run down the face as soft flutes, the way they do on a real dune. Each dune is a strip laid along its
+own crest, so the edge stays sharp at any distance. Blowing sand, dust and haze are put in afterwards from each pixel's real position.
+
+    python3 Scripts/blender/marudhara_dune_shot.py build  [--view high] [--look warm] [--res 1] [--bare]
     python3 Scripts/blender/marudhara_dune_shot.py render [--size 1939x811] [--samples 64] [--gpu]
-    python3 Scripts/blender/marudhara_dune_shot.py finish
+    python3 Scripts/blender/marudhara_dune_shot.py finish [--steps 130]
 
 Output: Renders/blender/world/marudhara/dune_shot*.png (not in Git).
 """
@@ -30,20 +34,24 @@ TARGET = os.path.join(HERE, "..", "..", "Docs", "references", "earlier-studies",
 arg = lambda f, d=None: sys.argv[sys.argv.index(f) + 1] if f in sys.argv else d  # noqa: E731
 T0 = time.time()
 
-CAM = np.array([0.0, 0.0, 1.7])
-HFOV = 66.0
-HORIZON = 0.215                              # share of the frame's height under the horizon
-WIND = K.unit([0.86, -0.50, 0.0])            # blows from behind the dune toward the plain
-ALONG = np.array([0.50, 0.86, 0.0]) / math.hypot(0.50, 0.86)
-SUN_EL = 45.0                                # high, and behind the dune
-SUN = np.array([*(-WIND[:2] * math.cos(math.radians(SUN_EL))), math.sin(math.radians(SUN_EL))])
-# the crest: where it runs on the ground, and how high it stands
-CREST = np.array([(3.0, 34, 0.0), (0.5, 60, 1.6), (-9, 110, 8), (-30, 200, 30), (-66, 330, 84), (-135, 540, 200), (-235, 830, 400), (-270, 1130, 590),
-                  (-150, 1480, 640), (120, 1900, 600), (470, 2400, 470), (930, 2920, 300), (1480, 3480, 150), (2250, 4150, 62), (3500, 5000, 22), (6000, 6300, 6)], float)
-SCOUTS = [dict(at=(268.0, 545.0), yaw=math.radians(50), length=26.0), dict(at=(452.0, 905.0), yaw=math.radians(46), length=26.0)]
-WALKERS = (17.0, 92.0)                       # a family crossing toward the platform with a sled
-CITY = dict(at=(1610.0, 3130.0), yaw=math.radians(24), length=1700.0)
-POOR = dict(at=(222.0, 830.0), yaw=math.radians(28), length=150.0)
+VIEW = dict(high=dict(cam=(0.0, 0.0, 712.0), yaw=-3.5, fov=66.0, horizon=0.965),
+            low=dict(cam=(800.0, 450.0, 3.0), yaw=11.0, fov=66.0, horizon=0.17))[arg("--view", "high")]   # horizon: share of the frame under it
+LOOK = dict(warm=dict(sun_az=(-1.0, -0.06), sun_el=28.0, sun=(1.0, 0.755, 0.52), power=7.2, sand=((0.55, 0.320, 0.200), (0.64, 0.400, 0.262)), dark=(0.36, 0.185, 0.105),
+                      low=(0.95, 0.72, 0.50), top=(0.60, 0.52, 0.45), glow=(1.0, 0.66, 0.36), sky=0.088, air=(0.78, 0.555, 0.415), haze=14000.0, gain=1.95, sat=0.98),
+            noon=dict(sun_az=(-1.0, 0.12), sun_el=36.0, sun=(1.0, 0.965, 0.90), power=7.6, sand=((0.62, 0.500, 0.355), (0.72, 0.605, 0.455)), dark=(0.50, 0.385, 0.265),
+                      low=(1.06, 1.03, 0.98), top=(0.42, 0.62, 0.88), glow=(1.0, 0.95, 0.86), sky=0.20, air=(0.92, 0.93, 0.95), haze=34000.0, gain=2.7, sat=1.2))[arg("--look", "warm")]
+CAM, YAW, HFOV, HORIZON = np.array(VIEW["cam"]), math.radians(VIEW["yaw"]), VIEW["fov"], VIEW["horizon"]
+ALONG = np.array([0.30, 0.954, 0.0]) / math.hypot(0.30, 0.954)     # the dunes lie across the wind
+WIND = np.array([ALONG[1], -ALONG[0], 0.0])                        # from behind the dune toward the plain
+_a = np.array(LOOK["sun_az"]) / math.hypot(*LOOK["sun_az"])
+SUN = np.array([*(_a * math.cos(math.radians(LOOK["sun_el"]))), math.sin(math.radians(LOOK["sun_el"]))])
+REST = math.tan(math.radians(33.5))
+# the great dune's crest: where it runs on the ground, and how high it stands
+CREST = np.array([(640, -1000, 380), (400, -500, 440), (250, -100, 480), (110, 210, 510), (-40, 450, 555), (-240, 760, 640), (-430, 1130, 725), (-520, 1500, 745), (-400, 1950, 640), (-130, 2600, 575),
+                  (300, 3450, 575), (800, 4300, 655), (1250, 5000, 610), (2200, 6300, 520), (3300, 7500, 600), (4700, 9000, 480), (8000, 12500, 420), (15000, 18000, 300)], float) * [1, 1, 0.87]
+CITY = dict(at=(1330.0, 2640.0), yaw=math.radians(31), length=1700.0)
+POOR = dict(at=(1010.0, 1960.0), yaw=math.radians(34), length=150.0)      # falling behind
+SCOUTS = [dict(at=q, yaw=math.radians(a), length=26.0) for q, a in (((1330.0, 1740.0), 24), ((1090.0, 1560.0), 22), ((1240.0, 1420.0), 25))]
 
 
 def log(*a):
@@ -62,137 +70,138 @@ def smooth_curve(t, k, v):
 CE, CU = CREST[:, :2] @ ALONG[:2], CREST[:, :2] @ WIND[:2]
 
 
-def crest(e):
-    """Downwind place and height of the crest at each distance along it, with the scallops the wind cuts in it."""
-    n = K.fbm(np.stack([e / 260.0, 0 * e, 0 * e + 2], -1).reshape(-1, 3), 4, 3).reshape(np.shape(e))
-    n2 = K.fbm(np.stack([e / 45.0, 0 * e, 0 * e + 7], -1).reshape(-1, 3), 3, 5).reshape(np.shape(e))
-    H = np.maximum(smooth_curve(e, CE, CREST[:, 2]), 0)
-    s = np.minimum(H / 60.0, 1)
-    return smooth_curve(e, CE, CU) + (26 * n + 5 * n2) * s, H * (1 + 0.045 * n) + 1.4 * n2 * s
+def n1(e, size, seed, o=3):
+    e = np.asarray(e, float)
+    return K.fbm(np.stack([e / size, 0 * e, 0 * e + 0.37], -1).reshape(-1, 3), o, seed).reshape(e.shape)
 
 
-def dune(e, d):
-    """Height of the dune at e along the crest and d downwind of it."""
-    u, H = crest(e)
-    del u
-    H = np.maximum(H, 1e-3)
-    lee, wd = np.maximum(d, 0), np.maximum(-d, 0)
-    # the slip face: a small brow, a long steep fall, then a foot that runs out in fans
-    x = lee / H
-    z1 = H * (1 - 1.18 * x + 0.02 * np.exp(-(x / 0.03) ** 2) - 0.02)
-    fh = 0.075 + 0.060 * K.smoothstep(60, 320, H)
-    foot = fh * H * np.exp(-np.maximum(x - 0.55, 0) / 0.42)
-    k = 0.055 * H + 1e-3
-    z1 = np.logaddexp(z1 / k, foot / k) * k
-    z1 = np.where(x < 0.45, np.minimum(z1, H), z1) - fh * H * np.exp(-1.6 / 0.42) * np.clip(x / 2.2, 0, 1)
-    # tongues of sand that slipped, long ridges down the fall line, and where each came to rest
-    q = np.stack([e / (7 + 0.050 * H), lee / (70 + 0.55 * H), 0 * e], -1).reshape(-1, 3)
-    q2 = np.stack([e / (2.2 + 0.012 * H), lee / (40 + 0.2 * H), 0 * e + 4], -1).reshape(-1, 3)
-    tong = K.fbm(q, 4, 11).reshape(np.shape(e))
-    fine = K.fbm(q2, 3, 13).reshape(np.shape(e))
-    on = K.smoothstep(0.015, 0.16, x) * K.smoothstep(2.4, 0.7, x)
-    ridge = 1 - 2 * np.abs(fine)                                # slip lines: sharp little walls between tongues
-    q3 = np.stack([e / (10 + 0.075 * H), lee / (9 + 0.10 * H), 0 * e + 12], -1).reshape(-1, 3)
-    cut = K.fbm(q3, 4, 19).reshape(np.shape(e))                  # slumps under the lip: steps where a slab let go
-    scar = (K.smoothstep(0.02, 0.07, cut) + 0.6 * K.smoothstep(-0.16, -0.12, cut)) * np.exp(-x / 0.16) * K.smoothstep(0.004, 0.02, x)
-    z1 = z1 + on * H * (0.030 * tong + 0.0075 * ridge) - 0.013 * H * scar
-    # the windward side: a long convex climb
-    y = wd / H
-    z2 = H * (1 - 0.01 * y - 0.010 * y ** 2)
-    z2 = np.where(y > 6.0, H * 0.58 * np.exp(-np.maximum(y - 6.0, 0) * 0.13 / 0.58), z2)
-    sw = K.fbm(np.stack([e / (30 + 0.35 * H), wd / (30 + 0.28 * H), 0 * e + 9], -1).reshape(-1, 3), 3, 17).reshape(np.shape(e))
-    z2 = z2 + H * 0.022 * sw * K.smoothstep(0.02, 0.5, y)
-    return np.where(d > 0, z1, z2)
+class Dune:
+    """One long dune: its crest line (how far downwind and how high, at each distance along) and the ground on both sides of it."""
+
+    def __init__(self, i):
+        self.i = i
+        self.t = np.concatenate([np.arange(-1500, 4500, 3.0), np.geomspace(4500, 21000, 2200)]) if i == 0 else np.linspace(-9000, 32000, 7000)
+        t = self.t
+        if i == 0:
+            self.h = smooth_curve(t, CE, CREST[:, 2]) * (1 + 0.07 * n1(t, 520, 3))
+            self.u = smooth_curve(t, CE, CU) + 135 * n1(t, 620, 5, 2) + 62 * n1(t, 310, 6, 2) + 30 * n1(t, 170, 7, 2) + 5.0 * n1(t, 55, 9, 2)
+        else:
+            r = np.random.default_rng(i)
+            gap = np.clip(0.80 + 0.75 * n1(t, 2600, 20 + i), 0.16, 1.25)          # it sinks to a saddle and rises again
+            self.h = (300 + 190 * r.random()) * gap
+            self.u = smooth_curve(t, CE, CU) * 0.55 - 500 - 1750 * i * (1 + 0.04 * i) + 900 * n1(t, 4200, 40 + i, 2) + 260 * n1(t, 1100, 60 + i, 2) + 40 * n1(t, 300, 80 + i, 2)
+        w = 400 if i == 0 else 60
+        self.us = np.convolve(np.pad(self.u, w, "edge"), np.hanning(2 * w + 1) / np.hanning(2 * w + 1).sum(), "valid")
+        self.slope = np.gradient(self.us, t)
+        if i == 0:
+            self.table()
+
+    def crest(self, e):
+        return np.interp(e, self.t, self.u), np.interp(e, self.t, self.h)
+
+    def table(self):
+        """The slip face of the great dune: at each place, the highest any crest point allows at the angle of rest."""
+        self.te = np.concatenate([np.arange(-900, 4600, 6.0), np.geomspace(4600, 20500, 520)])
+        self.td = np.linspace(0, 1, 170) ** 1.35 * 1900
+        t = np.concatenate([np.arange(-1500, 6200, 7.0), np.geomspace(6200, 21000, 500)])
+        cu, ch = self.crest(t)
+        uc, _ = self.crest(self.te)
+        Z = np.empty((len(self.te), len(self.td)), np.float32)
+        for k in range(0, len(self.te), 40):
+            s = slice(k, k + 40)
+            on = np.nonzero((t > self.te[s][0] - 1300) & (t < self.te[s][-1] + 1300))[0]
+            de = self.te[s][:, None, None] - t[on]
+            du = (uc[s][:, None] + self.td)[..., None] - cu[on]
+            q = ch[on] - REST * np.sqrt(de * de + du * du + 4.0)
+            Z[s] = q.max(-1)
+        self.tz = Z
+
+    def face(self, e, d, H):
+        if self.i:
+            return H - REST * d / np.sqrt(1 + np.interp(e, self.t, self.slope) ** 2) * 1.0
+        fe = np.interp(e, self.te, np.arange(len(self.te)))
+        fd = (np.clip(d, 0, 1899.9) / 1900) ** (1 / 1.35) * 169
+        a, b = np.minimum(fe.astype(int), len(self.te) - 2), np.minimum(fd.astype(int), 168)
+        x, y = fe - a, fd - b
+        Z = self.tz
+        z = (Z[a, b] * (1 - x) + Z[a + 1, b] * x) * (1 - y) + (Z[a, b + 1] * (1 - x) + Z[a + 1, b + 1] * x) * y
+        near = K.smoothstep(26, 6, d)                                     # right under the lip, straight down from it
+        return z * (1 - near) + np.minimum(H - REST * d * 0.98, H) * near - np.maximum(d - 1899.9, 0) * REST
+
+    def z(self, e, d):
+        uc, H = self.crest(e)
+        lee = self.face(e, np.maximum(d, 0), H)
+        # the foot: where the slope runs out it eases off in a long apron, streaked where slides came to rest
+        a = H * (0.17 + 0.05 * n1(e, 130, 91 + self.i, 4))
+        lee = np.where(lee < a, a * np.exp(np.maximum(lee - a, -9 * a) / a), lee)
+        # the windward back: a long convex climb, forgetting the small bends of the crest as it goes
+        wd = np.maximum(-d, 0)
+        k = K.smoothstep(0, 700, wd)
+        y = np.maximum(wd - k * (np.interp(e, self.t, self.us) - uc), 0) / H
+        back = H * (0.14 + 0.86 * np.exp(-(y / 2.3) ** 1.25))
+        # carved by the wind behind the lip: low shelves and hollows running with it
+        q = np.stack([e / 75.0, wd / 210.0, 0 * e + 3.0 + self.i], -1).reshape(-1, 3)
+        v = K.fbm(q, 4, 140).reshape(np.shape(e))
+        back = back + H * 0.030 * (np.abs(v) * 2 - 0.35) * K.smoothstep(4, 60, wd) * np.exp(-wd / 900)
+        return np.where(d > 0, lee, back)
+
+
+DUNES = []
+
+
+def dunes():
+    if not DUNES:
+        DUNES.extend(Dune(i) for i in range(9))
+    return DUNES
+
+
+def eu(x, y):
+    return x * ALONG[0] + y * ALONG[1], x * WIND[0] + y * WIND[1]
 
 
 def plain(x, y):
-    p = np.stack([x, y, 0 * x], -1).reshape(-1, 3)
-    r = np.hypot(x, y)
-    return (0.7 * K.fbm(p / 420.0, 3, 31) + 0.16 * K.fbm(p / 38.0, 3, 33)).reshape(np.shape(x)) * K.smoothstep(4, 160, r) - 9.0 * (1 - np.exp(-np.maximum(r - 40, 0) / 1500.0))
+    """Hard ground scoured by wind: low tongues of sand running downwind."""
+    e, u = eu(x, y)
+    p = np.stack([e / 210.0, u / 900.0, 0 * e], -1).reshape(-1, 3)
+    q = np.stack([e / 34.0, u / 260.0, 0 * e + 5], -1).reshape(-1, 3)
+    return (7.0 * K.fbm(p, 4, 31) + 1.6 * K.fbm(q, 3, 33)).reshape(np.shape(x))
 
 
 def ground(x, y):
-    e, u = x * ALONG[0] + y * ALONG[1], x * WIND[0] + y * WIND[1]
-    uc, H = crest(e)
-    z = np.where((e > CE[0]) & (H > 0.02), dune(e, u - uc), 0.0)
-    return settle(z, plain(x, y), H)
+    """Height of the land anywhere."""
+    e, u = eu(np.asarray(x, float), np.asarray(y, float))
+    z = plain(x, y)
+    for D in dunes():
+        d = u - np.interp(e, D.t, D.u)
+        h = D.z(e, d)
+        if D.i == 0:
+            z = np.where(d > 0, np.maximum(h - 3.0 * K.smoothstep(60, 0, h) * K.smoothstep(700, 1500, d), 0) + z * K.smoothstep(150, 20, h), h)
+        else:
+            z = np.maximum(z, h)
+    return z
 
 
-def settle(z, z0, H):
-    """Dune and plain run into each other without a seam."""
-    k = 0.02 + 0.010 * np.minimum(H, 300)
-    return np.logaddexp(z / k, z0 / k) * k - k * math.log(2) * np.exp(-np.abs(z - z0) / k)
+if CAM[2] < 100:                                    # standing on the sand, wherever that is
+    CAM[2] += float(ground(CAM[:1], CAM[1:2])[0])
 
 
 def ripples(x, y, foot):
-    """Wind ripples: long-crested, forking, steeper on the lee side; three sizes, each gone before the lens would blur it."""
+    """Wind ripples: long-crested, forking, steeper on the lee side; each size gone before the lens would blur it."""
     out = np.zeros(np.shape(x))
     p = np.stack([x, y, 0 * x], -1).reshape(-1, 3)
-    for lam, amp, seed in ((0.19, 0.021, 1), (1.05, 0.055, 2), (8.5, 0.42, 3), (31.0, 1.5, 4)):
+    for lam, amp, seed in ((0.19, 0.021, 1), (1.05, 0.055, 2), (9.0, 0.26, 3), (34.0, 0.9, 4)):
+        if (foot / lam).min() > 0.8:
+            continue
         w = K.fbm(p / (lam * 7.0), 3, 40 + seed).reshape(np.shape(x)) * 1.25 + K.fbm(p / (lam * 40.0), 2, 50 + seed).reshape(np.shape(x)) * 3.0
         a = 0.45 + 0.8 * np.clip(K.fbm(p / (lam * 16.0), 3, 60 + seed).reshape(np.shape(x)) + 0.35, 0, 1)
-        ph = (x * WIND[0] + y * WIND[1]) / lam + w
-        f = ph - np.floor(ph)
+        f = (x * WIND[0] + y * WIND[1]) / lam + w
+        f = f - np.floor(f)
         prof = np.where(f < 0.70, 0.5 - 0.5 * np.cos(np.pi * f / 0.70), 0.5 + 0.5 * np.cos(np.pi * (f - 0.70) / 0.30))
-        out += amp * a * (prof - 0.5) * np.exp(-(foot / (0.42 * lam)) ** 2) * (1 if lam < 5 else K.smoothstep(9 * lam, 20 * lam, np.hypot(x, y)))   # the big ones stay off our doorstep
+        out += amp * a * (prof - 0.5) * np.exp(-(foot / (0.42 * lam)) ** 2) * (1 if lam < 5 else K.smoothstep(9 * lam, 20 * lam, np.hypot(x - CAM[0], y - CAM[1]) + CAM[2]))
     return out
 
 
-def path(t, lane=0.0):
-    """The city's road: out from under the dune's foot, across the plain to where it is now."""
-    a = np.array([[-60, 1300], [330, 1900], [860, 2650], list(CITY["at"])], float)
-    k = np.array([0, 0.3, 0.7, 1.0])
-    q = np.stack([smooth_curve(t, k, a[:, 0]), smooth_curve(t, k, a[:, 1])], -1)
-    d = np.gradient(q, axis=0)
-    d /= np.linalg.norm(d, axis=1, keepdims=True)
-    return q + np.stack([d[:, 1], -d[:, 0]], -1) * np.reshape(lane, (-1, 1)), d
-
-
-ROADS = (  # tracks of small crawlers across the near sand: (points, half width of the pair, belt width)
-    (np.array([[3.5, 4.5], [9, 14], [26, 48], [74, 150], [180, 372], [268, 545]], float), 2.1, 1.3),
-    (np.array([[17, 5.0], [24, 21], [44, 66], [100, 190], [270, 540], [452, 905]], float), 3.4, 2.0))
-
-
-def tracks(x, y, foot):
-    """Belts pressed into hard sand: two flat lanes with cross bars, soft shoulders, half drifted over."""
-    out, press = np.zeros(np.shape(x)), np.zeros(np.shape(x))
-    r = np.hypot(x, y)
-    for pts, half, belt in ROADS:
-        k = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))])
-        t = np.concatenate([np.arange(0, 120, 0.25), np.geomspace(120, k[-1], 900)])
-        c = np.stack([smooth_curve(t, k, pts[:, 0]), smooth_curve(t, k, pts[:, 1])], -1)
-        near = np.nonzero((r < 700).ravel())[0]
-        q = np.stack([x.ravel()[near], y.ravel()[near]], -1)
-        from mathutils.kdtree import KDTree
-        kd = KDTree(len(c))
-        for i, v in enumerate(c):
-            kd.insert((*v, 0), i)
-        kd.balance()
-        # find the nearest point on a coarse net, then refine by projection
-        idx = np.array([kd.find((*v, 0))[1] for v in q[::1]]) if len(q) < 4e5 else None
-        if idx is None:
-            order = np.argsort(c[:, 1])
-            idx = order[np.clip(np.searchsorted(c[order, 1], q[:, 1]), 0, len(c) - 1)]
-            for _ in range(4):
-                cand = np.stack([np.clip(idx + o, 0, len(c) - 1) for o in (-24, -8, -3, -1, 0, 1, 3, 8, 24)], 1)
-                dd = np.linalg.norm(c[cand] - q[:, None], axis=2)
-                idx = cand[np.arange(len(q)), dd.argmin(1)]
-        tan = np.gradient(c, axis=0)
-        tan /= np.linalg.norm(tan, axis=1, keepdims=True)
-        rel = q - c[idx]
-        s = t[idx] + (rel * tan[idx]).sum(1)
-        off = rel[:, 0] * tan[idx, 1] - rel[:, 1] * tan[idx, 0]
-        lane = np.abs(np.abs(off) - half)
-        fill = np.clip(0.75 + 0.9 * K.fbm(np.stack([q[:, 0] / 3, q[:, 1] / 3, 0 * q[:, 0]], -1), 3, 71), 0.15, 1)
-        inside = K.smoothstep(belt / 2 + 0.05, belt / 2 - 0.05, lane)
-        bars = np.where((s / 0.42) % 1 < 0.42, 1.0, 0.0) * np.exp(-(foot.ravel()[near] / 0.16) ** 2)
-        rim = np.exp(-((lane - belt / 2 - 0.12) / 0.12) ** 2)
-        out.ravel()[near] += fill * (inside * (-0.060 + 0.028 * bars) + 0.030 * rim)
-        press.ravel()[near] = np.maximum(press.ravel()[near], inside * fill)
-    return out, press
-
-
-def sheet(name, P, mat, press=None, foot=None):
+def sheet(name, P, mat, ed=None):
     import bpy
     n, m = P.shape[:2]
     i = np.arange(n * m).reshape(n, m)
@@ -206,46 +215,47 @@ def sheet(name, P, mat, press=None, foot=None):
     me.polygons.foreach_set("loop_start", np.arange(len(f)) * 4)
     me.polygons.foreach_set("use_smooth", np.ones(len(f), bool))
     me.update()
-    if press is not None:
-        me.attributes.new("press", "FLOAT", "POINT").data.foreach_set("value", press.astype(np.float32).ravel())
+    if ed is not None:      # where each point is along the dune and down its face, for marks that follow the slope
+        me.attributes.new("ed", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", ed.astype(np.float32).ravel())
     ob = bpy.data.objects.new(name, me)
     me.materials.append(mat)
     bpy.context.scene.collection.objects.link(ob)
     return ob
 
 
-def sand():
-    """Pale quartz with a little amber and black in it: rough, bright, never shiny; coarser dark grains lie in the troughs."""
+def sand(face):
+    """Dune sand: rough, a little uneven in colour; ripples on the backs and the plain, slide marks down the slip faces."""
     import bpy
     import jaladhi_look as L
-    m = bpy.data.materials.new("MAR_Sand")
+    m = bpy.data.materials.new("MAR_SandFace" if face else "MAR_Sand")
     m.use_nodes = True
     t = m.node_tree
     n = L.N(t)
     b = t.nodes["Principled BSDF"]
-    g = n("ShaderNodeNewGeometry")
-    pos = g.outputs["Position"]
+    pos = n("ShaderNodeNewGeometry").outputs["Position"]
     cd = n("ShaderNodeCameraData").outputs["View Distance"]
-    near = n.ramp(n.math("DIVIDE", cd, 60.0), (0.0, 1.0), (1.0, 0.0))
-    c = n.mix(n.ramp(n.noise(pos, 0.004, 5, 0.6), (0.35, 0.0), (0.65, 1.0)), (0.62, 0.515, 0.385), (0.72, 0.625, 0.490))
-    c = n.mix(n.math("MULTIPLY", n.ramp(n.noise(pos, 0.06, 7, 0.65), (0.45, 0.0), (0.70, 0.6)), 0.6), c, (0.54, 0.445, 0.335))
-    grain = n("ShaderNodeTexWhiteNoise", {"Vector": n("ShaderNodeVectorMath", {0: pos, 3: 260.0}, operation="SCALE").outputs[0]}).outputs["Value"]
-    c = n.mix(n.math("MULTIPLY", n.ramp(grain, (0.0, 0.8), (0.10, 0.0)), near), c, (0.17, 0.12, 0.08))
-    c = n.mix(n.math("MULTIPLY", n.ramp(grain, (0.90, 0.0), (1.0, 0.7)), near), c, (0.92, 0.88, 0.80))
-    pr = n("ShaderNodeAttribute", attribute_name="press").outputs["Fac"]
-    c = n.mix(n.math("MULTIPLY", pr, 0.35), c, (0.42, 0.34, 0.25))
+    wind = n("ShaderNodeMapping", {"Vector": pos, "Rotation": (0, 0, math.atan2(-WIND[1], WIND[0]))}).outputs[0]      # x runs downwind
+    st = lambda v, s: n("ShaderNodeMapping", {"Vector": v, "Scale": s}).outputs[0]  # noqa: E731
+    lo, hi = LOOK["sand"]
+    c = n.mix(n.ramp(n.noise(pos, 0.0022, 5, 0.6), (0.35, 0.0), (0.65, 1.0)), lo, hi)
+    if face:
+        ed = n("ShaderNodeAttribute", attribute_name="ed").outputs["Vector"]
+        slide = n.noise(st(ed, (0.055, 0.0050, 1)), 1.0, 5, 0.55)
+        fine = n.noise(st(ed, (0.35, 0.016, 1)), 1.0, 4, 0.55)
+        c = n.mix(n.math("MULTIPLY", n.ramp(slide, (0.42, 0.0), (0.66, 1.0)), 0.40), c, LOOK["dark"])
+        hs = n.math("ADD", n.math("MULTIPLY", slide, 4.0), n.math("MULTIPLY", fine, 0.9))
+    else:
+        streak = n.noise(st(wind, (0.0016, 0.020, 1)), 1.0, 6, 0.62)
+        c = n.mix(n.math("MULTIPLY", n.ramp(streak, (0.45, 0.0), (0.68, 1.0)), 0.34), c, LOOK["dark"])
+        hs = n.math("MULTIPLY", streak, 2.2)
+        for lam, amp, far in ((1.0, 0.06, 420.0), (6.0, 0.42, 2200.0), (24.0, 0.9, 9000.0)):
+            w = n("ShaderNodeTexWave", {"Vector": wind, "Scale": 0.314 / lam, "Distortion": 3.5, "Detail": 3.0, "Detail Scale": 0.5, "Detail Roughness": 0.65}, wave_profile="SAW", bands_direction="X").outputs["Fac"]
+            fade = n.math("MULTIPLY", n.ramp(n.math("DIVIDE", cd, far), (0.35, 1.0), (1.0, 0.0)), n.ramp(n.math("DIVIDE", cd, 45.0 * lam), (0.3, 0.0), (1.0, 1.0)))
+            hs = n.math("ADD", hs, n.math("MULTIPLY", n.math("MULTIPLY", w, amp), fade))
     t.links.new(c, b.inputs["Base Color"])
     b.inputs["Roughness"].default_value = 0.9
     b.inputs["Diffuse Roughness"].default_value = 0.8
-    b.inputs["Specular IOR Level"].default_value = 0.25
-    # ripples past where the mesh carries them, faded so they never crawl
-    sc = n("ShaderNodeMapping", {"Vector": pos, "Rotation": (0, 0, math.atan2(-WIND[1], WIND[0]))})
-    hs = 0.0
-    for lam, amp, far in ((0.95, 0.060, 420.0), (7.5, 0.50, 3000.0)):
-        w = n("ShaderNodeTexWave", {"Vector": sc.outputs[0], "Scale": 0.314 / lam, "Distortion": 9.0, "Detail": 3.0, "Detail Scale": 0.35, "Detail Roughness": 0.5}, wave_profile="SAW", bands_direction="X").outputs["Fac"]
-        fade = n.math("MULTIPLY", n.ramp(n.math("DIVIDE", cd, far), (0.35, 1.0), (1.0, 0.0)), n.ramp(n.math("DIVIDE", cd, 45.0 * lam), (0.3, 0.0), (1.0, 1.0)))
-        hs = n.math("ADD", hs, n.math("MULTIPLY", n.math("MULTIPLY", w, amp), fade))
-    hs = n.math("ADD", hs, n.math("MULTIPLY", n.math("MULTIPLY", grain, 0.0016), near))
+    b.inputs["Specular IOR Level"].default_value = 0.2
     t.links.new(n("ShaderNodeBump", {"Height": hs, "Strength": 1.0, "Distance": 1.0}).outputs[0], b.inputs["Normal"])
     return m
 
@@ -254,63 +264,91 @@ def rays(w, h):
     X, Y = np.meshgrid((np.arange(w) + 0.5) / w * 2 - 1, 1 - (np.arange(h) + 0.5) / h)
     t = math.tan(math.radians(HFOV / 2))
     d = np.stack([X * t, np.ones_like(X), (Y - HORIZON) * 2 * h / w * t], -1)
+    c, s = math.cos(YAW), math.sin(YAW)
+    d = np.stack([d[..., 0] * c - d[..., 1] * s, d[..., 0] * s + d[..., 1] * c, d[..., 2]], -1)
     return d / np.linalg.norm(d, axis=-1, keepdims=True)
 
 
-def land(mat, res=1.0):
-    t = math.tan(math.radians(HFOV / 2)) * 1.12
-    # near and far plain: a fan from under the lens, rows closer where they show more
-    a = np.linspace(-t, t, int(1900 * res))
-    r = np.concatenate([1 / np.linspace(1 / 2.2, 1 / 170.0, int(1300 * res)), np.geomspace(171, 14000, int(500 * res))])
+def road(L_=3600.0):
+    """The grooves the city leaves: a band of belt marks from the dune's foot to its stern."""
+    s = np.linspace(-L_, 700, 1500)
+    a = np.linspace(-215, 215, 520)
+    c, k = np.array([math.cos(CITY["yaw"]), math.sin(CITY["yaw"])]), 0.00003
+    S, A = np.meshgrid(s, a, indexing="ij")
+    off = A + k * np.minimum(S + 800, 0) ** 2                      # it came round in a long curve
+    x, y = CITY["at"][0] + S * c[0] - off * c[1], CITY["at"][1] + S * c[1] + off * c[0]
+    lane = np.zeros_like(A)
+    for q in (-175, -58, 58, 175):
+        for o in (-9.3, 9.3):
+            lane = np.maximum(lane, K.smoothstep(5.6, 4.0, np.abs(A - q - o)))
+    bars = ((S / 9.0) % 1 < 0.45) * 0.9
+    fill = np.clip(0.80 + 0.9 * K.fbm(np.stack([x / 60, y / 60, 0 * x], -1).reshape(-1, 3), 3, 71).reshape(x.shape), 0.1, 1)
+    edge = K.smoothstep(212, 196, np.abs(A)) * K.smoothstep(-L_, -L_ + 500, S)
+    berm = np.exp(-((np.abs(np.abs(A) - 175) - 19) / 4.5) ** 2) + np.exp(-((np.abs(np.abs(A) - 58) - 19) / 4.5) ** 2)
+    return x, y, ground(x, y) + edge * fill * (lane * (-2.6 + bars) + 1.5 * berm) + 1.6 * edge - 1.2
+
+
+def land(res=1.0):
+    back, face = sand(False), sand(True)
+    t = math.tan(math.radians(HFOV / 2)) * 1.15
+    down = (HORIZON * 2 * 811 / 1939) * t / 1.15
+    a = np.linspace(-t, t, int(1500 * res))
+    r0 = max(CAM[2] / max(down, 0.05) * 0.8, 2.2)
+    r = np.concatenate([1 / np.linspace(1 / r0, 1 / 9000.0, int(1300 * res)), np.geomspace(9200, 45000, int(160 * res))])
     R, A = np.meshgrid(r, a, indexing="ij")
-    x, y = R * A, R
+    c, s = math.cos(YAW), math.sin(YAW)
+    x, y = CAM[0] + R * (A * c - s), CAM[1] + R * (A * s + c)
     foot = np.maximum(R * 2 * t / len(a), np.gradient(r)[:, None] * 0.35)
-    z = ground(x, y)
-    # under the dune's own mesh the plain sinks out of the way
-    e_, u_ = x * ALONG[0] + y * ALONG[1], x * WIND[0] + y * WIND[1]
-    uc, H = crest(e_)
-    q = (u_ - uc) / np.maximum(H, 1)
-    z = z - (0.6 + 0.02 * H) * K.smoothstep(64, 84, e_) * K.smoothstep(-12.6, -12.0, q) * K.smoothstep(2.4, 2.2, q) * (H > 1.5)
-    tr, press = tracks(x, y, foot)
-    z = z + ripples(x, y, foot) * (1 - 0.92 * press) + tr
-    sheet("plain", np.stack([x, y, z], -1), mat, press)
-    # the dune, laid along its crest
-    e = np.concatenate([np.arange(60, 700, 0.9 / res), np.geomspace(700, 6500, int(1500 * res))])
-    s1 = np.concatenate([[0, 0.002, 0.005, 0.009], np.linspace(0.014, 1, int(300 * res)) ** 1.25 * 2.5])
-    s2 = np.concatenate([[0, 0.002, 0.006, 0.012], np.linspace(0.02, 1, int(200 * res)) ** 1.3 * 13.0])
-    uc, H = crest(e)
-    for nm, s, sg in (("lee", s1, 1), ("windward", s2, -1)):
-        E, S = np.meshgrid(e, s, indexing="ij")
-        D = sg * S * np.maximum(H, 1)[:, None]
-        Z = dune(E, D)
-        Z[:, 0] = np.maximum(H, Z[:, 0])
-        U = uc[:, None] + D
-        x, y = E * ALONG[0] + U * WIND[0], E * ALONG[1] + U * WIND[1]
-        Z = settle(Z, plain(x, y), H[:, None])
-        ft = np.maximum(np.gradient(e)[:, None], np.abs(np.gradient(s))[None] * H[:, None])
-        Z = Z + ripples(x, y, ft) * (1 if sg < 0 else 0.3)
-        P = np.stack([x, y, Z], -1)
-        sheet(nm, P if sg < 0 else P[:, ::-1], mat)
+    # only the open ground here: under a dune's own strips this sheet sinks out of the way
+    e, u = eu(x, y)
+    D = dunes()[0]
+    d = u - np.interp(e, D.t, D.u)
+    z = plain(x, y) + ripples(x, y, foot) - 60 * K.smoothstep(1500, 1350, d)
+    sheet("plain", np.stack([x, y, z], -1), back)
+    for D in dunes():
+        if D.i == 0:
+            e = np.concatenate([np.arange(-880, 1800, 2.0 / res), np.geomspace(1800, 20000, int(1500 * res))])
+            s1, s2 = np.concatenate([[0, .4, 1, 2], np.linspace(0.055, 1, int(330 * res)) ** 1.3 * 1700]), np.concatenate([[0, .4, 1, 2], np.linspace(0.04, 1, int(300 * res)) ** 1.6 * 3000])
+        else:
+            e = np.linspace(-6000, 31000, int(1700 * res))
+            s1, s2 = np.linspace(0, 1, int(60 * res)) ** 1.2 * 1500, np.linspace(0, 1, int(70 * res)) ** 1.5 * 2400
+        uc, _ = D.crest(e)
+        for nm, s, sg in (("lee", s1, 1), ("windward", s2, -1)):
+            E, S = np.meshgrid(e, s, indexing="ij")
+            U = uc[:, None] + sg * S
+            x, y = E * ALONG[0] + U * WIND[0], E * ALONG[1] + U * WIND[1]
+            z = D.z(E, sg * S)
+            low = K.smoothstep(60, 0, z)
+            if sg > 0:
+                z = np.maximum(z - 3.0 * low * K.smoothstep(700, 1500, S), 0) + plain(x, y) * K.smoothstep(150, 20, z)
+                if D.i == 0:
+                    z = z - 2.5 * K.smoothstep(1500, 1700, S)
+            else:
+                ft = np.maximum(np.gradient(e)[:, None], np.gradient(s)[None])
+                z = z + ripples(x, y, ft) * K.smoothstep(2, 30, S) - (40 * K.smoothstep(2200, 3000, S) if D.i == 0 else 0)
+            P, ed = np.stack([x, y, z], -1), np.stack([E, S, 0 * E + 13.7 * D.i], -1)
+            sheet(f"{nm}{D.i}", P if sg < 0 else P[:, ::-1], back if sg < 0 else face, None if sg < 0 else ed[:, ::-1])
+    if VIEW["cam"][2] > 100:
+        sheet("road", np.stack(road(), -1), back)
     log("land")
 
 
 def camera(w, h):
     import bpy
     import fh_common as fh
-    c = fh.camera("dune", CAM, CAM + [0, 100, 0], 28)
+    c = fh.camera("dune", CAM, CAM + [-math.sin(YAW) * 100, math.cos(YAW) * 100, 0], 28)
     c.data.sensor_fit = "HORIZONTAL"
     c.data.angle = math.radians(HFOV)
     c.data.shift_y = (0.5 - HORIZON) * h / w
-    c.data.clip_start, c.data.clip_end = 0.1, 60000
+    c.data.clip_start, c.data.clip_end = 0.1, 90000
     bpy.context.scene.camera = c
 
 
 def sky_colour(d):
-    """White at the rim, faintly blue overhead, blinding toward the sun."""
     up = np.clip(d[..., 2], 0, 1)[..., None]
     t = np.clip(d @ SUN, 0, 1)[..., None]
-    c = np.array([1.06, 1.05, 1.03]) + (np.array([0.36, 0.58, 0.88]) - np.array([1.06, 1.05, 1.03])) * (1 - np.exp(-up * 2.1))
-    return c + np.array([1.0, 0.97, 0.90]) * (0.55 * t ** 5 + 1.6 * t ** 40)
+    lo, hi, gl = (np.array(LOOK[k]) for k in ("low", "top", "glow"))
+    return lo + (hi - lo) * (1 - np.exp(-up * 2.4)) + gl * (0.55 * t ** 5 + 1.6 * t ** 40)
 
 
 def light():
@@ -320,23 +358,22 @@ def light():
     lon, lat = np.meshgrid((np.arange(w) + 0.5) / w * 2 * math.pi - math.pi, math.pi / 2 - (np.arange(h) + 0.5) / h * math.pi)
     d = np.stack([np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)], -1)
     a = sky_colour(d)
-    a = a * [0.72, 0.90, 1.28]        # in the shade only the blue overhead lights the sand
-    a[lat < 0] = [0.42, 0.37, 0.31]
+    a[lat < 0] = np.array(LOOK["sand"][0]) * 1.1
     a = a[:, ::-1]
-    im = bpy.data.images.new("noon", w, h, float_buffer=True)
+    im = bpy.data.images.new("sky", w, h, float_buffer=True)
     im.colorspace_settings.name = "Linear Rec.709"
     im.pixels.foreach_set(np.concatenate([a[::-1], np.ones((h, w, 1))], -1).astype(np.float32).ravel())
     im.pack()
-    wo = bpy.data.worlds.new("noon")
+    wo = bpy.data.worlds.new("sky")
     bpy.context.scene.world = wo
     wo.use_nodes = True
     t = wo.node_tree
     e = t.nodes.new("ShaderNodeTexEnvironment")
     e.image = im
     t.links.new(e.outputs[0], t.nodes["Background"].inputs["Color"])
-    t.nodes["Background"].inputs["Strength"].default_value = 0.23
+    t.nodes["Background"].inputs["Strength"].default_value = LOOK["sky"]
     ld = bpy.data.lights.new("sun", "SUN")
-    ld.energy, ld.angle, ld.color = 7.6, math.radians(0.55), (1.0, 0.965, 0.90)
+    ld.energy, ld.angle, ld.color = LOOK["power"], math.radians(0.55), LOOK["sun"]
     o = bpy.data.objects.new("sun", ld)
     o.rotation_euler = Vector(SUN).to_track_quat("Z", "Y").to_euler()
     bpy.context.scene.collection.objects.link(o)
@@ -346,13 +383,11 @@ def build():
     import bpy
     import fh_common as fh
     fh.reset_scene()
-    m = sand()
-    land(m, float(arg("--res", 1.0)))
+    land(float(arg("--res", 1.0)))
     if "--bare" not in sys.argv:
         import platform_city as PC
         z = lambda x, y: float(ground(np.array([x]), np.array([y]))[0])  # noqa: E731
-        PC.place(CITY, POOR, z, log)
-        PC.small_things(SCOUTS, WALKERS, z)
+        PC.place(CITY, POOR, SCOUTS, z, log)
     light()
     os.makedirs(OUT, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "dune_shot.blend"), compress=False)
@@ -371,7 +406,7 @@ def render():
     log("rendered")
 
 
-# ---------------------------------------------------------------------------- the air: blowing sand, dust, haze, heat
+# ---------------------------------------------------------------------------- the air: blowing sand, dust, haze
 def noise_box():
     p = os.path.join(OUT, "sand_noise.npy")
     if not os.path.exists(p):
@@ -382,46 +417,89 @@ def noise_box():
     return np.load(p)
 
 
+
 def veil(p, N):
-    """How thick the blowing sand is at p: a sheet off the crest that thickens, tears into plumes and falls back over a kilometre."""
+    """Sand leaving the crest: it skims up the back in low threads, shoots off the lip as a sheet, and hangs down the face in falling curtains."""
     import clouds
-    e, u, z = p @ ALONG, p @ WIND, p[..., 2]
-    uc, H = np.interp(e, veil.e, veil.u), np.interp(e, veil.e, veil.h)
+    D = dunes()[0]
+    e, u = p[..., 0] * ALONG[0] + p[..., 1] * ALONG[1], p[..., 0] * WIND[0] + p[..., 1] * WIND[1]
+    z = p[..., 2]
+    uc, H = D.crest(e)
     d = u - uc
-    big = H > 6
-    s = np.clip(H / 500.0, 0.05, 1)
-    dn = np.maximum(d, 0)
-    # torn off the lip: fine threads along the wind, swelling as they lift; gone from sight within a couple of hundred metres
-    q = np.stack([d / (420 * s + 30), e / (30 * s + 5), (z - H) / (46 * s + 6) - d / (260 * s + 30)], -1)
-    a, b = clouds.tri(N[0], q * 0.9), clouds.tri(N[1], q * 1.9 + 0.31)
-    gust = np.clip(0.75 + 0.75 * clouds.tri(N[0], np.stack([0 * e + 0.2, e / (900 * s + 100), 0 * e], -1)), 0.12, 2.2)
-    top = 34 * s * (1 + 0.55 * a) * (1 - np.exp(-dn / (45 * s + 3))) - 0.10 * dn
-    th = (0.8 + 4.5 * s) + 0.12 * dn
-    r = (z - H - top) / th
-    lip = np.exp(-r * r) * np.exp(-dn / (62 * s + 7)) * K.smoothstep(-22 * s - 1.5, 2, d) * np.clip(0.42 + 0.50 * a + 0.46 * b, 0, 2.6) ** 2.6
-    # what stays in the air for a kilometre: an even thinning haze under the wind
-    hang = np.exp(-(np.maximum(z - H, 0) / (45 * s + 5)) ** 2) * np.exp(-dn / (700 * s + 20)) * (dn > 0) * np.clip(0.8 + 0.25 * a, 0, 2)
-    # and what slides back down the face in thin tongues, hugging it
-    face = H - 1.18 * dn
-    tongue = np.clip(clouds.tri(N[0], np.stack([dn / (1700 * s + 60), e / (44 * s + 8), 0 * e], -1)) - 0.35, 0, 2.5) ** 1.5
-    fall = np.exp(-np.maximum(z - face, 0) / (2.5 + 6 * s)) * (d > 0) * (z > 0) * np.exp(-dn / (210 * s + 8)) * tongue
-    return np.where(big, lip * gust * (0.42 + 3.6 * K.smoothstep(1650, 2300, e)) * float(arg("--veil", 0.017)) * (0.30 + 0.70 * s) + 0.00007 * hang + 0.0022 * fall, 0.0)
+    out = np.zeros(e.shape)
+    on = np.nonzero((d > -260) & (e > 120) & (d < 620) & (z > H - 420) & (z < H + 140) & (e > -900) & (e < 19000))[0]
+    if len(on):
+        e, d, z, H = e[on], d[on], z[on], H[on]
+        T = lambda k, a, b, c: clouds.tri(N[k], np.stack([a, b, c], -1))  # noqa: E731
+        far = np.clip(e / 5000, 0, 1)
+        gust = np.clip(0.62 + 1.05 * T(0, e / 1300, 0 * e + 0.3, 0 * e), 0.10, 2.4) * K.smoothstep(150, 650, e)
+        dn = np.maximum(d, 0)
+        run = e - 0.22 * dn + 9 * T(0, d / 300, e / 200, z / 300) * np.minimum(dn / 80, 1)      # threads slant as they fall
+        thread = 0.9 * T(1, run / 150, dn / 4000, 0 * z + 0.2) + 0.9 * T(1, run / 61, dn / 2600 + 0.4, 0 * z + 0.6) + 0.6 * T(1, run / 27, dn / 1500, 0 * z)
+        puff = T(0, d / 200 + 0.2, e / 130, (z - H) / 90 + dn / 300)
+        tex = np.clip(0.26 + 0.50 * thread + 0.10 * puff, 0, 1.5) ** 1.6
+        mid = H + 5 + 0.10 * dn - 0.0016 * dn ** 2 - 0.12 * dn                 # where the sheet rides, and how it spreads as it falls
+        th = 3.0 + 0.085 * dn + 8 * far
+        r = (z - mid) / np.where(z > mid, th, th * 1.9)
+        sheet_ = np.exp(-r * r) * np.exp(-dn / 62) / (1 + dn / 60)
+        s = z - D.face(e, dn, H)                                              # and what slides on down, hugging the slope
+        cling = np.exp(-np.maximum(s, 0) / (4 + 0.045 * dn)) * np.exp(-dn / 120) * 0.30
+        skim = np.exp(-np.maximum(z - H + 0.05 * np.maximum(-d, 0), 0) / 6.0) * np.exp(np.minimum(d, 0) / 110) * 0.8
+        out[on] = float(arg("--veil", 0.026)) * gust * tex * np.where(d > 0, sheet_ + cling, skim)
+    return out
+
+
+def curtains(img, pos, empty, dist, w, beam, amb):
+    """The sand coming over the lip in threads: thousands of fine falls side by side, each its own length, lit where they leave the crest and
+    going dark as they drop into the shade. Laid on by where each pixel of the slip face is, so they stay sharp."""
+    D = dunes()[0]
+    e, u = pos[..., 0] * ALONG[0] + pos[..., 1] * ALONG[1], pos[..., 0] * WIND[0] + pos[..., 1] * WIND[1]
+    d = u - np.interp(e, D.t, D.u)
+    on = np.nonzero(~empty & (d > 0) & (d < 620) & (e > -500) & (e < 16000))
+    e, d, px = e[on], d[on], dist[on] * 2 * math.tan(math.radians(HFOV / 2)) / w
+    ok = np.abs(pos[on][:, 2] - D.z(e, d)) < 14
+    f = lambda a, b, s, o=3: K.fbm(np.stack([a, b, 0 * a + 0.4], -1), o, s)  # noqa: E731
+    gust = np.clip(0.60 + 2.0 * f(e / 620, 0 * e, 101, 2) + 0.8 * f(e / 190, 0 * e, 100, 2), 0.05, 1.7)
+    run = e - 0.16 * d + (26 * f(e / 90, d / 95, 102, 3) + 5 * f(e / 16, d / 24, 109, 2)) * np.minimum(d / 80, 1)
+    size = 1 + e.clip(0) / 5200                                            # farther off, only the broad falls can be seen
+    long_ = (26 + 230 * np.clip(0.42 + 0.95 * f(e / (110 * size), 0 * e, 103) + 0.35 * f(run / (17 * size), 0 * e, 104), 0.03, 1.4)) * gust
+    x = d / long_
+    th = 0.0
+    for lam, ln, a, sd in ((24.0, 300, 0.80, 105), (9.0, 130, 0.45, 106), (3.0, 70, 0.28, 107)):
+        th = th + a * f(run / lam, d / ln, sd, 2) * np.exp(-(px / (0.45 * lam)) ** 2)
+    puff = f(run / 34, d / 48, 108, 5)
+    op = np.clip(0.12 + 0.36 * np.minimum(gust, 1.2) + 1.10 * th + 1.05 * puff * np.minimum(x * 1.5, 1) - 0.06 * x, 0, 1.25) * np.exp(-x ** 1.35) * (1 - np.exp(-(d + 1.5) / 2.5))
+    op = np.clip(op * 0.95, 0, 0.93) * ok
+    sun_ = np.exp(-d / (30 + 38 * gust)) * (0.75 + 0.6 * th)
+    c = np.clip(sun_, 0, 1.3)[:, None] * beam * 0.80 + amb * (0.62 + 0.25 * puff[:, None])
+    out = img.copy()
+    out[on] = img[on] * (1 - op[:, None]) + c * op[:, None]
+    return out
 
 
 def dust(p, N):
-    """The low wall behind each platform and along the dune's foot."""
+    """What the city and the scouts throw up: rolling along the belts and hanging in a long wake."""
     import clouds
-    out = 0.0
-    for c, k, dens in ((CITY, 1.0, 0.0026), (POOR, 0.24, 0.008), *((c_, 0.03, 0.012) for c_ in SCOUTS)):
-        ax = np.array([math.sin(math.pi / 2 - c["yaw"]), math.cos(math.pi / 2 - c["yaw"])])
+    out = np.zeros(p.shape[:-1])
+    for c, k, dens in ((CITY, 1.0, 0.0075), *((c_, 0.05, 0.045) for c_ in SCOUTS)):
+        ax = np.array([math.cos(c["yaw"]), math.sin(c["yaw"])])
         q = p[..., :2] - np.array(c["at"])
         L = c["length"]
         s, o = q @ ax, q @ np.array([-ax[1], ax[0]])
-        back = -(s - 0.52 * L)                                    # from the bow backwards
-        wide = 170 * k + (0.13 if L > 60 else 0.05) * np.maximum(back, 0)
-        n = clouds.tri(N[0], np.stack([p[..., 0], p[..., 1], p[..., 2] * 1.4], -1) / (330 * k + 40)) + 0.55 * clouds.tri(N[1], p / (110 * k + 14))
-        top = (26 * k + (0.050 if L > 60 else 0.030) * np.maximum(back, 0) ** 0.98) * (1 + 0.45 * n)
-        out = out + dens * np.exp(-(o / wide) ** 2) * np.exp(-np.maximum(p[..., 2], 0) / np.maximum(top * 0.55, 2)) * K.smoothstep(0, 0.16 * L, back) * np.exp(-back / (1.35 * L if L > 60 else 3.5 * L)) * np.clip(0.55 + 0.5 * n, 0, 2)
+        back = 0.46 * L - s
+        if k == 1.0:
+            o = o - 0.00003 * np.minimum(s + 800, 0) ** 2
+        on = np.nonzero((back > 0) & (back < (3.2 if k == 1 else 24) * L) & (np.abs(o) < 1100 * k + 0.1 * np.abs(back)) & (p[..., 2] < 420 * k + 20))[0]
+        if not len(on):
+            continue
+        b, o, z, P = back[on], o[on], p[on, 2], p[on]
+        n = 0.6 * clouds.tri(N[0], P / (900 * k + 30)) + 0.8 * clouds.tri(N[1], P / (330 * k + 12) + 0.3) + 0.45 * clouds.tri(N[1], P / (130 * k + 5) + 0.7)
+        wake = np.maximum(b - 0.92 * L, 0)
+        wide = (190 + 0 * b) * k + (0.09 if k == 1 else 0.022) * wake
+        top = (15 + 22 * K.smoothstep(0.35 * L, 1.0 * L, b)) * k + (0.030 if k == 1 else 0.012) * wake
+        body = np.exp(-np.maximum(np.abs(o + 20 * k * n) / wide - 0.72, 0) ** 2 / 0.06)
+        h = np.exp(-np.maximum(z, 0) / np.maximum(top * np.clip(0.9 + 0.55 * n, 0.12, 3), 1.0))
+        out[on] += dens * body * h * np.clip(0.62 + 0.55 * n, 0.04, 2.4) * K.smoothstep(0, 0.12 * L, b) * np.exp(-wake / ((1.6 if k == 1 else 8.0) * L))
     return out
 
 
@@ -433,87 +511,84 @@ def finish():
     d = rays(w, h)
     empty = raw.sum(-1) < 100
     pos = raw - 20000
-    dist = np.where(empty, 30000.0, np.linalg.norm(pos - CAM, axis=-1))
-    sky = sky_colour(d)
-    img = np.where(empty[..., None], sky, rgb)
-    # clear hot air: thin, white, thicker near the ground
-    z1 = np.where(empty, 30000 * np.maximum(d[..., 2], 0), np.maximum(pos[..., 2], 0))
-    q = np.maximum(z1, 0.5) / 260.0
-    tau = np.minimum(dist / float(arg("--air", 21000)) * (0.35 + 0.65 * (1 - np.exp(-q)) / q), 4)
-    air = np.array([0.86, 0.93, 1.04]) + np.array([0.30, 0.27, 0.20]) * np.clip(d @ SUN, 0, 1)[..., None] ** 4
-    f = np.where(empty, 0.0, 1 - np.exp(-tau))[..., None]
+    dist = np.where(empty, 60000.0, np.linalg.norm(pos - CAM, axis=-1))
+    img = np.where(empty[..., None], sky_colour(d), rgb)
+    # dusty air: thickest near the ground, gone a kilometre up
+    zt = np.where(empty, 60000 * np.maximum(d[..., 2], 0) + CAM[2], np.maximum(pos[..., 2], 0))
+    S = 420.0
+    a_, b_ = np.exp(-CAM[2] / S), np.exp(-zt / S)
+    dz = np.where(np.abs(zt - CAM[2]) < 1, 1, zt - CAM[2])
+    mean = np.where(np.abs(zt - CAM[2]) < 1, a_, S * (a_ - b_) / dz)
+    tau = np.minimum(dist / float(arg("--air", LOOK["haze"])) * mean * 1.6, 5)
+    g = np.clip(d @ SUN, 0, 1)[..., None]
+    air = np.array(LOOK["air"]) + np.array(LOOK["glow"]) * (0.10 * g + 0.45 * g ** 4)
+    f = (1 - np.exp(-tau))[..., None]
+    f = np.where(empty[..., None], f * 0.6, f)
     img = img * (1 - f) + air * f
-    # the sand in the wind, marched at half size and laid over by depth
+    # the sand in the wind, marched small and laid over by depth
     N = noise_box()
-    veil.e = np.linspace(CE[0], CE[-1], 4000)
-    veil.u, veil.h = crest(veil.e)
-    k = 2 if w > 1200 else 1
+    k = int(arg("--coarse", 2 if w > 1200 else 1))
     dd, ds = d[::k, ::k].reshape(-1, 3), dist[::k, ::k].ravel()
     n = int(arg("--steps", 90))
     rng = np.random.default_rng(4)
     j = rng.random(len(dd))
-    edge = np.geomspace(35, 5200, n + 1) - 33
     T, L = np.ones(len(dd)), np.zeros((len(dd), 3))
-    cos = dd @ SUN
-    phase = 0.62 + 0.75 * (1 - 0.36) / (1.36 - 1.2 * cos) ** 1.5 * 0.42
-    for i in range(n):
-        t0, t1 = edge[i], np.minimum(edge[i + 1], ds)
-        on = np.nonzero((t1 > t0) & (T > 0.02))[0]
-        if not len(on):
-            continue
-        dt = t1[on] - t0
-        p = CAM + dd[on] * (t0 + dt * j[on])[:, None]
-        v, g = veil(p, N), dust(p, N)
-        den = v + g
-        # light: the sun through what lies toward it, and the white sky all round; dust in the dune's shade goes blue
-        lit = np.exp(-(veil(p + SUN * 45, N) + dust(p + SUN * 25, N)) * 70)
-        e_, u_ = p @ ALONG, p @ WIND
-        dn = np.maximum(u_ - np.interp(e_, veil.e, veil.u), 0)
-        shade = K.smoothstep(-25, 30, p[:, 2] - (np.interp(e_, veil.e, veil.h) - math.tan(math.radians(SUN_EL)) * dn))
-        c = (lit * shade * phase[on])[:, None] * np.array([1.75, 1.62, 1.40]) + np.array([0.44, 0.475, 0.55]) * (0.55 + 0.45 * shade[:, None])
-        a = 1 - np.exp(-den * dt)
-        L[on] += (T[on] * a)[:, None] * c
-        T[on] *= 1 - a
+    phase = 0.62 + 0.75 * (1 - 0.36) / (1.36 - 1.2 * (dd @ SUN)) ** 1.5 * 0.42
+    D = dunes()[0]
+    beam, amb = np.array(LOOK["sun"]) * np.array(LOOK["sand"][1]) / LOOK["sand"][1][0] * 1.55, (np.array(LOOK["low"]) + LOOK["top"]) * np.array(LOOK["sand"][1]) / LOOK["sand"][1][0] * 0.30
+    sl = SUN[2] / max(-(SUN @ WIND), 0.05)                             # how fast the dune's shadow falls away from the crest
+    air_top = 260.0
+    into = np.where(dd[:, 2] < 0, np.maximum(CAM[2] - air_top, 0) / np.maximum(-dd[:, 2], 1e-6), 0 if CAM[2] < air_top else 1e9)
+    near = 150 if CAM[2] > 100 else 12
+    ways = ((veil, np.repeat(np.geomspace(near, 9000, n + 1)[None], len(dd), 0)), (dust, None))
+    far_t = np.minimum(ds, 7000)
+    for what, edge in ways:                                            # the crest's sand is in front, the city's dust behind it
+        if edge is None:
+            a = np.minimum(np.maximum(into, 20), far_t)[:, None]
+            edge = a + (far_t[:, None] - a) * np.linspace(0, 1, n + 1) ** (1 if CAM[2] > 100 else 2)
+        for i in range(n):
+            t0, t1 = edge[:, i], np.minimum(edge[:, i + 1], ds)
+            on = np.nonzero((t1 > t0) & (T > 0.02))[0]
+            if not len(on):
+                continue
+            dt = (t1 - t0)[on]
+            p = CAM + dd[on] * (t0[on] + dt * j[on])[:, None]
+            den = what(p, N)
+            hit = np.nonzero(den > 1e-6)[0]
+            if not len(hit):
+                continue
+            p, q = p[hit], on[hit]
+            lit = np.exp(-(0.5 * veil(p + SUN * 22, N) if what is veil else dust(p + SUN * 18, N) + dust(p + SUN * 50, N)) * 60)
+            e_, u_ = p @ ALONG, p @ WIND
+            uc, H = D.crest(e_)
+            soft = 1 if what is veil else 5
+            shade = np.where(u_ > uc, K.smoothstep(-10 * soft, 14 * soft, p[:, 2] - (H - sl * (u_ - uc))), 1.0)
+            c = (lit * shade * phase[q])[:, None] * beam * (1 if what is veil else 0.8) + amb * (0.6 + 0.4 * shade[:, None]) * (1 if what is veil else 1.35)
+            a = 1 - np.exp(-den[hit] * dt[hit])
+            L[q] += (T[q] * a)[:, None] * c
+            T[q] *= 1 - a
     log("sand in the wind")
     hh, ww = d[::k, ::k].shape[:2]
     T, L = T.reshape(hh, ww, 1), L.reshape(hh, ww, 3)
-    # soften the marching grain, not across edges in depth
-    ld = np.log(ds.reshape(hh, ww))
-    S, wt = np.zeros((hh, ww, 4)), np.zeros((hh, ww, 1))
+    ld = np.log(ds.reshape(hh, ww))                                    # soften the marching grain, not across edges in depth
+    S_, wt = np.zeros((hh, ww, 4)), np.zeros((hh, ww, 1))
     TL = np.concatenate([L, T], -1)
     for dy in range(-2, 3):
         for dx in range(-2, 3):
             q_, l_ = np.roll(TL, (dy, dx), (0, 1)), np.roll(ld, (dy, dx), (0, 1))
-            a = (np.exp(-((l_ - ld) / 0.12) ** 2) * math.exp(-(dx * dx + dy * dy) / 4.0))[..., None]
-            S += q_ * a
+            a = (np.exp(-((l_ - ld) / 0.12) ** 2) * math.exp(-(dx * dx + dy * dy) / 3.0))[..., None]
+            S_ += q_ * a
             wt += a
-    TL = S / wt
+    TL = S_ / wt
     TL = np.stack([W.up2(TL[..., i:i + 1], w, h)[..., 0] for i in range(4)], -1) if k > 1 else TL
+    img = curtains(img, pos, empty, dist, w, beam, amb)
     img = img * TL[..., 3:] + TL[..., :3]
-    # heat: far things tremble and melt into the ground
-    row = (1 - HORIZON) * h
-    yy, xx = np.mgrid[0:h, 0:w].astype(float)
-    band = np.exp(-((yy - row + 0.006 * h) / (0.020 * h)) ** 2) * (yy < row + 0.03 * h)
-    nz = lambda a, b, s: K.vnoise(np.stack([xx / a, yy / b, 0 * xx + s], -1).reshape(-1, 3), int(s)).reshape(h, w)  # noqa: E731
-    dx, dy = band * 2.2 * nz(w / 90, h / 260, 3) * w / 1939, band * 1.5 * nz(w / 60, h / 300, 5) * w / 1939
-    sx, sy = np.clip(xx + dx, 0, w - 1.001), np.clip(yy + dy, 0, h - 1.001)
-    x0, y0 = sx.astype(int), sy.astype(int)
-    fx, fy = (sx - x0)[..., None], (sy - y0)[..., None]
-    img = (img[y0, x0] * (1 - fx) + img[y0, x0 + 1] * fx) * (1 - fy) + (img[y0 + 1, x0] * (1 - fx) + img[y0 + 1, x0 + 1] * fx) * fy
     img = O.bloom(img, 0.09, 1.0)
+    yy, xx = np.mgrid[0:h, 0:w].astype(float)
     r2 = ((xx / w - 0.5) ** 2 + ((yy / h - 0.5) * h / w) ** 2)[..., None]
-    img = img * (1 - 0.42 * r2)
-    out = O.agx(img, float(arg("--contrast", 1.7)), float(arg("--sat", 1.22)), float(arg("--gain", 2.25)))
-    # noon has no middle: lit sand near white, shade deep and cold
-    c = float(arg("--curve", 0.75))
-    lum = (out @ [0.2126, 0.7152, 0.0722])[..., None]
-    x = np.clip((lum - 0.17) / 0.72, 0, 1)
-    x = np.where(x < 0.75, 0.75 * (x / 0.75) ** 1.22, x)
-    want = 0.045 + 0.93 * x * x * (3 - 2 * x)
-    out = out * ((1 - c) + c * want / np.maximum(lum, 1e-3))
-    cool = np.clip((0.62 - lum) / 0.26, 0, 1) * np.clip((lum - 0.02) / 0.10, 0, 1)
-    out = out * (1 + cool * np.array([-0.15, -0.01, 0.17]))
-    out = np.clip(out + rng.normal(0, 0.0075, (h, w, 1)), 0, 1)
+    img = img * (1 - 0.5 * r2)
+    out = O.agx(img, float(arg("--contrast", 1.55)), float(arg("--sat", LOOK["sat"])), float(arg("--gain", LOOK["gain"])))
+    out = np.clip(out + rng.normal(0, 0.007, (h, w, 1)), 0, 1)
     im = Image.fromarray((out * 255 + 0.5).astype(np.uint8))
     im.save(arg("--out", os.path.join(OUT, "dune_shot.png")))
     t = Image.open(TARGET).convert("RGB").resize((w, h), 1)
