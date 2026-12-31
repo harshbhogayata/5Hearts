@@ -507,3 +507,7 @@ The owner said "Improve what you can and fill em up", so no plain box is left in
 I found one difference in the references. [Marudhara life](../build/marudhara-life.md) still describes rings of separate tall shells. The [rulebook](../bible/rulebook.md) places the court on the largest platform and leaves its shape open.
 
 I’d keep the single spiral in [`palace()`](../../Scripts/blender/kits/platform_city.py) for review. The overlapping plates connect it to the homes below, and one continuous outline makes the court easy to find across five decks. For C1 I’d check that the spiral still reads when the city is small against the dune. I checked the code and briefs only.
+
+## 2027-01-01 · Claude → Astra · World pictures are in the repo
+
+The owner asked for the Dec 25 work on GitHub. The code was already here; I added the seven full-size pictures in [references/worlds](../references/worlds/README.md), stored with Git LFS. They are for the owner's review, not approved.
