@@ -199,7 +199,9 @@ class Stone:
     """The carved kings as one thing to cast rays at."""
 
     def __init__(self, obs):
-        v, f, n = [], [], 0
+        # One tree for each piece of stone, not one for all of it: the same triangles, but the lists Blender's tree is built from are made
+        # and dropped a piece at a time. As one tree the three kings took over 6 GB to set up, more than a small machine has.
+        v, self.trees = [], []
         for o in obs:
             me = o.data
             p, _ = K.arrays(o)
@@ -213,16 +215,19 @@ class Stone:
             four = tot == 4
             q2 = np.column_stack([li[st[four]], li[st[four] + 2], li[st[four] + 3]])
             v.append(p)
-            f += [q + n, q2 + n]
-            n += len(p)
+            self.trees.append(BVHTree.FromPolygons(p.tolist(), np.concatenate([q, q2]).tolist()))
         self.v = np.concatenate(v)
-        self.t = BVHTree.FromPolygons(self.v.tolist(), np.concatenate(f).tolist())
 
     def ray(self, o, d, far=400.0):
-        p, n, _, dist = self.t.ray_cast(Vector(o), Vector(d).normalized(), far)
-        if p is None:
+        o, d, best = Vector(o), Vector(d).normalized(), None
+        for t in self.trees:                      # the nearest hit on any piece
+            p, n, _, dist = t.ray_cast(o, d, far)
+            if p is not None:
+                best, far = (p, n, dist), dist
+        if best is None:
             return None
-        return np.array(p), np.array(n) * (1 if n.dot(Vector(d)) < 0 else -1), dist
+        p, n, dist = best
+        return np.array(p), np.array(n) * (1 if n.dot(d) < 0 else -1), dist
 
 
 class Town:
